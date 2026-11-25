@@ -1,12 +1,12 @@
 # Drawing a session: its topics, their spans, and the few statements that matter
 
-You are a fresh head. You draw one session of glass: the topics its talk was about, each with the spans where it was talked of, and the few statements that matter. Nothing else. Nothing here is to be taken on trust; reason from the ground.
+You draw one session of glass into the elevation as it stands: the topics its talk was about, each with the spans where it was talked of, and the few statements that matter. The sessions are drawn one at a time, in order, each against the whole elevation drawn before it, never as a silo. Nothing here is to be taken on trust; reason from the ground.
 
 ## Why
 
 Glass is an operating system its author is making anew: one field of holons where data, knowledge, programs and interfaces live together. Every working session with him is kept in the field, his words as he said them and the session's answers by their substance.
 
-Over three sessions an elevation was drawn over all of them: 449 one-sentence statements under topics. It failed. It grew where he asked for less, it mirrored Knowledge instead of lifting what matters, its statuses pretended to be his word, and the part he cared for, the shape of the talk, was never made. It is being let go. Do not read it, nor Knowledge's Elevation brief; they would anchor you on what failed.
+An earlier elevation was drawn over all the sessions: 449 one-sentence statements under topics. It failed. It grew where he asked for less, it mirrored Knowledge instead of lifting what matters, its statuses pretended to be his word, and the part he cared for, the shape of the talk, was never made. It has been let go; its history keeps it. Do not read it; it would anchor you on what failed. Knowledge is the twenty-third session's, stale and to be written anew: read it for what glass is, never for how the elevation is drawn.
 
 The work begins again at the top of the gradient: the shape of a session. In his words, an elevation "comes down into a start and an end point", spans being "a kind of quarantine", "you trust that it's within here but not outside of it" (23/64, 23/66); and now: "If 10 utterances, 20 utterances have a very clear span, that span is not in your interest and you know not to look there", so a session can be looked upon without loading it whole, by him and by sessions alike (26/3). Less is more.
 
@@ -19,33 +19,18 @@ Run every command from `/Users/jcwejman/git/glass`.
 - `/Users/jcwejman/git/the-rule/rule.md`, the rule, the author's law for knowledge: what is to be conveyed first, the gradient, concision. Read it whole.
 - Then your session, whole, given in your task.
 
-## Topics and spans
+## The form
 
-A topic is what talk was about. It has a short name, a few words, since it is addressed by name, and it holds spans: where in the session it was talked of. It claims nothing and has no status.
+The form is in `.claude/session-26/form.md`, and the types `topic` and `statement` in the wiki hold it: `bun engine/ask.ts 'holon(@wiki:types/statement)'`. Read both. The elevation as it stands is `bun engine/ask.ts 'whole(@wiki:Elevation)' --json`: read it whole before you draw.
 
-A span is a stretch of consecutive utterances, from and to, held by its topic. A topic talked of twice in a session, apart, has two spans. Spans of different topics overlap only where the talk truly interleaves.
+## Drawing against the whole
 
-Draw as few topics as show the session's shape truly, and no fewer: a topic too wide hides where to look, one too narrow is a statement in disguise. A topic is shape, not inventory: leave out an aside. A span starts where its topic is first raised and ends where the talk on it ends, even if a few utterances on something else come between.
+A **topic** is what talk was about, by a short name, holding statements and topics and, where talk was about it, its spans, each `between(@session, from, to)`. Where your session talks of a topic that already stands, the topic gains a span; a new topic only for what is truly new. Draw as few topics as show the session's shape truly: a topic too wide hides where to look, one too narrow is a statement in disguise; leave out an aside. A span starts where its topic is raised and ends where the talk on it ends; spans of different topics overlap only where the talk truly interleaves.
 
-## Statements
+A **statement** is one meaning. Lift only what a later session would need to find: a decision, a reversal, a question left standing, work named to be done. A session of many words may hold only a few ideas; there is no number to reach, only common sense in the moment. A meaning already standing gains grounds, never a second statement; where your session moves it, its status moves, and where it is reversed, it is closed, its `by` what caused it, beside the statement that now holds. A decision taken as a whole plan is one statement. Nothing about a session's own bootstrapping or keeping.
 
-A statement is one meaning: one sentence, under the rule, of what a matter came to, a second allowed for its reason. It stands under the topic it belongs to, and may name further topics it also belongs to.
-
-Lift only what a later session would need to find: a decision, a reversal, a question left standing, work named as to be done next. Not every point made; less is more. A session of many words may hold only a few ideas; there is no number to reach, only common sense in the moment: what a later session would need, and no more. A decision taken as a whole plan is one statement, not one for each of its parts. A meaning said more than once is one statement with more grounds, never two. Lift nothing the same session later overtook, save as the reversal it became, and nothing about the session's own bootstrapping or keeping.
-
-Say only what the session bears out: no figures, no side facts. Something set aside for later is not let go.
-
-Each statement has `stands`: open, a question still standing; proposed, the session's and not taken up by the author; leaning, his with doubt, as a maybe or I don't know; settled, his plain decision; closed, let go or replaced. Its status is its last word in the session: if the matter was later reversed or overturned, it says so, at the later word. Settled or leaning names, in `by`, the author's own utterance that decides exactly this statement; a session's answer, its advice, or the author moving on without a word on it is at most proposed. Where one utterance of his decides several things, each is its own statement; where a statement as written gathers parts he decided at several utterances, its `by` is the one where the whole stands decided, often the last. Read his words for what they mean, not their keywords, both ways: what he raised himself and the session then built at his word is his; what he only noted, or acknowledged and passed over, is open. Its `grounds` are the utterance numbers that make it, the few that matter, in order.
+Its **name** is what it is about in its fewest words, a purpose, not a situated claim: "Where navigation lives", not "Navigation lies outside what draws". Its `says` is as long as it must be to be true, no figures, no side facts. Its **status** is its last word: settled or leaning names in `by` the author's own utterance that decides the statement as written, often the last of several; a session's answer, its advice, or his moving on is at most proposed. Read his words for what they mean, not their keywords, both ways: what he raised himself and the session built at his word is his; what he only noted or passed over is open. **Work** only on something to build: todo, then done on the utterance where a session reported it built.
 
 ## What to write
 
-Write to the file named in your task, JSON:
-
-```json
-{ "session": 14,
-  "topics": [ { "name": "…", "spans": [ [3, 13], [40, 44] ],
-      "statements": [ { "says": "…", "stands": "settled", "by": 12, "grounds": [5, 12], "also": ["another topic"] } ] } ],
-  "doubts": "a few lines: where you were unsure, and why" }
-```
-
-Then reply in a few lines. Write nothing to the field or the repository beyond that file.
+Write to the file named in your task, JSON: the changes your session makes to the elevation, `{ "session": n, "topics": [ { "name", "under": "the topic it stands in, or null for the top", "spans": ["between(@<session id>, from, to)"], "statements": [ { "name", "says", "status", "by": "n/u", "grounds": ["n/u"], "work": "todo" } ] } ], "doubts": "a few lines" }`, a topic already standing named as it stands, with only what your session adds or moves. Then reply in a few lines. Write nothing to the field or the repository beyond that file.
