@@ -1,0 +1,268 @@
+{ "topics": [
+
+  { "name": "Stores",
+    "spans": [ "between(@1M7G5R5CJ1F66A5, 3, 85)", "between(@1M87MKJCECE603K, 17, 20)", "between(@1M87MKJCECE603K, 23, 45)" ],
+    "statements": [
+      { "says": "Stores have no way yet to be stopped, which is a task for the near future; meanwhile the location follows the browser only from its first subscriber to its last.",
+        "stands": [ { "status": "settled", "grounds": ["22/17", "22/18", "22/19"] } ],
+        "work": [ { "status": "todo", "grounds": ["22/19", "22/20", "22/44", "23/4"] } ] },
+      { "says": "References go by id, answered by whichever store holds it and so surviving a store's moving, or by address from a mount's local name, the fragile one; this was explained, not changed, and resolving addresses through a store's root id is left open.",
+        "stands": [ { "status": "open", "grounds": ["22/39", "22/40", "22/42", "22/44"] } ] },
+      { "says": "The engine cannot yet move a holon between stores, so moving a whole through it is left to do.",
+        "stands": [ { "status": "open", "grounds": ["22/44"] } ] }
+    ],
+    "topics": [
+
+      { "name": "Strata",
+        "spans": [ "between(@1M7G5R5CJ1F66A5, 3, 13)", "between(@1M7G5R5CJ1F66A5, 18, 43)", "between(@1M7G5R5CJ1F66A5, 48, 63)" ],
+        "statements": [
+          { "says": "Strata's index keeps indexing across every commit but adds only what each act changes, each entry stamped with its act's number, so the newest entry at or before a head answers that head.",
+            "stands": [ { "status": "settled", "grounds": ["14/3", "14/8", "14/9", "14/11", "14/12"] } ],
+            "work": [ { "status": "done", "grounds": ["14/13"] } ] },
+          { "says": "Facts are diffed against the version before rather than stamped by version, since stamping wrote more entries and read large sets slower.",
+            "stands": [ { "status": "settled", "grounds": ["14/29", "14/31", "14/32"] } ] },
+          { "says": "Strata holds no cache of its own: runs are laid as trees of 4 KB pages read in place and the storage keeps files open, so the system's page cache does the caching.",
+            "stands": [ { "status": "settled", "grounds": ["14/50", "14/51", "14/55", "14/57", "14/61", "14/62"] } ],
+            "work": [ { "status": "done", "grounds": ["14/63"] } ] },
+          { "says": "Strata's further speed work is not done now, the author distrusting the narrowly cast panel that weighed it; still owed are a streaming merge, since a store will sometimes be bigger than memory, and a cleanup of the runs the converter leaves behind under a grace he found hacky.",
+            "stands": [ { "status": "proposed", "grounds": ["14/37", "14/38", "14/42", "14/43"] } ],
+            "work": [ { "status": "todo", "grounds": ["14/83", "14/84", "14/85"] } ] },
+          { "says": "The index may trail the commits at the consumer's choice, for bulk work that does not want it built on every act.",
+            "stands": [ { "status": "leaning", "grounds": ["14/37", "14/38"] } ] }
+        ] },
+
+      { "name": "The commit across stores",
+        "spans": [ "between(@1M7G5R5CJ1F66A5, 18, 35)", "between(@1M88X8DXK61002N, 42, 44)" ],
+        "statements": [
+          { "says": "One act is one commit in every store it touches, holding the act whole with every store's part and two hashes, content and history, as the ninth and tenth sessions had decided and strata had lost; strata lays it as a part without prev, a commit named by its history hash, runs stamped by commit number and a head naming commit and runs, so compaction moves the index and never the history.",
+            "stands": [ { "status": "settled", "grounds": ["14/20", "14/21", "14/29", "14/31", "14/32"] } ],
+            "work": [ { "status": "done", "grounds": ["14/33", "14/39"] } ] }
+        ] },
+
+      { "name": "The browser's store",
+        "spans": [ "between(@1M7G5R5CJ1F66A5, 44, 47)", "between(@1M7G5R5CJ1F66A5, 64, 85)" ],
+        "statements": [
+          { "says": "In the browser each blob is kept open through a read-only synchronous handle, and a pool of 4 KB pages, a decoupled module of its own, stands in for the page cache the browser lacks.",
+            "stands": [ { "status": "settled", "grounds": ["14/46", "14/64", "14/65", "14/66"] } ],
+            "work": [ { "status": "done", "grounds": ["14/67"] } ] },
+          { "says": "The site's build writes every store in strata gzipped and the browser unpacks each blob itself, so no host setting matters; what reads wait on is fetched first, the index fetched rather than built by each visitor, and when loading whole the rest follows behind.",
+            "stands": [ { "status": "settled", "grounds": ["14/68", "14/69", "14/72", "14/73", "14/79", "14/80", "14/83", "14/84"] } ],
+            "work": [ { "status": "done", "grounds": ["14/85"] } ] },
+          { "says": "Loading a store lazily by pages, through ranges or a pack of blobs, is left for later.",
+            "stands": [ { "status": "open", "grounds": ["14/48", "14/72", "14/73", "14/76", "14/77"] } ] },
+          { "says": "Whether the browser's store holds beyond Chromium is unchecked: its queue and gzip path were measured only by a bench there, and the fallback for browsers without createWritable has never run.",
+            "stands": [ { "status": "open", "grounds": ["14/45", "14/67", "14/85"] } ] }
+        ] },
+
+      { "name": "An integration's own store",
+        "spans": [ "between(@1M87MKJCECE603K, 23, 38)", "between(@1M87MKJCECE603K, 43, 45)" ],
+        "statements": [
+          { "says": "An integration defines its own shape and finds its .glass beside its code, given only its scope, so its .glass and the running integration serve the same holons under one address: one store served two ways. This departs, for sovereignty, from whoever starts a store handing it where its bytes rest.",
+            "stands": [ { "status": "settled", "grounds": ["22/25", "22/28", "22/31", "22/37", "22/38", "22/43"] } ],
+            "work": [ { "status": "done", "grounds": ["22/26", "22/44"] } ] },
+          { "says": "Running several instances of one integration is unresolved; for now one instance runs per .glass.",
+            "stands": [ { "status": "open", "grounds": ["22/31", "22/38", "22/39", "22/44"] } ] },
+          { "says": "Where a .glass is found needs a proper resolution, not hard-bound to a URL, to be taken up with the git integration.",
+            "stands": [ { "status": "open", "grounds": ["22/45"] } ] }
+        ] }
+    ] },
+
+  { "name": "The engine",
+    "spans": [ "between(@1M7G5R5CJ1F66A5, 82, 83)", "between(@1M87MKJCECE603K, 2, 3)" ],
+    "statements": [
+      { "says": "Next after strata is the engine beneath its top, drawn whole before any code.",
+        "stands": [ { "status": "proposed", "grounds": ["14/43", "14/83"] } ] },
+      { "says": "Two debts stand: the engine dropping without a word what a function does not take, and the text form of expressions kept only for tests.",
+        "stands": [ { "status": "open", "grounds": ["22/2", "22/3", "23/4"] } ] }
+    ] },
+
+  { "name": "Agents run free",
+    "spans": [ "between(@1M7G5R5CJ1F66A5, 30, 31)", "between(@1M7G5R5CJ1F66A5, 38, 43)", "between(@1M7G5R5CJ1F66A5, 56, 57)",
+               "between(@1M88X8DXK61002N, 30, 37)", "between(@1M88X8DXK61002N, 56, 61)", "between(@1M88X8DXK61002N, 84, 85)" ],
+    "statements": [
+      { "says": "Agents are given everything and left free to explore, never each cast to a narrow angle or anchored by the session's hypotheses, which only limits them to the session's own inference.",
+        "stands": [ { "status": "settled", "grounds": ["14/30", "14/42", "14/56"] },
+                    { "status": "settled", "grounds": ["23/31", "23/32", "23/35"] } ] },
+      { "says": "One reader holding every session, read through the engine rather than from prepared files, is kept to be asked again and to scrutinize.",
+        "stands": [ { "status": "settled", "grounds": ["23/58", "23/60", "23/84", "23/126", "23/136"] } ] }
+    ] },
+
+  { "name": "The interface",
+    "spans": [ "between(@1M87MKJCECE603K, 3, 24)", "between(@1M88X8DXK61002N, 5, 49)" ],
+    "statements": [],
+    "topics": [
+
+      { "name": "Components and their code",
+        "spans": [ "between(@1M87MKJCECE603K, 3, 10)", "between(@1M87MKJCECE603K, 36, 38)", "between(@1M87MKJCECE603K, 43, 44)",
+                   "between(@1M88X8DXK61002N, 31, 34)", "between(@1M88X8DXK61002N, 38, 46)" ],
+        "statements": [
+          { "says": "Each component's holon names its code and the chassis loads what the components mounted in the field name, so realized.ts and its tables are gone; the link is pragmatic for now, git being the long-term way components resolve their code.",
+            "stands": [ { "status": "settled", "grounds": ["22/3", "22/7", "22/9"] } ],
+            "work": [ { "status": "done", "grounds": ["22/10"] } ] },
+          { "says": "Components are kept not in glass's root store but in components/.glass, since a thing stands whole in itself; the tests' glass still keeps its own copy of them.",
+            "stands": [ { "status": "settled", "grounds": ["22/37", "22/43"] } ],
+            "work": [ { "status": "done", "grounds": ["22/44"] } ] },
+          { "says": "Whatever io.draw draws is its own drawing in the holarchy, the chassis wrong to record it at its parent's place, and whatever should be pressable, rows or cells, is a component, a table a kit.",
+            "stands": [ { "status": "settled", "grounds": ["23/33", "23/38", "23/40", "23/42"] } ],
+            "work": [ { "status": "todo", "grounds": ["23/40", "23/49"] } ],
+            "also": ["The chassis"] },
+          { "says": "io.pick goes: choosing a component is an edit of the holarchy itself, a WYSIWYG action.",
+            "stands": [ { "status": "settled", "grounds": ["23/44", "23/46"] } ],
+            "work": [ { "status": "todo", "grounds": ["23/49"] } ] }
+        ] },
+
+      { "name": "The chassis",
+        "spans": [ "between(@1M87MKJCECE603K, 5, 11)", "between(@1M88X8DXK61002N, 22, 24)" ],
+        "statements": [
+          { "says": "The chassis stays agnostic of how UI is made: rendering again and morphing is a renderer standing apart, and the chassis keeps the field over the bare contract, split into files by what each does.",
+            "stands": [ { "status": "settled", "grounds": ["22/7", "22/9", "22/10", "22/11"] } ],
+            "work": [ { "status": "todo", "grounds": ["22/11", "23/4"] } ] }
+        ] },
+
+      { "name": "Navigation and the location",
+        "spans": [ "between(@1M87MKJCECE603K, 5, 24)", "between(@1M88X8DXK61002N, 5, 22)" ],
+        "statements": [
+          { "says": "Every change of the query is a step in the browser's history and the pill is a button handed io.remove, the address no longer listening for submits behind a hidden variable deciding push or replace.",
+            "stands": [ { "status": "settled", "grounds": ["22/3", "22/5", "22/7"] } ],
+            "work": [ { "status": "done", "grounds": ["22/8"] } ] },
+          { "says": "The address has one source of truth in the field: the location and the history are projected as holons in their own shape, params by name and the history's position written to move through it, get's reverse carrying a change back to the browser, with nothing held in sync and no link handling in the chassis.",
+            "stands": [ { "status": "settled", "grounds": ["22/11", "22/13", "22/15"] } ],
+            "work": [ { "status": "done", "grounds": ["22/12", "22/16"] } ] },
+          { "says": "The location has a scope, page or origin, the origin a single-page app since SPA control is a requirement, and glass's own app runs so on GitHub's pages, a 404.html serving the page wherever a path holds nothing.",
+            "stands": [ { "status": "settled", "grounds": ["22/19", "22/21", "22/23"] } ],
+            "work": [ { "status": "done", "grounds": ["22/20", "22/24"] } ] },
+          { "says": "A card leads to a holon by being a plain link to the page's address, made by link.ts from the location's own param.",
+            "stands": [ { "status": "proposed", "grounds": ["22/12", "22/16"] },
+                        { "status": "closed", "grounds": ["23/5", "23/7", "23/21"], "replaced": "Navigation lies outside whatever draws" } ] },
+          { "says": "Navigation lies outside whatever draws: a card is only a card, glass is navigation-agnostic at its core, and the reader is one first example, its address only a state mechanism.",
+            "stands": [ { "status": "settled", "grounds": ["23/7", "23/9", "23/19", "23/21", "23/29"] } ] }
+        ] },
+
+      { "name": "Input and the context menu",
+        "spans": [ "between(@1M88X8DXK61002N, 23, 31)", "between(@1M88X8DXK61002N, 40, 48)" ],
+        "statements": [
+          { "says": "Input that means something elsewhere passes up the holarchy until something that declared it captures it, for left, right and combined clicks alike; how is still to be reasoned.",
+            "stands": [ { "status": "leaning", "grounds": ["23/22", "23/23", "23/25", "23/31"] } ] },
+          { "says": "Gestures may be reserved at the root, as data and a contract as the layers are, the right-click for the context menu; otherwise input is the components' own.",
+            "stands": [ { "status": "settled", "grounds": ["23/27", "23/29", "23/40"] } ] },
+          { "says": "The context menu is pure matching over the holarchy at what was right-clicked: no component adds entries, and navigating is no entry of it.",
+            "stands": [ { "status": "settled", "grounds": ["23/29", "23/44"] } ] },
+          { "says": "Accessibility stays open: the system should define it, perhaps as the web's native ARIA written by the chassis, but what implements it is undecided.",
+            "stands": [ { "status": "open", "grounds": ["23/27", "23/29", "23/31", "23/38"] } ] },
+          { "says": "Commits are to be written first-class in the field, an action such as going back in history being a commit with its target, and propose perhaps taking one rather than replacing what it was given; actions are not needed yet.",
+            "stands": [ { "status": "leaning", "grounds": ["23/42", "23/44", "23/45", "23/46", "23/48"] } ] }
+        ] },
+
+      { "name": "Typing latency",
+        "spans": [ "between(@1M88X8DXK61002N, 38, 44)" ],
+        "statements": [
+          { "says": "Typing in the expression bar lags, every read rerunning on a keystroke, and is to be resolved after the first things; tracking where a holon is through its commits is the way to explore.",
+            "stands": [ { "status": "open", "grounds": ["23/38", "23/40", "23/42", "23/43", "23/44"] } ],
+            "also": ["The commit across stores"] }
+        ] },
+
+      { "name": "Layers and overlays",
+        "spans": [ "between(@1M88X8DXK61002N, 27, 31)", "between(@1M88X8DXK61002N, 38, 48)" ],
+        "statements": [
+          { "says": "There are to be layers with an overlay layer, what stands in it owned by its source in the holarchy and painted elsewhere, as a portal.",
+            "stands": [ { "status": "settled", "grounds": ["23/27", "23/29", "23/42", "23/44"] } ] },
+          { "says": "How completion is done stays open: the agents' idea of it as the input's own popover goes against the overlay that was drawn and is to be argued apart first, and a completion defined at the root and linked to the reader would leave the reader not whole.",
+            "stands": [ { "status": "open", "grounds": ["23/31", "23/38", "23/46", "23/48"] } ] }
+        ] },
+
+      { "name": "Chrome",
+        "spans": [ "between(@1M88X8DXK61002N, 27, 31)", "between(@1M88X8DXK61002N, 38, 44)" ],
+        "statements": [
+          { "says": "Chrome, a focus ring among it, stays open: components must not implement it, the parent or a wrapper presenting its slot perhaps doing so by an offer from the reader, but nesting is unsolved.",
+            "stands": [ { "status": "open", "grounds": ["23/27", "23/29", "23/31", "23/40", "23/42", "23/44"] } ] }
+        ] }
+    ] },
+
+  { "name": "The author's own site",
+    "spans": [ "between(@1M88X8DXK61002N, 50, 50)" ],
+    "statements": [
+      { "says": "His own site, his body of work on the web, is to be built on glass, and a malleable UI, choosing the right component for the job, is a crucial goal of the system.",
+        "stands": [ { "status": "settled", "grounds": ["23/50"] } ] }
+    ] },
+
+  { "name": "The elevation",
+    "spans": [ "between(@1M88X8DXK61002N, 50, 138)" ],
+    "statements": [],
+    "topics": [
+
+      { "name": "Field structure",
+        "spans": [ "between(@1M88X8DXK61002N, 50, 61)", "between(@1M88X8DXK61002N, 109, 111)" ],
+        "statements": [
+          { "says": "Cycles and condensations are kept, perhaps reworked, since a session often has clear cycles and purposes.",
+            "stands": [ { "status": "settled", "grounds": ["23/52"] },
+                        { "status": "closed", "grounds": ["23/64", "23/110"], "replaced": "A topic comes down into spans of talk" } ] },
+          { "says": "Threads and paths, one conflated thing, are let go with cycles, condensations and measures, and every session is to be read again and redrawn, for one condensed, simple place to see every idea that matters.",
+            "stands": [ { "status": "settled", "grounds": ["23/52", "23/54", "23/110"] } ],
+            "work": [ { "status": "todo", "grounds": ["23/54", "23/110"] } ] }
+        ] },
+
+      { "name": "Topics, spans and statements",
+        "spans": [ "between(@1M88X8DXK61002N, 62, 83)", "between(@1M88X8DXK61002N, 86, 94)", "between(@1M88X8DXK61002N, 102, 117)" ],
+        "statements": [
+          { "says": "A topic comes down into spans of talk, each a start and an end written as one expression, a quarantine trusted within and not outside, so a session can be read compressed.",
+            "stands": [ { "status": "settled", "grounds": ["23/64", "23/66", "23/78", "23/80"] } ] },
+          { "says": "A topic has a short name since it is addressed, claims nothing and holds statements, spans and topics, and a statement may stand in several topics.",
+            "stands": [ { "status": "proposed", "grounds": ["23/71", "23/111"] },
+                        { "status": "settled", "grounds": ["23/110", "23/112", "23/116", "23/132"] } ] },
+          { "says": "A statement is written under the rule for what it conveys, a task named as the doing, in one sentence with a second allowed for its reason; it has no name, is reached by its id and shows its utterance numbers from its ground.",
+            "stands": [ { "status": "proposed", "grounds": ["23/115", "23/129"] },
+                        { "status": "settled", "grounds": ["23/98", "23/116", "23/132"] } ] },
+          { "says": "Statements are fickle, so less is more: look upon what stands before adding, a long session perhaps holding only a few ideas.",
+            "stands": [ { "status": "settled", "grounds": ["23/62", "23/86"] } ] },
+          { "says": "Statements are the layer between the sessions beneath and Knowledge above, anchors and not the spec, which Knowledge's briefs are.",
+            "stands": [ { "status": "settled", "grounds": ["23/90", "23/91", "23/94"] } ] },
+          { "says": "Before the redraw, three sessions, the twelfth, eighteenth and twenty-third, are drawn and read back by a blank agent.",
+            "stands": [ { "status": "proposed", "grounds": ["23/129"] },
+                        { "status": "settled", "grounds": ["23/126", "23/131", "23/132"] } ],
+            "work": [ { "status": "todo", "grounds": ["23/131", "23/132"] } ] }
+        ] },
+
+      { "name": "The emulation and its viewer",
+        "spans": [ "between(@1M88X8DXK61002N, 84, 89)" ],
+        "statements": [] },
+
+      { "name": "Planning",
+        "spans": [ "between(@1M88X8DXK61002N, 94, 116)" ],
+        "statements": [
+          { "says": "Work is not typed as steps: what is built together is grouped, the groupings briefs in Knowledge and their order written there in prose.",
+            "stands": [ { "status": "leaning", "grounds": ["23/96", "23/100", "23/116"] },
+                        { "status": "settled", "grounds": ["23/132"] } ] }
+        ] },
+
+      { "name": "Statuses and work",
+        "spans": [ "between(@1M88X8DXK61002N, 118, 138)" ],
+        "statements": [
+          { "says": "A statement has one status, where it stands now, open, proposed, leaning, settled or closed, closed pointing at whatever caused it; a second status for resolution would contradict the first.",
+            "stands": [ { "status": "proposed", "grounds": ["23/123", "23/135", "23/137"] },
+                        { "status": "settled", "grounds": ["23/122", "23/134", "23/138"] } ] },
+          { "says": "Work stands apart from status, only on a statement that is something to do, to do or done with its commit, a done task rewritten as what now holds.",
+            "stands": [ { "status": "proposed", "grounds": ["23/125", "23/129"] },
+                        { "status": "settled", "grounds": ["23/124", "23/132"] } ] }
+        ] }
+    ] },
+
+  { "name": "Writing Knowledge",
+    "spans": [ "between(@1M88X8DXK61002N, 128, 131)", "between(@1M88X8DXK61002N, 138, 157)" ],
+    "statements": [
+      { "says": "Knowledge is written whole, never patched: a brief a change reaches is written again whole, patching being forbidden under the rule.",
+        "stands": [ { "status": "settled", "grounds": ["23/140", "23/142", "23/144"] } ] },
+      { "says": "Knowledge is to be rewritten whole once the elevation work is done, its briefs meanwhile marked stale.",
+        "stands": [ { "status": "settled", "grounds": ["23/130", "23/152"] } ],
+        "work": [ { "status": "todo", "grounds": ["23/152"] } ] },
+      { "says": "Writing Knowledge from a session is a practice, not a rule, though a session should reflect when Knowledge is out of date.",
+        "stands": [ { "status": "leaning", "grounds": ["23/154"] } ] },
+      { "says": "Keeping the field is to be a short handoff the next session can start from, concise under the rule rather than quoting him at every turn, and unratified until he has read it.",
+        "stands": [ { "status": "settled", "grounds": ["23/154", "23/156"] } ],
+        "work": [ { "status": "done", "grounds": ["23/157"] } ] },
+      { "says": "The pre-written tools are to go, but they wait, with a note saying so, until commits can be written in the field.",
+        "stands": [ { "status": "settled", "grounds": ["23/146", "23/147", "23/148"] } ],
+        "also": ["Input and the context menu"] }
+    ] }
+],
+"doubts": "Left out as bootstrapping or keeping: 14/1-2 and 86-92, 22/1-2 and 45-46, 23/1-4 and 35-36; the fourteenth's visualisation (14-17) as an aside. Crossings are fewer than the form invites: the location's links (22) closed by navigation outside what draws (23); the chassis apart from its renderer and stopping a store carried from 22 into 23/4 as work; free agents settled in 14 and settled again in 23 after the session broke it; 14's commit holding every store's part met again at 23/42 as the way to track where a holon is. I gave free agents a second settled entry rather than more grounds, since the matter moved (broken, then restated); it could as well be one entry. Statuses I moved against the earlier drawings: the index fetched folded into the settled publishing statement (14/84); the pill and the address-as-integration settled; the chassis renderer split settled by 22/11; the debts open; the topic, statement, planning and trial statements settled only at 23/132; practice-not-rule leaning. The strata debt statement is the weakest: 'not now' is the session's answer (14/43), the owed items his acknowledgement, so one status cannot say both. Engine-as-next stays proposed; neither 22 nor 23 takes it up or drops it. Where a statement 'stands in several topics' I kept it in one and named the others in 'also', which the form does not give. Parent topics carry coarse spans of their own that mostly repeat their children's."
+}
