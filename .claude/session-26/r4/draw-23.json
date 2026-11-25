@@ -1,0 +1,83 @@
+{ "session": 23,
+  "topics": [
+    { "name": "Bootstrap", "spans": [ [1, 4] ], "statements": [] },
+
+    { "name": "Navigation outside what draws", "spans": [ [5, 22] ],
+      "statements": [
+        { "says": "A card is only a card: navigation is external to whatever draws, glass navigation-agnostic at its core, the reader one first example.", "stands": "settled", "by": 21, "grounds": [7, 19, 21] }
+      ] },
+
+    { "name": "Input and the context menu", "spans": [ [23, 31], [38, 47] ],
+      "statements": [
+        { "says": "Input meaning something elsewhere passes up the holarchy until something that declared it captures it, for left, right and combined clicks alike; how is still to be reasoned.", "stands": "leaning", "by": 23, "grounds": [21, 23, 27, 31] },
+        { "says": "Gestures may be reserved at the root, the right-click for the context menu, as data, a contract as the layers are; otherwise input is the components' own.", "stands": "settled", "by": 40, "grounds": [27, 29, 40] },
+        { "says": "The context menu is pure matching over the holarchy at what was right-clicked: no component adds entries to it, they come by matching alone.", "stands": "settled", "by": 29, "grounds": [27, 29] },
+        { "says": "Accessibility stays open: he leans to the system defining it, perhaps as the web's native ARIA written by the chassis, but what implements it is undecided.", "stands": "open", "grounds": [27, 29, 31, 38] },
+        { "says": "Commits are to be written first-class in the field, an action such as going back in history being a commit with its target and propose perhaps taking one rather than replacing what it was given; worth pursuing, though actions are not needed yet.", "stands": "leaning", "by": 46, "grounds": [42, 44, 46, 48] }
+      ] },
+
+    { "name": "Layers and overlays", "spans": [ [27, 31], [37, 48] ],
+      "statements": [
+        { "says": "There are to be layers with an overlay layer, what stands in it owned by its source and painted elsewhere, as a portal.", "stands": "settled", "by": 44, "grounds": [29, 42, 44] },
+        { "says": "How completion is done stays open: the agents' idea of completion as the input's own popover goes against the overlay that was drawn and is to be argued apart before anything is taken from it, and a completion defined at the root and linked to the reader would leave the reader not whole.", "stands": "open", "grounds": [31, 38, 46, 48] }
+      ] },
+
+    { "name": "Chrome", "spans": [ [27, 31], [38, 44] ],
+      "statements": [
+        { "says": "Chrome, a focus ring among it, stays open: components must not implement it, the parent or a wrapper presenting its slot, perhaps by an offer from the reader, but nesting is unsolved.", "stands": "open", "grounds": [27, 29, 31, 40, 42, 44] }
+      ] },
+
+    { "name": "Components drawn in code", "spans": [ [31, 34], [37, 44] ],
+      "statements": [
+        { "says": "Every io.draw makes its own drawing in the holarchy, the chassis wrong to record it at its parent's place, and whatever should be pressable, rows or cells, must be components, a table a kit.", "stands": "settled", "by": 40, "grounds": [33, 38, 40, 42] },
+        { "says": "io.pick goes: choosing a component is an edit of the holarchy itself, a WYSIWYG action.", "stands": "settled", "by": 44, "grounds": [44, 46] }
+      ] },
+
+    { "name": "Typing latency", "spans": [ [37, 44] ],
+      "statements": [
+        { "says": "The lag in the expression bar, every read rerunning on a keystroke, is to be resolved after the first things, tracking where a holon is through its commits the way to explore it.", "stands": "open", "grounds": [40, 42, 43, 44, 48] }
+      ] },
+
+    { "name": "Running agents", "spans": [ [30, 37] ],
+      "statements": [
+        { "says": "Agents are to be sent free, bootstrapped from the field and exploring without constraint, not on a narrow brief that anchors them; three were sent so.", "stands": "leaning", "by": 35, "grounds": [31, 35, 37] }
+      ] },
+
+    { "name": "Field structure", "spans": [ [50, 61], [109, 111] ],
+      "statements": [
+        { "says": "His own site, his body of work on the web, is to be built on glass, and a malleable UI, choosing the right component for the job, is a crucial goal of the system.", "stands": "settled", "by": 50, "grounds": [50] },
+        { "says": "Threads and paths, one conflated thing, are let go with cycles, condensations and measures, though at 52 he had kept cycles and condensations; all sessions are to be read again and redrawn, for one condensed, simple place to see every idea that matters and steer from.", "stands": "settled", "by": 110, "grounds": [52, 54, 56, 110, 111], "also": ["Elevation model"] }
+      ] },
+
+    { "name": "Elevation model", "spans": [ [62, 83], [90, 94], [102, 117] ],
+      "statements": [
+        { "says": "An elevation comes down into spans, a start and an end, a quarantine trusted within and not outside, each written as one expression from and to, so a session can be read compressed.", "stands": "settled", "by": 80, "grounds": [64, 66, 78, 80] },
+        { "says": "A topic is a collection of statements that holds spans, with a short name since it is addressed; a topic may hold topics, and a statement may stand in several topics.", "stands": "settled", "by": 110, "grounds": [70, 72, 110, 111, 116, 132] },
+        { "says": "Statements are written under the rule for what they convey, a task named as the doing, in one sentence with a second allowed for its reason; a statement has no name, is reached by its id and shows its utterance numbers from its ground.", "stands": "settled", "by": 98, "grounds": [80, 98, 116, 129, 131, 132] },
+        { "says": "Statements are fickle, so less is more: look upon what stands before adding, a long session perhaps only some fifteen ideas.", "stands": "settled", "by": 86, "grounds": [62, 86] },
+        { "says": "Statements are the layer between the sessions beneath and Knowledge above, anchors and not the spec, which Knowledge's briefs are.", "stands": "settled", "by": 94, "grounds": [90, 91, 94] }
+      ] },
+
+    { "name": "Emulation and viewer", "spans": [ [84, 89] ], "statements": [] },
+
+    { "name": "Planning", "spans": [ [94, 116] ],
+      "statements": [
+        { "says": "Work is not typed as steps: what is built together is grouped, the groupings briefs in Knowledge and their order written there in prose.", "stands": "settled", "by": 116, "grounds": [96, 98, 100, 116] }
+      ] },
+
+    { "name": "Statuses", "spans": [ [118, 138] ],
+      "statements": [
+        { "says": "A statement has one status, where it stands: open, proposed where a session raised it, leaning, settled, or closed, pointing at whatever caused it; its history is its versions.", "stands": "settled", "by": 138, "grounds": [66, 80, 122, 124, 134, 138] },
+        { "says": "Work stands apart from status, only on a statement that is something to do, to do or done with its commit, a done task rewritten as what now holds.", "stands": "settled", "by": 132, "grounds": [110, 124, 132] }
+      ] },
+
+    { "name": "Writing Knowledge", "spans": [ [128, 131], [138, 157] ],
+      "statements": [
+        { "says": "Knowledge is written whole, never patched: a brief a change reaches is written again whole, patching being forbidden under the rule.", "stands": "settled", "by": 144, "grounds": [140, 142, 144, 150] },
+        { "says": "Knowledge is to be rewritten whole once the elevation work is done, its briefs meanwhile marked stale.", "stands": "settled", "by": 152, "grounds": [130, 152] },
+        { "says": "Writing Knowledge from a session is a practice, not a rule, though a session should reflect when Knowledge is out of date.", "stands": "settled", "by": 154, "grounds": [154] },
+        { "says": "Keeping the field is to be a short handoff the next session can start from, concise under the rule rather than quoting him at every turn, and unratified until he has read it.", "stands": "settled", "by": 156, "grounds": [154, 156] }
+      ] }
+  ],
+  "doubts": "Utterances 27 to 49 interleave five matters, nearly every utterance touching several, so their spans overlap heavily. The overlay layer is settled at 44 by his acceptance of ownership as a portal, though at 29 he wanted the idea scrutinised; 49 counted it resolved and he did not object. The topic statement's 'by' at 110 carries its core; that topics hold topics was accepted only in passing at 112 and 132. Commits written in the field and Running agents are the weakest statements, kept because both recur in later work. One reader holding all sessions through the engine (58, 60, 84) was left out. Twenty-seven statements is above the author's fifteen, but the session is two in one."
+}
