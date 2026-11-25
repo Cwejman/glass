@@ -1,0 +1,343 @@
+{
+  "session": 2,
+  "topics": [
+    {
+      "name": "Glass as an operating system",
+      "under": null,
+      "spans": [
+        "between(@1M6YBY3G0001XEJ, 1, 5)"
+      ],
+      "statements": [
+        {
+          "name": "What glass is",
+          "says": "Glass is an operating system: a website within it is not another origin but of the OS, read through the website itself, with no APIs needed.",
+          "status": "settled",
+          "by": "2/3",
+          "grounds": [
+            "2/1",
+            "2/2",
+            "2/3"
+          ]
+        },
+        {
+          "name": "What grounds glass runs on",
+          "says": "Glass may run both in a browser and as an OS, the grounds coexisting on the same primitives, integration lying between them.",
+          "status": "settled",
+          "by": "2/4",
+          "grounds": [
+            "2/4"
+          ]
+        },
+        {
+          "name": "What one's own site can be",
+          "says": "A website laid in the field is of the field, its state navigable, so one may build a website of other websites, joined in a presentation that suits one's expression.",
+          "status": "open",
+          "grounds": [
+            "2/1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sessions",
+      "under": null,
+      "spans": [
+        "between(@1M6YBY3G0001XEJ, 6, 6)",
+        "between(@1M6YBY3G0001XEJ, 12, 12)",
+        "between(@1M6YBY3G0001XEJ, 14, 14)",
+        "between(@1M6YBY3G00021AK, 6, 7)"
+      ],
+      "statements": [
+        {
+          "name": "Memory",
+          "says": "No inference in glass uses memory, and every future inference is told so at once, a boundary OpenLight set early.",
+          "status": "settled",
+          "by": "2/6",
+          "grounds": [
+            "2/6"
+          ]
+        },
+        {
+          "name": "How sessions meet",
+          "says": "Each session is its own: sessions running at once only converge, where their timelines or holons touch, and none holds a copy of another's words.",
+          "status": "settled",
+          "by": "2/14",
+          "grounds": [
+            "2/12",
+            "2/14",
+            "@1M6YBY3G00021AK/7"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prose held as holons",
+      "under": null,
+      "spans": [
+        "between(@1M6YBY3G0001XEJ, 6, 6)",
+        "between(@1M6YBY3G0001XEJ, 9, 10)"
+      ],
+      "statements": [
+        {
+          "name": "How finely prose is held",
+          "says": "Prose is held as holons down to paragraphs, sentences and words, and words near each other in one stretch of expression relate more than the same word elsewhere.",
+          "status": "settled",
+          "by": "2/6",
+          "grounds": [
+            "2/6",
+            "2/10"
+          ]
+        },
+        {
+          "name": "What a word means",
+          "says": "A word's meaning is only its relations within the field.",
+          "status": "settled",
+          "by": "2/10",
+          "grounds": [
+            "2/10"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Interface",
+      "under": null,
+      "spans": [
+        "between(@1M6YBY3G000212S, 1, 3)",
+        "between(@1M6YBY3G0001XEJ, 30, 30)"
+      ],
+      "statements": [
+        {
+          "name": "What selection is for",
+          "says": "Selecting text is to be one of the interface's ways to interact, since words now carry more than characters, and layering such as diffs is made visible over one text, a range over perpetual state made temporary as a marking.",
+          "status": "settled",
+          "by": "@1M6YBY3G000212S/2",
+          "grounds": [
+            "@1M6YBY3G000212S/1",
+            "@1M6YBY3G000212S/2"
+          ]
+        },
+        {
+          "name": "The human interface",
+          "says": "A new glass for human interface, an experience evolved upon the store, is to be made.",
+          "status": "settled",
+          "by": "2/30",
+          "grounds": [
+            "2/29",
+            "2/30"
+          ],
+          "work": "todo"
+        }
+      ]
+    },
+    {
+      "name": "The store",
+      "under": null,
+      "spans": [
+        "between(@1M6YBY3G0001XEJ, 7, 9)",
+        "between(@1M6YBY3G0001XEJ, 12, 13)",
+        "between(@1M6YBY3G00021AK, 3, 4)"
+      ],
+      "statements": [
+        {
+          "name": "What a branch is",
+          "says": "A branch is a store, relational as git's branches are not: no longer stale yet still a branch, seen from the front rather than the side; a valuable future development of the store.",
+          "status": "settled",
+          "by": "2/7",
+          "grounds": [
+            "2/7"
+          ]
+        },
+        {
+          "name": "A union of stores",
+          "says": "Every run and saved store is read under one union store, since holons are holons and the union is always divisible again by them.",
+          "status": "settled",
+          "by": "2/12",
+          "grounds": [
+            "2/12"
+          ]
+        },
+        {
+          "name": "What is derived",
+          "says": "All that is derived over the store is a function of the data as it stands: statistics declared functionally, in prose, and drawn by the interface when looked upon.",
+          "status": "leaning",
+          "by": "2/13",
+          "grounds": [
+            "2/13"
+          ]
+        },
+        {
+          "name": "Where blockchaining stands",
+          "says": "Blockchaining is a mode of the store, decoupled from it: proof of observing a series of events in a particular way from a certain point in time, which no one can mask over.",
+          "status": "leaning",
+          "by": "@1M6YBY3G00021AK/4",
+          "grounds": [
+            "2/7",
+            "2/8",
+            "@1M6YBY3G00021AK/3",
+            "@1M6YBY3G00021AK/4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The store's files",
+      "under": "The store",
+      "spans": [
+        "between(@1M6YBY3G0001XEJ, 15, 22)",
+        "between(@1M6YBY3G0001XEJ, 24, 28)",
+        "between(@1M6YBY3G0001XEJ, 33, 35)",
+        "between(@1M6YBY3G0001XEJ, 45, 47)"
+      ],
+      "statements": [
+        {
+          "name": "How the store is carried in git",
+          "says": "The store lives in git as packs with an index, not as one file per object nor one file for all, the holons its source and the JSON not kept, so any birth after the first only adds diff-packs.",
+          "status": "settled",
+          "by": "2/34",
+          "grounds": [
+            "2/17",
+            "2/18",
+            "2/26",
+            "2/27",
+            "2/34",
+            "2/35"
+          ]
+        },
+        {
+          "name": "How the store's files divide",
+          "says": "The store's files divide by whole, the paper's holons with its PDF and licence and the wiki with the primitives it is about, holons still divisible and picked up wherever they stand, git's division mattering only so much.",
+          "status": "leaning",
+          "by": "2/47",
+          "grounds": [
+            "2/18",
+            "2/45",
+            "2/46",
+            "2/47"
+          ]
+        },
+        {
+          "name": "Whether a store may be forgotten",
+          "says": "Forgetting is allowed: stores are separated by what may need forgetting, a store may be packed up and left as a whole resting on another, and lifetimes exist, a thing's end decided at its creation, in hot or cold storage.",
+          "status": "settled",
+          "by": "2/22",
+          "grounds": [
+            "2/20",
+            "2/21",
+            "2/22"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Names of holons",
+      "under": "The store",
+      "spans": [
+        "between(@1M6YBY3G0001XEJ, 36, 40)"
+      ],
+      "statements": [
+        {
+          "name": "How a holon is named",
+          "says": "Whether a name needs randomness or a fixed-length hash, or holons are simply counted by locality within a store and given a prefix only where stores meet, as directories are to files; and whether hashes over hashes can prove history.",
+          "status": "open",
+          "grounds": [
+            "2/36",
+            "2/37",
+            "2/38",
+            "2/39",
+            "2/40"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reading a large piece",
+      "under": null,
+      "spans": [
+        "between(@1M6YBY3G0001XEJ, 11, 12)"
+      ],
+      "statements": [
+        {
+          "name": "How a large piece is read",
+          "says": "A large piece is read whole, then drawn over by isolated readers, each its own branch, across models from the most basic to the highest, with unifying points held across them.",
+          "status": "settled",
+          "by": "2/12",
+          "grounds": [
+            "2/11",
+            "2/12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Licences",
+      "under": null,
+      "spans": [
+        "between(@1M6YBY3G00021AK, 1, 6)",
+        "between(@1M6YBY3G0001XEJ, 44, 45)"
+      ],
+      "statements": [
+        {
+          "name": "Whether readings stay local",
+          "says": "The paper's licence forbidding derivatives, its holons and the readings drawn upon it stay local.",
+          "status": "closed",
+          "by": "2/44",
+          "grounds": [
+            "@1M6YBY3G00021AK/2",
+            "@1M6YBY3G00021AK/5",
+            "@1M6YBY3G00021AK/6"
+          ]
+        },
+        {
+          "name": "What of the paper may be public",
+          "says": "The paper may be public as published and credited, with its own holons one to one and the readings built upon them, since building holons upon a work rather than reordering it is the hygiene of what glass defines.",
+          "status": "settled",
+          "by": "2/44",
+          "grounds": [
+            "@1M6YBY3G00021AK/6",
+            "2/44",
+            "2/45"
+          ]
+        },
+        {
+          "name": "How a licence reaches derivations",
+          "says": "Whether a work held raw as attributed and marked holons marks every derivation from it by that holding.",
+          "status": "open",
+          "grounds": [
+            "@1M6YBY3G00021AK/3"
+          ]
+        },
+        {
+          "name": "Where branding stands",
+          "says": "The CV and all toward the author's own branding stand in a holarchy of their own, decoupled from what a licence keeps non-commercial.",
+          "status": "settled",
+          "by": "@1M6YBY3G00021AK/6",
+          "grounds": [
+            "@1M6YBY3G00021AK/6"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The repository",
+      "under": null,
+      "spans": [
+        "between(@1M6YBY3G0001XEJ, 29, 32)"
+      ],
+      "statements": [
+        {
+          "name": "What markdown the repository keeps",
+          "says": "The markdown is dropped but for the founding pieces that let a new session digest the store; the author's words live in the store.",
+          "status": "settled",
+          "by": "2/31",
+          "grounds": [
+            "2/29",
+            "2/30",
+            "2/31"
+          ]
+        }
+      ]
+    }
+  ],
+  "doubts": "The second session's answers are not kept, only the author's words, so no work is grounded done; what was built at his word is marked by its decision alone. How the store is carried in git is given by 2/34, not 2/26, since 2/34 is where he holds packs and index as the intent, 2/26 deciding only diff-packs. Names of holons is open, the counting by locality his own reasoning at 2/37 and 2/39, which he said he had never truly reasoned about. What is derived is leaning, his 'I imagine' at 2/13. The two directories and the name branches (2/32) are left out as minor; so are reverse re-emanation, owned data, a name for sharing (2/4-2/5) and authority in keys (2/9, curiosity). Spans overlap at 2/9, 2/12, 2/30 and 2/45 where the talk interleaves."
+}
