@@ -1,0 +1,12 @@
+{"body":{"contents":[{"$holds":true,"$ref":"1M6YBY3G000001K"},{"$holds":true,"$ref":"1M6YBY3G000001M"},{"$holds":true,"$ref":"1M6YBY3G0001XBR"},{"$holds":true,"$ref":"1M6YBY3G0001XE2"},{"$holds":true,"$ref":"1M6YBY3G0001XEH"},{"$holds":true,"$ref":"1M6ZXAZDWXSNJG0"},{"$holds":true,"$ref":"1M8AAND95XB5000"}],"dependencies":[{"$holds":true,"$ref":"1M75HK7A8XSNJG1"},{"$holds":true,"$ref":"1M75HK7A8XSNJG2"},{"$holds":true,"$ref":"1M7Z0V8SQ094000"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M6RBNRG0XSNJG0","instance":["1M75HB35AC75002"],"name":"author"}
+{"body":{"body":{"$holds":true,"$ref":"1M8AAND95XB5004"},"input":[{"$holds":true,"$ref":"1M8AAND95XB5001"},{"$holds":true,"$ref":"1M8AAND95XB5002"},{"$holds":true,"$ref":"1M8AAND95XB5003"}],"says":"A span of a session's talk: its utterances from the one numbered first to the one numbered last, both counted in."},"id":"1M8AAND95XB5000","instance":["1M6YD90YH1TJ000"],"name":"between"}
+{"body":{},"id":"1M8AAND95XB5001","instance":["1M6YBY3G0000000"],"name":"session"}
+{"body":{},"id":"1M8AAND95XB5002","instance":["1M7Z0CEYH385002"],"name":"from"}
+{"body":{},"id":"1M8AAND95XB5003","instance":["1M7Z0CEYH385002"],"name":"to"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8AAND95XB5005"},{"$holds":true,"$ref":"1M8AAND95XB5008"}],"fn":{"$ref":"1M734SKYDXQ200D"}},"id":"1M8AAND95XB5004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8AAND95XB5006"},{"$holds":true,"$ref":"1M8AAND95XB5007"}],"fn":{"$ref":"1M734SKYDXQ200E"}},"id":"1M8AAND95XB5005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8AAND95XB5001"},"said"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8AAND95XB5006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8AAND95XB5002"},-1],"fn":{"$ref":"1M734SKYDXQ200T"}},"id":"1M8AAND95XB5007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8AAND95XB5009"},1],"fn":{"$ref":"1M734SKYDXQ200T"}},"id":"1M8AAND95XB5008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8AAND95XB5003"},{"$holds":true,"$ref":"1M8AAND95XB500A"}],"fn":{"$ref":"1M734SKYDXQ200T"}},"id":"1M8AAND95XB5009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8AAND95XB5002"},-1],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8AAND95XB500A","instance":["1M7Z0CEYH385000"]}
