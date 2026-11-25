@@ -1,0 +1,66 @@
+{
+  "session": 22,
+  "spans": [
+    {
+      "from": 1,
+      "to": 2,
+      "says": "The session reads itself in from Knowledge and the two sessions before, and lays out where things stand.",
+      "stands": null
+    },
+    {
+      "from": 3,
+      "to": 10,
+      "says": "The review of the components: the pill made a plain button, h kept imported and said openly, and the glue binding components to their code let go, each component's holon naming its code for the chassis to load, as a pragmatic step until git carries it.",
+      "stands": "settled",
+      "by": 7
+    },
+    {
+      "from": 5,
+      "to": 11,
+      "says": "The chassis is held agnostic of how UI is made: rendering and morphing become a renderer apart, the chassis keeping only the field and split into files by what each does, agreed but not yet built.",
+      "stands": "settled",
+      "by": 11
+    },
+    {
+      "from": 5,
+      "to": 16,
+      "says": "The address's hidden state is let go and the browser's location becomes an integration with one source of truth, the location and the history projected into the field as holons, written back by get's reverse.",
+      "stands": "settled",
+      "by": 15
+    },
+    {
+      "from": 17,
+      "to": 24,
+      "says": "The location's loose ends: it is given a scope, page or a single-page app over the origin, and the app is made a single-page app; stopping a store in general is left as a task for the near future.",
+      "stands": "settled",
+      "by": 23
+    },
+    {
+      "from": 25,
+      "to": 44,
+      "says": "Whether an integration should define itself: the location keeps its types in its own .glass and, running, serves those same holons under the same address, standing whole without being told where it lives; running several at once is left open.",
+      "stands": "settled",
+      "by": 43
+    },
+    {
+      "from": 39,
+      "to": 42,
+      "says": "How references behave when stores move: by id, surviving the move, or by address from a mount's name, the fragile one; for the long run the session proposes a store known by its root's id.",
+      "stands": "proposed"
+    },
+    {
+      "from": 37,
+      "to": 45,
+      "says": "The components are taken out of glass's own store into a store of their own, being whole in themselves; how a .glass is found, never bound to a URL, is left for the git integration.",
+      "stands": "settled",
+      "by": 43
+    },
+    {
+      "from": 45,
+      "to": 46,
+      "says": "The session is kept in the field, the author's words corrected and its answers by their essence, checked until nothing is wrong.",
+      "stands": null
+    }
+  ],
+  "doubts": "The chassis span: at 9 the author reasons with doubt (not saying I'm right), and at 11 only approves the session's take in passing; settled by 11 could be leaning by 9. The span 25-44 and the span 37-45 interleave and touch the same store question; I kept the components' move apart because a later session would look for it, but they could be one span. The references span 39-42 sits inside 25-44; I judged it a different matter raised from it, not the same. The debts named at 2 (dropping arguments, the text form) were passed over by the author, so I gave them no span. Stopping a store and the .glass resolution are said as left for later, not let go."
+}

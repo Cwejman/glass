@@ -1,0 +1,43 @@
+{ "session": 22,
+  "topics": [
+    { "name": "Bootstrap and two debts", "spans": [ [1, 3] ],
+      "statements": [
+        { "says": "Two debts stand to be solved: the engine silently dropping what a function does not take, and the text form of expressions kept only for tests. They were set aside this session for the component review.", "stands": "settled", "by": 3, "grounds": [2, 3] } ] },
+    { "name": "The components reviewed", "spans": [ [3, 10] ],
+      "statements": [
+        { "says": "The pill is a button handed io.remove directly, no longer a form submitted for the address to notice.", "stands": "proposed", "grounds": [3, 4, 8] },
+        { "says": "Components keep h imported and jsx.ts says the compiler turns each tag into a call of it, for transparency and expectedness.", "stands": "settled", "by": 7, "grounds": [5, 6, 7, 8] },
+        { "says": "Each component's holon names its code, and the chassis finds the components already mounted in the field and loads what they name, so realized.ts and its tables are gone.", "stands": "settled", "by": 7, "grounds": [3, 5, 7, 8, 10] },
+        { "says": "Linking a component's holon to its code is pragmatic for now; git is the long-term way components resolve their code.", "stands": "settled", "by": 9, "grounds": [9, 31, 38] } ] },
+    { "name": "The chassis and its renderer", "spans": [ [5, 11] ],
+      "statements": [
+        { "says": "The chassis stays agnostic of how UI is made: rendering again and morphing is a renderer standing apart, and the chassis keeps the field over the bare contract, split into files by what each does. Not yet built.", "stands": "leaning", "by": 9, "grounds": [5, 6, 7, 9, 10, 11] } ] },
+    { "name": "The address made the location", "spans": [ [5, 24] ],
+      "statements": [
+        { "says": "Every change of the query is a step in the browser's history, Backspace's too; the submit listener and its hidden variable deciding push or replace are gone.", "stands": "settled", "by": 7, "grounds": [5, 6, 7, 8] },
+        { "says": "The address is an integration rather than a store shipped with the site, kept in integrations/.", "stands": "leaning", "by": 9, "grounds": [9, 10, 44] },
+        { "says": "The address has one source of truth in the field: nothing kept twice and held in sync, no link handling in the chassis, links plain, the location integrating directly with the browser's location and history.", "stands": "settled", "by": 11, "grounds": [10, 11, 12] },
+        { "says": "The location and the history are projected as holons in their own first-class shape, not as text: params held by name, the history's position written to move through it, and get's reverse carrying a change back to the browser.", "stands": "settled", "by": 15, "grounds": [13, 14, 15, 16] },
+        { "says": "Stores have no way to be stopped: the location follows the browser only from its first subscriber to its last, and stopping a store in general is a task for the near future.", "stands": "settled", "by": 19, "grounds": [17, 18, 19, 20, 44] },
+        { "says": "The location has a scope, page or origin, the origin scope being a single-page app, since SPA control is a requirement.", "stands": "settled", "by": 19, "grounds": [18, 19, 20] },
+        { "says": "Glass's own app runs as a single-page app on GitHub's pages, a 404.html serving the page where a path holds nothing.", "stands": "settled", "by": 23, "grounds": [21, 22, 23, 24] } ] },
+    { "name": "An integration's own store", "spans": [ [25, 38], [43, 45] ],
+      "statements": [
+        { "says": "An integration defines its own shape itself when started, rather than being handed glass's type ids as an argument.", "stands": "settled", "by": 25, "grounds": [23, 24, 25, 26] },
+        { "says": "An integration finds its .glass beside its code and is given only its scope, not handed where its bytes rest, for its autonomy; this departs from 12/135.", "stands": "settled", "by": 43, "grounds": [27, 28, 29, 31, 38, 43, 44] },
+        { "says": "The location's types are kept in its own .glass, and the running location serves the same holons under the same address with the browser's bodies: one store served two ways, not two stores.", "stands": "settled", "by": 43, "grounds": [33, 35, 37, 38, 43, 44] },
+        { "says": "Running several instances of one integration is unresolved; for now the limit is one running instance per .glass.", "stands": "open", "grounds": [31, 38, 39, 44] },
+        { "says": "Resolving where a .glass is found needs a proper answer, not hard-bound to a URL, to be taken up with the git integration.", "stands": "open", "grounds": [45] } ] },
+    { "name": "References by id and by address", "spans": [ [39, 42] ],
+      "statements": [
+        { "says": "A reference goes by id, answered by whichever store holds it and so surviving stores moving, or by address from a mount's local name, the fragile one. For the long run the session proposed an id as identity and addresses resolving through a store's root id, which store to trust and divergence left open.", "stands": "proposed", "grounds": [39, 40, 41, 42, 44] } ] },
+    { "name": "Components out of glass's store", "spans": [ [36, 38], [43, 44] ],
+      "statements": [
+        { "says": "Components are not kept in glass's root store, since a thing stands whole in itself; they were cut into components/.glass keeping their ids, while the tests' glass still keeps its own.", "stands": "settled", "by": 37, "grounds": [36, 37, 38, 43, 44] },
+        { "says": "The engine cannot move a holon between stores, so the components were cut over outside it; moving a whole through the engine is left to do.", "stands": "proposed", "grounds": [44] } ] },
+    { "name": "Keeping the session", "spans": [ [45, 46] ],
+      "statements": [
+        { "says": "The kept session is the source of truth and the raw session data is not shipped, so it is checked until nothing is wrong, the author's typos resolved.", "stands": "settled", "by": 45, "grounds": [45, 46] } ] }
+  ],
+  "doubts": "The address arc (5 to 24) and the integration's store (25 to 45) are one continuous thread; I cut at 25, where the types argument turns into whether the integration ships its own .glass. The review, chassis and address topics overlap 5 to 10 because the author answered numbered points in each utterance. Settling the integration's store by 43 is a reading: 'Fine, proceed' approves the session's plan at 38 whole, so its parts are settled only as far as that plan said them. The debts at 3 could be read as merely acknowledged rather than decided. The pill as a button was the session's proposal, built without a word of his on it. I left out the site's placeholder files, the deep-path 404 status and links leaving ids, as asides."
+}

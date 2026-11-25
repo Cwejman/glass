@@ -1,0 +1,44 @@
+{ "session": 14,
+  "topics": [
+    { "name": "Strata's index by its acts", "spans": [ [3, 13] ],
+      "statements": [
+        { "says": "Strata's index keeps indexing across every commit but adds only what each act changes, each entry stamped with its act's number so the newest entry at or before a head answers that head.", "stands": "settled", "by": 12, "grounds": [3, 8, 9, 11, 12, 13] },
+        { "says": "Whether an index should be built lazily, from what the field says may be introspected, was raised and put off: full indexing for now, by the store's own policy.", "stands": "proposed", "grounds": [3, 4] }
+      ] },
+    { "name": "Strata's structure and the commit", "spans": [ [14, 35] ],
+      "statements": [
+        { "says": "The lost decision is restored: one act, one commit in every store it touches, the commit holding the act whole with every store's part and two hashes, content and history.", "stands": "settled", "by": 32, "grounds": [20, 21, 29, 32] },
+        { "says": "Strata is laid as a part without prev, a commit named by its history hash, runs stamped by commit number, and a head naming the commit and the runs, so compaction moves the index and never the history.", "stands": "settled", "by": 32, "grounds": [24, 25, 29, 31, 32, 33] },
+        { "says": "Facts are diffed against the version before rather than stamped by version, since stamping wrote more entries and read large sets slower.", "stands": "settled", "by": 32, "grounds": [29, 31, 32] }
+      ] },
+    { "name": "Further speed work", "spans": [ [36, 43] ],
+      "statements": [
+        { "says": "None of the further speed work is done now, the author no longer trusting the panel that weighed it; the next real work is the engine beneath its top.", "stands": "proposed", "grounds": [37, 41, 42, 43] },
+        { "says": "Whether the index may trail the commits, at the consumer's choice for bulk work, is left standing.", "stands": "open", "grounds": [38, 39, 41] },
+        { "says": "A streaming merge is owed, since a store will sometimes be bigger than memory.", "stands": "open", "grounds": [37, 38, 39] },
+        { "says": "The runs the converter leaves behind, under a grace the author found hacky, are not yet cleaned up, the fix left because a cleanup could remove a run a merge was about to name.", "stands": "open", "grounds": [35, 38, 83, 85], "also": ["Publishing stores to the browser"] }
+      ] },
+    { "name": "Panels left free", "spans": [ [30, 31], [38, 39], [42, 43], [56, 57] ],
+      "statements": [
+        { "says": "A panel is given everything and left free to explore, never cast each to a narrow angle, which only limits it to the session's own inference.", "stands": "settled", "by": 56, "grounds": [30, 42, 56, 57] }
+      ] },
+    { "name": "No cache, the format carries speed", "spans": [ [48, 63] ],
+      "statements": [
+        { "says": "Strata holds no cache of its own: runs are laid as trees of 4 KB pages read in place and the storage keeps files open, so the system's page cache does the caching.", "stands": "settled", "by": 62, "grounds": [50, 51, 53, 55, 57, 62, 63] }
+      ] },
+    { "name": "The browser's storage", "spans": [ [44, 47], [64, 67] ],
+      "statements": [
+        { "says": "In the browser each blob is kept open through a read-only synchronous handle, and a pool of 4 KB pages, its own decoupled module, stands in for the page cache the browser lacks.", "stands": "settled", "by": 66, "grounds": [46, 64, 65, 66, 67] }
+      ] },
+    { "name": "Publishing stores to the browser", "spans": [ [46, 48], [68, 85] ],
+      "statements": [
+        { "says": "The index is fetched with the store, not built by each visitor.", "stands": "proposed", "grounds": [68, 69] },
+        { "says": "What reads wait on is fetched at once and, when loading whole, the rest is fetched behind it.", "stands": "settled", "by": 84, "grounds": [46, 48, 72, 73, 83, 84, 85] },
+        { "says": "The site's build writes every store in strata gzipped, and the browser unpacks each blob itself, so no host setting matters.", "stands": "settled", "by": 80, "grounds": [72, 78, 79, 80, 85] },
+        { "says": "Loading a store lazily by pages, through ranges or a pack of blobs, is left for later.", "stands": "open", "grounds": [48, 65, 72, 73, 76, 77] },
+        { "says": "Next is the engine beneath its top, drawn whole before any code.", "stands": "proposed", "grounds": [43, 82, 83], "also": ["Further speed work"] }
+      ] },
+    { "name": "Keeping the session", "spans": [ [86, 92] ], "statements": [] }
+  ],
+  "doubts": "Utterances 1 and 2 (bootstrap) are left out as an aside. The visualisation of the store (14 to 17) I put under strata's structure, as the grounding that led to the assessment at 18; it could be cut as an aside. The settled marks rest on brief go-aheads ('Take it, as leaned' at 32, 'go' at 66, 'Go' at 84), which accept a proposal whole; I counted those as his decision of exactly what was proposed, but each covers several things, and the ones he did not name (fetching the index at 69, the engine as next at 83) I kept as proposed. 'None of the speed work now' (43) is the session's answer to his question, not his word, so proposed. The span on publishing starting at 46 overlaps the browser's storage, as the talk truly mixed there."
+}

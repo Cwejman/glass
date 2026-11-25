@@ -1,0 +1,15 @@
+{
+  "session": 14,
+  "spans": [
+    { "from": 1, "to": 2, "says": "The session began by reading the twelfth and thirteenth sessions in order.", "stands": null },
+    { "from": 3, "to": 13, "says": "Strata's index, slow and swollen because it was kept whole for every head, made to add only what each act changes, its entries stamped with their act so it still answers every head; built.", "stands": "settled", "by": 12 },
+    { "from": 14, "to": 19, "says": "Strata's store and the time of its steps drawn for the author, and judged plainly: most of the time goes to work around the index, not to the index itself.", "stands": null },
+    { "from": 20, "to": 35, "says": "The earlier decision that one act is one commit, held whole with a content hash and a history hash, found lost in strata and restored: its structure drawn again from the requirements, weighed by a panel and taken as the session leaned; built.", "stands": "settled", "by": 32 },
+    { "from": 36, "to": 43, "says": "Further speed work on strata mapped and put to a panel the author did not trust, its panellists each held to a narrow angle; the session judged none of it needed now, and it was set aside.", "stands": "proposed" },
+    { "from": 44, "to": 67, "says": "The browser's storage, its paging woven in rather than the decoupled module the author had asked for, given handles kept open and a pool of pages as a module of its own; built.", "stands": "settled", "by": 66 },
+    { "from": 48, "to": 63, "says": "Strata found keeping a cache of its own, against the author's word that the format should carry the speed: panellists left free agreed the structure holds, and runs read in place as pages, with files kept open, let the cache go; built.", "stands": "settled", "by": 62 },
+    { "from": 68, "to": 85, "says": "How a published store loads in the browser: the index fetched rather than built, what reads wait on fetched first and the rest behind, every store compressed when the site is built and unpacked in the browser; built.", "stands": "settled", "by": 84 },
+    { "from": 86, "to": 92, "says": "The session kept itself in the field.", "stands": null }
+  ],
+  "doubts": "The browser's storage (44-67) is raised at 44-47, set aside at 62 for after the cache, and taken up at 64; I let it overlap the cache span (48-63) rather than split it, since the cache matter grew out of 47's answer and the author named the browser as next. Loading from the net snapshot-first is first raised at 46 and 48, but taken up only at 68; starting that span at 46 would have hidden where to look, so it starts at 68. The author's insistence that panels be given everything and left free (30, 42, 56) recurs across three spans and might deserve to be findable, but it is small and woven into the spans it touches, so it has no span of its own. 36-43 I gave proposed: the author asked whether any of it should be done now, and it was the session that said none; the work was set aside, not let go. 14-19 joins the drawing and the assessment, since both answer where strata's time goes and neither decides anything."
+}

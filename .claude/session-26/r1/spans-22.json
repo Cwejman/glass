@@ -1,0 +1,60 @@
+{
+  "session": 22,
+  "spans": [
+    {
+      "from": 3,
+      "to": 8,
+      "says": "The author's review of the components: the pill made a button given io.remove, h kept imported and said plainly in jsx.ts, and the hidden state by which the address listened for a submit to decide on a history step let go, every change of the query now a step, as he asked; built.",
+      "stands": "settled"
+    },
+    {
+      "from": 5,
+      "to": 10,
+      "says": "How the chassis finds a component: rather than binding through realized.ts and the site, each component's holon names its code and the chassis loads what the field names, pragmatic until git takes this over; built, realized.ts gone.",
+      "stands": "settled"
+    },
+    {
+      "from": 5,
+      "to": 11,
+      "says": "What the chassis is: the author reasoned it agnostic of how UI is made, so rendering a function again and morphing the page is a renderer apart and the chassis split into files by what each does; the session agreed, not yet built.",
+      "stands": "leaning"
+    },
+    {
+      "from": 9,
+      "to": 16,
+      "says": "The browser's address remade as an integration, the location: moved into integrations/, its syncing and link handling let go for one source of truth, then projected first class as address, params and history holons whose writes go back to the browser through get's reverse; built.",
+      "stands": "settled"
+    },
+    {
+      "from": 17,
+      "to": 24,
+      "says": "Router or reload: the location follows the browser only while subscribed, takes a scope of page or origin for single-page mode, and the app was made a single-page app on GitHub's pages by a 404.html; stopping a store in general left a task for the near future.",
+      "stands": "settled"
+    },
+    {
+      "from": 25,
+      "to": 44,
+      "says": "Where an integration's definition lives, for sovereignty: from a .glass handed in at start, through projecting from code with derived ids, to the author's idea of one store served two ways, strata keeping the location's .glass and the running integration serving the same holons; built, one running instance per .glass its limit.",
+      "stands": "settled"
+    },
+    {
+      "from": 35,
+      "to": 44,
+      "says": "Components do not belong in glass's root store, the author refusing it as not whole; they were cut out into components/.glass keeping their ids, the tests' glass still holding its own, and how a .glass is found left for git.",
+      "stands": "settled"
+    },
+    {
+      "from": 39,
+      "to": 42,
+      "says": "How references behave: by id, naming no store and surviving a store's move, or by address from a mount's name, the fragile one; the author took the gist, while the session's long-run view, an id as identity and a store known by its root's id, was not taken up.",
+      "stands": "proposed"
+    },
+    {
+      "from": 44,
+      "to": 45,
+      "says": "What was left open: stopping a store, addresses through a store's root id, moving a whole through the engine, several locations, and, for the record, resolving a .glass without hard-binding it to a URL, a discussion for the git integration.",
+      "stands": "open"
+    }
+  ],
+  "doubts": "Utterances 1-2 (bootstrap) and 46 (keeping the session) were left out as asides. The chassis span (5-11) is leaning because the author reasoned the renderer apart himself but said 'not saying I'm right'; his 'seasoned take' at 11 is approval, not a decision, so it could be argued proposed. The span 25-44 is wide; I kept it whole because the matter (where an integration's definition and holons live) runs one line from the .glass question to the build, with 39-42 and 35-44 overlapping inside it; it could be split at 34 (projection with types kept in its .glass) and 36-38 (one store served two ways). Its settledness rests on the author's own proposal at 37 and 'Fine, proceed' at 43. Moving the address into integrations/ and letting the site's placeholder files go (9-10) I folded into the location span rather than a span of its own."
+}

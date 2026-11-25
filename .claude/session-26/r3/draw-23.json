@@ -1,0 +1,137 @@
+{ "session": 23,
+  "topics": [
+    { "name": "Bootstrap", "spans": [ [1, 4] ], "statements": [] },
+
+    { "name": "Links and navigation", "spans": [ [5, 22] ],
+      "statements": [
+        { "says": "A card is only a card: navigation is outside whatever draws, the system navigation-agnostic at its core, the reader its first example.", "stands": "settled", "by": 21, "grounds": [19, 20, 21] },
+        { "says": "Propose matches by type over a set, never by an argument's position.", "stands": "settled", "by": 17, "grounds": [16, 17, 18], "also": ["Components drawn in code"] },
+        { "says": "An href, if wanted, comes from a Link component of the pilot's setup, the reader staying decoupled from the location.", "stands": "leaning", "by": 9, "grounds": [7, 9, 10] }
+      ] },
+
+    { "name": "Input and gestures", "spans": [ [23, 31], [39, 40] ],
+      "statements": [
+        { "says": "Input propagates up the holarchy until something that declared it captures it, for left, right and combined clicks alike.", "stands": "leaning", "by": 23, "grounds": [22, 23, 24] },
+        { "says": "Gestures are reserved at the root and input is otherwise the components'; the right-click is reserved for the context menu.", "stands": "settled", "by": 29, "grounds": [27, 29], "also": ["Context menu and actions"] },
+        { "says": "The root's reservations are data, a contract as the layers are.", "stands": "settled", "by": 40, "grounds": [39, 40] },
+        { "says": "Pressing a button is caught deliberately and not propagated, though not yet as a golden rule.", "stands": "leaning", "by": 31, "grounds": [31] },
+        { "says": "Accessibility and standard movements such as arrow keys are the system's to define, perhaps the web's own with the chassis writing ARIA; whether roles are enough is open.", "stands": "leaning", "by": 38, "grounds": [27, 29, 31, 38] },
+        { "says": "How a press is captured above what was pressed, and what it carries, stays to be reasoned before building.", "stands": "open", "grounds": [25, 31, 49] }
+      ] },
+
+    { "name": "Context menu and actions", "spans": [ [27, 29], [40, 48] ],
+      "statements": [
+        { "says": "The context menu is pure matching on the holarchy at what was right-clicked; no component adds its entries.", "stands": "settled", "by": 29, "grounds": [27, 29] },
+        { "says": "Changing the address is no context-menu action; the UI has no real actions yet but going back in history and perhaps the inspector.", "stands": "settled", "by": 44, "grounds": [43, 44, 46] },
+        { "says": "An action is a commit written as an expression with its target, pure and needing no runtime; commits written in the field, to draft, verify and project a change, are worth pursuing.", "stands": "leaning", "by": 46, "grounds": [42, 44, 45, 46] },
+        { "says": "Actions are not needed yet.", "stands": "settled", "by": 48, "grounds": [48] }
+      ] },
+
+    { "name": "Layers and overlays", "spans": [ [27, 31], [38, 48] ],
+      "statements": [
+        { "says": "Layers and an overlay system are to be built, the completion menu and the context menu standing in the overlay.", "stands": "settled", "by": 29, "grounds": [27, 29] },
+        { "says": "The completion menu is placed in the overlay layer; the agents' popover of the input's own was the opposite of what was drawn and stands only if taken apart.", "stands": "settled", "by": 40, "grounds": [30, 31, 40] },
+        { "says": "What stands in the overlay is owned by its holder in the holarchy and painted in the overlay layer, a portal.", "stands": "settled", "by": 44, "grounds": [40, 42, 43, 44, 45] },
+        { "says": "Completion as a modality of many inputs is not yet trusted: defined at the root apart from the reader, the reader would not be whole.", "stands": "open", "grounds": [46, 48] },
+        { "says": "Chassis of different kinds, DOM or canvas, are to be nestable, as OpenLight drew.", "stands": "settled", "by": 29, "grounds": [27, 29] },
+        { "says": "A node view of the layout is wanted as a global action, perhaps after git.", "stands": "leaning", "by": 27, "grounds": [27] }
+      ] },
+
+    { "name": "Chrome", "spans": [ [27, 31], [38, 44] ],
+      "statements": [
+        { "says": "Components do not implement chrome; a card is something a parent or slot gives, never what a component is.", "stands": "leaning", "by": 29, "grounds": [27, 29] },
+        { "says": "Who draws chrome under nesting stays open; a wrapper presenting its slot, perhaps by an offer from the reader, is unexplored.", "stands": "open", "grounds": [31, 40, 42, 43, 44] }
+      ] },
+
+    { "name": "Components drawn in code", "spans": [ [31, 34], [38, 49] ],
+      "statements": [
+        { "says": "Every io.draw contributes a drawing to the holarchy, so rows and cells are components and a table is a kit.", "stands": "settled", "by": 40, "grounds": [33, 34, 38, 40] },
+        { "says": "The chassis is wrong to record a drawing at its parent's place; what code draws proposes relative to itself.", "stands": "settled", "by": 42, "grounds": [41, 42] },
+        { "says": "Propose may take a change the component composes, a first-class commit, rather than always replacing what it was given.", "stands": "leaning", "by": 42, "grounds": [42, 43], "also": ["Context menu and actions"] },
+        { "says": "io.pick goes: choosing a component is an edit of the holarchy, a WYSIWYG action, not a call.", "stands": "settled", "by": 44, "grounds": [43, 44, 46] },
+        { "says": "The order of the work: fix the chassis's place-keeping, remove io.pick, cards and rows as components, layers with reservations as data, chrome then capture reasoned, then git.", "stands": "proposed", "grounds": [49], "also": ["Layers and overlays", "Chrome", "Input and gestures"] }
+      ] },
+
+    { "name": "Typing and the store", "spans": [ [38, 44], [48, 48] ],
+      "statements": [
+        { "says": "Typing in the expression bar must not lag, and is to be resolved after the first things.", "stands": "leaning", "by": 44, "grounds": [38, 42, 44] },
+        { "says": "Tracking where a holon is through its commits, so a keystroke reruns only what reads the buffer, is to be explored.", "stands": "settled", "by": 44, "grounds": [42, 43, 44] },
+        { "says": "The engine is not changed yet.", "stands": "settled", "by": 48, "grounds": [48] }
+      ] },
+
+    { "name": "Running agents", "spans": [ [30, 37] ],
+      "statements": [
+        { "says": "Agents sent on the session's narrow brief and hypotheses are not trusted; they are to bootstrap from the persisted field and explore freely, with a culture of critique, three sent unsteered.", "stands": "leaning", "by": 35, "grounds": [31, 32, 35, 37] }
+      ] },
+
+    { "name": "A body of work", "spans": [ [50, 52] ],
+      "statements": [
+        { "says": "His own site, his body of work on the web, built upon glass is a clear goal, the vision crystallised without being blocked on the foundation.", "stands": "settled", "by": 50, "grounds": [50] },
+        { "says": "A malleable UI, choosing the right component for the job and seeing a session visualised, is a crucial goal of the system.", "stands": "settled", "by": 50, "grounds": [50] },
+        { "says": "He wants one condensed, simple place to look at every idea that matters, to steer and prioritise from.", "stands": "settled", "by": 52, "grounds": [50, 52], "also": ["Elevation's shape"] }
+      ] },
+
+    { "name": "The field's structure", "spans": [ [50, 61] ],
+      "statements": [
+        { "says": "Paths and threads are one thing conflated; the sessions are to be read again and redrawn under a new structure.", "stands": "settled", "by": 54, "grounds": [52, 53, 54, 56] },
+        { "says": "Threads, paths and cycles are let go.", "stands": "settled", "by": 110, "grounds": [52, 110, 111], "also": ["Elevation's shape"] }
+      ] },
+
+    { "name": "Elevation's shape", "spans": [ [62, 83] ],
+      "statements": [
+        { "says": "Less is more: statements are fickle and a burden, so an elevation lifts few things and looks at what stands before adding.", "stands": "settled", "by": 86, "grounds": [62, 86, 98] },
+        { "says": "An elevation comes down into spans, a start and an end point, a quarantine: trusted within, not outside.", "stands": "settled", "by": 64, "grounds": [64, 65, 66] },
+        { "says": "Settledness belongs to the information itself, never to the pointing that grounds it.", "stands": "settled", "by": 66, "grounds": [66, 67] },
+        { "says": "A topic is a collection of statements and claims nothing, its spans reaching above its statements'; a statement carries the standing.", "stands": "settled", "by": 110, "grounds": [70, 71, 110] },
+        { "says": "Evidence for a statement may be of any grain, a sentence, a paragraph or an utterance.", "stands": "settled", "by": 70, "grounds": [69, 70] },
+        { "says": "A span of many utterances is one expression, from and to, not a reference per utterance.", "stands": "settled", "by": 80, "grounds": [78, 79, 80] },
+        { "says": "What a session elevates stands as proposed, never as his decision.", "stands": "settled", "by": 80, "grounds": [79, 80] },
+        { "says": "Whether topics hold topics is left undecided.", "stands": "open", "grounds": [86, 110] }
+      ] },
+
+    { "name": "Drawing all sessions", "spans": [ [84, 89] ],
+      "statements": [
+        { "says": "One agent holding every session draws them all, kept addressable for questions and critique.", "stands": "settled", "by": 84, "grounds": [84, 85, 126, 136] },
+        { "says": "A simple local HTML viewer stands in for the interface, to look at the drawing from several angles.", "stands": "settled", "by": 88, "grounds": [86, 88] }
+      ] },
+
+    { "name": "Statements, work and Knowledge", "spans": [ [90, 117] ],
+      "statements": [
+        { "says": "Statements are anchors and Knowledge the spec: the layer sits between the sessions and Knowledge.", "stands": "leaning", "by": 90, "grounds": [90, 91, 94] },
+        { "says": "Whether the layer alone lets a session be understood is open; the session held it gives what but not why, and proposed a blank reader of the layer alone as the test.", "stands": "proposed", "grounds": [92, 93] },
+        { "says": "No step type is laid over statements, being more staleness and more sources of truth.", "stands": "settled", "by": 96, "grounds": [95, 96] },
+        { "says": "A statement is written under the rule, saying what it conveys, and a task is named as the doing.", "stands": "settled", "by": 98, "grounds": [98, 99] },
+        { "says": "Work to be done together is grouped in briefs in Knowledge, its order in their prose, before any type is invented.", "stands": "leaning", "by": 116, "grounds": [100, 102, 106, 114, 116] },
+        { "says": "A statement is one sentence, with no address, its utterance numbers shown from its ground; whether one sentence is enough stays a question.", "stands": "leaning", "by": 116, "grounds": [113, 114, 116] },
+        { "says": "Topics have short names, being addressable.", "stands": "settled", "by": 116, "grounds": [114, 116] },
+        { "says": "Whether a topic is its own type or a brief is left undecided.", "stands": "open", "grounds": [104, 106] },
+        { "says": "A statement may stand in several topics.", "stands": "proposed", "grounds": [110, 111] }
+      ] },
+
+    { "name": "Statuses", "spans": [ [118, 138] ],
+      "statements": [
+        { "says": "Whether a statement is done is grounded in its commits, never judged.", "stands": "settled", "by": 110, "grounds": [86, 109, 110] },
+        { "says": "Done belongs to work alone, since a settled fact may have nothing to do.", "stands": "settled", "by": 124, "grounds": [122, 124, 125] },
+        { "says": "One status per statement, open, proposed, leaning, settled or closed, with work marked apart as to do or done.", "stands": "proposed", "grounds": [123, 125, 135, 137] },
+        { "says": "Closed, not superseded or set aside, ends a statement: precise, any new ground able to shift it.", "stands": "settled", "by": 138, "grounds": [134, 137, 138] },
+        { "says": "A closed statement points at whatever caused it, to be cross-referenced and scrutinised.", "stands": "leaning", "by": 134, "grounds": [133, 134] },
+        { "says": "A done task is rewritten as what now holds, and a statement's history is its versions.", "stands": "settled", "by": 132, "grounds": [129, 131, 132] },
+        { "says": "A status carries the author's utterance that gave it.", "stands": "proposed", "grounds": [129, 131] }
+      ] },
+
+    { "name": "Writing Knowledge", "spans": [ [128, 131], [138, 157] ],
+      "statements": [
+        { "says": "Knowledge holds what the next session needs to do the elevation's work, so the session leaves it written.", "stands": "settled", "by": 130, "grounds": [128, 130] },
+        { "says": "The session is persisted first, then Knowledge written and read again under the rule against the session and as a whole until no scrutiny remains, then he reads it.", "stands": "settled", "by": 138, "grounds": [138] },
+        { "says": "Patching is forbidden under the rule: a brief that changes is written whole.", "stands": "settled", "by": 144, "grounds": [140, 141, 144, 145] },
+        { "says": "The author's pre-written scripts are to be dropped, but wait for better commit expressions, a note left for now.", "stands": "settled", "by": 148, "grounds": [146, 147, 148] },
+        { "says": "Knowledge is rewritten whole once the elevation work is done, its briefs marked stale until then, Keeping the field held correct meanwhile.", "stands": "settled", "by": 152, "grounds": [151, 152] },
+        { "says": "Writing Knowledge from a session is a practice, never a rule.", "stands": "settled", "by": 154, "grounds": [154, 155] },
+        { "says": "Knowledge is the current snapshot under the rule, above the sessions and the elevation.", "stands": "leaning", "by": 154, "grounds": [154] },
+        { "says": "Quoting him verbatim throughout is against the rule's concision.", "stands": "settled", "by": 154, "grounds": [154, 155] },
+        { "says": "Nothing is ratified that he has not read.", "stands": "settled", "by": 156, "grounds": [154, 156, 157] },
+        { "says": "A long session leaves a short brief as its handoff, so the next need not read it whole.", "stands": "settled", "by": 156, "grounds": [156, 157] }
+      ] }
+  ],
+  "doubts": "Utterances 27 to 49 interleave input, the menu, overlays, chrome, components in code and typing in nearly every turn, so those spans overlap heavily; I split by matter rather than draw one wide UI topic, which may be too many. Bootstrap (1-4) is kept as a small topic so the opening is accounted for, though it might count as an aside. Several of his replies are a plain 'good' or 'makes sense' (44 on ownership, 88, 110, 132): I marked settled only where the words name the matter, but 132's 'everything looks fine' I did not take as settling the status set, and 'something to explore' at 44 I took as settling only that it is to be explored. Statements-and-work (90-117) is wide; topic versus brief and topics holding topics stayed open at his word. His illness and personal sharing at 50 I left out as side facts beyond the goals he named."
+}

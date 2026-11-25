@@ -1,0 +1,60 @@
+{
+  "session": 14,
+  "spans": [
+    {
+      "from": 3,
+      "to": 13,
+      "says": "Why strata's index grew so slow and heavy, and whether it could add only what each act changes while still answering every past head: it could, each entry stamped with its act's number, a history index reading about what a snapshot reads, and on his go it was built, the main store converting in 26 s into 133 MB instead of 5 min 54 s and 853 MB.",
+      "stands": "settled"
+    },
+    {
+      "from": 14,
+      "to": 17,
+      "says": "A picture of the store's objects over a few acts and the conversion's time step by step, drawn on his asking and mended when its stepper broke after the first step; he said it did not fully ground him.",
+      "stands": null
+    },
+    {
+      "from": 18,
+      "to": 33,
+      "says": "What in strata is not primal enough, where he sensed a decision had been lost and the session found it had: one act, one commit in every store it touches, holding the act whole with a content hash and a history hash; pressed to reason rather than hand the work back, it drew the structure from the requirements, a free panel weighed it, and he took it as leaned: a part with no prev, a commit named by its history hash, runs stamped by commit number, a head naming the commit and the runs.",
+      "stands": "settled"
+    },
+    {
+      "from": 34,
+      "to": 43,
+      "says": "The further speed work after the new structure, which gained little (30.9 s against 32.8): a second panel, each member cast to a narrow angle, found a race in the head that was fixed, and proposed indexing trailing the commits as the consumer chooses and a streaming merge, but he distrusted the narrow panel and the verbosity, and the session's answer was that none of it need be done now.",
+      "stands": "proposed"
+    },
+    {
+      "from": 44,
+      "to": 51,
+      "says": "Where the browser's storage stood against his wish for a decoupled paging module, 'a Web3 gem': it turned out to be a 64 MB cache woven into the OPFS storage, and strata itself had a cache of its own, neither what he expected, since he had said the format should remedy this, not caches.",
+      "stands": "open"
+    },
+    {
+      "from": 52,
+      "to": 63,
+      "says": "Strata measured without its cache, which showed a run's index read whole on every lookup; he asked for panellists given everything and left free, never cast to an angle, and they found the structure holds: runs as trees of 4 KB pages read in place, files kept open, the cache removed; he agreed, three bugs they found were fixed, and reads came the same with and without the cache.",
+      "stands": "settled"
+    },
+    {
+      "from": 64,
+      "to": 67,
+      "says": "What is common sense for the browser: a read-only synchronous handle kept per blob as its descriptor, and a pool of 4 KB pages, a module of its own, standing in for the page cache the browser lacks; on his go it was built, reads about twice the machine's time with the pool and ten times without.",
+      "stands": "settled"
+    },
+    {
+      "from": 68,
+      "to": 85,
+      "says": "How a published store reaches the browser: the index fetched rather than built, what reads wait on fetched first and the rest behind when loading whole, each blob gzipped by the site's build and unpacked in the browser since the files sit on GitHub; ranges for loading by pages set aside, and on his go it was built, main 12.4 MB over the wire where it was 119.8.",
+      "stands": "settled"
+    },
+    {
+      "from": 86,
+      "to": 92,
+      "says": "The session kept itself at his asking, read against the transcripts by blank agents, and closed with four summaries of its stretches of work.",
+      "stands": null
+    }
+  ],
+  "doubts": "1-2, the bootstrap, is left out as an aside. 14-17 could fold into 18-33, but it is its own small request and he moved on from it. 34-43 is marked proposed: he asked whether any of the speed work should be done now and the session said none; he moved on without deciding. 44-51 is open because his surprise at the two caches is only answered later, in 52-63 for strata and 64-67 for the browser; it could instead be split between those two spans. The practice of free panels runs through 30, 42 and 56 and is decided at 56; I kept it inside the spans where it happened instead of giving it a span of its own across the session. The settled spans rest on his short replies 'Ok, go' (12), 'Take it, as leaned' (32), 'I like this, yes' (62) and 'go' (66, 84), which do decide what was proposed to him, though not every detail the session built afterwards."
+}
