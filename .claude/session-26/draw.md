@@ -31,7 +31,7 @@ Draw as few topics as show the session's shape truly, and no fewer: a topic too 
 
 A statement is one meaning: one sentence, under the rule, of what a matter came to, a second allowed for its reason. It stands under the topic it belongs to, and may name further topics it also belongs to.
 
-Lift only what a later session would need to find: a decision, a reversal, a question left standing, work named as to be done next. Not every point made; less is more. The author's own measure: a long session of many words "might only really be 15 ideas" (23/62); most sessions have fewer. A decision taken as a whole plan is one statement, not one for each of its parts. A meaning said more than once is one statement with more grounds, never two. Lift nothing the same session later overtook, save as the reversal it became, and nothing about the session's own bootstrapping or keeping.
+Lift only what a later session would need to find: a decision, a reversal, a question left standing, work named as to be done next. Not every point made; less is more. A session of many words may hold only a few ideas; there is no number to reach, only common sense in the moment: what a later session would need, and no more. A decision taken as a whole plan is one statement, not one for each of its parts. A meaning said more than once is one statement with more grounds, never two. Lift nothing the same session later overtook, save as the reversal it became, and nothing about the session's own bootstrapping or keeping.
 
 Say only what the session bears out: no figures, no side facts. Something set aside for later is not let go.
 
