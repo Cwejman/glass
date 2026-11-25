@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elevation</title>
+<style>
+  :root { --bg:#16171a; --panel:#1d1f23; --line:#2b2e34; --text:#e4e4e7; --dim:#9a9ca3; --faint:#6b6e76;
+    --open:#7aa2d6; --proposed:#b48ce0; --leaning:#e0b25a; --settled:#6cc18c; --closed:#77797f; }
+  @media (prefers-color-scheme: light) { :root { --bg:#fafaf9; --panel:#fff; --line:#e6e5e2; --text:#1c1c1e; --dim:#5f6168; --faint:#9a9ca3;
+    --open:#3b6fb0; --proposed:#7b4fb5; --leaning:#a8730f; --settled:#2f8a54; --closed:#8a8c92; } }
+  * { box-sizing:border-box }
+  body { margin:0; font:14px/1.5 -apple-system, system-ui, sans-serif; background:var(--bg); color:var(--text); height:100vh; display:grid; grid-template-rows:auto 1fr; }
+  header { display:flex; gap:16px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap }
+  header h1 { font-size:15px; margin:0; font-weight:600 }
+  .chips { display:flex; gap:6px; flex-wrap:wrap }
+  .chip { border:1px solid var(--line); border-radius:999px; padding:2px 10px; cursor:pointer; user-select:none; font-size:12.5px; color:var(--dim); background:transparent }
+  .chip.on { color:var(--text); border-color:var(--dim) }
+  .chip .n { color:var(--faint); margin-left:4px }
+  input[type=search] { background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:5px 10px; width:220px }
+  main { display:grid; grid-template-columns:300px 1fr; min-height:0 }
+  nav { border-right:1px solid var(--line); overflow:auto; padding:8px 0 }
+  .t { padding:3px 12px 3px calc(12px + var(--d) * 14px); cursor:pointer; display:flex; gap:8px; align-items:center; white-space:nowrap }
+  .t:hover { background:var(--panel) }
+  .t.sel { background:var(--panel); font-weight:600 }
+  .t .tw { cursor:pointer; color:var(--faint); width:12px; display:inline-block; text-align:center }
+  .t .nm { overflow:hidden; text-overflow:ellipsis; flex:1 }
+  .bar { display:flex; height:6px; width:60px; border-radius:3px; overflow:hidden; background:var(--line); flex:none }
+  .bar i { display:block; height:100% }
+  section#main { overflow:auto; padding:8px 24px 40px }
+  h2 { font-size:13px; color:var(--dim); font-weight:600; margin:22px 0 6px; position:sticky; top:0; background:var(--bg); padding:4px 0; z-index:1 }
+  h2 .path { color:var(--faint); font-weight:400 }
+  .s { display:grid; grid-template-columns:88px 1fr; gap:10px; padding:7px 0; border-bottom:1px solid var(--line) }
+  .st { font-size:12px; font-weight:600 }
+  .st .w { display:block; font-weight:400; color:var(--dim) }
+  .says.closed { color:var(--dim) }
+  .g { display:flex; gap:4px; flex-wrap:wrap; margin-top:4px }
+  .g a { font-size:11.5px; color:var(--dim); border:1px solid var(--line); border-radius:5px; padding:0 5px; cursor:pointer; text-decoration:none }
+  .g a:hover, .g a.cur { color:var(--text); border-color:var(--dim) }
+  aside { position:fixed; top:0; right:0; bottom:0; width:min(460px, 70vw); background:var(--panel); border-left:1px solid var(--line); box-shadow:-8px 0 24px rgba(0,0,0,.25); overflow:auto; padding:14px 18px; display:none; z-index:5 }
+  main.drawer aside { display:block }
+  aside .meta { color:var(--dim); font-size:12.5px; margin-bottom:8px }
+  aside .tx { white-space:pre-wrap; font-size:13.5px } aside .tx p { margin:0 0 8px }
+  aside .tx.author { border-left:3px solid var(--leaning); padding-left:10px }
+  aside .tx.session { border-left:3px solid var(--line); padding-left:10px; color:var(--dim) }
+  aside .nav { display:flex; gap:8px; margin:10px 0 }
+  aside button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:3px 10px; cursor:pointer }
+  aside .also { margin-top:16px; font-size:12.5px }
+  aside .also div { padding:4px 0; border-top:1px solid var(--line) }
+  table.spans { border-collapse:collapse; font-size:11.5px; margin-top:12px }
+  table.spans th { font-weight:400; color:var(--dim); padding:2px 3px; text-align:left; white-space:nowrap }
+  table.spans thead th { writing-mode:vertical-rl; transform:rotate(180deg); height:52px; text-align:left }
+  table.spans td { width:20px; height:18px; padding:0; border:1px solid var(--bg); cursor:pointer; text-align:center; color:var(--bg) }
+  .empty { color:var(--faint); padding:30px 0 }
+  .count { color:var(--faint); font-size:12.5px; margin:10px 0 0 }
+  .ss { padding:4px 12px; cursor:pointer; display:flex; gap:8px; align-items:baseline }
+  .ss:hover, .ss.sel { background:var(--panel) } .ss.sel { font-weight:600 }
+  .ss .lb { color:var(--faint); width:58px; flex:none; font-size:12px } .ss .nm { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px }
+  .strip { display:grid; gap:1px; margin:10px 0 4px; font-size:11.5px; align-items:center }
+  .strip .c { height:12px; border-radius:2px; cursor:pointer } .strip .c.a { background:var(--line) } .strip .c.x { background:transparent }
+  .strip .lab { color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:8px; cursor:pointer }
+  .topic { margin-top:18px } .topic h3 { font-size:13.5px; margin:0 0 2px } .topic .sp { color:var(--faint); font-size:12px; font-weight:400 }
+  .g a.in { color:var(--text); border-color:var(--dim) } .g a.out { opacity:.45 }
+  .unlifted { margin-top:6px } .unlifted a { font-size:11.5px; color:var(--dim); border:1px dashed var(--line); border-radius:5px; padding:0 5px; margin:2px; cursor:pointer; display:inline-block }
+</style>
+</head>
+<body>
+<header>
+  <h1>Elevation</h1>
+  <div class="chips" id="views"></div>
+  <div class="chips" id="status"></div>
+  <div class="chips" id="work"></div>
+  <input type="search" id="q" placeholder="Search statements">
+</header>
+<main id="m">
+  <nav id="tree"></nav>
+  <section id="main"></section>
+  <aside id="side"></aside>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const ST = ["open","proposed","leaning","settled","closed"], WK = ["todo","done","none"];
+const col = s => `var(--${s})`;
+let curSession = null, said = {}, data, byId = {}, parentOf = {}, sel, view = "statements", fStatus = new Set(ST), fWork = new Set(WK), q = "", onlySession = null, curGround = null;
+const folded = new Set(JSON.parse(localStorage.getItem("folded") || "[]"));
+
+const stmtsUnder = t => t.holds.flatMap(k => k.topic ? stmtsUnder(k) : [k]);
+const pass = s => fStatus.has(s.status) && fWork.has(s.work || "none") &&
+  (!q || s.says.toLowerCase().includes(q)) && (!onlySession || s.ground.some(g => g.session === onlySession));
+
+function index(t, p, path) {
+  byId[t.id] = t; parentOf[t.id] = p; t.path = path;
+  for (const k of t.holds) if (k.topic) index(k, t, path ? path + " / " + t.topic : t.topic); else { byId[k.id] = k; k.topicNode = t; }
+}
+
+function bar(list) {
+  const n = list.length || 1;
+  return `<span class="bar">${ST.map(s => { const c = list.filter(x => x.status === s).length; return c ? `<i style="width:${100*c/n}%;background:${col(s)}"></i>` : ""; }).join("")}</span>`;
+}
+
+function chips() {
+  const all = stmtsUnder(data.tree);
+  $("views").innerHTML = ["statements","spans","sessions"].map(v => `<span class="chip ${view===v?"on":""}" data-v="${v}">${v}</span>`).join("");
+  $("status").innerHTML = ST.map(s => `<span class="chip ${fStatus.has(s)?"on":""}" data-s="${s}" style="${fStatus.has(s)?`border-color:${col(s)};color:${col(s)}`:""}">${s}<span class="n">${all.filter(x=>x.status===s).length}</span></span>`).join("");
+  $("work").innerHTML = WK.map(w => `<span class="chip ${fWork.has(w)?"on":""}" data-w="${w}">${w === "none" ? "no work" : w}<span class="n">${all.filter(x=>(x.work||"none")===w).length}</span></span>`).join("");
+}
+
+function tree() {
+  const out = [];
+  const walk = (t, d) => {
+    const list = stmtsUnder(t), shown = list.filter(pass).length, kids = t.holds.some(k => k.topic);
+    out.push(`<div class="t ${sel===t?"sel":""}" style="--d:${d}" data-t="${t.id}"><span class="tw" data-f="${t.id}">${kids ? (folded.has(t.id) ? "▸" : "▾") : ""}</span><span class="nm">${t.topic}</span><span class="n" style="color:var(--faint);font-size:12px">${shown}</span>${bar(list)}</div>`);
+    if (!folded.has(t.id)) for (const k of t.holds) if (k.topic) walk(k, d + 1);
+  };
+  walk(data.tree, 0);
+  document.getElementById("tree").innerHTML = out.join("");
+}
+
+function statements() {
+  const out = []; let n = 0;
+  const walk = t => {
+    const own = t.holds.filter(k => !k.topic && pass(k));
+    if (own.length) {
+      out.push(`<h2>${t.topic} <span class="path">${t.path ? "· " + t.path : ""}</span></h2>`);
+      for (const s of own) { n++; out.push(`<div class="s"><div class="st" style="color:${col(s.status)}">${s.status}${s.work ? `<span class="w">${s.work}</span>` : ""}</div><div><div class="says ${s.status}">${esc(s.says)}</div><div class="g">${s.ground.map(g => `<a data-u="${g.id}" class="${curGround===g.id?"cur":""}" title="${g.as||""}">${g.session}/${g.order}</a>`).join("")}</div></div></div>`); }
+    }
+    for (const k of t.holds) if (k.topic) walk(k);
+  };
+  walk(sel);
+  document.getElementById("main").innerHTML = `<div class="count">${n} statements${onlySession ? ` grounded in session ${onlySession} <a href="#" id="clr">show all</a>` : ""}</div>` + (out.join("") || `<div class="empty">Nothing here under these filters.</div>`);
+  const c = document.getElementById("clr"); if (c) c.onclick = e => { e.preventDefault(); onlySession = null; render(); };
+}
+
+function spans() {
+  const rows = []; const walk = (t, d) => { rows.push([t, d]); if (!folded.has(t.id)) for (const k of t.holds) if (k.topic) walk(k, d + 1); };
+  for (const k of sel.holds) if (k.topic) walk(k, 0);
+  if (!rows.length) rows.push([sel, 0]);
+  const ses = data.sessions.map(s => s.label);
+  const counts = rows.map(([t]) => { const m = {}; for (const s of stmtsUnder(t).filter(pass)) for (const g of s.ground) m[g.session] = (m[g.session]||0) + 1; return m; });
+  const max = Math.max(1, ...counts.flatMap(m => Object.values(m)));
+  document.getElementById("main").innerHTML = `<div class="count">Grounds of each topic's statements by session, under the filters; press a cell to see those statements.</div>
+  <table class="spans"><thead><tr><th></th>${ses.map(s => `<th title="${esc(data.sessions.find(x=>x.label===s).name)}">${s}</th>`).join("")}</tr></thead><tbody>
+  ${rows.map(([t,d],i) => `<tr><th style="padding-left:${4+d*12}px">${t.topic}</th>${ses.map(s => { const c = counts[i][s]||0; return `<td data-t="${t.id}" data-s="${s}" title="${c}" style="background:${c ? `color-mix(in srgb, var(--settled) ${35+65*c/max}%, transparent)` : "transparent"}">${c ? "" : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+async function openGround(id) {
+  curGround = id; $("m").classList.add("drawer");
+  $("side").innerHTML = `<div class="meta">Reading…</div>`;
+  const u = await (await fetch("/api/utterance?id=" + id)).json();
+  let c = Object.values(byId).flatMap(x => x.ground || []).find(g => g.id === id);
+  if (!c) for (const s of Object.values(said)) { const u = s && s.said.find(x => x.id === id); if (u) { c = u; break; } }
+  c = c || {};
+  const ses = data.sessions.find(s => s.label === c.session) || {};
+  const sess = await (await fetch("/api/session?label=" + encodeURIComponent(c.session))).json();
+  const i = sess ? sess.said.findIndex(x => x.id === id) : -1;
+  const prev = i > 0 ? sess.said[i-1] : null, next = sess && i < sess.said.length - 1 ? sess.said[i+1] : null;
+  const also = Object.values(byId).filter(x => x.ground && x.ground.some(g => g.id === id));
+  const who = c.as === "answered by the session" ? "session" : "author";
+  const text = (u.text || u.problem || "").replace(/^#.*\n+/, "");
+  $("side").innerHTML = `<div class="meta"><b>${c.session}/${c.order}</b> · ${who === "author" ? "the author, " + c.as : "the session's answer"}<br>${esc(ses.name || "")}</div>
+    <div class="nav"><button ${prev?"":"disabled"} data-u="${prev?.id||""}">← ${prev ? prev.session+"/"+prev.order : ""}</button><button ${next?"":"disabled"} data-u="${next?.id||""}">${next ? next.session+"/"+next.order : ""} →</button><button id="x">close</button></div>
+    <div class="tx ${who}">${esc(text)}</div>
+    <div class="also"><div style="border:0;color:var(--dim)">Statements grounded here: ${also.length}</div>${also.map(s => `<div><span style="color:${col(s.status)}">${s.status}</span> ${esc(s.says)} <span style="color:var(--faint)">· ${s.topicNode.topic}</span></div>`).join("")}</div>`;
+  document.getElementById("x").onclick = () => { $("m").classList.remove("drawer"); curGround = null; render(); };
+  render();
+}
+
+
+function sessionList() {
+  const all = stmtsUnder(data.tree).filter(pass);
+  $("tree").innerHTML = data.sessions.map(s => { const n = all.filter(x => x.ground.some(g => g.session === s.label)).length;
+    return `<div class="ss ${curSession===s.label?"sel":""}" data-ss="${s.label}"><span class="lb">${s.label}</span><span class="nm" title="${esc(s.name)}">${esc(s.name.replace(/^An? [a-z-]+ session(, kept [a-z]+)?[:,] ?/i,""))}</span><span style="color:var(--faint);font-size:12px">${n}</span></div>`; }).join("");
+}
+async function sessionView() {
+  if (!curSession) { $("main").innerHTML = `<div class="empty">Pick a session on the left to see it compressed: the topics it touched, where in it they were talked about, and the statements drawn from it.</div>`; return; }
+  if (!said[curSession]) said[curSession] = await (await fetch("/api/session?label=" + encodeURIComponent(curSession))).json();
+  const S = said[curSession], us = S.said, pos = {}; us.forEach((u, i) => pos[u.id] = i);
+  const stm = stmtsUnder(data.tree).filter(pass).filter(s => s.ground.some(g => g.session === curSession));
+  const topics = new Map();
+  for (const s of stm) { const t = s.topicNode; if (!topics.has(t)) topics.set(t, []); topics.get(t).push(s); }
+  const at = s => s.ground.filter(g => g.session === curSession).map(g => pos[g.id]).filter(x => x !== undefined);
+  const rows = [...topics].map(([t, list]) => { const all = list.flatMap(at); return { t, list, from: Math.min(...all), to: Math.max(...all), hit: new Set(all) }; }).sort((a, b) => a.from - b.from);
+  const grounded = new Set(stm.flatMap(at));
+  const authorUn = us.filter((u, i) => u.as !== "answered by the session" && !grounded.has(i));
+  const authorAll = us.filter(u => u.as !== "answered by the session").length;
+  const lab = i => `${curSession}/${us[i].order}`;
+  const cols = `grid-template-columns: 170px repeat(${us.length}, minmax(3px, 1fr))`;
+  let h = `<h2 style="position:static">${esc(S.name)}</h2><div class="count">${us.length} utterances, ${authorAll} of them the author's · ${stm.length} statements drawn from it under ${rows.length} topics · the author's utterances nothing rests on: ${authorUn.length}</div>`;
+  h += `<div style="overflow-x:auto"><div class="strip" style="${cols}; min-width:${170 + us.length * 5}px"><span class="lab"></span>${us.map((u, i) => `<span class="c ${u.as === "answered by the session" ? "x" : "a"}" title="${lab(i)} ${u.as}" data-u="${u.id}"></span>`).join("")}`;
+  for (const r of rows) {
+    const best = ST.slice().reverse().find(s => r.list.some(x => x.status === s));
+    h += `<span class="lab" data-jump="${r.t.id}" title="${esc(r.t.path + " / " + r.t.topic)}">${esc(r.t.topic)}</span>` + us.map((u, i) => r.hit.has(i) ? `<span class="c" style="background:${col(r.list.find(x => at(x).includes(i)).status)}" title="${lab(i)}" data-u="${u.id}"></span>` : (i >= r.from && i <= r.to ? `<span class="c" style="background:color-mix(in srgb, var(--line) 50%, transparent)"></span>` : `<span></span>`)).join("");
+  }
+  h += `</div></div><div class="count">Top row: the author's utterances, in grey; each row a topic, coloured where a statement rests on that utterance and shaded across its span.</div>`;
+  if (authorUn.length) h += `<div class="unlifted"><span class="count">The author's utterances no statement rests on: </span>${authorUn.map(u => `<a data-u="${u.id}">${curSession}/${u.order}</a>`).join("")}</div>`;
+  for (const r of rows) {
+    h += `<div class="topic" id="tp-${r.t.id}"><h3>${esc(r.t.topic)} <span class="sp">· ${esc(r.t.path)} · ${lab(r.from)}${r.to > r.from ? "–" + lab(r.to) : ""}</span></h3>`;
+    for (const s of r.list) h += `<div class="s"><div class="st" style="color:${col(s.status)}">${s.status}${s.work ? `<span class="w">${s.work}</span>` : ""}</div><div><div class="says ${s.status}">${esc(s.says)}</div><div class="g">${s.ground.map(g => `<a data-u="${g.id}" class="${g.session === curSession ? "in" : "out"} ${curGround === g.id ? "cur" : ""}">${g.session}/${g.order}</a>`).join("")}</div></div></div>`;
+    h += `</div>`;
+  }
+  $("main").innerHTML = h;
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+function render() { chips(); if (view === "sessions") { sessionList(); sessionView(); return; } tree(); view === "spans" ? spans() : statements(); }
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-f],[data-t],[data-s],[data-w],[data-v],[data-u],[data-ss],[data-jump]"); if (!el) return;
+  if (el.dataset.ss) { curSession = el.dataset.ss; render(); return; }
+  if (el.dataset.jump) { document.getElementById("tp-" + el.dataset.jump)?.scrollIntoView({ behavior: "smooth" }); return; }
+  if (el.dataset.f !== undefined && el.textContent) { folded.has(el.dataset.f) ? folded.delete(el.dataset.f) : folded.add(el.dataset.f); localStorage.setItem("folded", JSON.stringify([...folded])); render(); return; }
+  if (el.tagName === "TD") { sel = byId[el.dataset.t]; onlySession = el.dataset.s; view = "statements"; render(); return; }
+  if (el.dataset.t) { sel = byId[el.dataset.t]; render(); return; }
+  if (el.dataset.s) { fStatus.has(el.dataset.s) ? fStatus.delete(el.dataset.s) : fStatus.add(el.dataset.s); render(); return; }
+  if (el.dataset.w) { fWork.has(el.dataset.w) ? fWork.delete(el.dataset.w) : fWork.add(el.dataset.w); render(); return; }
+  if (el.dataset.v) { view = el.dataset.v; render(); return; }
+  if (el.dataset.u) openGround(el.dataset.u);
+});
+document.getElementById("q").oninput = e => { q = e.target.value.toLowerCase(); render(); };
+
+(async () => {
+  document.getElementById("main").innerHTML = `<div class="empty">Reading the elevation through the engine…</div>`;
+  data = await (await fetch("/api/elevation")).json();
+  if (data.problem) { document.getElementById("main").innerHTML = `<div class="empty">${esc(data.problem)}</div>`; return; }
+  index(data.tree, null, ""); sel = data.tree; render();
+})();
+</script>
+</body>
+</html>

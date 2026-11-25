@@ -30,6 +30,14 @@
         "4323"
       ],
       "port": 4323
+    },
+    {
+      "name": "elevation",
+      "runtimeExecutable": "/Users/jcwejman/.bun/bin/bun",
+      "runtimeArgs": [
+        "/Users/jcwejman/git/glass/.claude/session-25/explorer/serve.ts"
+      ],
+      "port": 4340
     }
   ]
 }
