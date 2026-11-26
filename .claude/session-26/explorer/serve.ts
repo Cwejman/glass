@@ -84,6 +84,12 @@ Bun.serve({
     const url = new URL(req.url);
     try {
       if (url.pathname === "/api/field") return Response.json(await field());
+      if (url.pathname === "/api/movements") {
+        const dir = import.meta.dir + "/../movements/";
+        const files = [...new Bun.Glob("*.json").scanSync(dir)].sort();
+        const movements = (await Promise.all(files.map(async (f) => (await Bun.file(dir + f).json()).movements ?? []))).flat();
+        return Response.json({ movements });
+      }
       if (url.pathname === "/api/utterance") return Response.json({ text: await ask(`text(@${url.searchParams.get("id")})`) });
       return new Response(page, { headers: { "content-type": "text/html; charset=utf-8" } });
     } catch (e) {

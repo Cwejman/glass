@@ -79,6 +79,14 @@
   .filters button { font: inherit; font-size: 13px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--dim); cursor: pointer; }
   .filters button.on { color: var(--fg); border-color: var(--fg); }
   .filters input { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); min-width: 220px; }
+  .mv { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--panel); margin: 0 0 12px; }
+  .mv h3 { margin: 0 0 2px; }
+  .mv .field { margin: 10px 0 0; }
+  .mv .field b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--dim); margin-bottom: 2px; }
+  .mv ul { margin: 0; padding-left: 18px; }
+  .mv li { margin: 2px 0; }
+  .divider { margin: 28px 0 12px; font-size: 13px; color: var(--dim); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  .kind { font-size: 11px; color: var(--dim); margin-right: 6px; text-transform: uppercase; letter-spacing: .04em; }
   .tree .item { padding-left: calc(10px + var(--d) * 14px); }
   .none { color: var(--dim); }
 
@@ -99,6 +107,7 @@
     <button data-view="sessions">Sessions</button>
     <button data-view="topics">Topics</button>
     <button data-view="statements">Statements</button>
+    <button data-view="movements">Movements</button>
   </nav>
   <span class="count" id="count"></span>
 </header>
@@ -139,7 +148,7 @@ function route() {
   if (h.get("t")) state.topic = h.get("t");
   state.focus = h.get("u") ? Number(h.get("u")) : null;
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.view === state.view));
-  ({ sessions: drawSessions, topics: drawTopics, statements: drawStatements })[state.view]();
+  ({ sessions: drawSessions, topics: drawTopics, statements: drawStatements, movements: drawMovements })[state.view]();
 }
 const go = (params) => { location.hash = new URLSearchParams(params).toString(); };
 window.addEventListener("hashchange", route);
@@ -260,6 +269,51 @@ function drawStatements() {
   $("#view").innerHTML = `<div class="filters"><input id="q" placeholder="Search names and what they say" value="${esc(state.q)}"><span class="none">${shown.length} of ${all.length}</span></div>
     <div class="statements">${shown.map((s) => statementCard(s)).join("")}</div>`;
   const q = $("#q"); q.oninput = () => { state.q = q.value; const at = q.selectionStart; drawStatements(); const n = $("#q"); n.focus(); n.setSelectionRange(at, at); };
+  wire($("#view"));
+}
+
+// ---- Movements, one timeline across sessions
+
+let M = null;
+const utteranceAt = (label, order) => F.sessions.find((s) => s.label === String(label))?.said.find((u) => u.order === Number(order));
+const linked = (text) => esc(text).replace(/(\d+(?:·f\d+)?)\/(\d+)/g, (all, label, order) => {
+  const u = utteranceAt(label, order);
+  return u ? `<a data-u="${u.id}">${all}</a>` : all;
+});
+const ats = (at) => (at ?? []).map((a) => linked(a)).join(", ");
+async function drawMovements() {
+  M ??= (await (await fetch("/api/movements")).json()).movements;
+  const board = state.board;
+  $("#side").innerHTML = `<div class="item ${board ? "" : "on"}" data-board="0"><b>Timeline</b><span class="n">${M.length}</span></div>
+    <div class="item ${board ? "on" : ""}" data-board="1"><b>Still standing</b><span class="n">${M.reduce((n, m) => n + m.ideas.length + m.opened.length, 0)}</span></div>
+    <div style="height:10px"></div>` +
+    M.map((m, i) => `<div class="item" data-m="${i}"><span>${esc(m.session)} · ${esc(m.name)}</span></div>`).join("");
+  $("#side").querySelectorAll("[data-board]").forEach((el) => (el.onclick = () => { state.board = el.dataset.board === "1"; drawMovements(); }));
+  $("#side").querySelectorAll("[data-m]").forEach((el) => (el.onclick = () => { state.board = false; drawMovements(); setTimeout(() => document.getElementById("mv-" + el.dataset.m)?.scrollIntoView({ block: "start" }), 30); }));
+  if (!M.length) { $("#view").innerHTML = `<p class="none">No movements drawn yet.</p>`; return; }
+  let html = "", last = null;
+  if (board) {
+    html = `<h2>Still standing</h2><p class="sub">Every idea raised and everything left open, in the order said, across the movements drawn.</p>`;
+    for (const m of M) {
+      if (m.session !== last) { html += `<div class="divider">Session ${esc(m.session)}</div>`; last = m.session; }
+      html += `<div class="mv"><h3>${esc(m.name)} <span class="path">${esc(m.session)}/${esc(m.from)}–${esc(m.to)}</span></h3><ul>` +
+        m.ideas.map((x) => `<li><span class="kind">idea</span>${linked(x.says)} <span class="path">${ats(x.at)}</span></li>`).join("") +
+        m.opened.map((x) => `<li><span class="kind">open</span>${linked(x.says)} <span class="path">${ats(x.at)}</span></li>`).join("") + `</ul></div>`;
+    }
+  } else {
+    html = `<h2>Movements</h2><p class="sub">The sessions folded into what each stretch of talk began from, came to, raised and left open.</p>`;
+    M.forEach((m, i) => {
+      if (m.session !== last) { html += `<div class="divider"><a data-s="${F.sessions.find((s) => s.label === String(m.session))?.id ?? ""}">Session ${esc(m.session)}</a></div>`; last = m.session; }
+      const start = utteranceAt(m.session, m.from);
+      html += `<div class="mv" id="mv-${i}"><h3>${esc(m.name)} <span class="path">${start ? `<a data-u="${start.id}">${esc(m.session)}/${esc(m.from)}</a>` : esc(m.session + "/" + m.from)}–${esc(m.to)}</span></h3>
+        <div class="field"><b>Began</b>${linked(m.began)}</div>
+        <div class="field"><b>Came to</b>${Array.isArray(m.cameTo) ? `<ul>${m.cameTo.map((x) => `<li>${linked(x.says ?? x)} <span class="path">${ats(x.at)}</span></li>`).join("")}</ul>` : linked(m.cameTo)}</div>
+        ${m.ideas.length ? `<div class="field"><b>Ideas</b><ul>${m.ideas.map((x) => `<li>${linked(x.says)} <span class="path">${ats(x.at)}</span></li>`).join("")}</ul></div>` : ""}
+        ${m.opened.length ? `<div class="field"><b>Opened</b><ul>${m.opened.map((x) => `<li>${linked(x.says)} <span class="path">${ats(x.at)}</span></li>`).join("")}</ul></div>` : ""}
+      </div>`;
+    });
+  }
+  $("#view").innerHTML = html;
   wire($("#view"));
 }
 
