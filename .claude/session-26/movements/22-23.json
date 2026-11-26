@@ -2,473 +2,174 @@
   "movements": [
     {
       "session": 22,
-      "name": "The components reviewed",
+      "name": "The pill, the address's hidden state and the components' glue",
       "from": 1,
       "to": 10,
-      "began": "The session bootstrapped from Knowledge and the last two sessions and named two debts: the engine dropping arguments a function does not take, and the text form kept only for tests (22/2). The author turned to his own review of the components the previous session had made, the pill, jsx, the list and realized, and to what the chassis still holds.",
-      "cameTo": [
-        { "says": "The session found that the pill was a form only so that the page's address, listening for any submit, would push a step in the history: a hidden variable deciding push or replace. The bar had the same pattern, its open state a class on the page's body found by selectors.", "at": ["22/4", "22/6"] },
-        { "says": "Every change of the query now makes a step in the address, Backspace's too; the submit listener and its hidden variable are gone; the pill is a plain button given io.remove.", "at": ["22/7", "22/8"] },
-        { "says": "h stays imported in each component as the most transparent and expected choice, and jsx.ts now says the compiler turns each tag into a call of h.", "at": ["22/6", "22/8"] },
-        { "says": "The chassis counted 854 lines, about a third of them work the dropped helper had done.", "at": ["22/6"] },
-        { "says": "The session agreed with the author's reasoning: re-rendering and morphing is one way of making UI, not the chassis's nature. A renderer stands apart; the chassis keeps the field over a bare contract, a node with how to update it and let it go, each concern in a file of its own. Not yet built.", "at": ["22/9", "22/10"] },
-        { "says": "The address moved into a new integrations/ directory, a program holding the browser's address both ways.", "at": ["22/9", "22/10"] },
-        { "says": "The site's placeholder files went: the build writes each module at its own path and names what is started from the site's root.", "at": ["22/9", "22/10"] },
-        { "says": "Each component's holon now links to its code. The chassis finds every component in one read and loads what each names, the build builds what the field names, realized.ts is gone, and the list is a plain function. This is the pragmatic step he asked for until git takes it over.", "at": ["22/7", "22/9", "22/10"] },
-        { "says": "Reviewing the address on his request, the session mended a refusal that had been passed over and a reach into the busy bar.", "at": ["22/9", "22/10"] }
-      ],
-      "ideas": [
-        { "says": "The pill could be a plain button given io.remove (or io.read) directly, even as an arrow function, with no form and no preventDefault.", "at": ["22/3"] },
-        { "says": "No component wrapper is in use, h is imported but seemingly unused, the list is a function returning a function, and realized looks like convolution and complexity.", "at": ["22/3"] },
-        { "says": "The address listening for a form submit is hidden state logic and must be dissected; changing the query should simply update the location, and anything more is an antipattern that does not honour the system's simple nature.", "at": ["22/5", "22/7"] },
-        { "says": "For how JSX is wired, what matters is simplicity, transparency and expectedness.", "at": ["22/5"] },
-        { "says": "The chassis still holds several hundred lines for the DOM side and is open-ended. The DOM side could be a decoupled helper, or failing that the chassis should be broken into files.", "at": ["22/5", "22/7"] },
-        { "says": "He rejects helpers used inside components as unnecessary, not a helper as such. The chassis is meant to work with any kind of UI implementation, so it is agnostic, and decoupling rendering from it honours its nature. He asked the session to hold these values in its reasoning.", "at": ["22/9"] },
-        { "says": "Each component file should declare itself, rather than being bound through webComponents called from the site. The chassis should find components because they are already mounted in the field, each component's code linked from its holon, so all the glue dissolves.", "at": ["22/5", "22/7"] },
-        { "says": "Linking components to their code is meant to go through git later; for now, do something pragmatic that moves in that direction and clean up first.", "at": ["22/9"] },
-        { "says": "The address may be an integration rather than a store, while the buffer is a store. Perhaps stores/ is renamed, or there is a stores directory and an integrations directory with the address in the second.", "at": ["22/9"] },
-        { "says": "The site's files that only import and re-export, perhaps needed for loading into workers, should go in a directory of their own so they are not confused with what the site is.", "at": ["22/9"] },
-        { "says": "The address, being quite a functional thing, should be reviewed against the project's principles.", "at": ["22/9"] }
-      ],
+      "began": "After bootstrapping, the author reviewed the components: why the pill was a form, why there was no wrapper, why h was imported and never seen, and why realized existed at all, which he read as convolution (22/3).",
+      "cameTo": "The session found the pill a form only so the address, listening for any submit, would mark a step. He asked for that to be dissected (22/5), and the session laid it bare as hidden state (22/6). He ruled that a change of the query should simply update the location (22/7). Built: every change of the query a step, the pill a button given io.remove, h kept and said openly in jsx.ts, the address moved into integrations/ (22/9), the site's placeholder files let go, and each component's holon naming its code so the chassis finds components through the field and realized.ts goes, as he asked (22/7). That naming is pragmatic for now, git the long-term answer (22/9). On the chassis he reasoned it is agnostic to how UI is made, so rendering by morph should stand apart from it (22/9); the session agreed, splitting it by concern, not yet built.",
       "opened": [
-        { "says": "The bar's open state, a class on the page's body found by selectors, was left as it was.", "at": ["22/8"] },
-        { "says": "The session named these as still standing: the query kept twice and held in step, links renamed, the tab's title, and the link format living in the chassis.", "at": ["22/10"] },
-        { "says": "The chassis apart from its renderer, agreed in reasoning but not built.", "at": ["22/10"] }
+        { "says": "the chassis apart from its renderer, not built", "at": ["22/9", "22/10"] },
+        { "says": "components' code found through git, later", "at": ["22/9"] }
       ]
     },
     {
       "session": 22,
-      "name": "The location as a store, and a single-page app",
+      "name": "The location as a store projecting the browser",
       "from": 11,
-      "to": 24,
-      "began": "The author objected to everything left open after the address moved. Nothing should be kept in sync when the field is the one source of truth, links should not be handled specially, and the chassis should hold no link logic.",
-      "cameTo": [
-        { "says": "The address became a store, the location, served to the engine over the wire. A committed change moves the address a step and the browser moving moves the store. Links are plain, with the Navigation API taking those within the page. The query's buffer, the syncing, the link handling and the chassis's link file went, and the tab's title is the one subscription left in the page.", "at": ["22/12"] },
-        { "says": "Asked whether it was sane, the session judged it was not: holding text was the page's need, not the location's shape; history stood outside the field; it took only one change; and it never stopped listening.", "at": ["22/13", "22/14"] },
-        { "says": "As the author asked, the location and the history are now projected as holons: the address with its params by name, and the history stack. Writes go back to the browser as steps or moves, and the page reads a param by get, whose reverse carries changes back.", "at": ["22/13", "22/15", "22/16"] },
-        { "says": "The location follows the browser only from its first subscriber to its last, so an engine unmounting it lets it go. The engine now fails a read under way when its store is unmounted, rather than throwing.", "at": ["22/19", "22/20"] },
-        { "says": "The location has a scope, page or origin, the origin being a single-page app. The session conceded that SPAs work on GitHub's pages by a 404.html. At his word the app was made one: a 404.html beside the page, the page naming its code, looks and stores from the root, and deep paths opening.", "at": ["22/19", "22/20", "22/21", "22/22", "22/23", "22/24"] }
-      ],
-      "ideas": [
-        { "says": "Nothing should be kept in sync: the field is the single source of truth, which is what the reverse functions are for.", "at": ["22/11"] },
-        { "says": "Integrate directly with the browser's location and history stack, without special handling of link changes; a link mechanism in the chassis makes no sense.", "at": ["22/11"] },
-        { "says": "The location should project the properties of the history stack and the location into the field first-class, not hold text.", "at": ["22/13"] },
-        { "says": "get() should have a reverse so changes propagate back.", "at": ["22/15"] },
-        { "says": "Stores have no unmount yet: either solve it or make it a clear task for the near future.", "at": ["22/19"] },
-        { "says": "The location needs a setting for single-page-app mode, or that is a separate integration; control over SPA behaviour is a good requirement.", "at": ["22/19"] },
-        { "says": "SPAs work on GitHub's pages, and the location store's type and spec should be made clear.", "at": ["22/21"] }
-      ],
+      "to": 20,
+      "began": "The author rejected anything kept in sync or links handled in the chassis: one source of truth in the field, the way back to reach it, the integration going straight to the location and history (22/11).",
+      "cameTo": "The session let the syncing and link handling go and first made the location a store holding the query as text. The author wanted the location and history projected first class (22/13) and get's reverse to carry changes (22/15), and that was built: address, params and history as holons, writes going back to the browser as steps or moves. Asked whether it was a single-page router, the author set two things (22/19): stores have no unmount, to solve or make a near task, and single-page control as a setting. The location was given a scope, page or origin, and follows the browser only while subscribed; the engine was mended where a read met an unmounted store.",
       "opened": [
-        { "says": "Stopping a store in general, left as a task for the near future.", "at": ["22/20"] },
-        { "says": "The location was handed glass's type ids as an argument, which the author did not understand.", "at": ["22/23"] },
-        { "says": "As a single-page app, every deep path is served as 404.html with that status, which a crawler and the console see.", "at": ["22/24"] }
+        { "says": "stopping a store in general", "at": ["22/19", "22/20"] }
       ]
     },
     {
       "session": 22,
-      "name": "An integration's own .glass, references, and components out of the root",
-      "from": 25,
-      "to": 44,
-      "began": "The author found handing the location glass's type ids backwards. An integration should create itself and define its own shape, perhaps shipping its own .glass.",
-      "cameTo": [
-        { "says": "The location was first given its own .glass, committed through the engine, with its root on glass and types for address and history, and the types argument went.", "at": ["22/26"] },
-        { "says": "Asked about the argument naming where a store's .glass lives, the session pointed to 12/135, where whoever starts a store hands it where its bytes rest.", "at": ["22/27", "22/28"] },
-        { "says": "The session separated the definition from the instance: the types are the same for every location, while an instance's holons are made per run. It proposed projecting everything from code with derived ids, the same on every run. The author added that the types should still be kept in the integration's .glass so others can depend on them, and he welcomed that expressions name by address.", "at": ["22/32", "22/33", "22/34", "22/35"] },
-        { "says": "The author proposed, and the session agreed, one store served two ways. Strata serves the .glass as kept, and the running integration serves the same holons under the same address with the browser's bodies. The integration finds its store beside its code, given only its scope, departing from 12/135 for sovereignty. Its limit is one running instance per .glass.", "at": ["22/37", "22/38"] },
-        { "says": "References are of two kinds. By id, naming no store, they survive a store moving. By address, from a mount's local name, they are the fragile kind. The author confirmed this gist. For the long run the session held an id to be identity, and a store's identity to be its root's id.", "at": ["22/40", "22/41", "22/42"] },
-        { "says": "At the author's word, the location now stands in integrations/location/. It is started by browser.ts or machine.ts given only its scope, and serves the holons its .glass keeps. The components were cut out of glass's root store into components/.glass, 24 holons keeping their ids; routes can name their store, and the build finds code in any store.", "at": ["22/43", "22/44"] }
-      ],
-      "ideas": [
-        { "says": "Starting an integration should simply create itself: it defines its own shape, and so ought to ship its own .glass.", "at": ["22/25"] },
-        { "says": "Perhaps an integration should not have its own .glass if it cannot serve it itself: either it only projects its holons, from code, which needs no .glass though one could be practical, or it handles its .glass itself.", "at": ["22/29", "22/31"] },
-        { "says": "Having to pass where the .glass directory lives to run a store is a tedious complication, fine for a pilot. Autonomy is a core value: sovereignty, a thing standing whole by itself.", "at": ["22/27", "22/29", "22/31"] },
-        { "says": "For components, the git integration is the long-term plan.", "at": ["22/31"] },
-        { "says": "Strata is a real storage store, so it may have its own root in its .glass. If you depend on an integration's directory, its .glass becomes part of yours, but then several running instances would share it. Running two is a new case calling for sound reasoning.", "at": ["22/31", "22/39"] },
-        { "says": "Types defined as holons could stay in the integration's .glass so others can depend on them in their expressions; but how would one depend on a specific query whose id changes on every run?", "at": ["22/33"] },
-        { "says": "Having the integration means two practical stores, which gives him pause. There is no strict package or dependency management yet, as there will be beyond the pilot.", "at": ["22/35"] },
-        { "says": "Components declared in the root .glass do not make sense: it goes against the value of each thing being whole in itself.", "at": ["22/37"] },
-        { "says": "If you can depend on the integration's .glass and also run the integration, the running integration could serve the same holons under the same address, unifying them.", "at": ["22/37"] },
-        { "says": "If references go by name, and a store is gone and another is mounted with the same holon, a reference should not automatically point to the new place. How does it work today, and what makes sense for the absolute future, not the pilot?", "at": ["22/39"] }
-      ],
+      "name": "A single-page app, and the integration owning its shape",
+      "from": 21,
+      "to": 38,
+      "began": "The author corrected that single-page apps do work on GitHub's pages (22/21) and asked for it; then found the location being handed glass's type ids backwards: an integration should define its own shape, perhaps shipping its own .glass (22/25).",
+      "cameTo": "The app became a single-page app by a 404.html, and the location got its own .glass. The author then questioned having to pass where a .glass lives, holding autonomy and sovereignty as core values and asking how several running instances would fare (22/31). Through the session's proposals (types from derived ids, instances projected) he kept types in the integration's .glass so expressions can depend on them (22/33), worried about two stores (22/35), refused components declared in the root .glass as not whole in themselves (22/37), and asked whether the running integration could serve the same holons under the same address (22/37). The session agreed: one store served two ways, the integration finding its .glass beside its code, one running instance per .glass its limit.",
       "opened": [
-        { "says": "The session named these as left: stopping a store, addresses resolved through a store's root id, moving a whole between stores through the engine, and several locations running at once.", "at": ["22/44"] },
-        { "says": "The tests' glass still keeps its components.", "at": ["22/44"] },
-        { "says": "Which store to trust when several hold an id, and divergence between them.", "at": ["22/40"] },
-        { "says": "A link now leaves the holon it leads to in the address by its id, while the pills and the breadcrumb still say names; the session noted this.", "at": ["22/44"] }
+        { "says": "several running locations", "at": ["22/38", "22/44"] },
+        { "says": "deep paths answered with status 404", "at": ["22/22"] }
       ]
     },
     {
       "session": 22,
-      "name": "Keeping the twenty-second session",
-      "from": 45,
+      "name": "References by id and address; the components given their own store",
+      "from": 39,
       "to": 46,
-      "began": "The author asked the session to persist itself.",
-      "cameTo": [
-        { "says": "The session kept itself from its transcript: his words with typos resolved at his word, and its answers by their essence, with paths. It raised and moved threads, gave Knowledge what changed, had blank readers check the record, and committed.", "at": ["22/46"] }
-      ],
-      "ideas": [
-        { "says": "A more proper resolution for .glass is needed: it cannot be hard-bound to some URL. This is a discussion to take up with the git integration.", "at": ["22/45"] },
-        { "says": "The persisted session is the source of truth and raw session data is not shipped, so the prompts are checked with typos resolved and the answers' essences are checked until nothing is wrong.", "at": ["22/45"] }
-      ],
+      "began": "The author asked how references behave when a store is gone and another mounted with the same holon, thinking of the long run; he leaned that a reference should not follow to the new place by itself (22/39).",
+      "cameTo": "The session laid out two kinds, by id, surviving a store's move, and by address from a mount's name, the fragile one, and held following an id to another store right for the long run; he asked whether that was the gist (22/41) and it said yes (22/42). Whether a reference follows was left there. At his word (22/43) the location went into integrations/location/, started given only its scope, and the components were cut out of glass into components/.glass, keeping their ids; the tests' glass still keeps its own. He noted that resolving a .glass must not be hard-bound to a URL, a discussion for the git integration (22/45).",
       "opened": [
-        { "says": "How .glass is resolved without being bound to a URL, left to the git integration.", "at": ["22/45"] }
+        { "says": "whether a reference follows a holon to another store", "at": ["22/39", "22/40"] },
+        { "says": "addresses resolved through a store's root id", "at": ["22/40", "22/44"] },
+        { "says": "moving a whole between stores through the engine", "at": ["22/44"] },
+        { "says": "how a .glass is found, with git", "at": ["22/45"] }
       ]
     },
     {
       "session": 23,
-      "name": "Links, and navigation outside what draws",
+      "name": "A card only a card: navigation outside what draws",
       "from": 1,
-      "to": 26,
-      "began": "The author had the session measure each session in tokens so he could choose how far back it reads: about 235,000 in all, the last three about 19,000 (23/1, 23/2). He then had it read the last three sessions and the threads for a top slice (23/3); it laid out the way ahead: the chassis apart from its renderer, stopping a store, addresses through a store's identity, then git (23/4). Still reading the components, he was confused by the href business: a link made by link.ts, which imports the location's code and hardcodes the page's path and param.",
-      "cameTo": [
-        { "says": "A link's form is the page's wiring, not a component's, and Reader is already decoupled from the location.", "at": ["23/7", "23/8", "23/9", "23/10"] },
-        { "says": "Proposing by argument position is a debt: inputs are matched by type, as a set, not a list.", "at": ["23/17", "23/18"] },
-        { "says": "The author decided that a card being a link is wrong. A card is only a card, navigation is external to whatever builds it, and the system is at its core navigation-agnostic, the reader being one first example.", "at": ["23/21"] },
-        { "says": "The session took back its claim that propose resolves navigation, since propose changes what one was given. It drew the reader declaring that a press on a holon within it shows that holon, with the chassis giving the press to the nearest drawing above that declared it.", "at": ["23/22"] },
-        { "says": "The author held that input propagating until captured is needed, for left, right and combined clicks. The session found right-click handling unaligned: the inspector reads attributes the components set, and the bar decides by selectors on the whole document. It drew each gesture as one fact passed up the chain of drawings until a drawing that declared it captures it.", "at": ["23/23", "23/24"] },
-        { "says": "The session drew a line, which the author did not take up as decided: input that changes only what a component was given is the component's own, as typing in a field is; input that means something elsewhere is passed up and captured. Declaring this is better than handling it, so another chassis needs no new code.", "at": ["23/26"] }
-      ],
-      "ideas": [
-        { "says": "The link is particular to a reader hooked up to the URL.", "at": ["23/7"] },
-        { "says": "If an href is wanted, make a global Link component in the web package tied to the reader. The reader stays decoupled from the location integration, so the link is part of the pilot's setup of the reader.", "at": ["23/9"] },
-        { "says": "Passing a value into Answer so it can propose on it for navigation sounds like prop drilling.", "at": ["23/11"] },
-        { "says": "Click bubbling was already settled as an antipattern.", "at": ["23/13"] },
-        { "says": "Navigation could be a defined program, though programs are not built yet, it is more of a side effect, and how it would be supplied to everything clickable is a mystery.", "at": ["23/15", "23/19"] },
-        { "says": "Two-way functions and offers confront each other as design patterns here; he asked for an example of an offer used from a component's tsx.", "at": ["23/15"] },
-        { "says": "Clicking is broad: other elements than links are clickable themselves.", "at": ["23/17"] },
-        { "says": "Read OpenLight's ideas for components, chassis and layouts, where click handling is a particular thing. Offering at the root a piece everyone updates for navigation does not feel right, and neither, necessarily, does a root click handler like OpenLight's.", "at": ["23/17"] },
-        { "says": "Clickability belongs to whatever has navigation, a site or an application. In a split-pane layout, readers may not use the URL, or may use different q's. The layout is a holarchy of locations, and clickability could live at that level.", "at": ["23/19"] },
-        { "says": "Does this make all click and key capturing by components themselves an antipattern?", "at": ["23/25"] },
-        { "says": "Declared input makes the system platform-agnostic and decoupled: the same movements in a Rust app as on the web.", "at": ["23/25"] },
-        { "says": "Many cases of key and click handling need simulating, by agents or by more reasoning first.", "at": ["23/25"] }
-      ],
+      "to": 22,
+      "began": "After reading the last three sessions, the author was confused by links: a component's href tracked through link.ts into the location integration (23/5).",
+      "cameTo": "He saw the link as particular to a reader hooked to the URL (23/7), at most a pilot's Link component tied to the reader (23/9). He turned down the session's routes in turn: passing a value to Answer as prop drilling (23/11), catching clicks by bubbling as an antipattern already settled (23/13), propose by argument position, since arguments are matched by type as a set (23/17). He widened it: anything can be pressed, and navigation might be a defined program, with the layout a holarchy of locations where pressability belongs (23/19). He settled that a card is just a card: navigation is external to whatever builds it, glass navigation-agnostic at its core, the reader one first example (23/21). The session then drew a press passed to the nearest drawing above that declared it, which led into the next movement. Nothing was built.",
       "opened": [
-        { "says": "Whether a press is an edit of the reader's state or a record of a gesture that the reader reads; the session had no clean answer.", "at": ["23/18"] },
-        { "says": "How a press is captured above a component, and the cases to test: order and reserved gestures, keys from focus, accessibility, conflicts, and panes.", "at": ["23/26"] },
-        { "says": "A link's address could be derived through the way back, so a card that is no link could still carry a real href for middle-click and copying. The session raised this; the author did not weigh it.", "at": ["23/6", "23/10"] }
+        { "says": "a link's address derived through the way back", "at": ["23/6", "23/30"] },
+        { "says": "propose by type rather than position", "at": ["23/17", "23/49"] }
       ]
     },
     {
       "session": 23,
-      "name": "Input, chrome, layers and the context menu, and agents run narrowly",
-      "from": 27,
-      "to": 34,
-      "began": "The author set out the requirements and situations around input and the interface, many tied together, and asked for them to be explored without bringing anything in prematurely.",
-      "cameTo": [
-        { "says": "The author decided that gestures may be reserved at the root, the right-click being reserved for the context menu, and that otherwise input is the components'.", "at": ["23/29"] },
-        { "says": "The context menu is pure matching and nothing adds its entries: the overlay system gives the menu the position of what was right-clicked in the holarchy, and the menu component works from there.", "at": ["23/29"] },
-        { "says": "The author decided to do layers and the overlay system.", "at": ["23/29"] },
-        { "says": "The session sent four agents with one brief. Among other things, they reported that the chain of drawings stops above what a component draws in its own markup, completion as the input's own popover, chrome on the host, and the drawing tree projected into the field. The author distrusted the whole run, and the session conceded that its brief was narrow, its hypotheses anchored the agents, and four agreeing on one brief is one opinion counted four times.", "at": ["23/30", "23/31", "23/32"] },
-        { "says": "The author pointed out that with layout as data, every part is a held use and so a drawing. The session agreed that the gap lies where a component in code draws a holon in its own markup, so a leaf in code would place whatever shows a holon by io.draw.", "at": ["23/33", "23/34"] }
-      ],
-      "ideas": [
-        { "says": "At the root one should be able to set the rules of the game, catching certain input first, as OpenLight did. Clicking within a box should propagate, but perhaps bubbling is never stopped.", "at": ["23/27"] },
-        { "says": "Arrow keys for selection are a standard that no one should have to implement themselves.", "at": ["23/27"] },
-        { "says": "Pressing something is for the reader to handle, giving it a certain chrome. OpenLight's reader used collations, with selections in different colours. Its exploration of agent sessions is the case to read.", "at": ["23/27"] },
-        { "says": "Chrome needs a framework around nested components. Components must not have to implement chrome, since whatever is mounted in a slot must be agnostic and decoupled. A component is its content, not a card: the parent provides the card and the background. That makes nesting the problem, and perhaps the slot provides the chrome.", "at": ["23/27", "23/29"] },
-        { "says": "Overlays are a priority. There would be a layer and an overlay layer, a kiosk mode might do it differently, and any layers could have any implementation.", "at": ["23/27"] },
-        { "says": "Different chassis and paradigms, mounted over the holarchy and nestable as in OpenLight. This includes canvas-based visualizations: a canvas mounting a visualization component that takes a specific kind of data, on a platform other than the DOM.", "at": ["23/27", "23/29"] },
-        { "says": "Node-based layouts: looking upon the holarchy of the UI as a node layout is powerful. A global action to see the layout in a node view would showcase the system to anyone visiting the site.", "at": ["23/27"] },
-        { "says": "The expression input's completion menu should render in an overlay, and so should the right-click menu.", "at": ["23/27"] },
-        { "says": "The right-click menu is composed by type matching, as discussed in OpenLight, with global actions besides. It might group items by component, a label followed by its actions, labels going up the tree, and a global action at the bottom.", "at": ["23/27", "23/29"] },
-        { "says": "The git integration may come before some of these.", "at": ["23/27"] },
-        { "says": "These separate ideas should be persisted as elevated, since they tie into one another.", "at": ["23/27"] },
-        { "says": "A URL and a collation are the same thing: the reader's collation is an expression, and the URL is only a state mechanism.", "at": ["23/29"] },
-        { "says": "Agents should try to show that the layers idea is wrong; every idea should be scrutinised.", "at": ["23/29"] },
-        { "says": "Accessibility should be defined by the system itself: arrow keys and Enter in the completion menu, left and right in a card layout, perhaps a shortcut such as / to search only the available actions and press one. What implements it may be the chassis or a separate piece, but the data for it probably ships with the field. Focus is built into the web but not into every chassis, perhaps not at all into a node layout.", "at": ["23/27", "23/29"] },
-        { "says": "The inspector reading DOM attributes to get around the gap is wrong.", "at": ["23/31"] },
-        { "says": "A focus ring is chrome too, which suggests a framework able to splice into the holarchy. Yet how would it know the shape, whether a selection is always a rounded outline, and how themes differ?", "at": ["23/31"] },
-        { "says": "Whether ARIA roles are enough for all kinds of layout, or something simpler but more powerful is needed.", "at": ["23/31"] },
-        { "says": "Pressing a button is pressing a button: there is nothing to propagate, though that is not a golden rule.", "at": ["23/31"] },
-        { "says": "What a node is should be made by holons themselves, which is a limit of components as code. Components as code could declare what something is, while layout as data has no such problem.", "at": ["23/33"] }
-      ],
+      "name": "Input, chrome, layers and the context menu",
+      "from": 23,
+      "to": 29,
+      "began": "The author took up input passed up the drawings until captured, for every kind of press, and asked whether components handling their own clicks and keys becomes an antipattern, a platform-agnostic gain (23/23, 23/25).",
+      "cameTo": "In two long turns he set the ground (23/27, 23/29). The root sets the rules by reserving gestures; otherwise input is the components'. Chrome should not be the components' to implement, perhaps the slot's or the parent's, unresolved. He wanted layers with an overlay layer, completion and right-click drawn there; the context menu pure matching on what was pressed in the holarchy; a URL and a collation the same; a node view of the UI's holarchy; chassis of different kinds nested, canvas among them; accessibility defined by the system.",
       "opened": [
-        { "says": "Chrome, focus and accessibility.", "at": ["23/32"] },
-        { "says": "Completion as the input's own popover. The author holds it to be the absolute opposite of what was drawn, to be grounded further and taken apart first.", "at": ["23/31", "23/32"] },
-        { "says": "The agents raised projecting the drawing tree into the field, the way the location projects the address.", "at": ["23/30"] },
-        { "says": "Where code cannot place a holon by io.draw, as perhaps with a link inside a sentence, a declaration of what a node is.", "at": ["23/34"] }
+        { "says": "chrome, its nesting and its framework", "at": ["23/29", "23/31"] },
+        { "says": "accessibility and focus", "at": ["23/29", "23/31"] },
+        { "says": "chassis nested; the node view", "at": ["23/27", "23/29"] }
       ]
     },
     {
       "session": 23,
-      "name": "Agents run freely",
-      "from": 35,
+      "name": "Agents run narrowly, then freely",
+      "from": 30,
       "to": 37,
-      "began": "Distrusting the narrow run, the author asked the session to persist itself so that agents could bootstrap properly, and reasoned about how agents should be orchestrated.",
-      "cameTo": [
-        { "says": "The session kept itself, raised ten threads, and gave Knowledge these points: a card is only a card, input, the menu and layers, and agents are to be run freely.", "at": ["23/36"] },
-        { "says": "At his word, three agents were sent with one prompt, completely free. They agreed that what a node shows is undeclared below the hosts; that who owns an overlay and where it is painted are two questions; and that state changing as one types is too costly while every read stands on every store. One told the way back apart from capture. One found that a plainly drawn component is recorded at its parent's place. One counted 96 of 127 functions taking anything.", "at": ["23/35", "23/37"] },
-        { "says": "On how they were run, the session found its prompt still framed the session's topics, a word cap favoured lists, and reading all of Knowledge pulled them toward the same conclusions.", "at": ["23/37"] }
-      ],
-      "ideas": [
-        { "says": "All agents ought to have a degree of free will and freedom, explore without constraints, and have a culture of exploration, critique and digestion.", "at": ["23/35"] },
-        { "says": "Would agents spawned together all do the same thing? Steering them or siloing them into topics does not resonate with him; perhaps they could first talk with each other about what they want to explore, which has not been tried.", "at": ["23/35"] }
-      ],
+      "began": "The session sent four agents with one brief on the topics of 23/27 and 23/29.",
+      "cameTo": "The author distrusted the narrow, anchored process and its wall of results: the input's own popover the opposite of what was drawn, a focus ring chrome too (23/31). He added that with layout as data every part is known, and components as code may need to declare what they draw (23/33). He then asked the session kept so agents could bootstrap, and agents given freedom and a culture of exploration and critique rather than siloed, perhaps three sent free (23/35). Three went with one free prompt and overlapped where Knowledge leads; the session judged its prompt still framed them and the word cap favoured lists.",
       "opened": [
-        { "says": "Sessions cannot be reached by address, and OpenLight stands outside the field; one agent found a copy on disk.", "at": ["23/37"] }
+        { "says": "completion as the input's own popover, untested", "at": ["23/31"] },
+        { "says": "how to run agents freely", "at": ["23/35", "23/37"] }
       ]
     },
     {
       "session": 23,
-      "name": "Typing, drawing, chrome, overlays and actions as commits, then priority",
+      "name": "Typing, kits and portals",
       "from": 38,
-      "to": 49,
-      "began": "The author took up the agents' findings: the completion menu and typing's latency, rows as components, chrome as against accessibility, and what remains to be discerned.",
-      "cameTo": [
-        { "says": "Today the whole page reruns on each keystroke. Separate reads shorten each read, but every read stands on every store, so all of them still rerun; the narrower fix was reverted (21/87).", "at": ["23/39", "23/41", "23/43"] },
-        { "says": "Tracking where a holon is through its commits was not what was tried before. It matches the open threads on where a holon is kept and on holding links to history, and is untried; with it, a keystroke in the buffer would rerun only what reads the buffer. The author found it something to explore.", "at": ["23/42", "23/43", "23/44"] },
-        { "says": "Every io.draw makes a drawing in the holarchy, and a table is a kit of its own components; both agreed.", "at": ["23/40", "23/41", "23/42"] },
-        { "says": "The chassis is wrong to record a component drawn by io.draw at its parent's place.", "at": ["23/42", "23/43"] },
-        { "says": "Ownership of an overlay is a portal: the completion is the input's child in the holarchy, and its node is mounted in the overlay layer's element at the input. The author was happy with this.", "at": ["23/42", "23/43", "23/44", "23/45"] },
-        { "says": "io.pick was premature and goes: choosing a component is an edit of the holarchy, a WYSIWYG action.", "at": ["23/44", "23/45"] },
-        { "says": "Listing today's actions showed the UI has none for a menu. Navigation does not belong in the context menu, and going back in the history is the first real action.", "at": ["23/43", "23/44", "23/46"] },
-        { "says": "An action is a commit: an expression giving a change with its target, pure and needing no runtime, which propose could take. Writing commits in the field is worth pursuing, since a change could then be drafted, verified, and projected as a branch.", "at": ["23/44", "23/45", "23/46", "23/47"] },
-        { "says": "The session proposed that the overlay could be pure data: the layout holding the completion when the buffer has text, marked for the overlay layer by a key on the use and anchored to the input. The author found it premature to trust this approach to completion.", "at": ["23/47", "23/48"] },
-        { "says": "At his request the session made the threads and laid out what it read as resolved: a card only a card, every io.draw a drawing, a table a kit, gestures reserved at the root as data, the menu as matching, an overlay layer with what stands there owned, io.pick going, and commits in the field worth pursuing. It proposed an order: fix the chassis's place-keeping, remove io.pick, make cards and rows components, build layers and the overlay layer with reservations as data, reason chrome then capture first, then git, with typing watched. He did not confirm the list or the order.", "at": ["23/48", "23/49"] }
-      ],
-      "ideas": [
-        { "says": "The completion menu is driven by the buffer and by everything it completes against, which touches the whole field.", "at": ["23/38"] },
-        { "says": "Reverse calculation in the engine sounds very complicated and should be postponed.", "at": ["23/38"] },
-        { "says": "One read was meant to be dissected so that components do not re-render, but any latency is a problem in something as real-time as typing. Perhaps it should be separate reads and subscriptions again: if typing updates only the buffer, and only the menu and the input care, the whole page should not re-render.", "at": ["23/38", "23/40", "23/42"] },
-        { "says": "If typing in the expression bar is too laggy, work cannot go on like that; it must be resolved, though after some first things.", "at": ["23/44"] },
-        { "says": "With the right structure, where something exists can be tracked through commits: anything in another store must carry where it came from, so everything is trackable.", "at": ["23/42"] },
-        { "says": "Rows and the like should be components. With layout as data they already are; leaf components are code; any io.draw should contribute to the hierarchy, which is the chassis's job rather than the code projecting.", "at": ["23/38", "23/40"] },
-        { "says": "A table needs to be a kit, with table, row and cell as components of their own, since cells must align and each row or cell may be clickable.", "at": ["23/40"] },
-        { "says": "Chrome has nothing to do with accessibility. Use the web's native accessibility, since that is what grades a site, with the chassis adding the ARIA fields in translation.", "at": ["23/38"] },
-        { "says": "Chrome is too connected to everything to postpone lightly. The parent drawing chrome breaks with nesting, as in a collation, so perhaps there is drawing at each slot level. Each component library could ship its own style, ours being one and another using only borders, with the chassis staying decoupled. A wrapper component presenting its slot and doing what it needs around it is not hard.", "at": ["23/40"] },
-        { "says": "In the reader with collations, everything below may need wrapping: either always, with a wrapper that draws nothing, or toggled. The wrapping perhaps comes through an offer.", "at": ["23/42"] },
-        { "says": "Root reservations of clicks and keys must be data, a contract, as layers are.", "at": ["23/40"] },
-        { "says": "Ownership is a reference held by the input and only pointed to in the overlay, which amounts to portals: pointing to anything and rendering it there. How is the overlay placed and held without being rendered?", "at": ["23/42", "23/44"] },
-        { "says": "Pressing a function means nothing unless its output is handled. Programs are another thing, dispatching side effects. List today's actual actions to ground the reasoning.", "at": ["23/42"] },
-        { "says": "Propose always replacing what one was given may not be right: once there are permissions, one should be able to propose whatever one is permitted to. A component drawn through code should have its propose be relative. Or propose takes an appropriate commit, making the writing of commits first-class rather than automagical.", "at": ["23/42"] },
-        { "says": "Choosing a component modifies the holarchy itself; it is a WYSIWYG action, and there are more such actions.", "at": ["23/44"] },
-        { "says": "Changing the address or navigating does not belong in the context menu. For now, only choosing a component and triggering the inspector come to mind.", "at": ["23/44"] },
-        { "says": "The inspector may itself be a layer: whatever is hovered gets a border and some information, with an overlay telling more.", "at": ["23/44"] },
-        { "says": "The history stack could have actions, going back for instance.", "at": ["23/44"] },
-        { "says": "Something could sit between functions and programs: pure, strict modifications of the field that need no runtime, such as going back. An integration could provide them, or an action could be making a commit, an expression with a target.", "at": ["23/44"] },
-        { "says": "Does a component draw the overlay programmatically, or is it purely written as an expression, such as when the buffer has contents?", "at": ["23/46"] },
-        { "says": "Writing commits in the field lets one draft, verify, even project a branch upon a change.", "at": ["23/46"] },
-        { "says": "Completion may be wanted in various kinds of input. If completion must be defined at the root and linked to the reader, the reader is not whole and there are two sources to manage; there should be something simple and pure.", "at": ["23/48"] },
-        { "says": "Actions and engine changes are not needed yet.", "at": ["23/48"] }
-      ],
+      "to": 43,
+      "began": "From the agents' findings the author took up typing: completion runs over the buffer, and a keystroke should not rerun the whole page (23/38).",
+      "cameTo": "He set rows and table cells as components, a table a kit, every io.draw a drawing (23/40), and reservations at the root as data, a contract like the layers (23/40). Where a holon lives could be tracked through commits, which the session confirmed was not what had been tried (23/42). An overlay owned by the input and painted in the layer is a portal (23/42). He doubted propose should always replace what one was given, with permissions to come, and wanted commits written first class rather than propose's automagic (23/42).",
       "opened": [
-        { "says": "Chrome and its nesting, completion as a modality, how a press is captured, propose, accessibility, nested chassis, the menu's entries, and typing's latency.", "at": ["23/49"] },
-        { "says": "Wrapping as an offer from the reader, unexplored.", "at": ["23/44"] },
-        { "says": "Tracking where a holon is through its commits, still to explore.", "at": ["23/44"] }
+        { "says": "typing's latency and tracking holons through commits", "at": ["23/42", "23/43"] },
+        { "says": "wrapping as an offer from the reader", "at": ["23/42", "23/44"] }
       ]
     },
     {
       "session": 23,
-      "name": "The author's sharing, and what the field holds",
+      "name": "Actions as commits, and the priority",
+      "from": 44,
+      "to": 49,
+      "began": "The author asked how an overlay is held without being rendered, and looked at what actions the UI really has (23/44).",
+      "cameTo": "He judged io.pick premature, choosing a component a WYSIWYG edit of the holarchy (23/44), and found the UI has almost no actions yet, back in history a real one. His own idea: something between functions and programs, an action as a commit written as an expression with its target, which propose would take; writing commits in the field lets one draft, verify and project a branch (23/44, 23/46). Typing's lag must be resolved, but after the first things (23/44). He doubted completion wired at the root, which would leave the reader not whole (23/48), and set the priority: no actions and no engine change yet, those made threads (23/48). The session listed what was resolved at his word and proposed an order: the chassis's place-keeping, io.pick removed, cards as components, layers, then git.",
+      "opened": [
+        { "says": "commits written in the field; actions later", "at": ["23/46", "23/48"] },
+        { "says": "completion as a modality", "at": ["23/48"] },
+        { "says": "capture, propose, the menu's entries", "at": ["23/49"] }
+      ]
+    },
+    {
+      "session": 23,
+      "name": "Wanting perspective over the field",
       "from": 50,
       "to": 61,
-      "began": "The author shared, for the record, where he stands. Much of his time on the project has been a way of coping, with patterns he only saw this year; focus and intention are new to him; he is in a transition toward choosing differently, without forcing it; and he has worked while ill for a week and a half. He then asked how the field is structured today, wanting goals, steps and perspective to steer by. He had hesitated to structure the field before because it felt complicated and there was no UI to look upon the data.",
-      "cameTo": [
-        { "says": "The field held 25 sessions and 1,505 utterances, 162 paths, 26 cycles and 34 condensations unused since the fourteenth session, 118 measures last given on 11-11, 6 statistics and a board, 92 threads, Knowledge, and an old wiki's steps. Nothing stood between an open question and the order of work.", "at": ["23/51"] },
-        { "says": "Paths and threads were made in different sessions for nearly the same thing: an idea or question raised and not built.", "at": ["23/53"] },
-        { "says": "At the author's word, the sessions are scanned before anything is typed, by one reader rather than several, reading every session through the engine rather than prepared files.", "at": ["23/56", "23/58", "23/60", "23/61"] },
-        { "says": "The reader brought back 134 matters, 93 still alive, every quote checked. It found five kinds in the material: values, claims, open questions, wishes with no design, and practices. Threads gave all five one form and one stance that hid their history, likely why they read as chaos. The paths were mostly the sessions' ideas rather than the author's; some of his old wishes had no live thread; and one question recurred at many scales: how a whole stays whole while being part of others.", "at": ["23/61"] }
-      ],
-      "ideas": [
-        { "says": "A framework for a body of work, met in reading: a narrative between skill (what people ask you for help with), interests (what matters to you) and belief (what you want your work to encourage). It is not wholly his, but it excited him.", "at": ["23/50"] },
-        { "says": "He wants to share his vision and present himself on the web as a person, his body of work built upon this system, a foundation that compounds once it is made enough.", "at": ["23/50"] },
-        { "says": "He wants perspective: to look upon the whole and hold high-level visions of what would be fun in a mature system, without being blocked by the foundation from his own site's vision; crystallising that vision before the foundation is made is beneficial.", "at": ["23/50"] },
-        { "says": "Goals, with all the steps plotted and put into perspective, so he can prioritise and steer the project with awareness.", "at": ["23/50"] },
-        { "says": "The malleable UI is crucial: choosing the right component for the job WYSIWYG, seeing a session visualised properly, and navigating information with the right components composed for each point of view.", "at": ["23/50"] },
-        { "says": "A simple structure that honours the needed ontology, perhaps multidimensional; threads alone feel like chaos.", "at": ["23/50"] },
-        { "says": "Statistics are stale, as the system was never ready for them, but they may stay as an idea to pursue.", "at": ["23/52"] },
-        { "says": "Cycles and condensations are valuable for looking back on history, since sessions have clear cycles and purposes. Keep them, perhaps modified; refactoring later is fine.", "at": ["23/52"] },
-        { "says": "Measures want rethinking: perhaps they are their own dimension, linkable to anything, first-class and used everywhere.", "at": ["23/52"] },
-        { "says": "Why are paths and threads separate? The structure must not be so fragile or high-fidelity that it goes stale fast. What matters is one condensed, simple place to look at all the important ideas.", "at": ["23/52"] },
-        { "says": "Do not keep paths as a type unless they are honoured. Keep the field true to its structure, and look on all the sessions again to redraw them with whatever structure is decided.", "at": ["23/54"] },
-        { "says": "Thread may not be the right thing. At the lowest level, lifting sentences together and naming them is a purposeless collection; the other level is ontology.", "at": ["23/54"] },
-        { "says": "Much that was raised is no longer relevant. Scan the sessions first, then decide how to type them, loading all the sessions into a blank agent rather than exploding this session into chaos.", "at": ["23/56"] },
-        { "says": "Quotes in Knowledge are not powerful. This is a graph upon what was said, which might carry status, for things to relate to.", "at": ["23/58"] },
-        { "says": "One session can read everything, 235,000 tokens being a quarter of the window.", "at": ["23/58"] },
-        { "says": "An agent should read through the engine rather than prepared files.", "at": ["23/60"] }
-      ],
+      "began": "The author shared where he stands and wished for perspective over the work, with goals and priorities (23/50).",
+      "cameTo": "He named the malleable UI, choosing the right component for the job WYSIWYG and seeing a session visualised, as a crucial goal (23/50). On the field's structure he kept statistics and cycles for now, wondered about measures as a dimension of their own (23/52), and asked why paths and threads were separate, wanting one simple, condensed place for what matters that does not go stale (23/52). Unsure what to type, he chose to look at the data first: one blank reader through all the sessions, by the engine (23/56, 23/58, 23/60). It brought back 134 matters, 93 alive, and five kinds in them: values, claims, open questions, wishes and practices, the threads giving all of them one form.",
       "opened": [
-        { "says": "What paths and threads become, and whether measures are a dimension of their own.", "at": ["23/53", "23/54"] }
+        { "says": "his own site built on glass", "at": ["23/50"] },
+        { "says": "measures as a dimension", "at": ["23/52"] }
       ]
     },
     {
       "session": 23,
-      "name": "What an elevation is: spans, grounds, topics and statements",
+      "name": "The elevation's form",
       "from": 62,
-      "to": 83,
-      "began": "With the reader's kinds in hand, the author turned to the ontology of raising things out of the sessions, and pressed the session to explore fully and not stop short.",
-      "cameTo": [
-        { "says": "The author took up the word elevation: raising something along the gradient into view.", "at": ["23/62"] },
-        { "says": "An elevation reaches down to start and end points, spans that quarantine utterances and may overlap and interleave. Cycles are the footprints of elevations rather than a partition.", "at": ["23/64", "23/65", "23/66"] },
-        { "says": "Settledness belongs to the thing itself, never to the pointing, as part of sovereignty and wholeness.", "at": ["23/66", "23/67"] },
-        { "says": "The session's model, which the author accepted: an elevation has where it lives, and evidence at any grain.", "at": ["23/69", "23/70"] },
-        { "says": "The session split an elevation into a topic, what talk is about, claiming nothing, and a claim, a statement with its standing and evidence. It then proposed one kind of pointing, a quote at any grain whose meaning comes from what holds it.", "at": ["23/71", "23/73", "23/75"] },
-        { "says": "Elevation is not a type but the gradient, which the author took up. Three types, topic, claim and question, with no fourth, is the session's proposal; it confused him, and at 23/80 he was not ready to say how many types.", "at": ["23/75", "23/76", "23/77", "23/80"] },
-        { "says": "A span of many utterances is written as one expression, between(session, from, to), which the author welcomed. The session also defined a standing as how far a statement is decided (settled, leaning, open or proposed) and said a topic has none; that part is its own.", "at": ["23/79", "23/80"] },
-        { "says": "The session drew this session as topics, spans and statements, then as a picture with a row per topic and a bar per stretch, and said this compresses rather than adds fidelity.", "at": ["23/81", "23/83"] }
-      ],
-      "ideas": [
-        { "says": "Coming up with kinds is doing ontology: a value may become a principle, and a principle may have a function.", "at": ["23/62"] },
-        { "says": "Less is more: pulling too many things into their own elevation makes it harder, and any new elevation should look at the existing ones.", "at": ["23/62"] },
-        { "says": "Elevation is a good word: ascending along the gradient, raising something topologically, or raising its availability to be seen.", "at": ["23/62"] },
-        { "says": "Values ought to be a brief somewhere. Start with one elevation of values, linking everything there, to be broken down later, perhaps into core values.", "at": ["23/62"] },
-        { "says": "A session of many words may hold only fifteen ideas; the cycle and summary practice is a debt to take into account now.", "at": ["23/62"] },
-        { "says": "A single quoted sentence is weak, since it has its situation. An elevated point could have roots into every place it is talked of, meeting and rising further; or a relatedness, such as a sentence inside an utterance inside a cycle, the cycle defined first-class with its purpose and linked to what is elevated.", "at": ["23/62"] },
-        { "says": "This ontological elevation is a compounding action and the most important thing now, taking ontological ownership of everything said: deliberately not complicating things, but not stopping short of a truly powerful system, cycles included.", "at": ["23/62"] },
-        { "says": "A session is not divided into sequences. An elevation comes down to a start and an end that quarantine utterances: trusted within, not outside, not every utterance in it building toward it. Some sessions have clean cuts through deliberate focus, while others talk of many things at once. Even in partitions, markings line up with starts and ends.", "at": ["23/64", "23/66"] },
-        { "says": "Grounding as the rule once did it: in one project, briefs of workflows built from user interviews, each ending in an italic paragraph stating ratification, settledness and where it came from, with sources coming together and requirements linked. This would be its successor, in the system he has long envisioned.", "at": ["23/64"] },
-        { "says": "Grounding is pointing to the elevations that are the foundation of what is said. Knowledge would cite an elevation; how meaning is mapped onto what is only words is the open question.", "at": ["23/64", "23/66"] },
-        { "says": "Does an elevation see only spans, or also quotes of sentences and of whole paragraphs? The nuance between whole spans and linking one sentence is unclear, and grounding and ratification remain unclear.", "at": ["23/66", "23/68"] },
-        { "says": "An elevation like layers and overlays is a topic holding points, some settled and some not, while a statement is a claim with settledness. Does settledness propagate to whatever holds only settled things? Elevation was meant to be agnostic.", "at": ["23/70"] },
-        { "says": "A claim has its particular phrase and all its quotes. Values form a topic, with each quoting of a value linked to it. Topics overlap. Can a claim point outside its topic's span? That makes two kinds of pointing.", "at": ["23/72"] },
-        { "says": "Is it all one plain elevation holding spans and pointers, just a collection of holdings?", "at": ["23/74"] },
-        { "says": "Too many moving pieces may be too complex to maintain.", "at": ["23/78"] },
-        { "says": "A span of forty utterances should be an expression with a from and a to, not forty references.", "at": ["23/78"] },
-        { "says": "A session could be read without reading all its words: stretches of back-and-forth where nothing settles could be compressed.", "at": ["23/78"] },
-        { "says": "Truth is sometimes spoken by the session, so its essence should be quotable too; Knowledge being built of his quotes is strange.", "at": ["23/80"] },
-        { "says": "Can a topic, or a statement, name several things?", "at": ["23/80"] },
-        { "says": "The session must be able to create elevated things, marked as proposed rather than as decided by him.", "at": ["23/80"] },
-        { "says": "Examples are needed to ground the model: draw this session, better, and several sessions, or send agents to draw them; prove the system right or shift until it is; and see whether this adds fidelity and what results across all sessions.", "at": ["23/80", "23/82"] }
-      ],
+      "to": 85,
+      "began": "The author held that kinds are ontology, less is more, and a quote's sentence has its situation, and asked to explore fully, not stop short (23/62).",
+      "cameTo": "He gave the word elevation and its points: an elevation comes down to a start and an end point, not a partition of the session (23/64); grounding as the rule once did it, a brief's closing paragraph naming its sources (23/64); settledness belonging to the thing, never the pointing (23/66); a span as a quarantine (23/66). He pressed the session many times for clarity, and it moved from spans plus quotes to topic and claim, one kind of pointing, then three types, topic, claim and question, with a span written as one expression from and to. He asked whether spans could compress a session's reading (23/78), and that the session's own words be quotable, not only his (23/80). After drawings he found hard to read, one agent drew every session: 48 topics, 284 spans, 459 statements, one standing per statement too little.",
       "opened": [
-        { "says": "When something deserves to rise, how two elevations merge, and who gives a standing.", "at": ["23/65"] },
-        { "says": "How many types, and to what degree; the author was not ready to say.", "at": ["23/80"] },
-        { "says": "Whether topics line up across sessions.", "at": ["23/83"] }
+        { "says": "how many types; when something deserves to rise", "at": ["23/65", "23/80"] }
       ]
     },
     {
       "session": 23,
-      "name": "Every session drawn, and a viewer",
-      "from": 84,
-      "to": 89,
-      "began": "Expecting many topics, the author asked for the model to be emulated over every session by an agent kept for further questions.",
-      "cameTo": [
-        { "says": "One agent read Knowledge and every session through the engine, finding 48 topics, 284 spans and 459 statements. Recurring topics were the model's strength; one standing per statement was too little; the reasoning, whether the code holds, and the author's condition were lost.", "at": ["23/85"] },
-        { "says": "Decided is not solved, so the reader marked each statement built, written in Knowledge, superseded or alive, and the session built a local HTML viewer served from .claude/launch.json. It named the reader's marking as settled what the author had only said firmly as the fickleness he feared.", "at": ["23/86", "23/87"] },
-        { "says": "The viewer was reworked to his asks: full width, details below as cards, standing and resolved filtered together, and each cell showing both.", "at": ["23/88", "23/89"] }
-      ],
-      "ideas": [
-        { "says": "Run emulations over everything, not one session, and keep the agent that holds all sessions to continue with questions and critique.", "at": ["23/84"] },
-        { "says": "Topics can form a hierarchy whose levels hold spans: selections within selections.", "at": ["23/86"] },
-        { "says": "Statements are fickle, sensitive and problematic. Less is more, and ontology carries a burden.", "at": ["23/86"] },
-        { "says": "Whether things are solved should be taken into account.", "at": ["23/86"] },
-        { "says": "A simple HTML file to look upon the data from different angles, since the UI is not mature.", "at": ["23/86"] },
-        { "says": "The viewer's layout and filters, as built at 23/89.", "at": ["23/88"] }
-      ],
+      "name": "Statements, a viewer, and work under the rule",
+      "from": 86,
+      "to": 107,
+      "began": "The author found statements fickle, less being more, asked whether being solved was counted, and wanted a simple HTML page to look at the data (23/86).",
+      "cameTo": "A local viewer was built and reshaped to his instructions. He set Knowledge as the spec above the anchors (23/90), liked three levels, the sessions as source, the statements between, briefs on top (23/94), and asked how to see everything planned to build (23/94). He refused steps as one more source of truth to go stale (23/96): statements written under the rule say what they convey, a task named as one (23/98), and groupings of what belongs together carry a short note, with the order in Knowledge's prose, not typed project management (23/100). Whether groupings and topics are briefs he found close and left open (23/106).",
       "opened": [
-        { "says": "A built mark judged once goes stale.", "at": ["23/95"] }
+        { "says": "topic against brief", "at": ["23/104", "23/106"] }
       ]
     },
     {
       "session": 23,
-      "name": "The layer against Knowledge, and where planning lives",
-      "from": 90,
-      "to": 101,
-      "began": "Looking through the viewer, the author asked what written in Knowledge means for what is elevated, and whether this layer gives a spec.",
-      "cameTo": [
-        { "says": "Statements are anchors and Knowledge is the spec: a topic connects up to the brief that specs it and down to its spans.", "at": ["23/90", "23/91"] },
-        { "says": "The layer alone is not enough to understand a session, giving what but not why. The session proposed testing it by having a blank agent read only the layer.", "at": ["23/92", "23/93"] },
-        { "says": "The author settled that no structure for steps or project management is added. Statements are written under the rule and named for what they are, a task as a task; what is to be built together is grouped with a short note; and order lives in Knowledge's prose.", "at": ["23/96", "23/98", "23/100", "23/101"] },
-        { "says": "The reader rewrote all 459 statements and drew 26 groupings of what is still to do, shown in the viewer.", "at": ["23/101"] }
-      ],
-      "ideas": [
-        { "says": "A written-in-Knowledge mark is odd if something is elevated but not yet written there.", "at": ["23/90"] },
-        { "says": "Knowledge may hold more profound and precise knowledge than the elevation, which can be raw. A topic gives anchors, not one written simple truth; that is Knowledge's job, to spec.", "at": ["23/90"] },
-        { "says": "Is looking at this layer of a session, without its sources, enough to understand everything of importance?", "at": ["23/92"] },
-        { "says": "Two levels with this one between them, sources below and briefs above. With filters, he wants to know everything planned to be built: project management and priority.", "at": ["23/94"] },
-        { "says": "Steps on top would add staleness and more sources of truth. Instead: what was said that is an idea to build, most talk being about building, in degrees from question to settled and ready, with statements written under the rule and saying what they convey. \"A card is just a card\" was a title that explained nothing.", "at": ["23/96", "23/98"] },
-        { "says": "Group what belongs together and is to be implemented together, which is a clear session purpose, with a small note to each group. Knowledge's prose gives the order and references the groupings, with no typed data for project management.", "at": ["23/98", "23/100"] }
-      ],
+      "name": "The model decided: statements, topics, status",
+      "from": 108,
+      "to": 137,
+      "began": "The author would not stop yet (23/108), and the session set out the decisions left.",
+      "cameTo": "He decided: done grounded, not judged; a topic a collection of statements; threads and paths let go, and cycles with them (23/110), reversing his keeping cycles at 23/52. He was open to trying the 26 groupings as briefs in Knowledge, statements one sentence, topics short addressable names, utterance numbers shown from a statement's ground (23/116). He found opposed odd as a standing (23/118), and through his objections (settled cannot be let go, 23/122; settled facts have nothing to do, 23/124) it came to one status for every statement and work only on what is to do, to do or done with its commit. He wanted superseded to point at whatever caused it (23/134), and Knowledge to hold everything the next session needs, as the skill (23/130). The plan he accepted (23/132): Knowledge written first, then three sessions drawn and read back by a blank agent as a trial before the redraw (23/129, 23/131). The reader holding all sessions offered set aside or closed for the ending status.",
       "opened": [
-        { "says": "The layer tested by a blank reader reading only it: proposed and not done.", "at": ["23/93"] }
+        { "says": "whether one sentence is enough for a statement", "at": ["23/116"] },
+        { "says": "the trial of three sessions, then the redraw", "at": ["23/129", "23/131"] }
       ]
     },
     {
       "session": 23,
-      "name": "Groupings, topics and statements as types",
-      "from": 102,
-      "to": 117,
-      "began": "The author asked what separates the existing groupings A to F from the 26 new ones, and whether groupings and topics are types or briefs.",
-      "cameTo": [
-        { "says": "A to F and the 26 are the same thing cut differently. The session swung between topics as briefs and topics as their own type, and the author held that it should not stop there.", "at": ["23/103", "23/105", "23/107", "23/108"] },
-        { "says": "The author said a topic is a collection of statements and may extend its spans beyond them. That a statement may stand in several topics, and that A to F are topics holding topics, is the session's reasoning: he asked the first and said he did not know the second.", "at": ["23/110", "23/111"] },
-        { "says": "The author assented to done being grounded rather than judged, with two statuses, standing and resolved, as drawn by the session.", "at": ["23/109", "23/110"] },
-        { "says": "The author let go of threads and paths, and also cycles, reversing his 23/52 wish to keep cycles and condensations. Letting go of measures and setting aside statistics and the board is the session's addition.", "at": ["23/52", "23/110", "23/111"] },
-        { "says": "The 26 groupings are briefs, a short name and a reading, and may live in Knowledge.", "at": ["23/115", "23/116"] },
-        { "says": "A statement is one sentence with no name, reached by its id, its utterance numbers shown from its ground; topics have short, addressable names.", "at": ["23/115", "23/116", "23/117"] }
-      ],
-      "ideas": [
-        { "says": "Are groupings a type, or simply briefs containing them?", "at": ["23/102"] },
-        { "says": "Should a topic be conflated with a brief, and what are a topic's fields?", "at": ["23/104"] },
-        { "says": "A brief conveys something and holds more, mostly ordered. Prose can contain anything and the UI only plots, so a topic need not be a brief to be held by one. A grouping may simply collect topics, perhaps placed in its own brief, perhaps unnecessary.", "at": ["23/106"] },
-        { "says": "Can a statement be in several topics?", "at": ["23/110"] },
-        { "says": "If work groupings are statements, a statement has prose, while topics hold only a name.", "at": ["23/112"] },
-        { "says": "Maintaining both a name and a longer paragraph is a problem, yet there is no way round it. Addresses must not be long, and under the rule briefs never have long titles.", "at": ["23/114"] },
-        { "says": "Make the 26 groups briefs in Knowledge before inventing anything more.", "at": ["23/116"] },
-        { "says": "Is one sentence enough for a statement? The discipline appeals to him.", "at": ["23/116"] },
-        { "says": "Quotes in Knowledge carrying their bare utterance numbers was good; components could still show a statement's utterance numbers.", "at": ["23/116"] }
-      ],
-      "opened": []
-    },
-    {
-      "session": 23,
-      "name": "Statuses, down to closed",
-      "from": 118,
-      "to": 138,
-      "began": "The author asked for the standing statuses to be reviewed, a statement marked opposed not being opposition itself.",
-      "cameTo": [
-        { "says": "Opposed is no standing, and a statement is written as what holds.", "at": ["23/118", "23/119"] },
-        { "says": "His challenges, that something cannot be settled and then let go and that settled facts have nothing to do, led to one status for every statement, with work only on what is to do: to do, or done with its commit.", "at": ["23/122", "23/124", "23/125"] },
-        { "says": "The reader's final pass found 420 of 459 fitting. The session answered its findings: a done task rewritten as what now holds, a status carrying the utterance that gave it, a second sentence allowed for a reason, and deferred work and dependencies kept out, as prose in Knowledge. It set the plan: the two types first, then keeping the session, then three sessions drawn and read back, then the rest, all written into Knowledge for the next session. The author found it fine.", "at": ["23/126", "23/129", "23/131", "23/132"] },
-        { "says": "Superseded and let go are one ending, pointing at whatever caused it. The reader found superseded wrong for half the cases and offered set aside or closed; the author chose closed as more precise.", "at": ["23/134", "23/135", "23/137", "23/138"] }
-      ],
-      "ideas": [
-        { "says": "A statement marked opposed is not itself opposition: that is about identity rather than standing.", "at": ["23/118"] },
-        { "says": "Something cannot be settled and then let go.", "at": ["23/122"] },
-        { "says": "Some statements are settled facts with nothing to do.", "at": ["23/124"] },
-        { "says": "The model should not be taken for granted: give it to the agent holding all the sessions for a final critical pass before refactoring them.", "at": ["23/126"] },
-        { "says": "If the session's essences condense specification, Knowledge must be written first, though one may not always want to be forced to.", "at": ["23/128"] },
-        { "says": "Knowledge should contain everything, being the skill for working here, so the session should leave it holding what was drawn, enough for the next session.", "at": ["23/130"] },
-        { "says": "Are there real let-go cases, or is there always a cause that makes it superseded?", "at": ["23/132"] },
-        { "says": "Superseded points to whatever caused it, not to what replaces it. It need not always be true, but it records how the matter leaned, for cross-referencing and scrutiny.", "at": ["23/134"] },
-        { "says": "Knowledge is built on its grounds and any new ground may shift the landscape, as the rule's values already hold. Set aside sounds softer than it is; closed is more precise, though ambiguous as to its reason.", "at": ["23/138"] }
-      ],
-      "opened": [
-        { "says": "The redraw of all sessions, starting with three as a test, left to the next session.", "at": ["23/131"] }
-      ]
-    },
-    {
-      "session": 23,
-      "name": "Knowledge written, patched, and rewritten as a handoff",
+      "name": "Writing Elevation into Knowledge, and the rule broken",
       "from": 138,
       "to": 157,
-      "began": "The author asked the session to persist itself, then write the elevation into Knowledge, checking it against the session and under the rule over several passes, before he reads it and the next session begins.",
-      "cameTo": [
-        { "says": "The session kept itself from 51 to 138 and gave Knowledge a brief, Elevation, under Keeping the field, checked by blank readers until clean.", "at": ["23/139"] },
-        { "says": "The author found Keeping the field still presenting cycles and condensing as current. The session owned that it had patched clauses rather than rewriting, had had readers judge the patch, and had patched sentences in eight briefs, which the author said the rule forbids.", "at": ["23/140", "23/141", "23/143", "23/144", "23/145"] },
-        { "says": "At his word, the pre-written authoring scripts wait, with a note left on them, since without them sessions would write private scripts.", "at": ["23/146", "23/147", "23/148", "23/149"] },
-        { "says": "After the thread tool was still named, a reader with no exemptions found some fifty places presenting the let-go practice as current or pointing to threads and paths.", "at": ["23/150", "23/151"] },
-        { "says": "At his word, the rest of Knowledge was marked stale until rewritten whole after the elevation, and Keeping the field was written whole and marked as awaiting his ratification.", "at": ["23/152", "23/153"] },
-        { "says": "Keeping the field cannot be marked ratified, since he has not read it. The session marked it unratified and rewrote it and Elevation as a short handoff of some 700 words, quoting him almost nowhere: Knowledge as the current snapshot, as he leans, and writing it after a session as a practice.", "at": ["23/154", "23/156", "23/157"] }
-      ],
-      "ideas": [
-        { "says": "The order of the work: persist the session first, verified until nothing is distorted or lost. Then write Knowledge, iterating on whether it is under the rule, grounded in the session, and free of distortion or conflict across the whole, considering what is to be conveyed at every scale. Then he reads it, then the next session starts.", "at": ["23/138"] },
-        { "says": "Patching is forbidden under the rule.", "at": ["23/144"] },
-        { "says": "All pre-written authoring scripts are to be dropped, with agents writing for themselves, as he has said many times; the question is whether now or after better commit expressions.", "at": ["23/146"] },
-        { "says": "Once the elevation work is done, Knowledge is to be rewritten completely. Meanwhile, mark files stale at the top, keep Keeping the field correct, and mark it ratified once he accepts it.", "at": ["23/152"] },
-        { "says": "That Knowledge is always written from a session is not to be made an absolute rule: it is a good general practice, not forced. Represent Knowledge for what it is, the current snapshot under the rule beside sessions and elevations. At least reflect in a session when it is out of date, and make it possible to know which sessions have updated it.", "at": ["23/154"] },
-        { "says": "The paragraph on how Knowledge is written restated writing under the rule, which belongs to its own brief: one brief should not explain another's matter.", "at": ["23/154"] },
-        { "says": "Quoting him everywhere is overuse, against the rule's concision; the result is a wall of text and not written under the rule.", "at": ["23/154"] },
-        { "says": "The next session could simply read this session and work from it.", "at": ["23/154"] },
-        { "says": "A long session should hand the next one a very simple brief to read, an appropriate handoff in itself.", "at": ["23/156"] }
-      ],
+      "began": "The author chose closed, more precise if ambiguous as to reason, knowledge always open to new ground (23/138), and asked the session kept and Knowledge written and checked whole.",
+      "cameTo": "The session wrote Elevation, but patched other briefs, leaving cycles and condensations, then threads, read as current; the author caught each (23/140, 23/150), patching being forbidden under the rule (23/144). He left the removal of the author's tools waiting, with a note (23/146, 23/148). He set Knowledge to be rewritten whole after the elevation, the rest marked stale (23/152). He would not make writing Knowledge from every session an absolute rule, Knowledge being perhaps the current snapshot, and found the text overquoting him and no brief under the rule (23/154). Unread, it stayed unratified, and he asked for a simple handoff (23/156); the session wrote Keeping the field and Elevation anew in some 700 words.",
       "opened": [
-        { "says": "Keeping the field and Elevation, waiting on his reading and ratification.", "at": ["23/157"] },
-        { "says": "The rest of Knowledge is stale and is to be rewritten whole after the elevation, including some thirty-five pointers to threads and paths, some holding substance found nowhere else.", "at": ["23/151", "23/153"] },
-        { "says": "The authoring tools, and rewrite.ts inviting patching, waiting at his word.", "at": ["23/149"] },
-        { "says": "Whether Knowledge is always written from a session, and how one knows which sessions updated it.", "at": ["23/154"] }
+        { "says": "Elevation and Keeping the field await his reading", "at": ["23/156", "23/157"] },
+        { "says": "Knowledge rewritten whole after the elevation", "at": ["23/152"] },
+        { "says": "the tools to be removed, waiting", "at": ["23/146", "23/148"] }
       ]
     }
   ],
-  "doubts": "The brief points to the twenty-sixth session from utterance 52 to its end, but the kept record ends at 51; I read 46 to 51. The kept answers are essences, so cameTo rests on the session's own summaries of what it built. Where he agreed in a word I wrote it as his decision, and where he only did not object, as the session's. The opening bootstrap of 23 is folded into the first movement's began; 23/138 closes one movement and opens the next."
+  "doubts": "Session 23's first movement opens with three turns of bootstrapping (1-4) that are not part of it. 23/27 and 23/29 hold many ideas, and only the main ones are named. 23/62-85 is said only as the path it took. Whether measures were let go with cycles at 23/110-111 is unclear; the author's 'etc.' leaves it, so measures as a dimension stays open. The two statuses of 23/110 were replaced by one status within the same movement, which is told as the outcome."
 }

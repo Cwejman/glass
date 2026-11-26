@@ -285,7 +285,7 @@ async function drawMovements() {
   M ??= (await (await fetch("/api/movements")).json()).movements;
   const board = state.board;
   $("#side").innerHTML = `<div class="item ${board ? "" : "on"}" data-board="0"><b>Timeline</b><span class="n">${M.length}</span></div>
-    <div class="item ${board ? "on" : ""}" data-board="1"><b>Still standing</b><span class="n">${M.reduce((n, m) => n + m.ideas.length + m.opened.length, 0)}</span></div>
+    <div class="item ${board ? "on" : ""}" data-board="1"><b>Still standing</b><span class="n">${M.reduce((n, m) => n + (m.ideas ?? []).length + m.opened.length, 0)}</span></div>
     <div style="height:10px"></div>` +
     M.map((m, i) => `<div class="item" data-m="${i}"><span>${esc(m.session)} · ${esc(m.name)}</span></div>`).join("");
   $("#side").querySelectorAll("[data-board]").forEach((el) => (el.onclick = () => { state.board = el.dataset.board === "1"; drawMovements(); }));
@@ -297,7 +297,7 @@ async function drawMovements() {
     for (const m of M) {
       if (m.session !== last) { html += `<div class="divider">Session ${esc(m.session)}</div>`; last = m.session; }
       html += `<div class="mv"><h3>${esc(m.name)} <span class="path">${esc(m.session)}/${esc(m.from)}–${esc(m.to)}</span></h3><ul>` +
-        m.ideas.map((x) => `<li><span class="kind">idea</span>${linked(x.says)} <span class="path">${ats(x.at)}</span></li>`).join("") +
+        (m.ideas ?? []).map((x) => `<li><span class="kind">idea</span>${linked(x.says)} <span class="path">${ats(x.at)}</span></li>`).join("") +
         m.opened.map((x) => `<li><span class="kind">open</span>${linked(x.says)} <span class="path">${ats(x.at)}</span></li>`).join("") + `</ul></div>`;
     }
   } else {
@@ -308,7 +308,7 @@ async function drawMovements() {
       html += `<div class="mv" id="mv-${i}"><h3>${esc(m.name)} <span class="path">${start ? `<a data-u="${start.id}">${esc(m.session)}/${esc(m.from)}</a>` : esc(m.session + "/" + m.from)}–${esc(m.to)}</span></h3>
         <div class="field"><b>Began</b>${linked(m.began)}</div>
         <div class="field"><b>Came to</b>${Array.isArray(m.cameTo) ? `<ul>${m.cameTo.map((x) => `<li>${linked(x.says ?? x)} <span class="path">${ats(x.at)}</span></li>`).join("")}</ul>` : linked(m.cameTo)}</div>
-        ${m.ideas.length ? `<div class="field"><b>Ideas</b><ul>${m.ideas.map((x) => `<li>${linked(x.says)} <span class="path">${ats(x.at)}</span></li>`).join("")}</ul></div>` : ""}
+        ${(m.ideas ?? []).length ? `<div class="field"><b>Ideas</b><ul>${(m.ideas ?? []).map((x) => `<li>${linked(x.says)} <span class="path">${ats(x.at)}</span></li>`).join("")}</ul></div>` : ""}
         ${m.opened.length ? `<div class="field"><b>Opened</b><ul>${m.opened.map((x) => `<li>${linked(x.says)} <span class="path">${ats(x.at)}</span></li>`).join("")}</ul></div>` : ""}
       </div>`;
     });

@@ -1,43 +1,28 @@
 # Check of 22-23.json
 
 ## Wrong
-
-- 22/3, first idea: it is inverted. The pill *was* a form. He asked whether a form is right *instead of* a button with an onclick, since a button needs no preventDefault and takes io.remove directly. Say: the pill could be a plain button given io.remove (or io.read) directly, even as an arrow function, with no form and no preventDefault.
-- 22/27 ("why should whoever runs a store hand it where its bytes rest"): this puts the session's answer (12/135, at 22/28) in his mouth. He only asked "why the own argument here?". Drop it, or say it as his question.
-- 23/47, cameTo "The overlay could be pure data…": this was the session's proposal, and he did not take it up. At 23/48 he said it is premature to trust the approach to completion. Say it as the session's.
-- 23/49, cameTo last point: the "Resolved" list and the "Order" are the session's laying-out at his request. He did not confirm either. Say "the session laid out", not "at the author's word".
-- 23/75–77, cameTo: he took up "Elevation is not a type but the gradient" at 23/76. "Three types, topic, claim and question, and no fourth" is the session's. He was confused by it (23/76) and at 23/80 was "not ready to say at what degree and how many types".
-- 23/79, cameTo: the definition of a standing (settled, leaning, open, proposed) is the session's. He welcomed only the span written as one expression. As written, the sentence reads as if he welcomed both.
-- 23/111, cameTo: "a statement may stand in several topics" and "A to F are topics holding topics" are the session's reasoning. He asked the first and said "I don't know" to the second (23/110). Likewise "measures let go, statistics and the board set aside" is the session's. He named threads, paths and "cycles, etc." This also reverses his 23/52, where he would keep cycles and condensations and let statistics stay, and that reversal should be visible.
+- 22/1-10: "hidden state the author had dissected (22/5)". He asked for it to be dissected; the session did the dissecting (22/6).
+- 22/39-46: "two kinds, which the author's gist confirmed (22/41)". He asked whether that was the gist, and the session confirmed it (22/42). The fold also tells the session's long-run view as settled: an id followed to another store is right (22/40). He had leaned the other way, that a reference should not "automagically" follow to a new store (22/39), and that was never resolved. It belongs under opened.
+- 23/86-117: "then placed the 26 groupings as briefs in Knowledge (23/116)". He only allowed that they "can be made by briefs and may reside" there, open to trying it (23/116). Nothing was placed; the session proposed work in stages (23/117).
+- 23/118-137: "opposed being no standing (23/118)". That was the session's conclusion (23/119). He only found "opposed" odd as a standing.
+- 22/1-10 opened: "the query kept twice and held in step" was settled in the next fold, when the syncing was let go (22/11-12). The next fold does not say so, so a board of what still stands would carry it as still open.
 
 ## Lost
+- 23/110: he decided that threads and paths are let go, and cycles too ("so is more things, cycles, etc."). This reverses his keeping cycles at 23/52. The fold for 23/50-61 still lists "what paths and threads become (23/54)" as open, and no fold records the answer. This is the most important omission.
+- 23/108-115: his decisions on the model. "Done is grounded, not judged", with two statuses, standing and resolved (23/110). A topic is a collection of statements (23/110). Also his liking for three levels: source, the intermediate layer, and briefs on top (23/94). The fold jumps from groupings straight to 23/116.
+- 23/48: his priority, "we don't need actions yet, and we don't need to change the engine yet". Also 23/44: typing lag must be resolved, but after the first things. The fold gives only the session's proposed order, so "back as the first action" reads as live.
+- 23/42: his doubt that propose should always replace what one was given, with permissions in mind. This is what led to commits as first class, and it is the root of the "propose" item left open at 23/49.
+- 22/9: git as the long-term answer for how a component's holon names its code, with the current way pragmatic for now. 22/45 points to git only for resolving a .glass.
 
-- 23/50: he had hesitated to structure the field before because it felt complicated and there was no UI to look upon the data. This is the ground of the whole later movement.
-- 23/154: the paragraph on how Knowledge is written restates writing under the rule, which belongs to its own brief. One brief should not explain another's matter.
-- 23/27: "pressing something is something the reader handles", and his pointer to OpenLight's reader exploring agent sessions as the case to read.
-- 22, opened: the path "Links leaving ids in the address" stood at the end of 22 (the pills and breadcrumb still say names). It is the session's, but it was left open and is not in `opened`.
-
-## Not his, or not an idea
-
-- Instructions or manner rather than ideas: 22/23 "turn on SPA mode" and 22/43 "resolve the components in root glass" (both already in cameTo); 23/3 "read the last three"; 23/35 "persist first" and "send three free" (in cameTo); 23/64 "be a sparring partner"; 23/108 "give it a chance"; 23/130 "just tell him what he needs to know"; 23/136 "do not lean; ask the agent"; 23/148 "leave a note" (in cameTo).
-- Not his: 23/70 "where it lives, and evidence of various grains" is the session's model (23/69), which he only acknowledged. 23/110 "done is grounded, not judged; two statuses" is the session's (23/87, 23/109); he assented.
-- Fine points: 23/88's viewer layout points (full width, cards below, an icon in a cell) were built at 23/89. One line will do.
-- 23/50: the four personal entries (coping, transition, not forcing, illness) are sharing kept for the record, not ideas. Fold them into one entry or into `began`.
-
-## Said twice
-
-- 22/29 + 22/31 + 22/27: passing the .glass directory in is a tedious complication, against autonomy. One entry.
-- 22/31 (instances would share the store) + 22/31 (running two needs new reasoning) + 22/39 (running two the possible problem). One entry.
-- 23/27 (mounting different paradigms over the holarchy) + 23/29 (different chassis, nestable, canvas). One entry.
-- 23/27 + 23/29 chrome: parent provides the card, the child never makes it, nesting the problem. One entry; 23/40 (drawing at each slot level, libraries shipping their own style) stays as its development.
-- 23/38+40 (separate reads) + 23/42 (the point of one read was dissecting it; typing's latency). Merge.
-- 23/64 + 23/66: the span as a quarantine. Say it once.
-- 23/80 (examples needed, draw) + 23/82 (draw better, draw several). Merge.
-- 23/96 + 23/98 + 23/100: no typed project management, group what is built together, order in Knowledge's prose. Two entries at most.
+## Too much
+- 23/35-37: the agents' findings could go down to a clause; the session's self-judgment is enough.
+- 22/39-46: "The session was kept with its typos resolved at his word" can go.
+- 23/50: the personal framing (coping, conscious choice) could be one clause, or simply pointed to. The goals are what carry forward.
 
 ## Shape
+- 23/35-37 is the end of 23/30-32: the agents were run narrowly (he distrusted it), then run freely. Merge them, or start the agents fold at 30.
+- 23/118-137 (status) continues the statement model of 23/108-117. It could start at 108, with 23/110 inside it, which also brings the lost decisions into view.
+- 23/38-49 holds two things: typing, kits and portals (38-43), then actions as commits written in the field and the priorities (44-49). A split at 44 would help, but it is optional.
 
-- 22, movements 1 and 2 (1–8, 9–10) are one fold. 22/9 answers 22/5 and 22/7 on the helper, the chassis and linking components to their code. Merge them as "The components reviewed, 1–10".
-- 23, "Bootstrapping by measure" (1–4) is no fold of talk. Make it the `began` of the next movement.
-- 23, 102–138 holds two folds: groupings and types (102–117), then statuses down to closed (118–138). Split at 118.
-- 23, 84–101 could split at 90: 84–89 is every session drawn plus the viewer; 90–101 is the layer against Knowledge and where planning lives. This one is optional.
+## Verdict
+Mostly true, compact, and well grounded. The author's words are pointed to, not restated, and the folds read quickly. It is not yet reliable as a stand-in: it misses the decision at 23/110 that threads, paths and cycles are let go, and it leaves that question shown as open. It also loses his statuses decision and his priorities at 23/48. Mend the four misattributions and add those three things, and it could stand in.
