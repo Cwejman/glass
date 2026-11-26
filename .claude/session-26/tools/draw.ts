@@ -20,7 +20,7 @@ const [topicType, statementType, useType] = [type(wiki!, "topic"), type(wiki!, "
 const between = author!.find((h: any) => h.name === "between")!.id;
 
 // Sessions by their number, read from the ordinal their name opens with.
-const ordinals = ["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth","thirteenth","fourteenth","fifteenth","sixteenth","seventeenth","eighteenth","nineteenth"];
+const ordinals = ["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth","thirteenth","fourteenth","fifteenth","sixteenth","seventeenth","eighteenth","nineteenth","twentieth"];
 const tens: Record<string, number> = { twenty: 20, thirty: 30 };
 const numberOf = (name: string) => {
   const word = name.match(/^An? ([a-z-]+) session/)?.[1];

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elevation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #fbfaf8; --fg: #1d1c1a; --dim: #6f6b65; --line: #e4e0da; --panel: #ffffff; --hover: #f1eee9;
+    --open: #b7791f; --proposed: #7a6ea8; --leaning: #3b82a6; --settled: #2f855a; --closed: #9b9790;
+    --author: #1d1c1a; --session: #c9c4bc; --span: #d9e6f2; --spanline: #6b97bd; --focus: #c2410c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171614; --fg: #ece9e4; --dim: #9a958d; --line: #2e2b28; --panel: #1f1d1b; --hover: #282522;
+      --author: #ece9e4; --session: #4a4642; --span: #22384b; --spanline: #6b97bd; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); }
+  header { display: flex; align-items: center; gap: 20px; padding: 12px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  nav button { font: inherit; background: none; border: 0; padding: 6px 10px; border-radius: 6px; color: var(--dim); cursor: pointer; }
+  nav button.on { background: var(--hover); color: var(--fg); }
+  header .count { color: var(--dim); font-size: 13px; margin-left: auto; }
+  main { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 53px); }
+  aside { border-right: 1px solid var(--line); padding: 12px 8px; overflow: auto; max-height: calc(100vh - 53px); position: sticky; top: 53px; }
+  aside .item { display: flex; justify-content: space-between; gap: 8px; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+  aside .item:hover { background: var(--hover); }
+  aside .item.on { background: var(--hover); font-weight: 600; }
+  aside .item .n { color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums; }
+  aside .item.empty { color: var(--dim); }
+  aside .fork { padding-left: 24px; font-size: 13px; }
+  section.view { padding: 20px 28px 80px; min-width: 0; }
+  h2 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--dim); margin: 0 0 20px; font-size: 13px; }
+  .path { color: var(--dim); font-size: 13px; }
+  .path a { color: inherit; }
+  a { color: var(--spanline); cursor: pointer; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* The stretch of a session */
+  .stretch { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 10px 0 6px; }
+  .grid { display: grid; align-items: center; row-gap: 4px; min-width: max-content; }
+  .label { position: sticky; left: 0; background: var(--panel); padding: 0 12px; font-size: 13px; white-space: nowrap; z-index: 2; cursor: pointer; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+  .label:hover { color: var(--spanline); }
+  .label.head { color: var(--dim); cursor: default; }
+  .cell { height: 22px; border-left: 1px solid transparent; position: relative; cursor: pointer; }
+  .cell.u { display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .cell.u.author::after { content: ""; position: absolute; bottom: 1px; left: 3px; right: 3px; height: 3px; border-radius: 2px; background: var(--author); }
+  .cell.u.session::after { content: ""; position: absolute; bottom: 1px; left: 3px; right: 3px; height: 3px; border-radius: 2px; background: var(--session); }
+  .cell.in { background: var(--span); }
+  .cell.start { border-top-left-radius: 5px; border-bottom-left-radius: 5px; }
+  .cell.end { border-top-right-radius: 5px; border-bottom-right-radius: 5px; }
+  .cell.focus { outline: 2px solid var(--focus); outline-offset: -2px; z-index: 1; }
+  .dot { position: absolute; top: 50%; left: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; }
+  .dot.by { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px currentColor; background: currentColor; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--dim); margin: 10px 2px 24px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+  /* Statements */
+  .statements { display: grid; gap: 10px; }
+  .st { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--panel); }
+  .st .top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .st .name { font-weight: 600; }
+  .st .says { margin: 4px 0 8px; }
+  .chip { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; }
+  .status-open { color: var(--open); } .status-proposed { color: var(--proposed); } .status-leaning { color: var(--leaning); }
+  .status-settled { color: var(--settled); } .status-closed { color: var(--closed); }
+  .bg-open { background: var(--open); } .bg-proposed { background: var(--proposed); } .bg-leaning { background: var(--leaning); }
+  .bg-settled { background: var(--settled); } .bg-closed { background: var(--closed); }
+  .work { font-size: 12px; color: var(--dim); }
+  .meta { font-size: 13px; color: var(--dim); display: flex; gap: 6px 14px; flex-wrap: wrap; }
+  .ground { font-variant-numeric: tabular-nums; }
+  .ground.here { font-weight: 700; color: var(--fg); }
+  h3 { font-size: 15px; margin: 24px 0 8px; }
+  h3 .path { font-weight: 400; }
+  .spans { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 16px; }
+  .filters button { font: inherit; font-size: 13px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--dim); cursor: pointer; }
+  .filters button.on { color: var(--fg); border-color: var(--fg); }
+  .filters input { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); min-width: 220px; }
+  .tree .item { padding-left: calc(10px + var(--d) * 14px); }
+  .none { color: var(--dim); }
+
+  /* The utterance, read beside */
+  #reader { position: fixed; right: 0; top: 53px; bottom: 0; width: min(560px, 92vw); background: var(--panel); border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(0,0,0,.08); transform: translateX(100%); transition: transform .15s; display: flex; flex-direction: column; z-index: 10; }
+  #reader.open { transform: none; }
+  #reader .bar { display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  #reader .bar b { margin-right: auto; }
+  #reader .bar button { font: inherit; font-size: 13px; background: var(--hover); border: 0; border-radius: 6px; padding: 3px 10px; color: var(--fg); cursor: pointer; }
+  #reader .body { overflow: auto; padding: 14px 18px; white-space: pre-wrap; }
+  #reader .rests { border-top: 1px solid var(--line); padding: 10px 18px; font-size: 13px; max-height: 30%; overflow: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Elevation</h1>
+  <nav>
+    <button data-view="sessions">Sessions</button>
+    <button data-view="topics">Topics</button>
+    <button data-view="statements">Statements</button>
+  </nav>
+  <span class="count" id="count"></span>
+</header>
+<main>
+  <aside id="side"></aside>
+  <section class="view" id="view"><p class="none">Reading the field…</p></section>
+</main>
+<div id="reader">
+  <div class="bar"><b id="r-title"></b><button id="r-prev">← prev</button><button id="r-next">next →</button><button id="r-close">close</button></div>
+  <div class="body" id="r-body"></div>
+  <div class="rests" id="r-rests"></div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+let F, state = { view: "sessions", session: null, topic: null, statuses: new Set(), q: "" };
+const STATUSES = ["open", "proposed", "leaning", "settled", "closed"];
+
+async function load() {
+  F = await (await fetch("/api/field")).json();
+  if (F.problem) { $("#view").innerHTML = `<p class="none">${esc(F.problem)}</p>`; return; }
+  F.topicOf = Object.fromEntries(F.topics.map((t) => [t.id, t]));
+  F.sessionOf = Object.fromEntries(F.sessions.map((s) => [s.id, s]));
+  // What touches each session: spans and grounds.
+  for (const s of F.sessions) { s.spans = 0; s.grounds = 0; }
+  for (const t of F.topics) for (const sp of t.spans) if (F.sessionOf[sp.session]) F.sessionOf[sp.session].spans++;
+  for (const st of Object.values(F.statements)) for (const g of st.grounds) if (F.sessionOf[g.session]) F.sessionOf[g.session].grounds++;
+  $("#count").textContent = `${F.topics.length - 1} topics · ${Object.keys(F.statements).length} statements`;
+  state.session ??= F.sessions.find((s) => s.spans)?.id ?? F.sessions[0].id;
+  state.topic ??= F.topics[0].id;
+  route();
+}
+
+function route() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  state.view = h.get("v") ?? state.view;
+  if (h.get("s")) state.session = h.get("s");
+  if (h.get("t")) state.topic = h.get("t");
+  state.focus = h.get("u") ? Number(h.get("u")) : null;
+  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.view === state.view));
+  ({ sessions: drawSessions, topics: drawTopics, statements: drawStatements })[state.view]();
+}
+const go = (params) => { location.hash = new URLSearchParams(params).toString(); };
+window.addEventListener("hashchange", route);
+document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => go({ v: b.dataset.view })));
+
+const topicPath = (t) => t.path.slice(1).join(" / ") || "Elevation";
+const chip = (status) => `<span class="chip status-${esc(status)}">${esc(status)}</span>`;
+const groundLink = (g, here) =>
+  `<a class="ground ${here && g.session === here ? "here" : ""}" data-u="${esc(g.utterance)}">${esc(g.label)}/${esc(g.order)}</a>`;
+function statementCard(st, here) {
+  const by = st.by ? (st.by.utterance ? groundLink(st.by, here) : `<a data-st="${esc(st.by.statement)}">${esc(F.statements[st.by.statement]?.name ?? "a statement")}</a>`) : "";
+  const topics = st.topics.map((id) => `<a data-t="${esc(id)}">${esc(topicPath(F.topicOf[id]))}</a>`).join(", ");
+  return `<div class="st" id="st-${esc(st.id)}">
+    <div class="top"><span class="name">${esc(st.name)}</span>${chip(st.status)}${st.work ? `<span class="work">work: ${esc(st.work)}</span>` : ""}</div>
+    <div class="says">${esc(st.says)}</div>
+    <div class="meta">${by ? `<span>by ${by}</span>` : ""}<span>grounds ${st.grounds.map((g) => groundLink(g, here)).join(" ")}</span><span>in ${topics}</span></div>
+  </div>`;
+}
+function wire(root) {
+  root.querySelectorAll("[data-u]").forEach((a) => (a.onclick = (e) => { e.stopPropagation(); read(a.dataset.u); }));
+  root.querySelectorAll("[data-t]").forEach((a) => (a.onclick = () => go({ v: "topics", t: a.dataset.t })));
+  root.querySelectorAll("[data-st]").forEach((a) => (a.onclick = () => { go({ v: "statements" }); setTimeout(() => document.getElementById("st-" + a.dataset.st)?.scrollIntoView({ block: "center" }), 50); }));
+  root.querySelectorAll("[data-s]").forEach((a) => (a.onclick = () => go({ v: "sessions", s: a.dataset.s, ...(a.dataset.at && { u: a.dataset.at }) })));
+}
+
+// ---- Sessions, stretched out
+
+function drawSessions() {
+  $("#side").innerHTML = F.sessions.map((s) =>
+    `<div class="item ${s.fork ? "fork" : ""} ${s.id === state.session ? "on" : ""} ${s.spans ? "" : "empty"}" data-s="${s.id}">
+      <span>${esc(s.fork ? s.label : "Session " + s.label)}</span><span class="n">${s.spans ? s.spans + " spans" : s.said.length}</span></div>`).join("");
+  wire($("#side"));
+  const s = F.sessionOf[state.session];
+  const n = s.said.length;
+  const touching = F.topics.filter((t) => t.spans.some((sp) => sp.session === s.id));
+  const grounded = Object.values(F.statements).filter((st) => st.grounds.some((g) => g.session === s.id) || st.by?.session === s.id);
+  // Each row a topic: its spans as bars, and the grounds of its statements here as dots.
+  const rows = new Map(touching.map((t) => [t.id, t]));
+  for (const st of grounded) for (const id of st.topics) if (!rows.has(id)) rows.set(id, F.topicOf[id]);
+  const col = (o) => `grid-column:${o + 1}`;
+  let html = `<div class="grid" style="grid-template-columns: minmax(140px, 220px) repeat(${n}, 26px)">`;
+  html += `<div class="label head">utterance</div>`;
+  for (const u of s.said) html += `<div class="cell u ${u.as === "answered by the session" ? "session" : "author"} ${state.focus === u.order ? "focus" : ""}" style="${col(u.order)}" data-u="${u.id}" title="${s.label}/${u.order} · ${esc(u.as)}">${u.order}</div>`;
+  for (const t of rows.values()) {
+    html += `<div class="label" data-t="${t.id}" title="${esc(topicPath(t))}">${esc(t.name)}</div>`;
+    const inSpan = new Map();
+    for (const sp of t.spans.filter((sp) => sp.session === s.id)) for (let o = sp.from; o <= sp.to; o++) inSpan.set(o, [o === sp.from, o === sp.to]);
+    const dots = new Map();
+    for (const id of t.statements) {
+      const st = F.statements[id];
+      for (const g of st.grounds) if (g.session === s.id) dots.set(g.order, dots.get(g.order) ?? { st, by: false });
+      if (st.by?.session === s.id) dots.set(st.by.order, { st, by: true });
+    }
+    for (let o = 1; o <= n; o++) {
+      const span = inSpan.get(o), dot = dots.get(o);
+      const u = s.said[o - 1];
+      html += `<div class="cell ${span ? "in" : ""} ${span?.[0] ? "start" : ""} ${span?.[1] ? "end" : ""} ${state.focus === o ? "focus" : ""}" style="${col(o)}" data-u="${u?.id ?? ""}" title="${dot ? esc(dot.st.name) + " · " : ""}${s.label}/${o}">${dot ? `<span class="dot ${dot.by ? "by" : ""} bg-${dot.st.status} status-${dot.st.status}"></span>` : ""}</div>`;
+    }
+  }
+  html += `</div>`;
+  const legend = `<div class="legend"><span><i class="sw" style="background:var(--author);height:4px;border-radius:2px"></i>the author's words</span><span><i class="sw" style="background:var(--session);height:4px;border-radius:2px"></i>the session's answer</span><span><i class="sw" style="background:var(--span);border-radius:3px"></i>a span of a topic</span>${STATUSES.map((x) => `<span><i class="sw bg-${x}"></i>${x}</span>`).join("")}<span>ringed: the utterance that decided it</span></div>`;
+  const byTopic = [...rows.values()].map((t) => {
+    const sts = t.statements.map((id) => F.statements[id]).filter((st) => grounded.includes(st));
+    const spans = t.spans.filter((sp) => sp.session === s.id).map((sp) => `${sp.from}–${sp.to}`).join(", ");
+    return `<h3><a data-t="${t.id}">${esc(t.name)}</a> <span class="path">${esc(topicPath(t))}${spans ? " · " + spans : ""}</span></h3>
+      <div class="statements">${sts.map((st) => statementCard(st, s.id)).join("") || `<p class="none">Spans only.</p>`}</div>`;
+  }).join("");
+  $("#view").innerHTML = `<h2>${esc(s.name)}</h2><p class="sub">${esc(s.on ?? "")} · ${n} utterances · ${touching.length} topics with spans here · ${grounded.length} statements grounded here</p>
+    ${rows.size ? `<div class="stretch">${html}</div>${legend}${byTopic}` : `<p class="none">Not yet drawn into the elevation.</p>`}`;
+  wire($("#view"));
+  if (state.focus) document.querySelector(".cell.focus")?.scrollIntoView({ inline: "center", block: "nearest" });
+}
+
+// ---- Topics
+
+function drawTopics() {
+  const items = [];
+  const walk = (id, d) => { const t = F.topicOf[id]; if (d >= 0) items.push({ t, d }); t.topics.forEach((c) => walk(c, d + 1)); };
+  walk(F.root, -1);
+  if (state.topic === F.root) state.topic = items[0]?.t.id;
+  $("#side").innerHTML = `<div class="tree">${items.map(({ t, d }) =>
+    `<div class="item ${t.id === state.topic ? "on" : ""}" style="--d:${d}" data-t="${t.id}"><span>${esc(t.name)}</span><span class="n">${t.statements.length || ""}</span></div>`).join("")}</div>`;
+  wire($("#side"));
+  const t = F.topicOf[state.topic];
+  if (!t) { $("#view").innerHTML = `<p class="none">Nothing drawn yet.</p>`; return; }
+  const crumbs = t.path.slice(1, -1);
+  const spans = t.spans.map((sp) => `<a class="chip" data-s="${sp.session}" data-at="${sp.from}">${esc(sp.label)}: ${sp.from}–${sp.to}</a>`).join("");
+  const children = t.topics.map((id) => `<a data-t="${id}">${esc(F.topicOf[id].name)}</a>`).join(", ");
+  $("#view").innerHTML = `<p class="path">${crumbs.map(esc).join(" / ") || "Elevation"}</p><h2>${esc(t.name)}</h2>
+    <p class="sub">${t.statements.length} statements${children ? " · holds " + children : ""}</p>
+    <div class="spans">${spans || `<span class="none">No spans of its own.</span>`}</div>
+    <div class="statements">${t.statements.map((id) => statementCard(F.statements[id])).join("") || `<p class="none">No statements.</p>`}</div>`;
+  wire($("#view"));
+}
+
+// ---- Statements, all
+
+function drawStatements() {
+  const all = Object.values(F.statements);
+  const counts = Object.fromEntries(STATUSES.map((x) => [x, all.filter((s) => s.status === x).length]));
+  const work = { todo: all.filter((s) => s.work === "todo").length, done: all.filter((s) => s.work === "done").length };
+  $("#side").innerHTML = `<div class="item" style="cursor:default"><b>Where they stand</b></div>` +
+    STATUSES.map((x) => `<div class="item ${state.statuses.has(x) ? "on" : ""}" data-f="${x}"><span><i class="sw bg-${x}"></i> ${x}</span><span class="n">${counts[x]}</span></div>`).join("") +
+    `<div class="item" style="cursor:default;margin-top:10px"><b>Work</b></div>` +
+    ["todo", "done"].map((x) => `<div class="item ${state.statuses.has("w:" + x) ? "on" : ""}" data-f="w:${x}"><span>${x}</span><span class="n">${work[x]}</span></div>`).join("");
+  $("#side").querySelectorAll("[data-f]").forEach((el) => (el.onclick = () => {
+    const f = el.dataset.f; state.statuses.has(f) ? state.statuses.delete(f) : state.statuses.add(f); drawStatements();
+  }));
+  const st = [...state.statuses];
+  const want = (s) => {
+    const byStatus = st.filter((x) => !x.startsWith("w:"));
+    const byWork = st.filter((x) => x.startsWith("w:")).map((x) => x.slice(2));
+    const q = state.q.toLowerCase();
+    return (!byStatus.length || byStatus.includes(s.status)) && (!byWork.length || byWork.includes(s.work)) &&
+      (!q || (s.name + " " + s.says).toLowerCase().includes(q));
+  };
+  const shown = all.filter(want);
+  $("#view").innerHTML = `<div class="filters"><input id="q" placeholder="Search names and what they say" value="${esc(state.q)}"><span class="none">${shown.length} of ${all.length}</span></div>
+    <div class="statements">${shown.map((s) => statementCard(s)).join("")}</div>`;
+  const q = $("#q"); q.oninput = () => { state.q = q.value; const at = q.selectionStart; drawStatements(); const n = $("#q"); n.focus(); n.setSelectionRange(at, at); };
+  wire($("#view"));
+}
+
+// ---- An utterance, read beside
+
+let reading = null;
+async function read(id) {
+  if (!id) return;
+  const at = Object.values(F.sessionOf).flatMap((s) => s.said.map((u, i) => ({ s, u, i }))).find((x) => x.u.id === id);
+  reading = at;
+  $("#r-title").textContent = at ? `${at.s.label}/${at.u.order} · ${at.u.as}` : id;
+  $("#r-body").textContent = "Reading…";
+  $("#reader").classList.add("open");
+  const rests = Object.values(F.statements).filter((st) => st.grounds.some((g) => g.utterance === id) || st.by?.utterance === id);
+  $("#r-rests").innerHTML = rests.length ? `<b>Rests on it</b><br>${rests.map((st) => `${chip(st.status)} <a data-st="${st.id}">${esc(st.name)}</a>${st.by?.utterance === id ? " — decided here" : ""}`).join("<br>")}` : `<span class="none">No statement rests on it.</span>`;
+  wire($("#r-rests"));
+  const r = await (await fetch("/api/utterance?id=" + id)).json();
+  $("#r-body").textContent = r.text ?? r.problem;
+}
+$("#r-close").onclick = () => $("#reader").classList.remove("open");
+$("#r-prev").onclick = () => reading && reading.i > 0 && read(reading.s.said[reading.i - 1].id);
+$("#r-next").onclick = () => reading && reading.i < reading.s.said.length - 1 && read(reading.s.said[reading.i + 1].id);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#reader").classList.remove("open"); });
+
+load();
+</script>
+</body>
+</html>

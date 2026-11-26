@@ -38,6 +38,14 @@
         "/Users/jcwejman/git/glass/.claude/session-25/explorer/serve.ts"
       ],
       "port": 4340
+    },
+    {
+      "name": "elevation-26",
+      "runtimeExecutable": "/Users/jcwejman/.bun/bin/bun",
+      "runtimeArgs": [
+        "/Users/jcwejman/git/glass/.claude/session-26/explorer/serve.ts"
+      ],
+      "port": 4341
     }
   ]
 }
