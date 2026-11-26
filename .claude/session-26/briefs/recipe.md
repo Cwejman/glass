@@ -1,29 +1,13 @@
-# A session's brief: the recipe
+# A session's brief
 
-A session's brief lifts what matters from a session and says it in its most natural way, under the rule. The session itself is the depth beneath it, one pointer away; the brief does not retell it.
+A session's brief lifts what matters from a session and gives it as a reader would most easily understand it, under the rule. The session itself is the depth beneath, one pointer away, so the brief never retells it.
 
-## The parent
+It is written as the rule writes any brief, not filled in as a form. Read the session whole and ask what it came to. The answer is the parent: the session's highest win, in a paragraph, saying what it came to and why it went that way. Beneath it, each matter whose understanding the parent could be given without is a brief of its own, laid by weight. Each of those is prose: a paragraph carries one point with its ground, and a matter's ground is mostly the value it was held to, so the value is the reason the point is true, not a clause added on. Where something stays open, it is said where it belongs, as part of the point it leaves unfinished, or as a point of its own.
 
-One paragraph: the highest win. What the session came to, under which values, and in a sentence what it left open. Nothing else.
+Who decided is said where it matters: a decision is the author's unless said otherwise, and what the session did on its own, or proposed and he did not take up, is said as the session's.
 
-## One brief per area
+What fell between the chairs gets its own last brief, the debts: what was named and set aside, done outside the engine's judgment, or built partly. Each has no understanding of its own beyond itself, so each stays a bullet.
 
-Each matter that landed or stayed open is an area, ordered by weight. Each says, in two to four sentences:
+What the brief leaves out: the path of the talk, unless the movement is itself the point, as a reversal; instructions to the session and remarks on how it worked; asides; and the author's personal sharing, which stays in his words.
 
-- **Where it landed**, plainly, as what now is.
-- **Under which value**, in a clause: the reason it landed so, as the author held it, so a later session does not undo it for a reason already answered.
-- **Whose word**, only where it was not his: a decision the session proposed and he did not take up is said as the session's.
-- **Open**: what stays standing, each with where it was said.
-- **Pointers** into the session, by utterance, for the depth.
-
-## Debts
-
-A last area, short: what the session owed or left undone, named once, so nothing falls between the chairs. Debts named and set aside, work done outside the engine's judgment, things built partially.
-
-## What it leaves out
-
-The path of the talk, who asked what and how a view moved, unless the movement is itself the point, as a reversal. Instructions to the session, remarks on how it worked, asides. The author's personal sharing, which stays in his words.
-
-## How it is made
-
-One head reads the session whole and writes the brief. A fresh head reads it against the session for anything wrong or in the wrong voice, anything a later session would need that is neither said nor pointed to, and anything that could go. The brief is written whole again from what holds.
+One head reads the session whole and writes the brief, outline first; a fresh head reads it against the session and under the rule, handing back what is wrong or in the wrong voice, what a later session would need that is neither said nor pointed to, and what it would cut; and the brief is written whole again from what holds.

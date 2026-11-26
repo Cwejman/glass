@@ -1,27 +1,40 @@
-# A fresh head on the brief of the twenty-second session
+# Check of 22.md
 
-Read against the rule and the session whole. The cut holds and the brief is short and pointed. Two things are credited to the wrong voice, one open is the brief's own finding passed off as the session's, and one standing principle broken goes unsaid.
+## Wrong against the session
 
-## Wrong, or the wrong voice
+- **"What it could not yet do is stop: no store can be let go (22/19)."** This is wrong. In 22/20 the location follows the browser only from its first subscriber to its last, so an engine unmounting it lets it go. What stays open is stopping a store *in general* (22/20, named again in 22/44). Cite 22/19–20.
+- **"Single-page control is a setting of its scope rather than another integration."** The author left both open ("a setting, … or it is a separate integration", 22/19). Choosing the scope, page or origin, was the session's step (22/20). Say so in the session's voice.
+- **The hidden variable and the one source of truth are two separate stages, merged into one.** The hidden variable (22/5–8) was a push-or-replace flag. The author called it an antipattern, and it was fixed by making every change a step. "One source of truth … reverse functions" (22/11) was aimed at a different thing: the query kept twice and held in step, plus the link handling in the chassis. The text-holding store came after that, and the author asked for location and history to be projected first class (22/13). Then get's reverse followed (22/15). The paragraph's ground for "one source of truth" is the wrong fault.
+- **"Until that is understood, one location runs per `.glass`" (22/38) ties the limit to the 26/68 question, and the session never made that link.** The limit stood on its own reason: a second location would serve other bodies under the same holons, which reads as diverged. 26/68 is a later doubt about what makes those holons the same. Keep the two apart.
+- **"That was the session's step, which the author let stand without ruling" undersells the author.** Sovereignty, standing whole and not being told where your `.glass` lies were his values (22/31), so the departure follows his word. What he left unruled is the general principle: he called having to pass storage in "a complication, not sure what I think … haven't reflected" (22/29). That general question is the open one.
+- **The references paragraph gives only the author's lean (22/39).** It leaves out the session's long-run view, which the author did not answer. In that view an id is identity, so following it to another store is right, and the open questions are which store to trust and divergence. A store's identity is its root's id, and addresses resolve through it (22/40). 22/44 names "addresses through a store's root id" as left.
+- **"Each step of the review dissolved glue by two values he held throughout."** The author also named simplicity, transparency and expectedness (22/5), and the hidden variable and `h` were judged by those. "Two … throughout" overstates.
 
-- **"Asked why anything was kept in sync, he held…"** He was not asked; he asked (22/11: "Why are you keeping things in sync?"). Say he asked, and held there is one source of truth.
-- **"An integration, the author held, creates itself: it … ships its own `.glass`."** Only the first half is held. At 22/25 the `.glass` is a question, at 22/29 "perhaps it was a mistake", at 22/31 "it doesn't need .glass, but .glass could be practical. Not saying it is right". It became his at 22/33 (types kept so they can be depended on) and 22/37. Say he held that it stands by itself (25, 31) and came round to a `.glass` of its own while working it out (29–37).
-- **The first open of *An integration's own store*** (holons "placed by no commit", "claimed by its code, not by history") is not in 22/31–38 or anywhere in the session. It is this reading's own finding, the twenty-sixth session's. Mark it as the reading's, or drop the pointer. "One running location per `.glass` follows from it" is also inference. The session's reason is in its path *Many running locations*: a second would serve the same holons with other bodies, read as diverged (22/38–39). Point there.
-- **22/45** is about `.glass` resolution in general, not only an integration's, and comes with "I think". `components/.glass` is reached the same way.
-- **Parent:** "dissolved glue by one value" then names two values. Say "by two values", or name one. "First integration" is unmarked; it is reasoned from `integrations/` being new at 22/10.
+## Needed by a later session, neither said nor pointed to
 
-## Missing, and needed
+- **Definition versus instance (22/32–34).** The types are kept in the integration's `.glass` under ids derived from what they are, and an instance's holons are projected per run. This is the core of "what an integration is", and the parent says that is what stays open.
+- **The author's line on helpers (22/9).** He rejects helpers inside components and does not object to one beneath the chassis. This is a standing judgment, and it is lost.
+- **Debts that were named or built only partly:**
+  - The bar's open state in asking is still a class on the body, found by selectors, and was left as it was (22/6, 22/8). It is the same kind of hidden state the address had.
+  - A store's contract cannot say which holon is its root, so the location takes the one nothing else holds (22/26).
+  - Deep paths are served as 404.html with a 404 status (path thread).
+  - Followed links put ids in the address, where names used to be (path thread).
+  - Moving a whole holon through the engine is still not possible (22/44). The debt bullet covers this only as the cause of the components' move.
+- **The split of the chassis has no citation.** It is 22/7–8.
 
-- **12/135 departed from.** The location finds its store beside its code, given only its scope, "departing from 12/135 for sovereignty" (22/38). That principle was that whoever starts a store hands it where its bytes rest. The session proposed breaking a standing principle; the author let it go ahead (22/43) but never ruled on it. A later session must know. One line under *An integration's own store*.
-- **How the components moved.** The engine cannot move a holon between stores, so the 24 holons were cut out by direct acts on each strata store, "unjudged by the engine". The tests' glass still keeps its components (22/44). Both are open, and *Components found through the field* says neither.
-- **References: the tension.** The author leaned against an id following to the new store (22/39: it "makes sense though that it doesn't automagically point to the new place"). The session held following by id right, with a store's identity as its root's id (22/40). That disagreement is the open, and "not settled" hides it.
+## Under the rule: stacks and weight
 
-## Could go, or move
-
-- *References* is one question that grew out of the two-instance problem (22/39). It reads better as the last paragraph of *An integration's own store* than as an area of its own.
-- "Single-page control is a setting of the location's scope": the author offered a setting *or* a separate integration (22/19), and the scope was the session's choice. A clause would make that clear; otherwise fine.
-- Optional, as pointers only: the bar's open state, still a class on the body (the hidden state the author objected to, left as it was at 22/8), and the path *Deep paths answered 404*.
-
-## Under the rule
-
-It stands. The parent gives the win first and each area gives the why before the what. Decisions and proposals are mostly told apart ("Not yet built", "the session agreed"). The grounding lapse is the one above: a reader's inference written as the session's open, under the session's numbers.
+- **"The location", paragraph 1, is a stack.** It holds the conclusion, the old fault, and the new mechanism. Once the fault is corrected (see above), it should be one point with the value as its ground. The mechanism can be one clause.
+- **"The location", paragraph 2, holds two points, the scope and the stopping.** The second is wrong, and once fixed it is a debt bullet ("stopping a store in general"), not a point here.
+- **"An integration's own store", paragraph 1, is a stack of three:** the own `.glass`, serving the same holons, and the departure from 12/135. The third is a point of its own, about what stays open in general.
+- **"Components" is a stack of three.** "Git is to carry this later." hangs on its own. Fold it into the first sentence as what stays open, or cut it.
+- **"The chassis" holds two points with one ground.** It is acceptable, but "letting it apart" is a slip; it should be "setting it apart".
+- **Heavy phrases:**
+  - "projects the browser into the field"
+  - "goes back to the browser through `get`'s reverse"
+  - "placed by no commit"
+  - "A reference shows the same question from the other side": it is not the same question, only a neighbouring one.
+- **Cut:**
+  - "Until that is understood"
+  - "which the author let stand without ruling"
+  - "now that one exists"
