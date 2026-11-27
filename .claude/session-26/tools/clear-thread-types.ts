@@ -1,8 +1,10 @@
 import { holonsHere } from "../../../stores.ts";
 import { commitOf } from "../../../author/field.ts";
-const { wiki } = await holonsHere("wiki");
-const gone = new Set(["1M6YBY3G000001C", "1M6YBY3G000001E"]);
+const { wiki, author } = await holonsHere("wiki", "author");
+const awaiting = author!.find((h: any) => h.name === "awaiting")!;
+const stats = author!.find((h: any) => h.name === "Statistics and functions")!;
+const gone = new Set(["1M6YBY3G000001C", "1M6YBY3G000001E", awaiting.id, "1M7Z0CF6E717000", "1M7Z0CF6E71701F", "1M7Z0CF6E71701P"]);
+const strip = (v: any): any => v === null || typeof v !== "object" ? v : Array.isArray(v) ? v.filter((r: any) => !(r && typeof r.$ref === "string" && gone.has(r.$ref))).map(strip) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, strip(x)]));
 const types = wiki!.find((h: any) => h.id === "1M6ZXAZDW3QP000")!;
-const held = { ...types, body: { ...types.body, holds: types.body.holds.filter((r: any) => !gone.has(r.$ref)) } };
-console.log(await commitOf({ holons: [held] as any, gone: [...gone], says: "The types threads and thread let go, nothing being of them since raised went" }));
+console.log(await commitOf({ holons: [{ ...types, body: strip(types.body) }, { ...stats, body: strip(stats.body) }] as any, gone: [...gone], says: "The types threads and thread let go, nothing being of them since raised went, with the statistic awaiting that counted threads and two uses left unheld that read them" }));
 process.exit(0);

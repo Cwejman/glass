@@ -1,0 +1,340 @@
+[
+ {
+  "id": "1M78WP0TEMPG4YR",
+  "flow": [
+   {
+    "keep": 0,
+    "change": [
+     [
+      " once the elevation is done (23/152)",
+      ""
+     ],
+     [
+      "as current.*",
+      "as current. The elevation was set aside and the threads let go: each session is lifted instead as a brief of its own, under Sessions.*"
+     ]
+    ]
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3
+   },
+   {
+    "keep": 4
+   },
+   {
+    "keep": 5
+   },
+   {
+    "keep": 6
+   },
+   {
+    "keep": 7
+   },
+   {
+    "keep": 8,
+    "change": [
+     [
+      " The elevation's statuses, under How we work, are these marks, with closed beside them.",
+      ""
+     ]
+    ]
+   },
+   {
+    "keep": 9
+   },
+   {
+    "keep": 10
+   },
+   {
+    "keep": 11
+   },
+   {
+    "keep": 12
+   },
+   {
+    "keep": 13
+   },
+   {
+    "keep": 14
+   },
+   {
+    "keep": 15
+   },
+   {
+    "keep": 16
+   },
+   {
+    "keep": 17
+   },
+   {
+    "keep": 18
+   }
+  ]
+ },
+ {
+  "id": "1M7JND1XQPFA000",
+  "flow": [
+   {
+    "keep": 0,
+    "change": [
+     [
+      " once the elevation is done (23/152)",
+      ""
+     ]
+    ]
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3
+   }
+  ]
+ },
+ {
+  "id": "1M7JND1XQPFA008",
+  "flow": [
+   {
+    "keep": 0,
+    "change": [
+     [
+      " once the elevation is done (23/152)",
+      ""
+     ]
+    ]
+   },
+   {
+    "keep": 1
+   }
+  ]
+ },
+ {
+  "id": "1M7JND1XQPFA009",
+  "flow": [
+   {
+    "keep": 0,
+    "change": [
+     [
+      " once the elevation is done (23/152)",
+      ""
+     ]
+    ]
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3
+   }
+  ]
+ },
+ {
+  "id": "1M7JND1XQPFA00A",
+  "flow": [
+   {
+    "keep": 0,
+    "change": [
+     [
+      " once the elevation is done (23/152)",
+      ""
+     ]
+    ]
+   },
+   {
+    "keep": 1
+   }
+  ]
+ },
+ {
+  "id": "1M7JND1XQPFA0RP",
+  "flow": [
+   {
+    "keep": 0,
+    "change": [
+     [
+      " once the elevation is done (23/152)",
+      ""
+     ]
+    ]
+   },
+   {
+    "keep": 1,
+    "change": [
+     [
+      "What matters in it is lifted into the elevation, below.",
+      "What it came to is lifted as its brief, under Sessions, as A session's brief says."
+     ]
+    ]
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3
+   },
+   {
+    "keep": 4
+   }
+  ]
+ },
+ {
+  "id": "1M7JND1XQPFA082",
+  "flow": [
+   {
+    "keep": 0,
+    "change": [
+     [
+      " (how it is to hold the elevation's statements is open, under Elevation)",
+      ""
+     ]
+    ]
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3
+   }
+  ]
+ },
+ {
+  "id": "1M7Z36D2Q5RS17D",
+  "flow": [
+   {
+    "keep": 0
+   },
+   {
+    "keep": 1,
+    "change": [
+     [
+      "measures are to go with the elevation, on the session's list, which he did not contest (23/111)",
+      "measures were to go with the elevation, on the session's list, which he did not contest (23/111), before it was set aside"
+     ]
+    ]
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3
+   },
+   {
+    "keep": 4
+   }
+  ]
+ },
+ {
+  "id": "1M8AB1PXTCMG000",
+  "flow": [
+   {
+    "keep": 0
+   },
+   {
+    "keep": 1,
+    "change": [
+     [
+      "Questions held as threads in the field, until the elevation replaces them, are asked of it: `find(?t, [?t, \"instance\", @wiki:types/thread]) | map(t => {name: t.name, stands: t.stands})`.",
+      "What each session left to do stands in its brief, under Sessions; the threads that once held questions were let go."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1M7JND1XQPFA0QH",
+  "flow": [
+   {
+    "keep": 0
+   },
+   {
+    "keep": 1
+   },
+   {
+    "list": [
+     "**The elevation, set aside:** drawn in the twenty-fourth and twenty-fifth sessions and let go in the twenty-sixth, with the threads; each session is lifted instead as a brief of its own, under Sessions.",
+     "**The author's review of the components and the chassis,** begun in the twenty-second session: the pill and the list plain, each component naming its code in its holon, the query the browser's address through the location, the components a store of their own (22/3 to 22/44); next the chassis kept apart from its renderer, each concern a file of its own (22/9, 22/10; the path The chassis apart from its renderer), and the rest of the glue. *Open: the thread The components' remaining glue.*",
+     "**Input, layers and overlays:** the root reserving gestures and input otherwise the components', a gesture passed up the holarchy until captured, the context menu matching over where it was pressed, and an overlay layer for it and for completion (23/23 to 23/29), with chrome, nested chassis and accessibility beside them; the git integration may come first, as the author weighs (23/27). *Open: the threads named under Components.*",
+     "**The old wiki's fate:** whether The wiki, kept as it stood, is let go, as the author leaned to if Knowledge holds all it does (18/105), and whether the reasoning it alone holds comes into Knowledge first. *Open, awaiting the author.*",
+     "**Fewer passes to the stores:** \"I would thikn it shouldn t need many passes to the store if we have the right native vocabulary\" (19/72). A brief is now read in one read, and what a read applies learned a layer at a time, each function it names asked whole (20/16, 20/34); it is still learned every read, and knowing it across reads would be the engine keeping something, a deeper discussion the author set apart: \"architecturally, that's not what we drew\" (20/11). The reads of a page run again on each move of the query, where the author holds only reads receiving a change should (21/77); re-deriving only where a change flows is, he says, \"for the future … probably a requirement of an engine\" (21/90), the successor (21/96). *Open; the thread Reads re-derived where a change flows.*",
+     "**The git integration:** the linked code of holons seen, the repository's tree navigable as it is, one store on the start page (19/19); read-only first, as the session proposed.",
+     "**Reading git from a browser, tested:** a repository served as plain files read from a page, with no proxy and no limit, before building on it (19/24).",
+     "**The stores read through git,** locally and published alike, the build no longer copying them (19/21).",
+     "**Then what stands open,** divergence first: when a commit lands in some stores it touches and misses others, the holons it wrote marked diverged, the later commit's version found to answer, and the share not delivered kept while the engine lives, as settled at 12/77. *Open: where the mark is kept, and so whether a read may then ask for a holon only where holding says it lies; the threads Where divergence is marked, Where a holon is kept and Holding links to history.*",
+     "**Stopping a store:** the store contract has no way to let a store go; the location listens only while subscribed, but strata keeps its files and timers (22/19, 22/20). A clear task for the near future, at the author's word (22/19). *Open: the thread Stopping a store.*",
+     "**Addresses through a store's identity:** an address and a dependency begin at a mount's local name, where a reference by id names no store, the two behaving differently, as the author asked and the session confirmed (22/41, 22/42). The session proposed a store's identity its root's id, addresses and dependencies to resolve through it, and following an id to whatever store holds it as right (22/40), *Proposed*; the author asked of the long run, \"Thinking about the absolute future, not a pilot phase\", and held, of a store gone and another mounted with the same holon, that \"it makes sense though that it doesn't automagically point to the new place\" (22/39). *Open: the thread Addresses through a store's identity.*",
+     "**The command line able to commit,** so the field is written through the engine by hand and the author's tools in `author/` go. *The tools going, settled 2026-11-11.*",
+     "**Holons read as the type asked,** as the buffer of characters is read as a string.",
+     "*The engine, the interface and the stores were merged onto main and the site published (19/25); the expressions as uses, the buffer, the interface and the site on the engine, the stores in strata and components declared in their holons, the steps before these, are built, as each part says. The chassis was broken away at the author's word (20/19), and the components made plain functions over `io`, rendered and laid out by it (21/57, 21/72), built; the author's review of them began in the twenty-second session (22/3), the location built as the first integration and the components given a store of their own (22/44); in the twenty-third session the author considered how input, the context menu and overlays are to work, and held a card only a card (23/21, 23/29); the elevation of what was said is next (23/138), then the chassis apart from its renderer, then input, layers and overlays or the git integration (19/19, 23/27). The order is the session's. Proposed.*"
+    ]
+   },
+   {
+    "keep": 3
+   }
+  ]
+ },
+ {
+  "id": "1M86DQSKWR12007",
+  "flow": [
+   {
+    "list": [
+     "**recreating field:** what glass is, as an operating system is what Unix is: one field that everything acts through, whose purpose is creating anew from what it holds, what is created becoming more of what it holds, nothing lost.",
+     "**holonic field:** the level beneath, as a file system is beneath Unix: a field whose every part is a holon.",
+     "**re-member:** what a reference that holds does: it keeps a part a member of every whole it stands in, never a copy.",
+     "**statement:** a commit as its maker's act: what was chosen, kept with what had been read."
+    ]
+   },
+   {
+    "keep": 1
+   }
+  ]
+ },
+ {
+  "id": "1M7JND1XQPFA0W6",
+  "flow": [
+   {
+    "list": [
+     "**page:** what hosts glass in a browser, and decides little.",
+     "**reader:** the component the page draws, search above the answer, given the query's text.",
+     "**pill:** one step of a query, shown in the bar.",
+     "**breadcrumb:** where the page stands, from home through the wholes above the holon the reader shows, each a way up; at rest, the top of the page.",
+     "**λ:** the expression button at the breadcrumb's end, opening the bar in its place.",
+     "**inspector:** what right-click opens, the page's: the place clicked, the component drawing it, the uses it was reached through, and the holon it shows.",
+     "**look:** how components look on one surface, shipped with them, drawn with the chassis's tokens, opened as variables.",
+     "**problem:** the component the chassis draws in place of a drawing that failed, given what failed.",
+     "**morph:** a component's new render laid over the one shown, changing only what differs, so what the browser keeps stays.",
+     "**overlay:** what stands above the content, as the context menu and the completion menu are to, in a layer of its own.",
+     "**chrome:** what is drawn around a component that is not its content: a card, a background, a focus ring, a selection; whose it is is open.",
+     "**home:** the start of the page, the field's roots, where every breadcrumb begins; the page also still mounts a store of that name in the browser.",
+     "**site:** a page that starts glass upon stores it names.",
+     "**location:** the integration holding the browser's address and history; the page's query is its param q.",
+     "**brief:** a holon of knowledge giving one understanding, the smaller ones beneath it.",
+     "**face:** a brief placed in another's flow, the start of a reading of its own.",
+     "**thread:** a question once held open in the field; let go with the elevation, what each session left to do now standing in its brief.",
+     "**path:** a direction a session opened, kept with the session that noted it.",
+     "**session:** a stretch of work with the author, kept whole in his words.",
+     "**cycle:** a stretch of a session with one purpose, marked and condensed in the earlier sessions.",
+     "**elevation:** what was to lift what was said into statements and topics, between the sessions and Knowledge; set aside, each session lifted instead as a brief under Sessions.",
+     "**statement:** a commit as its maker's act, as under What glass is."
+    ]
+   }
+  ]
+ },
+ {
+  "says": "Knowledge no longer speaks of the elevation as to come: its banners, its marks, prose, keeping the field, what comes next and its words say it was set aside and the threads let go, each session lifted as a brief under Sessions"
+ }
+]
