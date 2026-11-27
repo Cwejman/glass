@@ -1,0 +1,22 @@
+[
+ {
+  "id": "1M8BR91AQ0YS00C",
+  "flow": [
+   "*Unratified: written by the twenty-sixth session, not yet read by the author.*",
+   "A session's brief conveys only what matters of a session, as directly as possible. Its reader has read Knowledge and wants what the session came to and what it left open. The session itself, kept whole, is the depth beneath, and the brief points into it rather than retelling it.",
+   "It is laid as the rule lays any knowledge. The whole is a parent and the briefs beneath it. The parent is one paragraph, the highest win: what the session came to, said once and not again beneath, and the values its work was held to, glass's values as the author applied them, not how he asked the session to talk, which is How we work's. Beneath it stands one brief for each matter, laid by weight, and last a brief of debts.",
+   "A matter's brief gives one understanding: where the matter landed, and why. What stays open of it is said there too.",
+   "A paragraph makes one point. Its first sentence is the point; what follows is only its ground, the reason it holds, with the utterance it rests on, as (22/11). A sentence that neither makes the point nor grounds it belongs in another paragraph, or nowhere.",
+   "A sentence carries one idea, in plain words.",
+   "What stays in the session: the path of the talk, who asked, who answered and in what order; the author's words, quoted only where his exact words are the point (23/154); instructions to the session, asides, and his personal sharing. A reversal is not path: it is a point, said in a sentence.",
+   "What stays in Knowledge and the code: how a thing was built, its files and figures. A fact has one home, so the brief points there. Glass's words are used as Knowledge gives them, its renamed terms included, and the brief tells what the session came to then, saying in a clause where Knowledge has since moved on.",
+   "A decision is the author's, settled. Only what was otherwise is said, in a plain word within the sentence: what he only leans to, what was the session's own, and a question of his, never told as what he held; a tentative word of his stays tentative. The brief carries no marks after its paragraphs and no quotes as proof; Knowledge's own manner of marking is not the brief's.",
+   "Debts are bullets: what was named and set aside, done outside the engine's judgment, or built only in part. A question of design left open belongs under its matter, not here. A thread or a path is named, not explained.",
+   "Sessions are kept in the author's store: `find(?s, [?s, \"instance\", @author:types/session]) | filter(s => contains(s.name, \"A twenty-second session\")) | map(s => text(s))` reads one whole, and 22/11 is its eleventh utterance. Until briefs are kept beside their sessions, a brief is written where its task names.",
+   "One head holding the session writes the brief, outline first, then whole; it alone judges what is missing. A fresh head given the rule, Knowledge and the brief hands back what it did not understand, what came before its ground, and what it would cut. A reader holding the session checks only what is wrong or in the wrong voice. The brief is written whole again from what holds, until no large notice remains and the check finds nothing wrong; small notices are mended in place. Last, the writer reads each paragraph once more against this brief, and keeps only its point and its ground."
+  ]
+ },
+ {
+  "says": "A session's brief: the parent one paragraph, what the session came to said once, with the values its work was held to rather than the manner of the talk"
+ }
+]
