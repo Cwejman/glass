@@ -1,0 +1,41 @@
+[
+ {
+  "id": "1M89HWGQBHKC009",
+  "flow": [
+   "*Set aside: the elevation is not being drawn for now. Each session is lifted instead as a brief of its own under Sessions, as A session's brief says; what follows is the twenty-third session's plan, kept as it stood.*",
+   {
+    "keep": 0
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3
+   },
+   {
+    "keep": 4
+   },
+   {
+    "keep": 5
+   },
+   {
+    "keep": 6
+   },
+   {
+    "keep": 7
+   },
+   {
+    "keep": 8
+   },
+   {
+    "keep": 9
+   }
+  ]
+ },
+ {
+  "says": "The elevation marked set aside, sessions lifted as briefs under Sessions instead"
+ }
+]
