@@ -1,68 +1,60 @@
-/* Knob: a parameter as a turn, said as the trail says where one stands: small, quiet
-   type, no surface, ink only for what is held. A hairline ring with the turn drawn on
-   it, the name beside it, and where it stands in figures. */
+/* Knob: a parameter as a meter, after the rule's surface. Three quarters of a circle,
+   the track in the line's colour and where it stands in ink, round at the ends; beneath,
+   its name, small and faint, and in the name's place its figure while it is pointed at,
+   held or focused. */
 
 .knob {
-  --ring: 22px;
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--s2);
-  height: var(--control);
-  padding: 0 var(--s2);
-  border-radius: var(--radius);
-  font-size: var(--size-small);
+  gap: 1px;
+  width: 64px;
   color: var(--quiet);
   cursor: ns-resize;
   touch-action: none;
   user-select: none;
   outline: none;
-  transition: color var(--quick);
 }
-.knob:hover,
-.knob:focus-visible,
-.knob:active {
+.knob svg {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+.knob path {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.knob .track {
+  stroke: var(--line);
+}
+.knob .value {
+  stroke: var(--ink);
+}
+.knob-said {
+  display: grid;
+  width: 100%;
+  font: 11px / 1.2 var(--sans);
+  text-align: center;
+  white-space: nowrap;
+}
+.knob-said > * {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.12s;
+}
+.knob-figure {
+  opacity: 0;
   color: var(--ink);
-}
-.knob:focus-visible {
-  background: var(--wash);
-}
-/* The ring: the line where it could stand, the ink where it does, a hairline wide. */
-.knob .dial {
-  position: relative;
-  flex: none;
-  width: var(--ring);
-  height: var(--ring);
-}
-.knob .dial::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 225deg,
-    currentColor calc(var(--turned) * 270deg),
-    var(--line) calc(var(--turned) * 270deg) 270deg,
-    transparent 270deg
-  );
-  mask: radial-gradient(closest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
-}
-.knob .mark {
-  position: absolute;
-  inset: 0;
-  transform: rotate(calc(-135deg + var(--turned) * 270deg));
-}
-.knob .mark::before {
-  content: "";
-  position: absolute;
-  left: calc(50% - 0.75px);
-  top: 0;
-  width: 1.5px;
-  height: 7px;
-  background: currentColor;
-}
-.knob-value {
-  min-width: 3ch;
-  font: var(--size-small) / 1 var(--mono);
   font-variant-numeric: tabular-nums;
-  color: var(--quiet);
+}
+.knob:is(:hover, :active, :focus-visible) .knob-name {
+  opacity: 0;
+}
+.knob:is(:hover, :active, :focus-visible) .knob-figure {
+  opacity: 1;
+}
+.knob:focus-visible .track {
+  stroke: var(--quiet);
 }

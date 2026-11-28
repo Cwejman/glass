@@ -54,8 +54,10 @@ describe("a knob", () => {
     expect(node.getAttribute("role")).toBe("slider");
     expect(node.getAttribute("aria-label")).toBe("Ember");
     expect(node.getAttribute("aria-valuenow")).toBe("0.25");
-    expect(node.getAttribute("style")).toBe("--turned: 0.25");
-    expect(node.querySelector(".knob-value")!.textContent).toBe("0.25");
+    expect(node.querySelector(".knob-name")!.textContent).toBe("Ember");
+    expect(node.querySelector(".knob-figure")!.textContent).toBe("0.25");
+    // The meter's arc runs a quarter of the way round its three quarters.
+    expect(node.querySelector("path.value")!.getAttribute("d")).toBe("M 9.39 30.61 A 15 15 0 0 1 6.14 14.26");
   });
 
   test("while turned, it shows the value held live, not the one committed", () => {
@@ -65,22 +67,24 @@ describe("a knob", () => {
     expect(node.getAttribute("aria-valuenow")).toBe("0.8");
   });
 
-  test("dragged, each move is held as turning, and let go, where it stands is proposed and the turning let go", async () => {
+  test("dragged up or to the right, each move is held as turning, and let go, where it stands is proposed and the turning let go", async () => {
     const { io, seen } = ioOver({ p: ember });
     const node = knob([{ $ref: "p" }], io) as HTMLElement;
     document.body.replaceChildren(node);
     node.setPointerCapture ??= () => {};
-    const at = (type: string, clientY: number) =>
-      node.dispatchEvent(new PointerEvent(type, { button: 0, clientY, pointerId: 1, bubbles: true }));
+    const at = (type: string, clientX: number, clientY: number) =>
+      node.dispatchEvent(
+        new PointerEvent(type, { button: 0, clientX, clientY, pointerId: 1, bubbles: true }),
+      );
 
-    at("pointerdown", 300);
-    at("pointermove", 250);
-    at("pointermove", 200);
-    at("pointerup", 200);
+    at("pointerdown", 100, 300);
+    at("pointermove", 100, 270);
+    at("pointermove", 145, 255);
+    at("pointerup", 145, 255);
     await Bun.sleep(0);
 
-    expect(seen.turned.slice(0, 2)).toEqual([0.5, 0.75]);
-    expect(seen.proposed).toEqual([{ value: 0.75 }]);
+    expect(seen.turned.slice(0, 2)).toEqual([0.45, 0.85]);
+    expect(seen.proposed).toEqual([{ value: 0.85 }]);
     expect(seen.turned.at(-1)).toBeNull();
   });
 
@@ -95,7 +99,7 @@ describe("a knob", () => {
 });
 
 describe("a being", () => {
-  test("gives its light where each parameter stands, live, and draws each parameter in a member's place", () => {
+  test("gives its rosette where each parameter stands, live, and draws each parameter beneath it", () => {
     const { io, seen, turnedTo } = ioOver({
       b: { name: "A being", body: { parameters: [{ $ref: "p" }, { $ref: "q" }] } },
       p: ember,
@@ -105,8 +109,7 @@ describe("a being", () => {
     const node = being([{ $ref: "b" }], io) as HTMLElement;
     const light = node.querySelector("canvas.being-light")!;
     expect(light.getAttribute("data-shares")).toBe("0.2500 0.7500");
-    expect(light.getAttribute("aria-label")).toBe("Ember, a swelling, 25%; Tide, a tide, 75%");
+    expect(light.getAttribute("aria-label")).toBe("Ember, its fold, 25%; Tide, its depth, 75%");
     expect(seen.drawn).toEqual([{ $ref: "p" }, { $ref: "q" }]);
-    expect(node.querySelectorAll(".being-member").length).toBe(2);
   });
 });
