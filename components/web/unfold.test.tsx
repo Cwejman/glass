@@ -1,0 +1,87 @@
+// Unfolding, over the field as this repository holds it: the page's read offering what the
+// address holds unfolded, a brief found by type for what is asked, and a face in it
+// unfolded in place and folded again, each a step in the address the location holds.
+
+import { GlobalRegistrator } from "@happy-dom/global-registrator";
+import { afterAll, beforeAll, expect, test } from "bun:test";
+import { join } from "node:path";
+import type { Engine, Read } from "../../engine/engine.ts";
+import type { Ref } from "../../engine/read/values.ts";
+import startLocation from "../../integrations/location/machine.ts";
+import { applying, found, offered } from "../../language/shipped.ts";
+import { draw } from "../../chassis/web/chassis.ts";
+import { realizedOn } from "../../chassis/web/realized.ts";
+import { engineOver, storesHere } from "../../stores.ts";
+
+beforeAll(() => {
+  if (!globalThis.document) GlobalRegistrator.register({ url: "https://glass.test/" });
+});
+
+let engine: Engine | undefined;
+afterAll(() => engine?.unmount("location"));
+
+const settled = async (test: () => unknown, within = 8000) => {
+  for (const start = performance.now(); !(await test()); await Bun.sleep(10))
+    if (performance.now() - start > within) throw new Error("it did not settle");
+};
+
+const repo = join(import.meta.dir, "../..");
+const load = (path: string) => import(join(repo, path)).then((module) => module.default);
+
+test("a face unfolds in place and folds again, what is unfolded held in the address, its history the way back", async () => {
+  // Every store as it is kept, read only, but the location, running over the browser.
+  const kept = new Map([...(await storesHere())].filter(([name]) => name !== "location"));
+  engine = await engineOver(kept);
+  const glass = await found((read) => engine!.read(read));
+
+  const parsed = async (text: string) => {
+    const answer = await engine!.read(applying(glass, "parse", text));
+    if (!("value" in answer)) throw new Error(answer.problem);
+    return answer.value as unknown as Read;
+  };
+  const foundation = await engine.read(await parsed('holon(@Knowledge/"The design"/"The foundation")'));
+  const id = ((foundation as { value: { id: string } }).value as { id: string }).id;
+  // The address set before the location starts, which follows the browser from then on.
+  history.replaceState(null, "", `/?q=@${id}`);
+  await engine.mount("location", await startLocation({ scope: "page" }), { write: true });
+
+  // The page's read: Reader, given what the address asks, offering what it holds unfolded.
+  const unfolded = (await parsed("@location:unfolded")).gives as Ref;
+  const root = offered(await parsed('Reader(get(@location:params, "q"))'), [unfolded]);
+  const told = await realizedOn((read) => engine!.read(read), glass, "web", load, {
+    choose: "components:Choose",
+    fallback: "components:Value",
+    problem: "components:Problem",
+  });
+  const into = document.createElement("main");
+  document.body.replaceChildren(into);
+  const stop = await draw(into, root, { engine, glass, ...told });
+
+  const unfold = () => into.querySelector<HTMLButtonElement>(".brief .face > .unfold");
+  await settled(() => unfold());
+  const label = unfold()!.getAttribute("aria-label")!;
+  expect(label).toStartWith("Unfold ");
+  expect(into.querySelector(".face.unfolded")).toBeNull();
+  const steps = history.length;
+
+  // Unfolded: the address holds it, a step in the history, and the brief is drawn in place.
+  unfold()!.click();
+  await settled(() => into.querySelector(".face.unfolded .brief h1"));
+  const opened = new URLSearchParams(location.search).get("unfold")!;
+  expect(opened).toMatch(/^[0-9A-Z]{15}$/);
+  expect(history.length).toBe(steps + 1);
+  expect(into.querySelector(".face.unfolded .brief h1")!.textContent).toBe(label.slice("Unfold ".length));
+  expect(into.querySelector("[data-fixed]")).toBeNull();
+
+  // Folded again: the address no longer holds it, and the card leads to it once more.
+  into.querySelector<HTMLButtonElement>(".face.unfolded > .unfold")!.click();
+  await settled(() => !into.querySelector(".face.unfolded"));
+  expect(new URLSearchParams(location.search).get("unfold")).toBeNull();
+  expect(history.length).toBe(steps + 2);
+
+  // What is unfolded is the address alone: written there, the brief unfolds again.
+  history.pushState(null, "", `/?q=@${id}&unfold=${opened}`);
+  window.dispatchEvent(new PopStateEvent("popstate"));
+  await settled(() => into.querySelector(".face.unfolded .brief h1"));
+  stop();
+}, 30000);
