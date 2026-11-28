@@ -75,7 +75,7 @@ export const expressionInput: Realization = (given, io): Drawn => {
     if (text === asked) return true;
     const before = asked;
     asked = echo = text;
-    if (await io.propose(text)) return (void said(), true);
+    if (await io.propose(text, 0, text ? `asked ${text}` : "asked nothing")) return (void said(), true);
     asked = before;
     echo = undefined;
     readOnly();

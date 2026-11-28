@@ -74,16 +74,29 @@ test("a face, and a card in a list, unfolds in place and folds again, what is un
   expect(into.querySelector(".face.unfolded .brief h1")!.textContent).toBe(label.slice("Unfold ".length));
   expect(into.querySelector("[data-fixed]")).toBeNull();
 
+  // The move is an event in the field: the location's newest commit says what it did.
+  const logged = async () => {
+    const answer = await engine!.read(await parsed('log("location")'));
+    return "value" in answer ? (answer.value as { says: string }[]).map(({ says }) => says) : [];
+  };
+  expect((await logged())[0]).toBe(`unfolded ${label.slice("Unfold ".length)}`);
+
   // Folded again: the address no longer holds it, and the card leads to it once more.
   into.querySelector<HTMLButtonElement>(".face.unfolded > .unfold")!.click();
   await settled(() => !into.querySelector(".face.unfolded"));
   expect(new URLSearchParams(location.search).get("unfold")).toBeNull();
   expect(history.length).toBe(steps + 2);
+  expect((await logged()).slice(0, 2)).toEqual([
+    `folded ${label.slice("Unfold ".length)}`,
+    `unfolded ${label.slice("Unfold ".length)}`,
+  ]);
 
   // What is unfolded is the address alone: written there, the brief unfolds again.
   history.pushState(null, "", `/?q=@${id}&unfold=${opened}`);
   window.dispatchEvent(new PopStateEvent("popstate"));
   await settled(() => into.querySelector(".face.unfolded .brief h1"));
+  // The browser's own move is an event too, saying where it went.
+  expect((await logged())[0]).toStartWith("moved to /?q=");
 
   // A card in a list unfolds the same way: the wiki's store, its contents as cards, one
   // drawn in place across the list by the component its type finds.

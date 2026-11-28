@@ -6,13 +6,22 @@ import { h } from "./jsx.ts";
 import { q } from "../../language/shipped.ts";
 import type { Realization } from "../../chassis/web/chassis.ts";
 
-export const pill: Realization = ([step = null], io) => (
-  <span class="pill">
-    <code class="said">{io.read(q`print(${step})`)}</code>
-    <button type="button" onClick={io.remove} aria-label="Take this step out">
-      ×
-    </button>
-  </span>
-);
+export const pill: Realization = ([step = null], io) => {
+  const said = io.read(q`print(${step})`);
+  return (
+    <span class="pill">
+      <code class="said">{said}</code>
+      <button
+        type="button"
+        onClick={() =>
+          void io.remove(typeof said === "string" ? `took ${said} out of what is asked` : undefined)
+        }
+        aria-label="Take this step out"
+      >
+        ×
+      </button>
+    </span>
+  );
+};
 
 export default pill;

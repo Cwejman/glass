@@ -9,7 +9,7 @@ import { isRef, ref, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
 import type { IO } from "../../chassis/web/chassis.ts";
 
-export type Unfolding = { open: Set<string>; toggle(id: string): Promise<boolean> };
+export type Unfolding = { open: Set<string>; toggle(id: string, name: string): Promise<boolean> };
 
 // What is unfolded, as the holon offered at place holds it; nothing where none is offered.
 export function unfoldingOf(unfolded: Value, io: IO, place = 1): Unfolding | undefined {
@@ -18,10 +18,11 @@ export function unfoldingOf(unfolded: Value, io: IO, place = 1): Unfolding | und
   const ids = (Array.isArray(held) ? held : []).flatMap((one) => (isRef(one) ? [one.$ref] : []));
   return {
     open: new Set(ids),
-    toggle: (id) =>
+    toggle: (id, name) =>
       io.propose(
         { holons: (ids.includes(id) ? ids.filter((one) => one !== id) : [...ids, id]).map(ref) },
         place,
+        `${ids.includes(id) ? "folded" : "unfolded"} ${name}`,
       ),
   };
 }
@@ -35,7 +36,7 @@ export const unfoldControl = (unfolding: Unfolding, id: string, name: string): N
       class="unfold"
       aria-expanded={String(open)}
       aria-label={`${open ? "Fold" : "Unfold"} ${name}`}
-      onClick={() => void unfolding.toggle(id)}
+      onClick={() => void unfolding.toggle(id, name)}
     >
       {open ? "−" : "+"}
     </button>

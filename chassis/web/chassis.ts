@@ -74,15 +74,16 @@ export type Place = { at: readonly string[]; index?: number; offers?: readonly R
 //   ask      the field, once, as a handler does;
 //   draw     a value within it, at an index among what it draws, by what draws that;
 //   propose  a value in place of what it was given at arg, committed where the way back
-//            finds a change; true once it lands;
-//   remove   proposes it taken out of the list it is drawn in;
+//            finds a change, saying what it does where says is given, so the commit
+//            reads as the act it was, a move as the event it is; true once it lands;
+//   remove   proposes it taken out of the list it is drawn in, saying so where says is given;
 //   pick     the component drawing it, where it is to be chosen.
 export type IO = {
   read(asked: Asked): Value | undefined;
   ask(asked: Asked): Promise<Said>;
   draw(value: Value, index?: number): Node;
-  propose(value: Value, arg?: number): Promise<boolean>;
-  remove(): Promise<boolean>;
+  propose(value: Value, arg?: number, says?: string): Promise<boolean>;
+  remove(says?: string): Promise<boolean>;
   pick(component: string): void;
 };
 
@@ -301,13 +302,13 @@ function ioAt(
     return answer.value;
   }
 
-  async function propose(value: Value, arg = 0) {
+  async function propose(value: Value, arg = 0, says?: string) {
     const change = await changeOf(value, arg);
     if (!isRecord(change)) {
       hosting.fixed();
       return false;
     }
-    const committed = await drawer.engine.commit(change as unknown as Change);
+    const committed = await drawer.engine.commit({ ...(change as unknown as Change), ...(says && { says }) });
     return !("refused" in committed);
   }
 
@@ -322,12 +323,12 @@ function ioAt(
     draw,
     propose,
     // Only where the drawing around it was given a list holding it at its index.
-    async remove() {
+    async remove(says?: string) {
       const items = around?.given[0];
       const index = place.index;
       if (!around || index === undefined || !Array.isArray(items)) return false;
       if (JSON.stringify(items[index] ?? null) !== JSON.stringify(hosting.shown())) return false;
-      return around.propose(items.toSpliced(index, 1));
+      return around.propose(items.toSpliced(index, 1), 0, says);
     },
     pick: hosting.pick,
     begin() {

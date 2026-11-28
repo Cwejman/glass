@@ -39,7 +39,10 @@
 // subscribers gone as the engine unmounts it, listens to nothing.
 //
 // It keeps only the present, as a buffer does, and names every head it has had, so a
-// change's at is checked.
+// change's at is checked. Of its past it keeps each commit as a store logs it, what it
+// said, when and by whom, newest first, so log("location") reads navigation as events:
+// a move proposed says what it did, as "unfolded The design", and a move the browser made
+// itself, a link followed or back, says where it went.
 
 import { canonical } from "../../stores/canonical.ts";
 import { hashOf } from "../../stores/act.ts";
@@ -95,6 +98,9 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
     unfolded: named("unfolded"),
   };
   const had = new Map<string, Head>();
+  // Its commits, newest first: each move, what it said, when and by whom, as a store's
+  // acts are logged; the browser's own moves among them, saying where they went.
+  const events: Logged[] = [];
   const listeners = new Set<(head: Head | null) => void>();
   let head: Head | null = null;
   let seen = "";
@@ -121,7 +127,7 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
   // The store moved to the browser as it stands, where it moved: by an act it took,
   // named by the act, or by the browser, named by what it now holds.
   let moving: Promise<unknown> = Promise.resolve();
-  let taking: string | undefined;
+  let taking: Act | undefined;
   const moved = () => (moving = moving.then(move));
 
   async function move() {
@@ -130,7 +136,26 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
     if (head && said === seen && !taking) return;
     seen = said;
     for (const holon of now) holons.set(holon.id, holon);
-    const act = taking ?? (await hashOf(said));
+    const act = taking?.hash ?? (await hashOf(said));
+    const where = `${location.pathname}${location.search}${location.hash}`;
+    events.unshift(
+      taking
+        ? {
+            hash: act,
+            when: taking.when,
+            says: taking.says,
+            ...(taking.by && { by: taking.by }),
+            at: taking.at,
+            gone: [],
+          }
+        : {
+            hash: act,
+            when: new Date().toISOString(),
+            says: `${head ? "moved" : "opened"} to ${where}`,
+            at: [],
+            gone: [],
+          },
+    );
     taking = undefined;
     head = { act, commit: await hashOf(canonical({ act, before: head?.commit ?? null })) };
     had.set(act, head);
@@ -172,7 +197,16 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
           ? [{ act: question.act, ...(question.act !== head?.act && { kept: false }) }]
           : [],
       );
-    if ("acts" in question) return lines([]);
+    // Its events as they stood at the head asked: those from it back.
+    if ("acts" in question)
+      return lines(
+        events.slice(
+          Math.max(
+            0,
+            events.findIndex(({ hash }) => hash === asked.act),
+          ),
+        ),
+      );
     return present(holons, question);
   }
 
@@ -200,13 +234,13 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
     if (typeof at === "number" && at !== holons.get(ids.history)!.body.at) {
       const entry = navigation!.entries()[at];
       if (!entry) return { refused: [{ rule: "location", says: `the history holds no entry ${at}` }] };
-      taking = act.hash;
+      taking = act;
       await navigation!.traverseTo(entry.key).committed;
     } else {
       const to = new URL(String(address.path), String(address.origin));
       to.search = href(params as Record<string, string>).replace(/^\.\/$/, "");
       to.hash = String(address.hash);
-      taking = act.hash;
+      taking = act;
       if (to.href !== location.href) history.pushState(null, "", to);
     }
     await moved();
@@ -254,6 +288,9 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
 
 const encoder = new TextEncoder();
 const lines = (all: unknown[]) => encoder.encode(all.map((line) => `${JSON.stringify(line)}\n`).join(""));
+
+// A move of the location, as a store logs an act: one of its own commits.
+type Logged = Pick<Act, "hash" | "when" | "says" | "by" | "at" | "gone">;
 
 // The param that asks what is unfolded, and the holons it names.
 const unfold = "unfold";
