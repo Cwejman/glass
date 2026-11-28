@@ -40,7 +40,8 @@
 //
 // It keeps only the present, as a buffer does, and names every head it has had, so a
 // change's at is checked. Of its past it keeps each commit as a store logs it, what it
-// said, when and by whom, newest first, so log("location") reads navigation as events:
+// said, when and by whom, newest first, with its holons as the commit left them, answered
+// as their versions, so log("location") reads navigation as events:
 // a move proposed says what it did, as "unfolded The design", and a move the browser made
 // itself, a link followed or back, says where it went, made by the location, which holds
 // the browser in the field.
@@ -100,8 +101,9 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
   };
   const had = new Map<string, Head>();
   // Its commits, newest first: each move, what it said, when and by whom, as a store's
-  // acts are logged; the browser's own moves among them, saying where they went.
-  const events: Logged[] = [];
+  // acts are logged, the browser's own moves among them, saying where they went; and the
+  // holons as that move left them, its past, so every point in its time can be read.
+  const commits: { logged: Logged; holons: Holon[] }[] = [];
   const listeners = new Set<(head: Head | null) => void>();
   let head: Head | null = null;
   let seen = "";
@@ -138,26 +140,25 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
     seen = said;
     for (const holon of now) holons.set(holon.id, holon);
     const act = taking?.hash ?? (await hashOf(said));
-    const where = `${location.pathname}${location.search}${location.hash}`;
-    events.unshift(
-      taking
-        ? {
-            hash: act,
-            when: taking.when,
-            says: taking.says,
-            ...(taking.by && { by: taking.by }),
-            at: taking.at,
-            gone: [],
-          }
-        : {
-            hash: act,
-            when: new Date().toISOString(),
-            says: `${head ? "moved" : "opened"} to ${where}`,
-            by: root.id,
-            at: [],
-            gone: [],
-          },
-    );
+    const where = readableOf(`${location.pathname}${location.search}${location.hash}`);
+    const logged: Logged = taking
+      ? {
+          hash: act,
+          when: taking.when,
+          says: taking.says,
+          ...(taking.by && { by: taking.by }),
+          at: taking.at,
+          gone: [],
+        }
+      : {
+          hash: act,
+          when: new Date().toISOString(),
+          says: `${head ? "moved" : "opened"} to ${where}`,
+          by: root.id,
+          at: [],
+          gone: [],
+        };
+    commits.unshift({ logged, holons: now });
     taking = undefined;
     head = { act, commit: await hashOf(canonical({ act, before: head?.commit ?? null })) };
     had.set(act, head);
@@ -199,16 +200,17 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
           ? [{ act: question.act, ...(question.act !== head?.act && { kept: false }) }]
           : [],
       );
-    // Its events as they stood at the head asked: those from it back.
-    if ("acts" in question)
-      return lines(
-        events.slice(
-          Math.max(
-            0,
-            events.findIndex(({ hash }) => hash === asked.act),
-          ),
-        ),
-      );
+    // Its commits as they stood at the head asked, from it back: what each said, or a
+    // holon's versions, each as that commit left it.
+    const since = commits.slice(
+      Math.max(
+        0,
+        commits.findIndex(({ logged }) => logged.hash === asked.act),
+      ),
+    );
+    if ("acts" in question) return lines(since.map(({ logged }) => logged));
+    if ("versions" in question)
+      return lines(since.flatMap(({ holons }) => holons.filter(({ id }) => id === question.versions)));
     return present(holons, question);
   }
 
@@ -290,6 +292,15 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
 
 const encoder = new TextEncoder();
 const lines = (all: unknown[]) => encoder.encode(all.map((line) => `${JSON.stringify(line)}\n`).join(""));
+
+// An address as a person reads it, its escapes undone where they can be.
+const readableOf = (address: string) => {
+  try {
+    return decodeURIComponent(address);
+  } catch {
+    return address;
+  }
+};
 
 // A move of the location, as a store logs an act: one of its own commits.
 type Logged = Pick<Act, "hash" | "when" | "says" | "by" | "at" | "gone">;

@@ -51,6 +51,9 @@ export type Field = {
   address(whole: string, name: string): Promise<string | null>;
   // A store's commits, newest first.
   log(store: string): Promise<Logged[]>;
+  // A holon's versions, newest first, as the first store keeping it keeps its past: all
+  // of it, as strata does, or the present alone, as a buffer does.
+  versions(id: string): Promise<Holon[]>;
   // The stores this read asked.
   asked: ReadonlySet<string>;
   // The holons this read found kept differently in two stores.
@@ -192,6 +195,10 @@ export function fieldOf(stores: Stores, heads: Heads, carried: readonly Holon[] 
     address,
     whole,
     log: async (store) => (names.includes(store) ? ((await ask(store, { acts: {} })) as Logged[]) : []),
+    versions: async (id) => {
+      const [keeper] = await keepers(id);
+      return keeper ? ((await ask(keeper, { versions: id })) as Holon[]) : [];
+    },
     asked,
     diverged,
   };

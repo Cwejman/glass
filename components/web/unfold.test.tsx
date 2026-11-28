@@ -18,7 +18,11 @@ beforeAll(() => {
 });
 
 let engine: Engine | undefined;
-afterAll(() => engine?.unmount("location"));
+// Once what was drawn has let its reads go, the location is let go too.
+afterAll(async () => {
+  await Bun.sleep(300);
+  await engine?.unmount("location");
+});
 
 const settled = async (test: () => unknown, within = 8000) => {
   for (const start = performance.now(); !(await test()); await Bun.sleep(10))
@@ -109,6 +113,30 @@ test("a face, and a card in a list, unfolds in place and folds again, what is un
   expect((moved as unknown as { value: string[] }).value[0]).toBe(
     (integration as unknown as { value: { id: string } }).value.id,
   );
+
+  // The moves are navigable: Moves draws each, newest first, a link back to the address
+  // it left, read from the location's past by versions.
+  const trail = await engine.read(await parsed("versions(@location:params) | map(p => p.unfold)"));
+  expect((trail as unknown as { value: (string | null)[] }).value.slice(0, 3)).toEqual([
+    opened,
+    null,
+    opened,
+  ]);
+  const movesInto = document.createElement("section");
+  const stopMoves = await draw(
+    movesInto,
+    await parsed('Moves(log("location"), versions(@location:params))'),
+    {
+      engine,
+      glass,
+      ...told,
+    },
+  );
+  await settled(() => movesInto.querySelectorAll(".moves li").length >= 4);
+  const links = [...movesInto.querySelectorAll<HTMLAnchorElement>(".moves a")];
+  expect(links[1]!.textContent).toBe(`folded ${label.slice("Unfold ".length)}`);
+  expect(new URL(links[2]!.href).searchParams.get("unfold")).toBe(opened);
+  stopMoves();
 
   // A card in a list unfolds the same way: the wiki's store, its contents as cards, one
   // drawn in place across the list by the component its type finds.
