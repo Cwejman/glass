@@ -14,6 +14,10 @@
 //     input of the component that use applies;
 //   - anything else has no way back, and gives null.
 //
+// A holon given as it is, as a component found for it by its type is given it, has no
+// expression to walk: proposed a record, the change is that holon with the record's keys
+// set in its body, changing(holon, keys).
+//
 // The walk only reads; whether the change is committed is for whoever proposed it.
 
 import type { Holon } from "../../stores/store.ts";
@@ -101,20 +105,28 @@ export function back({ field, apply }: Calling): Record<string, Native> {
 
   // The change get(holon, key) is walked back to: the holon, its body's key the value.
   async function set([holon, key]: unknown[], value: Value): Promise<Value> {
-    if (!isRef(holon) || typeof key !== "string" || own.includes(key)) return null;
+    if (!isRef(holon) || typeof key !== "string") return null;
+    return changed(holon.$ref, { [key]: value });
+  }
 
-    const found = await known(holon.$ref);
+  // The change setting keys of a holon's body, the rest kept; none where it is a use, or
+  // a key is one of its own.
+  async function changed(of: string, keys: Rec): Promise<Value> {
+    if (Object.keys(keys).some((key) => own.includes(key))) return null;
+
+    const found = await known(of);
     if (!found || found.use) return null;
 
     const { id, instance, name, mould, body } = found.holon;
-    const changed: Holon = {
+    const holon: Holon = {
       id,
       instance,
       ...(name !== undefined && { name }),
       ...(mould !== undefined && { mould }),
-      body: { ...body, [key]: value },
+      body: { ...body, ...keys },
     };
-    return { holons: [changed], says: `${key} of ${name ?? id} set`, at: {} } as unknown as Value;
+    const says = `${Object.keys(keys).join(", ")} of ${name ?? id} set`;
+    return { holons: [holon], says, at: {} } as unknown as Value;
   }
 
   return {
@@ -124,6 +136,9 @@ export function back({ field, apply }: Calling): Record<string, Native> {
       Array.isArray(at) && at.every((id) => typeof id === "string") && typeof place === "number"
         ? argument(at as string[], place, value ?? null)
         : null,
+    // changing(holon, keys): the change setting those keys of the holon's body, the way
+    // back of a holon given as it is.
+    changing: ([holon, keys]) => (isRef(holon) && isRecord(keys) ? changed(holon.$ref, keys) : null),
   };
 }
 

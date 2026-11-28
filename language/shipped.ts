@@ -31,6 +31,7 @@ export const language = {
   steps: "functions/steps",
   chain: "functions/chain",
   back: "functions/back",
+  changing: "functions/changing",
   quote: "functions/quote",
 };
 

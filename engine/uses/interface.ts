@@ -5,7 +5,7 @@
 //
 //   the component type reshaped to declare only: what it says, its input, and, for a
 //     component made of data, its body; the type direction, and its two, row and column;
-//   the natives holon, whole, quote, back, each, and steps and chain, a pair;
+//   the natives holon, whole, quote, back, changing, each, and steps and chain, a pair;
 //   the components realized in code, each declaring what it takes and nothing more:
 //     Value, List, Answer, ExpressionInput, Pill, Choose, Problem, and Brief, given a
 //     brief;
@@ -231,6 +231,11 @@ export async function shipInterface(
           placeholder("place", kinds.number!),
           placeholder("value", kinds.value!),
         ],
+      ),
+      native(
+        "changing",
+        "The change setting the keys of the record given in the holon's body, the rest kept: the way back of a holon given as it is, where a component drawn for it proposes what it is to hold. Null where it is a use, or a key is one of its own.",
+        [placeholder("holon", kinds.holon!), placeholder("keys", kinds.record!)],
       ),
       native(
         "each",

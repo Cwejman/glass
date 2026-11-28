@@ -24,7 +24,13 @@ const turns = () => Bun.sleep(5);
 const [valueId, listId, countId, readingId, problemId] = ["value", "list", "count", "reading", "problem"];
 
 // Nothing here asks glass for what it ships, but the ids of what is applied by name.
-const glass = { use: "use", quote: "quote", print: "print", holon: "holon" } as unknown as Glass;
+const glass = {
+  use: "use",
+  quote: "quote",
+  print: "print",
+  holon: "holon",
+  changing: "changing",
+} as unknown as Glass;
 const told = { names: new Map<string, string>(), choose: "", fallback: "", problem: problemId };
 
 // A number in bold that keeps its node, counting what it makes and lets go.
@@ -478,6 +484,98 @@ describe("drawing what an engine gives", () => {
     giving(edited("two"));
     await settled(() => page.querySelector("button")?.textContent === "two");
     expect(page.querySelector("[data-fixed] > button")).not.toBeNull();
+  });
+
+  test("a drawing given a holon as it is proposes what that holon's body is to hold, and the change is committed", async () => {
+    const { engine, giving } = engineOf();
+    const change = {
+      holons: [{ id: "h1", instance: [], body: { value: 0.5 } }],
+      says: "value of h1 set",
+      at: {},
+    };
+    const asked: Read[] = [];
+    const committed: unknown[] = [];
+    engine.read = async (read) => {
+      asked.push(read);
+      return { at: {}, value: change as unknown as Value };
+    };
+    engine.commit = async (made) => (committed.push(made), { landed: {}, ids: {} }) as never;
+    const turning: Realization = (_, io) => (
+      <button type="button" onClick={() => void io.propose({ value: 0.5 })}>
+        turn
+      </button>
+    );
+    const page = document.createElement("main");
+    await draw(
+      page,
+      { gives: null },
+      {
+        engine,
+        glass,
+        realized: new Map([["turning", turning]]),
+        find: () => ({ component: "turning", by: "type" }),
+        ...told,
+      },
+    );
+
+    giving({ $ref: "h1" });
+    await settled(() => page.querySelector("button"));
+    page.querySelector("button")!.click();
+    await settled(() => committed.length === 1);
+    expect(committed[0]).toEqual(change);
+    // Asked of changing, given the holon itself, not walked back from the root.
+    const use = asked.at(-1)!.holons!.find(({ body }) => (body.fn as { $ref?: string })?.$ref === "changing");
+    expect(use).toBeDefined();
+    expect(JSON.stringify(asked.at(-1))).toContain('"h1"');
+    expect(page.querySelector("[data-fixed]")).toBeNull();
+  });
+
+  test("a value being turned is held in the buffer's holon, the latest waiting while one is on its way, and let go", async () => {
+    const { engine, giving } = engineOf();
+    const committed: { holons: { id: string; instance?: string[]; name?: string; body: unknown }[] }[] = [];
+    let landing = () => {};
+    engine.commit = (made) =>
+      new Promise((done) => {
+        committed.push(made as never);
+        landing = () => done({ landed: {}, ids: {} } as never);
+      });
+    let turn: (value: Value) => void = () => {};
+    const knob: Realization = (_, io) => {
+      turn = (value) => io.turn(value);
+      return <i>knob</i>;
+    };
+    const page = document.createElement("main");
+    await draw(
+      page,
+      { gives: null },
+      {
+        engine,
+        glass,
+        realized: new Map([["knob", knob]]),
+        find: () => ({ component: "knob", by: "type" }),
+        turning: "t1",
+        ...told,
+      },
+    );
+    giving({ $ref: "h1" });
+    await settled(() => page.querySelector("i"));
+
+    turn(0.3);
+    turn(0.4);
+    turn(0.5);
+    await settled(() => committed.length === 1);
+    expect(committed[0]!.holons).toEqual([
+      { id: "t1", instance: [], name: "turning", body: { of: { $ref: "h1" }, value: 0.3 } },
+    ]);
+    landing();
+    // What was turned to while the first was on its way: only the latest.
+    await settled(() => committed.length === 2);
+    expect(committed[1]!.holons[0]!.body).toEqual({ of: { $ref: "h1" }, value: 0.5 });
+    turn(null);
+    landing();
+    await settled(() => committed.length === 3);
+    expect(committed[2]!.holons[0]!.body).toEqual({});
+    landing();
   });
 
   test("a use naming no component, or one not realized here, is drawn by the one found for it", async () => {

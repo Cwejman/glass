@@ -23,7 +23,12 @@
 //     its render fails, the component for a problem is drawn in its place;
 //   - walks a value proposed where a drawing stands back to a change (back.ts), and
 //     commits it; where the way back finds none, the drawing's host is marked fixed,
-//     data-fixed, a fact of the place no render undoes, for the look to show.
+//     data-fixed, a fact of the place no render undoes, for the look to show. A drawing
+//     given a holon as it is, as one found for it by its type, has no use to walk: what
+//     it proposes is that holon's body, changing(holon, keys);
+//   - holds a value being turned, as a knob is while held, in the holon of the buffer
+//     the page gives it, where every drawing reads it live, and lets it go once the
+//     value is proposed; never committed to the holon turned.
 //
 // A realization renders a node. One that keeps its node for state of its own, as an
 // input does, gives the node with how to update it, and is updated in place of
@@ -43,6 +48,7 @@ import {
   filled,
   isExpression,
   proposing,
+  q,
   textOf,
   together,
   type Expression,
@@ -62,9 +68,10 @@ export type Drawn = { node: Node; update(given: Value[]): void; dispose?(): void
 
 export type Realization = (given: Value[], io: IO) => Node | Drawn;
 
-// Where a drawing stands: the uses walked to it from the root, and its index among the
-// drawings beside it.
-export type Place = { at: readonly string[]; index?: number };
+// Where a drawing stands: the uses walked to it from the root, its index among the
+// drawings beside it, and whether what it was given is the value itself, no use giving
+// it, as for a component found for a holon by its type.
+export type Place = { at: readonly string[]; index?: number; bare?: boolean };
 
 // The chassis's actions, where a drawing stands:
 //   read     the field, as the drawing renders: the value, or nothing until it answers;
@@ -73,7 +80,11 @@ export type Place = { at: readonly string[]; index?: number };
 //   propose  a value in place of what it was given at arg, committed where the way back
 //            finds a change; true once it lands;
 //   remove   proposes it taken out of the list it is drawn in;
-//   pick     the component drawing it, where it is to be chosen.
+//   pick     the component drawing it, where it is to be chosen;
+//   turn     the value what it was given at arg is being turned to, held in the buffer
+//            for values being turned, or, given null, let go; nothing is committed;
+//   turning  the value a holon is being turned to, read live, or nothing where it is
+//            not being turned.
 export type IO = {
   read(asked: Asked): Value | undefined;
   ask(asked: Asked): Promise<Said>;
@@ -81,6 +92,8 @@ export type IO = {
   propose(value: Value, arg?: number): Promise<boolean>;
   remove(): Promise<boolean>;
   pick(component: string): void;
+  turn(value: Value, arg?: number): void;
+  turning(holon: Value): Value | undefined;
 };
 
 export type Drawer = {
@@ -100,6 +113,9 @@ export type Drawer = {
   find?: Find;
   // Told when the page begins to wait on reads for what it shows, and when it is done.
   reading?(busy: boolean): void;
+  // The holon, in a buffer, holding the value being turned and which holon it is of;
+  // without it nothing is held while turned, and only what is proposed is seen.
+  turning?: string;
 };
 
 // A drawing as it leaves the engine: the component it names, or none, what it was given,
@@ -158,6 +174,7 @@ export async function draw(into: Element, root: Read, given: Drawer): Promise<()
     standIns,
     hostNodes,
     hosts: { hostOf: (node) => standIns.get(node), isHost: (node) => hostNodes.has(node) },
+    turn: turner(given),
     check: () => {},
   };
   drawer.check = checker(drawer);
@@ -196,8 +213,37 @@ type Rooted = Drawer & {
   standIns: WeakMap<Node, Node>;
   hostNodes: WeakSet<Node>;
   hosts: Hosts;
+  turn(of: Value, value: Value): void;
   check(): void;
 };
+
+// Holding a value being turned: each written to the buffer's holon as one change, the
+// latest waiting while one is on its way, so a hand turning fast is followed as fast as
+// the engine takes it and never queued behind; null lets go.
+function turner({ engine, turning }: Drawer): Rooted["turn"] {
+  let sending = false;
+  let next: { of: Value; value: Value } | undefined;
+  const send = async () => {
+    if (sending || !next || !turning) return;
+    sending = true;
+    const { of, value } = next;
+    next = undefined;
+    try {
+      await engine.commit({
+        holons: [{ id: turning, instance: [], name: "turning", body: value === null ? {} : { of, value } }],
+        says: value === null ? "let go" : "turning",
+        at: {},
+      } as unknown as Change);
+    } finally {
+      sending = false;
+      void send();
+    }
+  };
+  return (of, value) => {
+    next = { of, value };
+    void send();
+  };
+}
 
 // The actions the chassis keeps for a drawing: with what it was given now, for the items
 // drawn within it to propose their removal from; a render begun and ended, after which
@@ -289,7 +335,14 @@ function ioAt(
   }
 
   async function propose(value: Value, arg = 0) {
-    const change = await changeOf(value, arg);
+    const given = io.given[arg];
+    const change =
+      place.bare && isRef(given)
+        ? await drawer.engine.read(applying(drawer.glass, "changing", given, value)).then((answer) => {
+            if (!("value" in answer)) throw new Error(answer.problem);
+            return answer.value;
+          })
+        : await changeOf(value, arg);
     if (!isRecord(change)) {
       hosting.fixed();
       return false;
@@ -317,6 +370,13 @@ function ioAt(
       return around.propose(items.toSpliced(index, 1));
     },
     pick: hosting.pick,
+    turn: (value, arg = 0) => drawer.turn(io.given[arg] ?? null, value),
+    turning(holon) {
+      if (!drawer.turning || !isRef(holon)) return undefined;
+      const held = read(q`get(${ref(drawer.turning)}, "of")`);
+      if (!isRef(held) || held.$ref !== holon.$ref) return undefined;
+      return read(q`get(${ref(drawer.turning)}, "value")`);
+    },
     begin() {
       drawn = new Set();
       asked = new Set();
@@ -478,12 +538,13 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
   // A drawing of a component, rendered for the first time. A drawing fails only itself:
   // failing while it is first rendered fails its making, and failing once replaced by
   // another, or let go, does nothing.
-  function made(component: string, given: Value[], at: readonly string[]): Made {
+  function made(component: string, given: Value[], at: readonly string[], bare = false): Made {
     const realization = drawer.realized.get(component);
     if (!realization) throw new Error(`the component ${component} has no realization here`);
     // Its place follows the host's, as the host moves among the drawings beside it.
     const within: Place = {
       at,
+      bare,
       get index() {
         return place.index;
       },
@@ -577,7 +638,7 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
 
     try {
       const picked = chosen?.for === JSON.stringify(value) ? chosen.component : undefined;
-      const shown = after(componentOf(value, place, drawer, picked), ({ component, given, at }) => {
+      const shown = after(componentOf(value, place, drawer, picked), ({ component, given, at, bare }) => {
         if (mine !== turn) return;
         found();
         const where = at.join("/");
@@ -590,7 +651,7 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
         }
 
         abandon();
-        const fresh = made(component, given, at);
+        const fresh = made(component, given, at, bare);
         next = { made: fresh, since: setTimeout(() => host.shown(true), patience) };
         drawer.waiting.add(host);
         drawer.check();
@@ -678,17 +739,18 @@ function componentOf(value: Value, place: Place, drawer: Rooted, chosen?: string
   if (drawing?.problem !== undefined) throw new Error(drawing.problem);
   const given = drawing ? drawing.given : [value];
   const at = drawing ? drawing.at : place.at;
+  const bare = !drawing;
   const named = drawing?.$draw?.$ref;
-  if (named && drawer.realized.has(named)) return { component: named, given, at };
+  if (named && drawer.realized.has(named)) return { component: named, given, at, bare };
 
   const use = useOf(value);
   const picked = chosen ?? (use && drawer.picked.get(use));
-  if (picked) return { component: picked, given, at };
+  if (picked) return { component: picked, given, at, bare };
 
   return after(drawer.find(given), (found) => {
     if ("among" in found)
-      return { component: drawer.choose, given: [found.among.map(ref), given[0] ?? null], at };
-    return { component: found.component, given, at };
+      return { component: drawer.choose, given: [found.among.map(ref), given[0] ?? null], at, bare: false };
+    return { component: found.component, given, at, bare };
   });
 }
 

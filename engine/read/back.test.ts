@@ -18,7 +18,7 @@ afterAll(() => made.forEach((at) => rmSync(at, { recursive: true, force: true })
 const id = (n: number) => String(n).padStart(15, "0");
 const declared = { says: "", shape: "json", optional: true };
 
-const natives = ["back", "get", "add", "parse", "print", "each", "steps", "chain", "quote"];
+const natives = ["back", "get", "add", "parse", "print", "each", "steps", "chain", "quote", "changing"];
 const fn = (name: string) => ({ $ref: id(10 + natives.indexOf(name)) });
 const text = id(100);
 
@@ -144,6 +144,35 @@ describe("the way back", () => {
 
     const { value } = await read(asked.gives, [...holons, ...asked.holons]);
     expect((value as { holons: Holon[] }).holons[0]!.body.text).toBe("[1, 2]");
+  });
+
+  test("a holon given as it is, proposed a record: that holon with the record's keys set, the rest kept", async () => {
+    const read = await field();
+    const asking = (keys: Value) => ({
+      gives: { $ref: "~changing", $holds: true },
+      holons: [
+        {
+          id: "~changing",
+          instance: [id(2)],
+          body: { fn: fn("changing"), args: [{ $ref: text }, { $ref: "~keys", $holds: true }] },
+        },
+        { id: "~keys", instance: [id(2)], body: { fn: fn("quote"), args: [keys] } },
+      ] as Holon[],
+    });
+
+    const asked = asking({ text: "[5]", kept: false });
+    expect((await read(asked.gives, asked.holons)).value).toEqual({
+      holons: [
+        { id: text, instance: [], name: "text", body: { text: "[5]", kept: false, texts: ["[1]", "[2]"] } },
+      ],
+      says: "text, kept of text set",
+      at: {},
+    });
+
+    for (const keys of [{ name: "renamed" }, "not a record"]) {
+      const refused = asking(keys as Value);
+      expect((await read(refused.gives, refused.holons)).value).toBeNull();
+    }
   });
 
   test("anything else has no way back", async () => {
