@@ -752,11 +752,14 @@ function within(
   } = { component, given, at, offers };
   if (!offers.length) return plain;
   const asked = offering(drawer.glass, component, given, offers);
+  // A read that fails here fails the drawing, as any read does: drawn without its offers,
+  // it would show what the field does not say.
   return drawer.engine.read(asked).then((answer) => {
-    const drawing = "value" in answer && isDrawing(answer.value) ? answer.value : undefined;
-    return drawing && drawing.problem === undefined
-      ? { ...plain, given: drawing.given, applied: asked }
-      : plain;
+    if (!("value" in answer)) throw new Error(answer.problem);
+    const drawing = answer.value;
+    if (!isDrawing(drawing)) throw new Error(`${component} applied within its offers draws nothing`);
+    if (drawing.problem !== undefined) throw new Error(drawing.problem);
+    return { ...plain, given: drawing.given, applied: asked };
   });
 }
 

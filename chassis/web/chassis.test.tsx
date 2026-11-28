@@ -524,6 +524,33 @@ describe("drawing what an engine gives", () => {
     expect(applied).toHaveLength(1);
   });
 
+  test("where applying a component within offers fails, the drawing fails, the problem said in its place, never drawn without them", async () => {
+    const { engine, giving } = engineOf();
+    engine.read = async (read) =>
+      read.holons?.some(({ id }) => id === "~asked")
+        ? { at: {}, problem: "the offer does not fit" }
+        : { at: {}, value: null };
+    const offered: Realization = () => <span class="offered">drawn without its offers</span>;
+    const page = document.createElement("main");
+    await draw(
+      page,
+      { gives: null },
+      {
+        engine,
+        glass,
+        realized: new Map([
+          [listId, list],
+          ["offered", offered],
+        ]),
+        find: () => ({ component: "offered", by: "type" }),
+        ...told,
+      },
+    );
+    giving({ $draw: { $ref: listId }, given: [[{ $ref: "a" }]], at: ["l"], offers: [{ $ref: "unfolded" }] });
+    await settled(() => page.textContent?.includes("the offer does not fit"));
+    expect(page.querySelector(".offered")).toBeNull();
+  });
+
   test("a component found and applied within offers proposes from the read that applied it, so what an offer filled walks back to the offered holon", async () => {
     const { engine, giving } = engineOf();
     const proposed: Read[] = [];
