@@ -1,0 +1,5 @@
+{"body":{"high":1,"low":0,"value":0.33},"id":"1M8HE0ZJBCEY003","instance":["1M8HE0ZFTM7H003"],"name":"fold"}
+{"body":{"high":1,"low":0,"value":0.5},"id":"1M8HE0ZJBCEY004","instance":["1M8HE0ZFTM7H003"],"name":"depth"}
+{"body":{"high":1,"low":0,"value":0.45},"id":"1M8HE0ZJBCEY005","instance":["1M8HE0ZFTM7H003"],"name":"rings"}
+{"body":{"high":1,"low":0,"value":0.25},"id":"1M8HE0ZJBCEY006","instance":["1M8HE0ZFTM7H003"],"name":"twist"}
+{"body":{"high":1,"low":0,"value":0.3},"id":"1M8HE0ZJBCEY007","instance":["1M8HE0ZFTM7H003"],"name":"ripple"}

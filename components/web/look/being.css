@@ -1,10 +1,10 @@
-/* Being: the light of its members on the dark, square, and beneath it its parameters in
-   a row, each in the colour of the member it is. */
+/* Being: the rosette on the dark, square, and beneath it its parameters as a row of
+   meters. */
 
 .being {
   display: grid;
   justify-items: center;
-  gap: var(--s3);
+  gap: var(--s4);
   margin: 0;
 }
 .being-light {
@@ -14,23 +14,9 @@
   border-radius: var(--radius);
   background: #050507;
 }
-.being-members {
+.being-terms {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--s2);
-}
-/* Each parameter beside a mark of its characteristic's colour, so knob and body are told
-   as one. */
-.being-member {
-  display: flex;
-  align-items: center;
-  gap: var(--s1);
-}
-.being-member::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--member);
+  gap: var(--s2) var(--s1);
 }
