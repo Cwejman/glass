@@ -477,6 +477,25 @@ describe("drawing", () => {
     ]);
   });
 
+  test("a drawing made where offers stand carries them out, nearest first, so what is drawn within it is offered them too", async () => {
+    const read = await field();
+    const { holons, use, offering, view, drawn, framing } = components();
+    const inner = use(view, 1);
+    const offered = offering([ref(101)], framing(inner));
+    const outer = offering([ref(200)], view, 2);
+
+    expect((await read(offered, holons)).value).toEqual({
+      ...drawn([1], [offered.$ref, inner.$ref]),
+      offers: [ref(101)],
+    });
+    expect((await read(outer, holons)).value).toEqual({ ...drawn([2], [outer.$ref]), offers: [ref(200)] });
+    // Within offers already standing, the nearer come first.
+    const nested = offering([ref(200)], framing(offering([ref(101)], framing(inner))));
+    expect(((await read(nested, holons)).value as { offers: Value[] }).offers).toEqual([ref(101), ref(200)]);
+    // Where none stand, a drawing is as it was.
+    expect((await read(use(view, 3), holons)).value).not.toHaveProperty("offers");
+  });
+
   test("a use naming no function is drawn, its component null, for what draws it to find one", async () => {
     const read = await field();
     const { holons, use } = components();

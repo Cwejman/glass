@@ -8,7 +8,7 @@
 // native parse, under handles of their own, so none is taken for a holon of the field.
 
 import type { Engine, Read } from "../engine/engine.ts";
-import { isRecord, isRef, type Value } from "../engine/read/values.ts";
+import { isRecord, isRef, type Ref, type Value } from "../engine/read/values.ts";
 import type { Holon } from "../stores/store.ts";
 
 // The language as glass ships it, by route from glass's level: what a use and a function
@@ -105,6 +105,16 @@ function uses(glass: Glass, id: string, fn: string, args: Value[]): Holon[] {
 // A function applied to values.
 export function applying(glass: Glass, applied: Applied, ...args: Value[]): Read {
   return { gives: held("~asked"), holons: uses(glass, "~asked", glass[applied], args) };
+}
+
+// A function, by its id, applied to values within offers, nearest first: an optional
+// placeholder it leaves unfilled takes the nearest offer of its type, as within a read.
+export function offering(glass: Glass, fn: string, args: Value[], offers: readonly Ref[]): Read {
+  const [use, ...quoted] = uses(glass, "~asked", fn, args);
+  return {
+    gives: held("~asked"),
+    holons: [{ ...use!, body: { ...use!.body, offer: offers.map(({ $ref }) => ({ $ref })) } }, ...quoted],
+  };
 }
 
 // A function applied to each list of values in turn, giving a list.

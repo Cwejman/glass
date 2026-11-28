@@ -35,13 +35,28 @@ export const isClosure = (value: unknown): value is Closure =>
 // the one that applied it. A use naming no function is drawn too, its component null,
 // for what draws it to find one by type. Where working out what it is given failed, it
 // holds the problem instead, so the failure stays at its place and the drawings beside
-// it stand. Only the evaluator makes one, as it does a lambda, so nothing written as
-// data can pass for one; as it leaves the engine it is the record it holds.
-export type Drawing = { $draw: Ref | null; given: Value[]; at: string[]; problem?: string };
+// it stand. It carries the offers standing where it was made, nearest first, where any
+// stand, so what draws it may offer them on to what it draws within it, an offer filling
+// beneath as it fills within a read. Only the evaluator makes one, as it does a lambda, so
+// nothing written as data can pass for one; as it leaves the engine it is the record it
+// holds.
+export type Drawing = { $draw: Ref | null; given: Value[]; at: string[]; offers?: Ref[]; problem?: string };
 const drawings = new WeakSet<object>();
 
-export function drawing($draw: Ref | null, given: Value[], at: readonly string[], problem?: string): Value {
-  const made = { $draw, given, at: [...at], ...(problem !== undefined && { problem }) };
+export function drawing(
+  $draw: Ref | null,
+  given: Value[],
+  at: readonly string[],
+  offers: readonly Ref[] = [],
+  problem?: string,
+): Value {
+  const made = {
+    $draw,
+    given,
+    at: [...at],
+    ...(offers.length > 0 && { offers: offers.map(({ $ref }) => ({ $ref })) }),
+    ...(problem !== undefined && { problem }),
+  };
   drawings.add(made);
   return made as unknown as Value;
 }

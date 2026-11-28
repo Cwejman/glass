@@ -480,6 +480,50 @@ describe("drawing what an engine gives", () => {
     expect(page.querySelector("[data-fixed] > button")).not.toBeNull();
   });
 
+  test("within a drawing made where offers stand, a component found for what it draws is applied within them", async () => {
+    const { engine, giving } = engineOf();
+    // The engine applying a component within offers: here, its optional placeholder takes
+    // the first offer, after what it was given.
+    const applied: Read[] = [];
+    engine.read = async (read) => {
+      const use = read.holons?.find(({ id }) => id === "~asked");
+      const offer = use?.body.offer as Value[] | undefined;
+      if (!offer) return { at: {}, value: null };
+      applied.push(read);
+      const given = (use!.body.args as { $ref: string }[]).map(
+        ({ $ref }) => read.holons!.find(({ id }) => id === $ref)!.body.args,
+      );
+      return { at: {}, value: { $draw: use!.body.fn, given: [...given.flat(), offer[0]!], at: [] } as Value };
+    };
+    const offered: Realization = ([holon, also]) => (
+      <span class="offered">{`${(holon as { $ref: string }).$ref} with ${(also as { $ref?: string })?.$ref ?? "none"}`}</span>
+    );
+    const page = document.createElement("main");
+    await draw(
+      page,
+      { gives: null },
+      {
+        engine,
+        glass,
+        realized: new Map([
+          [listId, list],
+          ["offered", offered],
+        ]),
+        find: () => ({ component: "offered", by: "type" }),
+        ...told,
+      },
+    );
+
+    giving({ $draw: { $ref: listId }, given: [[{ $ref: "a" }]], at: ["l"], offers: [{ $ref: "unfolded" }] });
+    await settled(() => page.textContent === "a with unfolded");
+    expect(applied).toHaveLength(1);
+
+    // Where no offer stands, what is found is given what it was given, as it is.
+    giving({ $draw: { $ref: listId }, given: [[{ $ref: "b" }]], at: ["m"] });
+    await settled(() => page.textContent === "b with none");
+    expect(applied).toHaveLength(1);
+  });
+
   test("a use naming no component, or one not realized here, is drawn by the one found for it", async () => {
     const { engine, giving } = engineOf();
     const page = document.createElement("main");
