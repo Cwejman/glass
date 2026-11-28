@@ -42,7 +42,8 @@
 // change's at is checked. Of its past it keeps each commit as a store logs it, what it
 // said, when and by whom, newest first, so log("location") reads navigation as events:
 // a move proposed says what it did, as "unfolded The design", and a move the browser made
-// itself, a link followed or back, says where it went.
+// itself, a link followed or back, says where it went, made by the location, which holds
+// the browser in the field.
 
 import { canonical } from "../../stores/canonical.ts";
 import { hashOf } from "../../stores/act.ts";
@@ -152,6 +153,7 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
             hash: act,
             when: new Date().toISOString(),
             says: `${head ? "moved" : "opened"} to ${where}`,
+            by: root.id,
             at: [],
             gone: [],
           },

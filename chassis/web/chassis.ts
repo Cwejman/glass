@@ -75,7 +75,8 @@ export type Place = { at: readonly string[]; index?: number; offers?: readonly R
 //   draw     a value within it, at an index among what it draws, by what draws that;
 //   propose  a value in place of what it was given at arg, committed where the way back
 //            finds a change, saying what it does where says is given, so the commit
-//            reads as the act it was, a move as the event it is; true once it lands;
+//            reads as the act it was, a move as the event it is, and made by the
+//            component proposing it; true once it lands;
 //   remove   proposes it taken out of the list it is drawn in, saying so where says is given;
 //   pick     the component drawing it, where it is to be chosen.
 export type IO = {
@@ -220,6 +221,8 @@ type Kept = IO & {
 // What the host a drawing stands in does for it: picks its component, says what value it
 // shows, and draws the problem it met in its place.
 type Hosting = {
+  // The component drawing there, by its holon: who proposes what it proposes.
+  component?: string;
   pick(component: string): void;
   shown(): Value;
   fail(problem: string): void;
@@ -308,7 +311,12 @@ function ioAt(
       hosting.fixed();
       return false;
     }
-    const committed = await drawer.engine.commit({ ...(change as unknown as Change), ...(says && { says }) });
+    // Made by the component that proposed it, at the press of whoever is at the page.
+    const committed = await drawer.engine.commit({
+      ...(change as unknown as Change),
+      ...(says && { says }),
+      ...(hosting.component && { by: hosting.component }),
+    });
     return !("refused" in committed);
   }
 
@@ -546,7 +554,7 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
         drawer.check();
       },
       around,
-      { pick, shown: () => shownNow, fail: failing, fixed: () => (node.dataset.fixed = "") },
+      { component, pick, shown: () => shownNow, fail: failing, fixed: () => (node.dataset.fixed = "") },
     );
     making.io.given = given;
     try {
