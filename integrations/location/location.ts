@@ -38,10 +38,11 @@
 // follows the browser only while something follows it, so a store let go, its
 // subscribers gone as the engine unmounts it, listens to nothing.
 //
-// It keeps only the present, as a buffer does, and names every head it has had, so a
-// change's at is checked. Of its past it keeps each commit as a store logs it, what it
-// said, when and by whom, newest first, with its holons as the commit left them, answered
-// as their versions, so log("location") reads navigation as events:
+// It keeps only the present, as a buffer does. Of its past it keeps each commit, known by
+// its own hash, since an act's may come again, as a store logs it: what it said, when and
+// by whom, newest first, and the holons that commit changed, as it left them, answered as
+// their versions, so a change's at is checked and log("location") reads navigation as
+// events:
 // a move proposed says what it did, as "unfolded The design", and a move the browser made
 // itself, a link followed or back, says where it went, made by the location, which holds
 // the browser in the field.
@@ -99,11 +100,13 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
     history: named("history"),
     unfolded: named("unfolded"),
   };
-  const had = new Map<string, Head>();
-  // Its commits, newest first: each move, what it said, when and by whom, as a store's
-  // acts are logged, the browser's own moves among them, saying where they went; and the
-  // holons as that move left them, its past, so every point in its time can be read.
-  const commits: { logged: Logged; holons: Holon[] }[] = [];
+  // Its commits, newest first: each move's head, what it said, when and by whom, as a
+  // store's acts are logged, the browser's own moves among them, saying where they went;
+  // and the holons that move changed, as it left them, its past, so every point in its
+  // time can be read and none is kept twice.
+  const commits: { head: Head; logged: Logged; holons: Holon[] }[] = [];
+  const at = (commit: string) => commits.findIndex(({ head }) => head.commit === commit);
+  const took = (act: string) => commits.find(({ logged }) => logged.hash === act);
   const listeners = new Set<(head: Head | null) => void>();
   let head: Head | null = null;
   let seen = "";
@@ -127,8 +130,8 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
     ];
   }
 
-  // The store moved to the browser as it stands, where it moved: by an act it took,
-  // named by the act, or by the browser, named by what it now holds.
+  // The store moved to the browser as it stands, where it moved: by an act it took, or
+  // by the browser.
   let moving: Promise<unknown> = Promise.resolve();
   let taking: Act | undefined;
   const moved = () => (moving = moving.then(move));
@@ -138,30 +141,25 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
     const said = canonical(now);
     if (head && said === seen && !taking) return;
     seen = said;
+    // The first commit holds all it serves; each after, only what it changed.
+    const changed = now.filter((holon) => !head || canonical(holon) !== canonical(holons.get(holon.id)));
     for (const holon of now) holons.set(holon.id, holon);
-    const act = taking?.hash ?? (await hashOf(said));
     const where = readableOf(`${location.pathname}${location.search}${location.hash}`);
-    const logged: Logged = taking
-      ? {
-          hash: act,
-          when: taking.when,
-          says: taking.says,
-          ...(taking.by && { by: taking.by }),
-          at: taking.at,
-          gone: [],
-        }
+    const made: Omit<Logged, "hash"> = taking
+      ? { when: taking.when, says: taking.says, ...(taking.by && { by: taking.by }), at: taking.at, gone: [] }
       : {
-          hash: act,
           when: new Date().toISOString(),
           says: `${head ? "moved" : "opened"} to ${where}`,
           by: root.id,
           at: [],
           gone: [],
         };
-    commits.unshift({ logged, holons: now });
+    // An act taken is named by its hash; a move the browser made, by what it says and
+    // changed, as an act's content names it.
+    const act = taking?.hash ?? (await hashOf(canonical({ ...made, holons: changed })));
     taking = undefined;
     head = { act, commit: await hashOf(canonical({ act, before: head?.commit ?? null })) };
-    had.set(act, head);
+    commits.unshift({ head, logged: { hash: act, ...made }, holons: changed });
     for (const listener of listeners) listener(head);
   }
 
@@ -192,22 +190,16 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
 
   async function read(asked: Head, question: Parameters<Store["read"]>[1]) {
     await current();
-    if (had.get(asked.act)?.commit !== asked.commit)
+    const from = at(asked.commit);
+    if (commits[from]?.head.act !== asked.act)
       throw new Error(`a head the location never had: ${asked.commit}`);
-    if ("act" in question)
-      return lines(
-        had.has(question.act)
-          ? [{ act: question.act, ...(question.act !== head?.act && { kept: false }) }]
-          : [],
-      );
+    if ("act" in question) {
+      const taken = took(question.act);
+      return lines(taken ? [{ act: question.act, ...(taken.head !== head && { kept: false }) }] : []);
+    }
     // Its commits as they stood at the head asked, from it back: what each said, or a
-    // holon's versions, each as that commit left it.
-    const since = commits.slice(
-      Math.max(
-        0,
-        commits.findIndex(({ logged }) => logged.hash === asked.act),
-      ),
-    );
+    // holon's versions, each as the commit that changed it left it.
+    const since = commits.slice(from);
     if ("acts" in question) return lines(since.map(({ logged }) => logged));
     if ("versions" in question)
       return lines(since.flatMap(({ holons }) => holons.filter(({ id }) => id === question.versions)));
@@ -220,7 +212,8 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
     await current();
     const refused = await refusals(act);
     if (refused.length) return { refused };
-    if (had.has(act.hash)) return { accepted: had.get(act.hash)! };
+    const taken = took(act.hash);
+    if (taken) return { accepted: taken.head };
 
     const problem = unwritable(act);
     if (problem) return { refused: [{ rule: "location", says: problem }] };
