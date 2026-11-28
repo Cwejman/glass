@@ -84,7 +84,9 @@ describe("a buffer", () => {
     const { store, heads } = await typedInto("g", "gl", "gla");
 
     for (const head of heads) expect(await read(store, head, { holon: id(2) })).toEqual([text(2, "gla")]);
-    expect(await read(store, heads[1]!, { versions: id(2) })).toEqual([text(2, "gla")]);
+    expect(await read(store, heads[1]!, { versions: id(2) })).toEqual([
+      { act: heads.at(-1)!.act, holon: text(2, "gla") },
+    ]);
     expect((await read(store, heads[0]!, { acts: {} })).map(({ hash }) => hash)).toEqual([heads.at(-1)!.act]);
   });
 

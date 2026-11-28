@@ -4,7 +4,7 @@
 
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 import { beforeAll, expect, test } from "bun:test";
-import type { Head, Holon, Store } from "../../stores/store.ts";
+import type { Head, Store, Version } from "../../stores/store.ts";
 import startLocation from "./machine.ts";
 
 beforeAll(() => {
@@ -56,12 +56,19 @@ test("an address come back to is a commit of its own, every head before it still
     );
   }
   const asked = async (head: Head) =>
-    ((await read(store, head, { versions: paramsId })) as Holon[]).map(({ body }) => body.q);
+    ((await read(store, head, { versions: paramsId })) as Version[]).map(({ holon }) => holon.body.q);
   expect(await asked(heads[0]!)).toEqual(["A"]);
   expect(await asked(heads[1]!)).toEqual(["B", "A"]);
   expect(await asked(heads[2]!)).toEqual(["A", "B", "A"]);
   // The hash moved and the params did not: no version of them kept again.
   expect(await asked(heads[3]!)).toEqual(["A", "B", "A"]);
+  // Each version names the act that set it.
+  expect(((await read(store, heads[3]!, { versions: paramsId })) as Version[]).map(({ act }) => act)).toEqual(
+    heads
+      .slice(0, 3)
+      .map(({ act }) => act)
+      .reverse(),
+  );
 
   // Each act is known as taken, the present's alone kept.
   expect(await read(store, heads[3]!, { act: heads[2]!.act })).toEqual([{ act: heads[2]!.act, kept: false }]);

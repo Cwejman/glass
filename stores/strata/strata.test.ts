@@ -204,13 +204,14 @@ describe("strata", () => {
     ]);
   });
 
-  test("a holon's versions are read newest first, and its old facts are gone", async () => {
+  test("a holon's versions are read newest first, each with the act that set it, and its old facts are gone", async () => {
     const { store } = opened();
     const first = await accepted(store, act(null, [note]));
     const second = await accepted(store, act(first, [{ ...note, body: { text: "changed" } }]));
 
     const versions = await read(store, second, { versions: id(1) });
-    expect(versions.map((version) => version.body.text)).toEqual(["changed", "Glass holds holons"]);
+    expect(versions.map((version) => version.holon.body.text)).toEqual(["changed", "Glass holds holons"]);
+    expect(versions.map((version) => version.act)).toEqual([second.act, first.act]);
     expect(await read(store, second, { said: { a: "text", word: "holons" } })).toEqual([]);
     expect(await read(store, first, { said: { a: "text", word: "holons" } })).toHaveLength(1);
   });

@@ -1,0 +1,111 @@
+[
+ {
+  "id": "1M7JND1XQPFA0MK",
+  "flow": [
+   {
+    "keep": 0
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3
+   },
+   {
+    "keep": 4
+   },
+   {
+    "keep": 5
+   },
+   {
+    "keep": 6
+   },
+   {
+    "keep": 7
+   },
+   {
+    "keep": 8,
+    "change": [
+     [
+      "Every point in the location's time can be read: it keeps each commit's holons as its past, read as their versions, and Moves, given `log(\"location\")` and `versions(@location:params)`, draws each move, newest first, a link back to the address it left, following which is a move committed in turn.",
+      "Every point in the location's time can be read: it keeps each commit, known by its own hash since an act may come again, with the holons that commit changed as its past, read as their versions, each naming the act that set it; and Moves, given `log(\"location\")` and `versions(@location:params)`, draws each move, newest first, a link to where it went, what the address asked paired with the move by that hash, following which is a move committed in turn."
+     ]
+    ]
+   },
+   {
+    "keep": 9
+   },
+   {
+    "keep": 10
+   },
+   {
+    "keep": 11
+   },
+   {
+    "keep": 12
+   },
+   {
+    "keep": 13
+   },
+   {
+    "keep": 14
+   },
+   {
+    "keep": 15
+   },
+   {
+    "keep": 16
+   },
+   {
+    "keep": 17
+   },
+   {
+    "keep": 18
+   },
+   {
+    "keep": 19
+   },
+   {
+    "keep": 20
+   },
+   {
+    "keep": 21
+   },
+   {
+    "keep": 22
+   }
+  ]
+ },
+ {
+  "id": "1M7JND1XQPFA0JD",
+  "flow": [
+   {
+    "keep": 0
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2,
+    "change": [
+     [
+      "history, `log` and `versions`, a holon's versions newest first as far as whatever holds it keeps its past;",
+      "history, `log` and `versions`, a holon's versions newest first, each its body and the hash of the act that set it, as far as whatever holds it keeps its past;"
+     ]
+    ]
+   },
+   {
+    "keep": 3
+   },
+   {
+    "keep": 4
+   }
+  ]
+ },
+ {
+  "says": "Knowledge says the location keeps its past by commit, each commit what it changed, a version naming the act that set it, and Moves leading where each move went"
+ }
+]

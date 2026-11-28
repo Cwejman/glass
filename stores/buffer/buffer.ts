@@ -7,7 +7,8 @@
 // What each question answers, without a past:
 //   - read at a head the buffer has had answers the present, whichever head it names,
 //     since no earlier state is kept to answer from; at a head it never had, it refuses.
-//   - versions gives the present version alone, and acts the latest act alone.
+//   - versions gives the present version alone, with the act that set it, and acts the
+//     latest act alone.
 //   - act says whether the buffer took an act. It keeps the name of every head it has
 //     had, and nothing of what they held, so a change's at is checked as for any store;
 //     of an act before the present it says kept: false, as what it left is not kept.
@@ -32,6 +33,7 @@ export function buffer(): Store {
   // The present: every holon by id, the head, the latest act as acts lists it, and the
   // name of every head the buffer has had, by its act's content hash.
   const holons = new Map<string, Holon>();
+  const setBy = new Map<string, string>();
   let head: Head | null = null;
   let latest: Record<string, unknown> | null = null;
   const had = new Map<string, Head>();
@@ -51,6 +53,10 @@ export function buffer(): Store {
     if ("acts" in question) {
       const since = question.acts.since;
       return lines(latest && latest.hash !== since ? [json(latest)] : []);
+    }
+    if ("versions" in question) {
+      const holon = holons.get(question.versions);
+      return lines(holon ? [json({ act: setBy.get(holon.id), holon })] : []);
     }
     return present(holons, question);
   }
@@ -77,7 +83,7 @@ export function buffer(): Store {
         : { refused: [{ rule: "over", says: "judged against a head this buffer never had" }] };
 
     for (const id of act.gone) holons.delete(id);
-    for (const holon of act.holons) holons.set(holon.id, holon);
+    for (const holon of act.holons) (holons.set(holon.id, holon), setBy.set(holon.id, act.hash));
 
     const { hash, when, says, by, at, gone, parts } = act;
     head = { act: hash, commit: await hashOf(canonical({ act: hash, before: head?.commit ?? null })) };
@@ -100,19 +106,18 @@ export function buffer(): Store {
 // ---- The present, asked
 
 // What a store holding only the present answers of it: a holon, many, one by address, a
-// whole, facts, the holons saying a word, and a holon's versions, its present alone. A
-// buffer answers so, and so may an integration holding a present of its own.
+// whole, facts and the holons saying a word. A buffer answers so, and so may an
+// integration holding a present of its own.
 export function present(
   holons: ReadonlyMap<string, Holon>,
-  question: Exclude<Question, { act: string } | { acts: { since?: string } }>,
+  question: Exclude<Question, { act: string } | { acts: { since?: string } } | { versions: string }>,
 ): Uint8Array {
   if ("holon" in question) return lines(kept([question.holon]).map(lineOf));
   if ("holons" in question) return lines(kept(question.holons).map(lineOf));
   if ("address" in question) return lines(kept([addressed(...question.address)]).map(lineOf));
   if ("whole" in question) return lines(whole(question.whole).map(lineOf));
   if ("facts" in question) return lines(facts(question.facts).map(json));
-  if ("said" in question) return lines(said(question.said).map(json));
-  return lines(kept([question.versions]).map(lineOf));
+  return lines(said(question.said).map(json));
 
   // The holons kept by these ids, in the order given, those not kept left out.
   function kept(ids: readonly (string | undefined)[]) {

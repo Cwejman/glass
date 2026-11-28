@@ -72,7 +72,7 @@ async function answerAt(storages: Storages, head: Head, view: View, question: Qu
     return lines(said.map(([key]) => json({ e: partsOf(key)[2], a, v: word })));
   }
 
-  if ("versions" in question) return lines(await versionLines(storages, view, question.versions));
+  if ("versions" in question) return lines(await versionLines(storages, head, view, question.versions));
 
   if ("act" in question) {
     const taken = await stamps(storages, view, "acts", keyOf([question.act]));
@@ -265,14 +265,28 @@ async function factsKept(storages: Storages, view: View, e: string, a: unknown, 
   return held ? factsOf(held.version).filter((fact) => kept(a, fact.a) && kept(v, fact.v)) : [];
 }
 
-// A holon's versions, newest first, each line as it was written: every act that set it,
-// as the index keeps them by id. A holon let go has none.
-async function versionLines(storages: Storages, view: View, id: string) {
+// A holon's versions, newest first, each as it was written with the act that set it:
+// every act that set it, as the index keeps them by id, each named by its content hash,
+// found walking the history back from the head as far as the oldest. A holon let go has
+// none.
+async function versionLines(storages: Storages, head: Head, view: View, id: string) {
   const all = await stamps(storages, view, "ids", keyOf([id]));
   if (!all.length || all[0]!.value === null) return [];
 
-  const pointers = all.flatMap(({ value }) => (value ? [valueFrom("ids", value) as Pointer] : []));
-  return Promise.all(pointers.map((pointer) => versionBytes(storages, pointer)));
+  const set = all.flatMap(({ act, value }) =>
+    value ? [{ act, pointer: valueFrom("ids", value) as Pointer }] : [],
+  );
+  const acts = new Map<number, string>();
+  for (let name: string | undefined = head.commit; name && !acts.has(set.at(-1)!.act); ) {
+    const { number, predecessors } = await commitAt(storages.history, name);
+    acts.set(number, (await headAt(storages.history, name)).act);
+    name = predecessors[0];
+  }
+  return Promise.all(
+    set.map(async ({ act, pointer }) =>
+      json({ act: acts.get(act), holon: JSON.parse(decoder.decode(await versionBytes(storages, pointer))) }),
+    ),
+  );
 }
 
 // The acts from a head back to the one named since, newest first: each commit's act,

@@ -13,6 +13,9 @@
 // A holon: its id, the types it is an instance of, its name, its mould if it is a type,
 // and its body. In a body, {"$ref": id} refers to another holon and says whether it
 // holds it.
+// A holon as an act set it: one of its versions, with the content hash of that act.
+export type Version = { act: string; holon: Holon };
+
 export type Holon = {
   id: string;
   instance: string[];
@@ -37,7 +40,8 @@ export type Clause = { e?: string; a?: string; v?: Value };
 // a whole and a name;
 // a whole, a holon and what it holds, down to a depth, reading but not entering the
 // holons of the types named by id in stop, as far as this store keeps them; the facts
-// matching a clause; the holons containing a word under a key; a holon's versions; the
+// matching a clause; the holons containing a word under a key; a holon's versions, each
+// with the act that set it; the
 // acts before the head; or whether the store took an act, named by its content hash, and
 // where in its history, or kept: false where the store took it but keeps nothing of how
 // it stood then, as a buffer keeps only the present.

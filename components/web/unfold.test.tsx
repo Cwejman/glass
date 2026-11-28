@@ -114,9 +114,9 @@ test("a face, and a card in a list, unfolds in place and folds again, what is un
     (integration as unknown as { value: { id: string } }).value.id,
   );
 
-  // The moves are navigable: Moves draws each, newest first, a link back to the address
-  // it left, read from the location's past by versions.
-  const trail = await engine.read(await parsed("versions(@location:params) | map(p => p.unfold)"));
+  // The moves are navigable: Moves draws each, newest first, a link to where it went,
+  // read from the location's past by versions.
+  const trail = await engine.read(await parsed("versions(@location:params) | map(v => v.body.unfold)"));
   expect((trail as unknown as { value: (string | null)[] }).value.slice(0, 3)).toEqual([
     opened,
     null,

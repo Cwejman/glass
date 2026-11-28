@@ -13,7 +13,7 @@
 // A read may carry holons of its own, kept in no store, each under a handle. A handle is
 // looked up among them, as from the store "read", and never asked of the stores.
 
-import type { Clause, Fact, Head, Holon, Question, Store } from "../../stores/store.ts";
+import type { Clause, Fact, Head, Holon, Question, Store, Version } from "../../stores/store.ts";
 import { isHandle } from "../commit/change.ts";
 import type { Heads } from "../engine.ts";
 import type { Maybe } from "./maybe.ts";
@@ -51,9 +51,10 @@ export type Field = {
   address(whole: string, name: string): Promise<string | null>;
   // A store's commits, newest first.
   log(store: string): Promise<Logged[]>;
-  // A holon's versions, newest first, as the first store keeping it keeps its past: all
-  // of it, as strata does, or the present alone, as a buffer does.
-  versions(id: string): Promise<Holon[]>;
+  // A holon's versions, newest first, each with the act that set it, as the first store
+  // keeping it keeps its past: all of it, as strata does, or the present alone, as a
+  // buffer does.
+  versions(id: string): Promise<Version[]>;
   // The stores this read asked.
   asked: ReadonlySet<string>;
   // The holons this read found kept differently in two stores.
@@ -197,7 +198,7 @@ export function fieldOf(stores: Stores, heads: Heads, carried: readonly Holon[] 
     log: async (store) => (names.includes(store) ? ((await ask(store, { acts: {} })) as Logged[]) : []),
     versions: async (id) => {
       const [keeper] = await keepers(id);
-      return keeper ? ((await ask(keeper, { versions: id })) as Holon[]) : [];
+      return keeper ? ((await ask(keeper, { versions: id })) as Version[]) : [];
     },
     asked,
     diverged,

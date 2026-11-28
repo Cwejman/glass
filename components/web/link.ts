@@ -7,5 +7,8 @@ import { href as asking } from "../../integrations/location/location.ts";
 
 export const href = (text: string) => asking({ q: text }, "/");
 
+// The link to the site's root asking these params, as an address the location held did.
+export const hrefAsking = (params: Record<string, string>) => asking(params, "/");
+
 // The link to a holon.
 export const hrefTo = (id: string) => href(`@${id}`);

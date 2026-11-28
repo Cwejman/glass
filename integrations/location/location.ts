@@ -41,7 +41,7 @@
 // It keeps only the present, as a buffer does. Of its past it keeps each commit, known by
 // its own hash, since an act's may come again, as a store logs it: what it said, when and
 // by whom, newest first, and the holons that commit changed, as it left them, answered as
-// their versions, so a change's at is checked and log("location") reads navigation as
+// their versions, each with the act that set it, so a change's at is checked and log("location") reads navigation as
 // events:
 // a move proposed says what it did, as "unfolded The design", and a move the browser made
 // itself, a link followed or back, says where it went, made by the location, which holds
@@ -202,7 +202,11 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
     const since = commits.slice(from);
     if ("acts" in question) return lines(since.map(({ logged }) => logged));
     if ("versions" in question)
-      return lines(since.flatMap(({ holons }) => holons.filter(({ id }) => id === question.versions)));
+      return lines(
+        since.flatMap(({ logged, holons }) =>
+          holons.filter(({ id }) => id === question.versions).map((holon) => ({ act: logged.hash, holon })),
+        ),
+      );
     return present(holons, question);
   }
 
