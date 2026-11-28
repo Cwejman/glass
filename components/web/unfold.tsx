@@ -12,6 +12,10 @@ import type { IO } from "../../chassis/web/chassis.ts";
 export type Unfolding = { open: Set<string>; toggle(id: string, name: string): Promise<boolean> };
 
 // What is unfolded, as the holon offered at place holds it; nothing where none is offered.
+// place is the index of the unfolded placeholder among what the component takes, second
+// in Brief's input and Value's, as unfold-place.test.ts checks: a position, where glass matches by
+// type, never by order (23/17), a debt owed to the thread Propose by type, not position,
+// until io.propose names what it changes by its type.
 export function unfoldingOf(unfolded: Value, io: IO, place = 1): Unfolding | undefined {
   if (!isRef(unfolded)) return undefined;
   const held = io.read(q`get(${unfolded}, "holons")`);
