@@ -8,7 +8,10 @@
 //            no type, a type naming its keys;
 //   history  the browser's history: its entries, each an address, and at, the index of
 //            the one shown; where the browser has no Navigation API, only how many there
-//            are, as window.history says.
+//            are, as window.history says;
+//   unfolded the holons opened where they stand, of glass's type unfolded: what the param
+//            unfold asks, their ids by commas, so what is open is part of the address,
+//            and comes with its history and with sharing it.
 //
 // Running, it serves that same store, the same holons under the same ids and addresses,
 // the three as the browser stands; not running, strata serves it as kept, so whatever
@@ -85,7 +88,12 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
     if (!found) throw new Error(`the location's own store holds no ${name}`);
     return found;
   };
-  const ids = { address: named("address"), params: named("params"), history: named("history") };
+  const ids = {
+    address: named("address"),
+    params: named("params"),
+    history: named("history"),
+    unfolded: named("unfolded"),
+  };
   const had = new Map<string, Head>();
   const listeners = new Set<(head: Head | null) => void>();
   let head: Head | null = null;
@@ -101,10 +109,12 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
           says: "This browser shows only how many entries its history holds.",
         };
     const as = (id: string, body: Holon["body"]): Holon => ({ ...holons.get(id)!, body });
+    const params = Object.fromEntries(new URLSearchParams(search));
     return [
       as(ids.address, { origin, path: pathname, hash }),
-      as(ids.params, Object.fromEntries(new URLSearchParams(search))),
+      as(ids.params, params),
       as(ids.history, history),
+      as(ids.unfolded, { holons: unfoldedOf(params[unfold]) }),
     ];
   }
 
@@ -180,7 +190,11 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
 
     const written = (id: string) => act.holons.find((holon) => holon.id === id)?.body;
     const address = written(ids.address) ?? holons.get(ids.address)!.body;
-    const params = written(ids.params) ?? holons.get(ids.params)!.body;
+    const opened = written(ids.unfolded)?.holons;
+    const params = {
+      ...(written(ids.params) ?? holons.get(ids.params)!.body),
+      ...(Array.isArray(opened) && { [unfold]: opened.map(({ $ref }) => $ref).join(",") }),
+    };
     const at = written(ids.history)?.at;
 
     if (typeof at === "number" && at !== holons.get(ids.history)!.body.at) {
@@ -215,7 +229,13 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
         if (!navigation) return "this browser lets no move through its history be asked";
         if (canonical(body.entries) !== canonical(holons.get(ids.history)!.body.entries))
           return "the history's entries are the browser's alone";
-      } else return "the location holds only its address, params and history";
+      } else if (id === ids.unfolded) {
+        if (
+          !Array.isArray(body.holons) ||
+          !body.holons.every((one) => isRef(one) && /^[0-9A-Z]+$/.test(one.$ref))
+        )
+          return "what is unfolded is a list of holons";
+      } else return "the location holds only its address, params, history and what is unfolded";
     }
   }
 
@@ -234,6 +254,16 @@ export async function locationStore(own: Store, scope: Scope = "page"): Promise<
 
 const encoder = new TextEncoder();
 const lines = (all: unknown[]) => encoder.encode(all.map((line) => `${JSON.stringify(line)}\n`).join(""));
+
+// The param that asks what is unfolded, and the holons it names.
+const unfold = "unfold";
+const unfoldedOf = (ids: string | undefined) =>
+  (ids ?? "")
+    .split(",")
+    .filter((id) => /^[0-9A-Z]+$/.test(id))
+    .map(($ref) => ({ $ref }));
+const isRef = (value: unknown): value is { $ref: string } =>
+  typeof value === "object" && value !== null && typeof (value as { $ref?: unknown }).$ref === "string";
 
 // Every holon a store of a few holons keeps, as it stands: each named, as the location's
 // are, and so found by the facts of their names.

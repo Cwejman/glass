@@ -1,0 +1,2 @@
+{"body":{"contents":[{"$holds":true,"$ref":"1M87J689KAAC005"},{"$holds":true,"$ref":"1M87J689KAAC006"},{"$holds":true,"$ref":"1M87J689KAAC007"},{"$holds":true,"$ref":"1M87J689KAAC002"},{"$holds":true,"$ref":"1M8FYZCQXS3A002"}],"dependencies":[{"$holds":true,"$ref":"1M87J689KAAC001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M87J689KAAC000","instance":["1M75HB35AC75002"],"name":"location"}
+{"body":{"holons":[]},"id":"1M8FYZCQXS3A002","instance":["1M8FYZCQXS3A000"],"name":"unfolded"}

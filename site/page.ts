@@ -12,7 +12,7 @@
 import type { Engine, Read } from "../engine/engine.ts";
 
 import { askingByKey } from "../components/web/asking.ts";
-import { applying, found } from "../language/shipped.ts";
+import { applying, found, offered } from "../language/shipped.ts";
 import { draw } from "../chassis/web/chassis.ts";
 import { working } from "./busy.ts";
 import { inspecting } from "./inspector.tsx";
@@ -21,6 +21,7 @@ import { sameThread, workers } from "../runtime/runtime.ts";
 import { portChannel } from "../wire/port.ts";
 import { objectServedOn, serveObject } from "../wire/wire.ts";
 import type { Store } from "../stores/store.ts";
+import type { Ref, Value } from "../engine/read/values.ts";
 
 const page = document.getElementById("glass")!;
 
@@ -29,8 +30,10 @@ const engineCode = new URL("../engine/browser.ts", import.meta.url);
 const strataCode = new URL("../stores/strata/browser.ts", import.meta.url);
 const locationCode = new URL("../integrations/location/browser.ts", import.meta.url);
 
-// What the page draws: Reader, given what the address asks.
+// What the page draws: Reader, given what the address asks, offering what the address
+// holds unfolded, so every component beneath that takes it is given it.
 const root = 'Reader(get(@location:params, "q"))';
+const unfolded = "@location:unfolded";
 
 // Each kept whole: once opened, what it holds is fetched in the background, its index first
 // and then its commits from the newest back, behind any read waiting, so moving within the
@@ -67,8 +70,13 @@ try {
     document.title = asking ? `${asking} · Glass` : "Glass";
   });
 
-  const read = await engine.read(applying(glass, "parse", root));
-  if (!("value" in read)) throw new Error(`the page's read does not read: ${read.problem}`);
+  const parsed = await engine.read(applying(glass, "parse", root));
+  if (!("value" in parsed)) throw new Error(`the page's read does not read: ${parsed.problem}`);
+  const offering = await engine.read(applying(glass, "parse", unfolded));
+  const offer = "value" in offering ? (offering.value as unknown as Read).gives : undefined;
+  if (!offer || typeof offer !== "object" || !("$ref" in offer))
+    throw new Error(`the page finds no ${unfolded}`);
+  const read = { value: offered(parsed.value as unknown as Read, [offer as Ref]) as unknown as Value };
 
   // The chassis, given the components the field realizes on the web, each loaded as built
   // at its path (build.ts), and those it draws for its own cases.

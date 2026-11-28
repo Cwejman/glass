@@ -1,0 +1,2 @@
+{"body":{"input":[{"$holds":true,"$ref":"1M7Z0CF9HHJN012"},{"$holds":true,"$optional":true,"$ref":"1M8FYZCQXS3A001"}],"realized":{"web":"components/web/brief.tsx"},"says":"A brief: its name, its flow, and its sections read through after it, each with the flow of its own."},"id":"1M6YD90YH1TJ00W","instance":["1M6YD90YH1TJ003"],"name":"Brief"}
+{"body":{},"id":"1M8FYZCQXS3A001","instance":["1M8FYZCQXS3A000"],"name":"unfolded"}

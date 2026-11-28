@@ -117,6 +117,29 @@ export function offering(glass: Glass, fn: string, args: Value[], offers: readon
   };
 }
 
+// A read, offering what its use offers and these beside it, nearest first: an optional
+// placeholder of their type in any use beneath it, left unfilled, takes them.
+export function offered(read: Read, offers: readonly Ref[]): Read {
+  const gives = isRef(read.gives) ? read.gives.$ref : undefined;
+  return {
+    ...read,
+    holons: (read.holons ?? []).map((holon) =>
+      holon.id === gives
+        ? {
+            ...holon,
+            body: {
+              ...holon.body,
+              offer: [
+                ...(Array.isArray(holon.body.offer) ? holon.body.offer : []),
+                ...offers.map(({ $ref }) => ({ $ref })),
+              ],
+            },
+          }
+        : holon,
+    ),
+  };
+}
+
 // A function applied to each list of values in turn, giving a list.
 export function applyingEach(glass: Glass, applied: Applied, each: Value[][]): Read {
   return {

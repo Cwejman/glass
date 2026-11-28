@@ -78,6 +78,33 @@
 .brief .face {
   margin: 0 0 var(--s4);
 }
+/* A face unfolds in place: a quiet control at its side, and the brief, once unfolded,
+   read within its flow behind a line, as a reading of its own. */
+.brief .face {
+  position: relative;
+}
+.brief .unfold {
+  position: absolute;
+  left: calc(-1 * var(--s5));
+  top: var(--s2);
+  width: var(--s4);
+  height: var(--s4);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+.brief .unfold:hover,
+.brief .unfold:focus-visible {
+  color: var(--link);
+}
+.brief .face.unfolded > :not(.unfold) {
+  padding-left: var(--s4);
+  border-left: 2px solid var(--line);
+}
 .brief .waiting {
   min-height: 4rem;
 }
