@@ -17,6 +17,7 @@ import { draw } from "../chassis/web/chassis.ts";
 import { working } from "./busy.ts";
 import { inspecting } from "./inspector.tsx";
 import { realizedOn } from "../chassis/web/realized.ts";
+import { hosted } from "../chassis/gl/gl.ts";
 import { sameThread, workers } from "../runtime/runtime.ts";
 import { portChannel } from "../wire/port.ts";
 import { objectServedOn, serveObject } from "../wire/wire.ts";
@@ -78,14 +79,16 @@ try {
     throw new Error(`the page finds no ${unfolded}`);
   const read = { value: offered(parsed.value as unknown as Read, [offer as Ref]) as unknown as Value };
 
-  // The chassis, given the components the field realizes on the web, each loaded as built
-  // at its path (build.ts), and those it draws for its own cases.
+  // The chassis, given the components the field realizes on the web, or in light on a
+  // canvas within it (chassis/gl/gl.ts), each loaded as built at its path (build.ts), and
+  // those it draws for its own cases.
   const components = await realizedOn(
     (read) => engine.read(read),
     glass,
     "web",
     (path) => import(`/${path.replace(/\.tsx?$/, ".js")}`).then((module) => module.default),
     { choose: "components:Choose", fallback: "components:Value", problem: "components:Problem" },
+    { gl: hosted },
   );
   // What the page shows waiting on reads shows the page working.
   let done = () => {};

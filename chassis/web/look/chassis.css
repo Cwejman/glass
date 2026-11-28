@@ -12,3 +12,27 @@
   color: var(--quiet);
   font-style: italic;
 }
+
+/* A drawing in light (chassis/gl/gl.ts): its canvas filling it, and the regions it may be
+   pressed at laid over it, each a button seen only when it has focus or is hovered. */
+.lit {
+  position: relative;
+}
+.lit > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lit > .regions > button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.lit > .regions > button:hover,
+.lit > .regions > button:focus-visible {
+  outline: 1.5px solid var(--link);
+  outline-offset: 2px;
+}

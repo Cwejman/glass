@@ -53,14 +53,14 @@ const startedBuilt: BunPlugin = {
   },
 };
 
-// And each component's code on the web, as the field names it, in whichever store keeps
-// the component, which the page loads by its path (page.ts).
+// And each component's code on the web, or on a surface nested in it, as the field names
+// it, in whichever store keeps the component, which the page loads by its path (page.ts).
 const kept = await holonsHere(...(await storesHere()).keys());
 const realized = Object.values(kept)
   .flatMap((holons) => holons)
   .flatMap(({ body }) => {
-    const web = (body.realized as { web?: unknown } | undefined)?.web;
-    return typeof web === "string" ? [web] : [];
+    const { web, gl } = (body.realized ?? {}) as { web?: unknown; gl?: unknown };
+    return [web, gl].filter((code): code is string => typeof code === "string");
   });
 
 const built = await Bun.build({
