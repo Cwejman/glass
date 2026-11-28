@@ -3,7 +3,7 @@
 // live, by sections: the wholes of it and of each section, entering no brief standing in
 // a flow, so it is drawn from one answer (prose.tsx). What stands in a flow that is not
 // prose is drawn by the component found for it, but a brief standing there is a card
-// leading to it: it is read where it leads, or unfolded and read where it stands.
+// leading to it: it is read where it leads.
 //
 // The brief is drawn again whenever its answer changes, all at once, so each drawing
 // within keeps its place among the rest. Given another brief, it is made anew, and the
@@ -18,7 +18,6 @@ import { q } from "../../language/shipped.ts";
 import type { IO, Realization } from "../../chassis/web/chassis.ts";
 import { block, refsOf, type Holons, type Read } from "./prose.tsx";
 import { cardOf } from "./value.tsx";
-import { unfoldable } from "./unfold.tsx";
 
 export const brief: Realization = ([given = null], io) => {
   if (!isRef(given)) return <article class="brief">{noted("What is given is no brief.")}</article>;
@@ -29,9 +28,7 @@ export const brief: Realization = ([given = null], io) => {
   const wholes = io.read(q`sections(${given})`);
   return (
     <article class="brief">
-      {wholes === undefined
-        ? null
-        : section(holonsOf(wholes), given.$ref, 1, new Set(), drawer(io), facing(io, given.$ref), io)}
+      {wholes === undefined ? null : section(holonsOf(wholes), given.$ref, 1, new Set(), drawer(io), io)}
     </article>
   );
 };
@@ -43,7 +40,6 @@ function section(
   depth: number,
   reached: Set<string>,
   drawn: (id: string) => Child,
-  faced: (brief: Read) => Node,
   io: IO,
 ): Node {
   reached.add(id);
@@ -53,7 +49,7 @@ function section(
   const Heading = `h${Math.min(depth, 6)}`;
   const flow = refsOf(brief.body.prose).map((inner) => {
     const holon = holons[inner];
-    return block(holons, inner) ?? (holon?.types.includes("brief") ? faced(holon) : drawn(inner));
+    return block(holons, inner) ?? (holon?.types.includes("brief") ? faceOf(holon, io) : drawn(inner));
   });
   const parts = refsOf(brief.body.parts).filter((part) => !reached.has(part));
 
@@ -61,7 +57,7 @@ function section(
     <section>
       <Heading>{depth === 1 ? brief.name : <a href={hrefTo(id)}>{brief.name}</a>}</Heading>
       {flow}
-      {parts.map((part) => section(holons, part, depth + 1, reached, drawn, faced, io))}
+      {parts.map((part) => section(holons, part, depth + 1, reached, drawn, io))}
     </section>
   );
 }
@@ -76,22 +72,10 @@ function drawer(io: IO) {
 const noted = (text: string) => <p class="note">{text}</p>;
 
 // A brief standing in another's flow: a card leading to it, by its name, saying its
-// first paragraph once read, that may unfold in place into the brief itself, read where
-// it stands; kept for the brief it stands in, each face at the next index past what the
-// flow draws.
-function facing(io: IO, within: string) {
-  let index = 0;
-  return (brief: Read): Node => {
-    const name = brief.name ?? `@${brief.id}`;
-    return (
-      <div class="face">
-        {unfoldable(io, `brief ${within}`, brief.id, cardOf(io, brief.id, name), facedAt + index++, name)}
-      </div>
-    );
-  };
-}
-
-const facedAt = 1 << 20;
+// first paragraph once read.
+const faceOf = (brief: Read, io: IO): Node => (
+  <div class="face">{cardOf(io, brief.id, brief.name ?? `@${brief.id}`)}</div>
+);
 
 // What sections gives, the holons of every whole, as one.
 function holonsOf(wholes: Value): Holons {

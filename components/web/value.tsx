@@ -7,9 +7,8 @@
 //
 // Holons in a list are shown as cards, as rows, or as a table where they keep the same
 // fields, the reader choosing, remembered for the place in this browser; few are cards
-// at first, many rows. Each says what it is by the rules of summary.ts, and may unfold in
-// place, drawn there by the component found for it (unfold.tsx). A few of them within a
-// record are said inline.
+// at first, many rows. Each says what it is by the rules of summary.ts. A few of them
+// within a record are said inline.
 //
 // A holon referred to anywhere is a link, ?q=@id, so moving between holons is following
 // links, and the browser keeps the way back. Each link and card says the name of the
@@ -23,7 +22,6 @@ import { isRecord, isRef, ref, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
 import { isDrawing, type IO, type Realization } from "../../chassis/web/chassis.ts";
 import { inline as inlineProse, type Holons } from "./prose.tsx";
-import { unfoldable } from "./unfold.tsx";
 import { ledeOf, modeFor, saidOf, sharedKeys, summaryOf, titleOf, type Mode, type Said } from "./summary.ts";
 
 // So many items of a list or a record are drawn, and the rest counted.
@@ -290,10 +288,6 @@ function link(io: IO, id: string, held = false): Node {
 
 const modes: Mode[] = ["cards", "rows", "table"];
 
-// Where a holon unfolded in a list is drawn among what the value draws: past any index a
-// value draws at itself, so the two never take each other's place.
-const unfoldedAt = 1 << 20;
-
 // A holon as a card, a link wholly, said once it is read.
 export function cardOf(io: IO, id: string, name?: string, read: Summed = summed(io, id)): Node {
   const summary = read?.summary ?? summaryOf(undefined, id);
@@ -350,17 +344,8 @@ function holonsOf(io: IO, ids: string[], { title, place }: { title?: string; pla
         </span>
       </header>
       <ul class="rows" data-mode={mode === "table" ? "rows" : mode} hidden={mode === "table"}>
-        {shownIds.map((id, i) => (
-          <li>
-            {unfoldable(
-              io,
-              place ?? placeOf(ids),
-              id,
-              cardOf(io, id, undefined, reads.get(id)),
-              unfoldedAt + i,
-              reads.get(id)?.summary.title ?? "it",
-            )}
-          </li>
+        {shownIds.map((id) => (
+          <li>{cardOf(io, id, undefined, reads.get(id))}</li>
         ))}
         {ids.length > most && <li class="meta more">{`${(ids.length - most).toLocaleString("en")} more`}</li>}
       </ul>

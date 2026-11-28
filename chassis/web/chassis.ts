@@ -73,9 +73,7 @@ export type Place = { at: readonly string[]; index?: number };
 //   propose  a value in place of what it was given at arg, committed where the way back
 //            finds a change; true once it lands;
 //   remove   proposes it taken out of the list it is drawn in;
-//   pick     the component drawing it, where it is to be chosen;
-//   again    it rendered once more, where what the browser keeps for convenience, as
-//            what the reader unfolded, has changed what it draws; never the field.
+//   pick     the component drawing it, where it is to be chosen.
 export type IO = {
   read(asked: Asked): Value | undefined;
   ask(asked: Asked): Promise<Said>;
@@ -83,7 +81,6 @@ export type IO = {
   propose(value: Value, arg?: number): Promise<boolean>;
   remove(): Promise<boolean>;
   pick(component: string): void;
-  again(): void;
 };
 
 export type Drawer = {
@@ -320,8 +317,6 @@ function ioAt(
       return around.propose(items.toSpliced(index, 1));
     },
     pick: hosting.pick,
-    // As an answer saying something new does: the drawing marked to render again.
-    again: rendering,
     begin() {
       drawn = new Set();
       asked = new Set();

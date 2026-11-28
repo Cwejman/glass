@@ -358,39 +358,6 @@ describe("the page's read over glass, the interface shipped", () => {
     again.stop();
   });
 
-  test("a holon in a list unfolds in place, drawn by the component found for it, kept for the place, and folds back", async () => {
-    localStorage.clear();
-    const { into, stop } = await reading(`@${id(90)}`);
-    const contents = () => into.querySelector<HTMLElement>(".holon .field .holons");
-    const first = () => contents()?.querySelector<HTMLElement>(".unfoldable");
-    await settled(() => first()?.querySelector(".card-name")?.textContent === "language");
-    const card = first()!.querySelector<HTMLAnchorElement>(".card")!;
-    const unfolding = card.getAttribute("data-ref")!;
-    const mark = () => first()!.querySelector<HTMLButtonElement>("button.unfold")!;
-    expect(mark().getAttribute("aria-expanded")).toBe("false");
-
-    // Unfolded, the card gives way to the holon itself, drawn where it stood, and the page
-    // stays where it is.
-    mark().click();
-    await settled(() => first()?.querySelector(".unfolded .holon h1")?.textContent === "language");
-    expect(first()!.hasAttribute("data-unfolded")).toBe(true);
-    // The card is gone from its place; the holon drawn there may hold cards of its own.
-    expect([...first()!.children].some((child) => child.classList.contains("card"))).toBe(false);
-    expect(mark().getAttribute("aria-expanded")).toBe("true");
-    expect(localStorage.getItem(`glass:unfolded:${id(90)}/contents/${unfolding}`)).toBe("1");
-    stop();
-
-    // Drawn again, it is still unfolded; folded, it is its card again, and so kept.
-    const again = await reading(`@${id(90)}`);
-    const there = () => again.into.querySelector<HTMLElement>(".holon .field .holons .unfoldable");
-    await settled(() => there()?.querySelector(".unfolded .holon h1")?.textContent === "language");
-    there()!.querySelector<HTMLButtonElement>("button.unfold")!.click();
-    await settled(() => there()?.querySelector(".card-name")?.textContent === "language");
-    expect([...there()!.children].some((child) => child.classList.contains("unfolded"))).toBe(false);
-    expect(localStorage.getItem(`glass:unfolded:${id(90)}/contents/${unfolding}`)).toBeNull();
-    again.stop();
-  });
-
   test("holons keeping the same fields may be shown as a table of them", async () => {
     localStorage.clear();
     const { into, stop } = await reading(`[@First, @${notes.query}]`);
