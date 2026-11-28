@@ -1,0 +1,32 @@
+[
+ {
+  "id": "1M87MMGTJ5A800G",
+  "flow": [
+   {
+    "keep": 0
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2,
+    "change": [
+     [
+      "as Brief does, is given it, and unfolding a face proposes",
+      "as Brief and Value do, is given it, and unfolding a face or a card proposes"
+     ],
+     [
+      "built, Brief alone, cards not yet.*",
+      "built, a face in a brief and a card in a list.*"
+     ]
+    ]
+   },
+   {
+    "keep": 3
+   }
+  ]
+ },
+ {
+  "says": "Knowledge's location says cards unfold as faces do"
+ }
+]
