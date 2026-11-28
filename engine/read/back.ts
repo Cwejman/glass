@@ -73,14 +73,6 @@ export function back({ field, apply }: Calling): Record<string, Native> {
     if (!input?.slice(0, place + 1).some((link) => link.$optional))
       return place in use.args ? expression(use.args[place], at, value) : null;
 
-    // A use giving no more than its required placeholders take fills none that is
-    // optional, whatever its arguments give, so one proposed a value was given its offer.
-    const required = input.filter((link) => !link.$optional).length;
-    if (input[place]?.$optional && use.args.length <= required) {
-      const found = await known(input[place]!.$ref);
-      return found ? offeredBack(placeAs(input[place]!, found), at, value) : null;
-    }
-
     const places = await Promise.all(
       input.map(async (link) => {
         const found = await known(link.$ref);

@@ -282,31 +282,4 @@ describe("the way back", () => {
     const unoffered = proposed(["~asked"], 1, { holons: [] });
     expect((await read(unoffered.gives, [...holons, ...unoffered.holons])).value).toBeNull();
   });
-
-  test("to an optional placeholder of a use giving only what its required ones take, the offer, though what it gives must be read", async () => {
-    const read = await field();
-    const { holons, use } = carried();
-    holons.push(
-      { id: "~shown", instance: [], body: {} },
-      { id: "~unfolding", instance: [id(101)], body: {} },
-      {
-        id: "~view",
-        instance: [id(3)],
-        body: {
-          input: [
-            { $ref: "~shown", $holds: true },
-            { $ref: "~unfolding", $holds: true, $optional: true },
-          ],
-        },
-      },
-    );
-    // Given a use, as a layout gives a component what a text parsed gives: what it gives
-    // is known only by reading it, yet it can fill only the placeholder required.
-    use("~asked", { $ref: "~view" }, use("~parsed", fn("parse"), "[5]"));
-    holons.find(({ id }) => id === "~asked")!.body.offer = [{ $ref: id(102) }];
-
-    const asked = proposed(["~asked"], 1, { holons: [{ $ref: text }] });
-    const { value } = await read(asked.gives, [...holons, ...asked.holons]);
-    expect((value as { holons: Holon[] }).holons[0]!.id).toBe(id(102));
-  });
 });
