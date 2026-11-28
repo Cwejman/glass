@@ -83,7 +83,9 @@ test("a face, and a card in a list, unfolds in place and folds again, what is un
   // Made by the component that proposed it, Brief, as its holon names it.
   const made = await engine.read(await parsed('log("location") | map(e => e.by)'));
   const brief = await engine.read(await parsed("holon(@components:Brief)"));
-  expect((made as { value: string[] }).value[0]).toBe((brief as { value: { id: string } }).value.id);
+  expect((made as unknown as { value: string[] }).value[0]).toBe(
+    (brief as unknown as { value: { id: string } }).value.id,
+  );
 
   // Folded again: the address no longer holds it, and the card leads to it once more.
   into.querySelector<HTMLButtonElement>(".face.unfolded > .unfold")!.click();
@@ -104,7 +106,9 @@ test("a face, and a card in a list, unfolds in place and folds again, what is un
   // Made by the location, which holds the browser in the field.
   const moved = await engine.read(await parsed('log("location") | map(e => e.by)'));
   const integration = await engine.read(await parsed("holon(@location:location)"));
-  expect((moved as { value: string[] }).value[0]).toBe((integration as { value: { id: string } }).value.id);
+  expect((moved as unknown as { value: string[] }).value[0]).toBe(
+    (integration as unknown as { value: { id: string } }).value.id,
+  );
 
   // A card in a list unfolds the same way: the wiki's store, its contents as cards, one
   // drawn in place across the list by the component its type finds.
