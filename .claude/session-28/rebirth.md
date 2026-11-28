@@ -49,16 +49,30 @@ The author's words to this session, in order:
 
 The site was checked at `http://127.0.0.1:4330/`, served by another chat's server from this folder. Run `bun run build` first, and bust the stylesheet cache in the page. Tests: 281 pass; tsc and prettier clean.
 
+## After the author spoke again (28/17 to 28/20)
+
+He asked why a successor was needed at 40% of context, and why he was needed at all. He said a session can start its siblings itself, and that this session and the previous one together already hold all that is required (28/17). Then he asked the session to track its own context and hand over at the right moment between epochs, with headroom left to stay involved (28/19). So the session settled what it had left with him and closed the epoch:
+
+- `ee61802` `unfolded` settled in glass's interface, by the session, in Knowledge.
+- `b959869` (typing fixed after) Each move says who made it: the component that proposed it, through `Hosting.component` in the chassis, or the location's root for the browser's own moves. `159cc06` Knowledge says so. The person whose press it was has no identity in the field yet.
+- `4879080` **Every point in time readable, and moves navigable.**
+  - The native `versions(holon)` gives a holon's versions, newest first (`engine/read/natives/history.ts`, `Field.versions`), declared in glass's functions. `versions(@Knowledge)` gives 28.
+  - The location keeps each commit's holons as its past, answering `{versions}`.
+  - `components/web/moves.tsx`, the component Moves, given `log("location")` and `versions(@location:params)`, draws each move, newest first, as a link back to the address it left.
+  - Tested, and followed in the browser back to Knowledge with The design unfolded.
+- `847be18` Knowledge says so, and `versions` is among the history natives.
+- The session is kept through 28/20 in the author's store.
+
 ## The way ahead
 
-1. **Navigation step 3, events made navigable.** A trail drawn from `log("location")`, each event a step one returns to. The open question is how an event finds its address.
-   - The location keeps only the present, and `log`'s entries carry no address.
-   - Leaning: the location keeps each commit's bodies as a store with history does. Then an event's address is a version, read by `versions`, and returning is a commit of that address.
-   - Persisting past the page must be a store in the field, as the home is, never anything beside it.
-   - Read `.claude/session-28/navigation.md`.
-   - Every move says `by: nothing`. Knowledge settles that a commit says who made it (16/60), as the predecessor found. A move needs its maker: the person at the page, or the program that proposed it, and the browser for its own moves. Identity, found or made, is unbuilt in Knowledge, so design it with Knowledge's "Identity, found or made" before the trail.
-2. **The offered axis carried to a chassis of another kind**: parameters offered down to a canvas or a sound; patches as holons; sessions as places.
-3. Still in the way:
+1. **The offered axis carried to a chassis of another kind.** The epoch the successor opens. Parameters are offered down the holarchy, as unfolded is, and a canvas (WebGL) or a sound takes them as a component taking a kind of data (Knowledge, Chassis of many kinds, 23/29).
+   - Ground it in the twenty-seventh session's words (27/1, 27/14, 27/22): a field is never a line; function first, two polarities; less is more.
+   - Its studies in `.claude/session-27/studies/` are motifs, not parts, and were judged lifeless because they were made beside glass.
+   - Build inside glass: a chassis nested in the web chassis, a component realized on it, and values offered.
+2. **The moves kept past the page**, as a store in the field. The location's past is held in memory while the page lives.
+3. **Moves placed where a person meets it**, not only by expression, and the person's identity as maker (Knowledge, Identity found or made).
+4. Still in the way:
    - A read a drawing asks itself does not run within its offers.
    - The language has no syntax for an offer.
-   - `io.propose` names its argument by position, where Knowledge holds matching by type (23/17).
+   - `io.propose` names its argument by position (23/17).
+   - `engine/engine.test.ts` is not in prettier's format, from before this session.
