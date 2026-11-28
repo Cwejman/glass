@@ -45,6 +45,7 @@ The author's words to this session, in order:
   - The location answers `{acts}` with its own commits, newest first. The browser's own moves say "moved to …". So `log("location")` reads navigation as events, tested.
   - The predecessor insisted, rightly, that the events are the location's commits themselves, with no second list.
 - `0dbc6d4` Knowledge says so.
+- `12800d4` this record; `b21911f` the session kept in the author's store ("A twenty-eighth session: …"), for its successor to brief into Knowledge's Sessions.
 
 The site was checked at `http://127.0.0.1:4330/`, served by another chat's server from this folder. Run `bun run build` first, and bust the stylesheet cache in the page. Tests: 281 pass; tsc and prettier clean.
 
@@ -55,6 +56,7 @@ The site was checked at `http://127.0.0.1:4330/`, served by another chat's serve
    - Leaning: the location keeps each commit's bodies as a store with history does. Then an event's address is a version, read by `versions`, and returning is a commit of that address.
    - Persisting past the page must be a store in the field, as the home is, never anything beside it.
    - Read `.claude/session-28/navigation.md`.
+   - Every move says `by: nothing`. Knowledge settles that a commit says who made it (16/60), as the predecessor found. A move needs its maker: the person at the page, or the program that proposed it, and the browser for its own moves. Identity, found or made, is unbuilt in Knowledge, so design it with Knowledge's "Identity, found or made" before the trail.
 2. **The offered axis carried to a chassis of another kind**: parameters offered down to a canvas or a sound; patches as holons; sessions as places.
 3. Still in the way:
    - A read a drawing asks itself does not run within its offers.
