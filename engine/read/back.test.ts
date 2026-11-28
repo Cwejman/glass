@@ -262,7 +262,12 @@ describe("the way back", () => {
     const asked = proposed(["~asked"], 1, { holons: [{ $ref: text }] });
     expect((await read(asked.gives, [...holons, ...asked.holons])).value).toEqual({
       holons: [
-        { id: id(102), instance: [id(101)], name: "unfolded", body: { holons: [{ $ref: text }], kept: true } },
+        {
+          id: id(102),
+          instance: [id(101)],
+          name: "unfolded",
+          body: { holons: [{ $ref: text }], kept: true },
+        },
       ],
       says: "holons of unfolded set",
       at: {},

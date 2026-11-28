@@ -73,10 +73,12 @@ export function back({ field, apply }: Calling): Record<string, Native> {
     if (!input?.slice(0, place + 1).some((link) => link.$optional))
       return place in use.args ? expression(use.args[place], at, value) : null;
 
-    const places = await Promise.all(input.map(async (link) => {
-      const found = await known(link.$ref);
-      return found && placeAs(link, found);
-    }));
+    const places = await Promise.all(
+      input.map(async (link) => {
+        const found = await known(link.$ref);
+        return found && placeAs(link, found);
+      }),
+    );
     const given = await Promise.all(use.args.map(givenOf));
     if (places.some((place) => !place) || given.some((arg) => !arg)) return null;
 

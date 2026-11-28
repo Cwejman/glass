@@ -603,25 +603,28 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
 
     try {
       const picked = chosen?.for === JSON.stringify(value) ? chosen.component : undefined;
-      const shown = after(componentOf(value, place, drawer, picked), ({ component, given, at, offers, applied }) => {
-        if (mine !== turn) return;
-        found();
-        const where = at.join("/");
-        const latest = next?.made ?? now;
-        if (latest && latest.component === component && latest.at === where) {
-          if (JSON.stringify(latest.given) === JSON.stringify(given)) return;
-          latest.given = latest.io.given = given;
-          latest.applied = applied;
-          if (latest === now) stand(latest);
-          return latest.render();
-        }
+      const shown = after(
+        componentOf(value, place, drawer, picked),
+        ({ component, given, at, offers, applied }) => {
+          if (mine !== turn) return;
+          found();
+          const where = at.join("/");
+          const latest = next?.made ?? now;
+          if (latest && latest.component === component && latest.at === where) {
+            if (JSON.stringify(latest.given) === JSON.stringify(given)) return;
+            latest.given = latest.io.given = given;
+            latest.applied = applied;
+            if (latest === now) stand(latest);
+            return latest.render();
+          }
 
-        abandon();
-        const fresh = made(component, given, at, offers, applied);
-        next = { made: fresh, since: setTimeout(() => host.shown(true), patience) };
-        drawer.waiting.add(host);
-        drawer.check();
-      });
+          abandon();
+          const fresh = made(component, given, at, offers, applied);
+          next = { made: fresh, since: setTimeout(() => host.shown(true), patience) };
+          drawer.waiting.add(host);
+          drawer.check();
+        },
+      );
       if (waits(shown)) {
         if (!finding) drawer.finding++;
         finding = true;
@@ -731,13 +734,20 @@ function within(
   offers: readonly Ref[],
   drawer: Rooted,
 ) {
-  const plain: { component: string; given: Value[]; at: readonly string[]; offers: readonly Ref[]; applied?: Read } =
-    { component, given, at, offers };
+  const plain: {
+    component: string;
+    given: Value[];
+    at: readonly string[];
+    offers: readonly Ref[];
+    applied?: Read;
+  } = { component, given, at, offers };
   if (!offers.length) return plain;
   const asked = offering(drawer.glass, component, given, offers);
   return drawer.engine.read(asked).then((answer) => {
     const drawing = "value" in answer && isDrawing(answer.value) ? answer.value : undefined;
-    return drawing && drawing.problem === undefined ? { ...plain, given: drawing.given, applied: asked } : plain;
+    return drawing && drawing.problem === undefined
+      ? { ...plain, given: drawing.given, applied: asked }
+      : plain;
   });
 }
 
