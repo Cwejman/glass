@@ -306,7 +306,8 @@ export function evaluator(field: Field) {
         : frame;
       const given = () => args.map((arg) => givenAt(arg, within));
 
-      if (!fn) return drawn(null, [...frame.at, id], () => all(given().map(({ value }) => value())));
+      if (!fn)
+        return drawn(null, [...frame.at, id], within.offers, () => all(given().map(({ value }) => value())));
 
       return after(argOf(fn, within), (applying) => {
         if (isClosure(applying)) return applied(applying, given(), within.offers, { around: frame.at });
@@ -365,7 +366,8 @@ export function evaluator(field: Field) {
         return after(all(given.map(({ value }) => value())), (values) => lazy[native]!(values.map(valued)));
       if (native && byValue[native]) return after(valuesOf(input, given, offers), byValue[native]!);
 
-      if (component && body === undefined) return drawn(ref(id), place, () => valuesOf(input, given, offers));
+      if (component && body === undefined)
+        return drawn(ref(id), place, offers, () => valuesOf(input, given, offers));
       if (body === undefined) throw new Error(`${name} names no native and holds no body`);
 
       const at = component ? place : (up?.at ?? around);
@@ -374,12 +376,17 @@ export function evaluator(field: Field) {
   }
 
   // A drawing of what it is given, or of the problem working that out met.
-  function drawn(component: Ref | null, at: readonly string[], given: () => Maybe<Value[]>): Maybe<Value> {
+  function drawn(
+    component: Ref | null,
+    at: readonly string[],
+    offers: readonly Ref[],
+    given: () => Maybe<Value[]>,
+  ): Maybe<Value> {
     const failed = (problem: unknown) =>
-      drawing(component, [], at, problem instanceof Error ? problem.message : String(problem));
+      drawing(component, [], at, offers, problem instanceof Error ? problem.message : String(problem));
 
     try {
-      const values = after(given(), (values) => drawing(component, values, at));
+      const values = after(given(), (values) => drawing(component, values, at, offers));
       return waits(values) ? values.catch(failed) : values;
     } catch (problem) {
       return failed(problem);
@@ -526,12 +533,18 @@ function boundIn(frame: Frame | undefined, key: string): Value | undefined {
 }
 
 // A value as it leaves the engine: a function held where it was written as its id, a
-// drawing as the record it holds.
+// drawing as the record it holds, the offers standing where it was made with it.
 function outward(value: Value): Value {
   if (isClosure(value)) return { function: value.fn };
   if (isDrawing(value)) {
-    const { $draw, given, at, problem } = value;
-    return { $draw, given: given.map(outward), at, ...(problem !== undefined && { problem }) };
+    const { $draw, given, at, offers, problem } = value;
+    return {
+      $draw,
+      given: given.map(outward),
+      at,
+      ...(offers && { offers }),
+      ...(problem !== undefined && { problem }),
+    };
   }
   if (Array.isArray(value)) return value.map(outward);
   if (typeof value === "object" && value !== null && !isRef(value))
