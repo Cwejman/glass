@@ -1,0 +1,85 @@
+[
+ {
+  "id": "1M7JND1XQPFA0MK",
+  "flow": [
+   {
+    "keep": 0
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3
+   },
+   {
+    "keep": 4
+   },
+   {
+    "keep": 5
+   },
+   {
+    "keep": 6
+   },
+   {
+    "keep": 7
+   },
+   {
+    "keep": 8,
+    "change": [
+     [
+      "The location already makes a move a step in the browser's history; what more an event of navigation is, and where it is kept, is to be designed on these words. *The author's direction, 27/42; open: how.*",
+      "So a move says what it does: a component proposing a change may say it, as \"unfolded The design\" or \"took add(2) out of what is asked\", and the commit carries those words. The location keeps each of its commits as a store logs them, newest first, a move the browser made itself, a link followed or back, saying where it went; so `log(\"location\")` reads navigation as events in the field, with no list kept beside its commits. *The author's direction, 27/42; the says and the log built by the twenty-eighth session. Open: the events made navigable, a trail one steps back through, and kept past the page as a store in the field.*"
+     ]
+    ]
+   },
+   {
+    "keep": 9
+   },
+   {
+    "keep": 10
+   },
+   {
+    "keep": 11
+   },
+   {
+    "keep": 12
+   },
+   {
+    "keep": 13
+   },
+   {
+    "keep": 14
+   },
+   {
+    "keep": 15
+   },
+   {
+    "keep": 16
+   },
+   {
+    "keep": 17
+   },
+   {
+    "keep": 18
+   },
+   {
+    "keep": 19
+   },
+   {
+    "keep": 20
+   },
+   {
+    "keep": 21
+   },
+   {
+    "keep": 22
+   }
+  ]
+ },
+ {
+  "says": "Knowledge says a move says what it does, and the location logs its moves as events"
+ }
+]
