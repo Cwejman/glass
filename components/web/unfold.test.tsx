@@ -40,7 +40,8 @@ test("a face unfolds in place and folds again, what is unfolded held in the addr
     return answer.value as unknown as Read;
   };
   const foundation = await engine.read(await parsed('holon(@Knowledge/"The design"/"The foundation")'));
-  const id = ((foundation as { value: { id: string } }).value as { id: string }).id;
+  if (!("value" in foundation)) throw new Error(foundation.problem);
+  const { id } = foundation.value as unknown as { id: string };
   // The address set before the location starts, which follows the browser from then on.
   history.replaceState(null, "", `/?q=@${id}`);
   await engine.mount("location", await startLocation({ scope: "page" }), { write: true });
