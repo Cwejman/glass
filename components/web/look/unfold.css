@@ -1,0 +1,89 @@
+/* Unfolding in place: a card's quiet mark at its corner turns it into the holon itself,
+   drawn where the card stood, set in from a thin rule so where it stands stays seen; what
+   is unfolded takes the whole row, and its title is a step down from the page's own. */
+
+.unfoldable {
+  position: relative;
+  height: 100%;
+}
+.unfoldable > .unfold {
+  position: absolute;
+  z-index: 1;
+  top: var(--s2);
+  right: var(--s2);
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--quiet);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity var(--quick),
+    background var(--quick);
+}
+.unfoldable > .unfold::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: auto;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--quick);
+}
+.unfoldable:hover > .unfold,
+.unfoldable > .unfold:focus-visible,
+.unfoldable[data-unfolded] > .unfold {
+  opacity: 1;
+}
+.unfoldable > .unfold:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+.unfoldable[data-unfolded] > .unfold::before {
+  transform: translateY(1px) rotate(225deg);
+}
+/* As rows, the mark stands at the row's end, where the eye leaves it. */
+.rows[data-mode="rows"] .unfoldable > .unfold {
+  top: 50%;
+  margin-top: -12px;
+}
+.rows[data-mode="rows"] > li:has(> .unfoldable) {
+  position: relative;
+}
+.rows > li:has(> .unfoldable[data-unfolded]) {
+  grid-column: 1 / -1;
+}
+.rows[data-mode="rows"] > li:has(> .unfoldable[data-unfolded]) {
+  display: block;
+}
+
+.unfolded {
+  padding: var(--s3) var(--s6) var(--s3) var(--s4);
+  border-left: 1px solid var(--line);
+}
+.unfolded .brief,
+.unfolded .holon {
+  max-width: none;
+  margin: 0;
+}
+.unfolded .brief h1,
+.unfolded .holon h1 {
+  font-size: var(--size-h3);
+  margin-bottom: var(--s3);
+}
+.unfolded .brief h2 {
+  font-size: var(--size-h4);
+  line-height: 1.25;
+}
+.unfolded .brief h3,
+.unfolded .brief h4,
+.unfolded .brief h5,
+.unfolded .brief h6 {
+  font-size: var(--size-h5);
+  line-height: 1.3;
+}
