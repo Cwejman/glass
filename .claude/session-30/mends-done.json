@@ -1,0 +1,61 @@
+[
+ {
+  "id": "1M7JND1XQPFA0QH",
+  "flow": [
+   {
+    "keep": 0
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3,
+    "change": [
+     [
+      "the location's past kept by commit, not by act, which is not unique, and only what each commit changed;",
+      "the location's past kept by commit, not by act, which is not unique, and only what each commit changed, done;"
+     ],
+     [
+      "its links made through `components/web/link.ts` and leading where a move went;",
+      "its links made through `components/web/link.ts` and leading where a move went, done, each version now naming the act that set it, though a move of the hash alone still links without its hash, Moves being given only the params, open;"
+     ],
+     [
+      "named against the thread Propose by type, not position;",
+      "named against the thread Propose by type, not position, done;"
+     ],
+     [
+      "and small debts in brief.tsx, the looks and `back.ts`.",
+      "and small debts in brief.tsx, the looks and `back.ts`, done."
+     ]
+    ]
+   },
+   {
+    "keep": 4
+   }
+  ]
+ },
+ {
+  "id": "1M7JND1XQPFA08J",
+  "flow": [
+   {
+    "keep": 0
+   },
+   {
+    "list": [
+     "`read(head, question)` answers as the store was at a head: a holon by id, many holons at once, or one by address; a whole, a holon and what it holds to a depth, as far as the store keeps it; the facts matching a pattern, the holons saying a word, a holon's versions, each with the act that set it, the commits before the head, or whether a commit was taken. It answers in the store's own bytes, decoded only by whoever uses them.",
+     "`offer(commit)` puts a commit to the store, which answers accepted, with its new head; refused, with every problem; or changed, when something the commit touches changed after it was judged, so it must be judged again.",
+     "`subscribe(listener)` tells the store's current head, and every later one, whoever moved it."
+    ]
+   },
+   {
+    "keep": 2
+   }
+  ]
+ },
+ {
+  "says": "Knowledge marks the location's past, Moves by hash, unfolding's place and the small debts done before the canvas, a move of the hash alone linking without it open, and a store's versions each with the act that set it"
+ }
+]
