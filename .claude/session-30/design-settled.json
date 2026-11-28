@@ -1,0 +1,49 @@
+[
+ {
+  "id": "1M7JND1XQPFA0QH",
+  "flow": [
+   {
+    "keep": 0
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3
+   },
+   {
+    "keep": 4,
+    "change": [
+     [
+      "The page's root goes into a store, as The page leans, a held use whose `offer` is written as data, so no parse form shadows a function, and page.ts's stitching goes.",
+      "Reader is given what the address asks whole, its params, and its own layout, held as data in the components store, reads q from them and offers `unfolded` given by them, so no component names the location (28/3) and the page's root is one line, `Reader(@location:params)`, with no stitching and no store of its own; page.ts's offering goes."
+     ],
+     [
+      "the root needing no stitching and perhaps no store of its own, which the step taking it weighs and decides;",
+      "the root needing no stitching and no store of its own, since Reader is given the params and its layout offers over them, so no component names the location (28/3); *decided so by the thirtieth session, for the author to overturn*;"
+     ],
+     [
+      "perhaps a layer in the reader's own store over the layout it reads, as the home is, with a parent if it shifts the design much.",
+      "it lands in a store of the reader's own, a layer over the layout it reads, as the home is the reader's: a holon naming the layout holon picked at and the component picked, read by the chassis's finding before the layout, while writing the shared layout itself is a maker's edit, done on purpose; *decided so by the thirtieth session, a parent to read it before step 5 is built.*"
+     ],
+     [
+      "the root in a store;",
+      "Reader given the params, its layout offering;"
+     ]
+    ]
+   },
+   {
+    "keep": 5
+   },
+   {
+    "keep": 6
+   }
+  ]
+ },
+ {
+  "says": "The design decides the offer in Reader's own layout over the params it is given, no root store, and a pick landing in the reader's own store where the shared layout is not to be written"
+ }
+]
