@@ -1,34 +1,50 @@
-/* Knob: a parameter as a turn. The dial's arc runs from the least to where it stands,
-   in the colour of the member it is, where a being gives one, else the link's. */
+/* Knob: a parameter as a turn, said as the trail says where one stands: small, quiet
+   type, no surface, ink only for what is held. A hairline ring with the turn drawn on
+   it, the name beside it, and where it stands in figures. */
 
 .knob {
-  --knob: 56px;
-  display: inline-grid;
-  justify-items: center;
-  gap: var(--s1);
-  padding: var(--s2);
+  --ring: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  height: var(--control);
+  padding: 0 var(--s2);
   border-radius: var(--radius);
+  font-size: var(--size-small);
+  color: var(--quiet);
   cursor: ns-resize;
   touch-action: none;
   user-select: none;
   outline: none;
+  transition: color var(--quick);
+}
+.knob:hover,
+.knob:focus-visible,
+.knob:active {
+  color: var(--ink);
 }
 .knob:focus-visible {
   background: var(--wash);
 }
+/* The ring: the line where it could stand, the ink where it does, a hairline wide. */
 .knob .dial {
   position: relative;
-  width: var(--knob);
-  height: var(--knob);
+  flex: none;
+  width: var(--ring);
+  height: var(--ring);
+}
+.knob .dial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
-  background:
-    radial-gradient(closest-side, var(--ground) 72%, transparent 73%),
-    conic-gradient(
-      from 225deg,
-      var(--member, var(--link)) calc(var(--turned) * 270deg),
-      var(--line) calc(var(--turned) * 270deg) 270deg,
-      transparent 270deg
-    );
+  background: conic-gradient(
+    from 225deg,
+    currentColor calc(var(--turned) * 270deg),
+    var(--line) calc(var(--turned) * 270deg) 270deg,
+    transparent 270deg
+  );
+  mask: radial-gradient(closest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
 }
 .knob .mark {
   position: absolute;
@@ -38,19 +54,15 @@
 .knob .mark::before {
   content: "";
   position: absolute;
-  left: calc(50% - 1.5px);
-  top: 14%;
-  width: 3px;
-  height: 24%;
-  border-radius: 2px;
-  background: var(--ink);
-}
-.knob-name {
-  font-size: var(--size-small);
-  color: var(--ink);
+  left: calc(50% - 0.75px);
+  top: 0;
+  width: 1.5px;
+  height: 7px;
+  background: currentColor;
 }
 .knob-value {
+  min-width: 3ch;
   font: var(--size-small) / 1 var(--mono);
-  color: var(--quiet);
   font-variant-numeric: tabular-nums;
+  color: var(--quiet);
 }

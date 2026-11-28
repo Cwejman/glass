@@ -9,7 +9,7 @@
 }
 .being-light {
   display: block;
-  width: min(100%, 560px);
+  width: min(100%, 520px, 64vh);
   aspect-ratio: 1;
   border-radius: var(--radius);
   background: #050507;
@@ -19,4 +19,18 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--s2);
+}
+/* Each parameter beside a mark of its characteristic's colour, so knob and body are told
+   as one. */
+.being-member {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+.being-member::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--member);
 }

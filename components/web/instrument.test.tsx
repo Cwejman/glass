@@ -105,7 +105,7 @@ describe("a being", () => {
     const node = being([{ $ref: "b" }], io) as HTMLElement;
     const light = node.querySelector("canvas.being-light")!;
     expect(light.getAttribute("data-shares")).toBe("0.2500 0.7500");
-    expect(light.getAttribute("aria-label")).toBe("Ember 25%, Tide 75%");
+    expect(light.getAttribute("aria-label")).toBe("Ember, a swelling, 25%; Tide, a tide, 75%");
     expect(seen.drawn).toEqual([{ $ref: "p" }, { $ref: "q" }]);
     expect(node.querySelectorAll(".being-member").length).toBe(2);
   });
