@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Knowledge, a spine</title>
+<style>
+  :root { --ground: #050506; --ink: #f2f0ea; --quiet: #77736b;
+    --serif: "Source Serif 4", Charter, Georgia, serif; --mono: "Source Code Pro", ui-monospace, "SF Mono", Menlo, monospace; }
+  html, body { margin: 0; height: 100%; background: var(--ground); color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+  /* What is read stands beside the vertebra it is, at the line of reading. */
+  #read { position: fixed; width: min(26rem, 44vw); transform: translateY(-1.4rem); pointer-events: none; transition: opacity .5s; }
+  #read .facts { font: 400 .62rem var(--mono); letter-spacing: .04em; color: var(--quiet); margin-bottom: 10px; }
+  #read h1 { font: 300 2.1rem/1.05 var(--serif); letter-spacing: -.015em; margin: 0 0 14px; }
+  #read p { font: 400 1rem/1.66 var(--serif); color: #d8d5cd; margin: 0; text-wrap: pretty; }
+  /* The rack: each element of the piece, applied or taken away, and the few parameters that move it. */
+  #rack { position: fixed; left: 32px; bottom: 28px; font: 400 .64rem/1.9 var(--mono); color: var(--quiet); user-select: none; }
+  #rack .m { cursor: pointer; transition: color .3s; }
+  #rack .m.on { color: var(--ink); }
+  #rack .m i { font-style: normal; opacity: .5; margin-right: .7em; }
+  #rack .p { margin-top: 10px; display: flex; gap: 18px; }
+  #rack .p span { cursor: ew-resize; }
+  #rack .p b { font-weight: 400; color: var(--ink); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="read"><div class="facts"></div><h1></h1><p></p></div>
+<div id="rack"></div>
+<script type="application/json" id="knowledge">__KNOWLEDGE__</script>
+<script>
+// ════════════════════════════════════════════════════════════════════════════════════
+// Knowledge as a spine. One axis; along it every brief is a vertebra, each region of the
+// spine one part of Knowledge, headed by the part itself. Between two vertebrae is a disc:
+// the space where they meet, as thick as the words they share, and lit when their cycles
+// meet. Nothing is triggered. One phase turns, and every vertebra takes it at its own
+// offset; how far apart two neighbours sit in phase is how far apart they are in meaning.
+// ════════════════════════════════════════════════════════════════════════════════════
+const K = JSON.parse(document.getElementById("knowledge").textContent);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const TAU = Math.PI * 2;
+const day = (ms) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+
+// ── Words: what each brief says, as the words that carry it ─────────────────────────
+const STOP = new Set("that this with from what each have been they their them there which were when where into only than then also more most such some will would could should about after before being does done over under upon until while because between through itself these those other another every just like make made many much very once here says said held holds hold glass".split(" "));
+const words = (s) => new Set((s.toLowerCase().match(/[a-z][a-z'-]{3,}/g) || []).map((w) => w.replace(/'s$/, "")).filter((w) => !STOP.has(w)));
+
+// ── The vertebrae, in the order Knowledge holds them ────────────────────────────────
+const births = K.flatMap((p) => [p, ...p.holds]).flatMap((x) => [x.facts.born, ...x.facts.flowBorn]);
+const T0 = Math.min(...births), T1 = Math.max(...births), age = (ms) => (ms - T0) / (T1 - T0 || 1);
+const V = [];
+K.forEach((p, r) => {
+  const hue = (r / K.length) * 360 + 8;
+  for (const [k, x] of [[-1, p], ...p.holds.map((c, k) => [k, c])])
+    V.push({ name: x.name, says: x.says, facts: x.facts, region: r, regionName: p.name, head: k < 0, hue,
+             flow: x.facts.flow, flowAge: x.facts.flowBorn.map(age), age: age(x.facts.born), parts: x.facts.parts, words: words(x.says) });
+});
+// a word shared by few briefs means more than one every brief says
+const df = new Map(); for (const v of V) for (const w of v.words) df.set(w, (df.get(w) || 0) + 1);
+const idf = (w) => Math.log(V.length / (df.get(w) || 1));
+// the disc below each vertebra: what it shares with the next, weighed by how rare it is
+for (let i = 0; i < V.length - 1; i++) {
+  const a = V[i].words, b = V[i + 1].words, shared = [...a].filter((w) => b.has(w)).sort((x, y) => idf(y) - idf(x));
+  const sum = (set) => [...set].reduce((t, w) => t + idf(w), 0);
+  V[i].shared = shared.filter((w) => idf(w) > 1.2);
+  V[i].sim = clamp(sum(shared) / Math.max(1, Math.min(sum(a), sum(b))) * 2.2);
+}
+
+// ── The rack: elements in the order a piece is built from nothing ───────────────────
+const modules = [
+  ["axis", "the line everything is read along"],
+  ["vertebrae", "each brief, a body on the axis"],
+  ["strata", "its flow inside it, lit by age"],
+  ["processes", "reaching out, one for each part it holds"],
+  ["discs", "the space between, as wide as the words shared"],
+  ["phase", "one cycle, taken by each at its own offset"],
+  ["words", "the shared words, written in the space between"],
+  ["reading", "the brief at the line of reading, its prose"],
+].map(([name, says], i) => ({ name, says, i, on: false, amt: 0 }));
+const M = Object.fromEntries(modules.map((m) => [m.name, m]));
+const params = { rate: 0.08, coupling: 0.55, curve: 0.35 };
+
+const rack = document.getElementById("rack");
+function drawRack() {
+  rack.innerHTML = "";
+  for (const m of modules) {
+    const d = document.createElement("div"); d.className = "m" + (m.on ? " on" : ""); d.title = m.says;
+    d.innerHTML = `<i>${m.i + 1}</i>${m.name}`; d.onclick = () => { m.on = !m.on; building = false; drawRack(); };
+    rack.append(d);
+  }
+  const p = document.createElement("div"); p.className = "p";
+  for (const k of Object.keys(params)) {
+    const s = document.createElement("span"); s.innerHTML = `${k} <b>${params[k].toFixed(2)}</b>`;
+    s.onpointerdown = (e) => { const x0 = e.clientX, v0 = params[k]; s.setPointerCapture(e.pointerId);
+      s.onpointermove = (ev) => { params[k] = clamp(v0 + (ev.clientX - x0) / 300, 0, 1); s.querySelector("b").textContent = params[k].toFixed(2); }; };
+    s.onpointerup = () => (s.onpointermove = null);
+    p.append(s);
+  }
+  rack.append(p);
+}
+// built from nothing: one element at a time, and every one can be taken away again
+let building = true, buildAt = 0;
+addEventListener("keydown", (e) => {
+  const n = +e.key; if (n >= 1 && n <= modules.length) { modules[n - 1].on = !modules[n - 1].on; building = false; drawRack(); }
+  if (e.key === "0") { modules.forEach((m) => (m.on = false)); building = true; buildAt = performance.now() + 600; drawRack(); }
+});
+drawRack();
+
+// ── Reading: the spine is scrolled; the brief at the line of reading is read ────────
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+let W, H, DPR;
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); }
+addEventListener("resize", resize); resize();
+const GAP = 66, REGION = 54;
+let yAt = 0; V.forEach((v, i) => { if (i && v.head) yAt += REGION; v.y = yAt; yAt += GAP; });
+const LENGTH = yAt;
+let scroll = 0, scrollTo = 0;
+addEventListener("wheel", (e) => { scrollTo = clamp(scrollTo + e.deltaY * 0.8, -40, LENGTH - GAP); }, { passive: true });
+cv.addEventListener("click", (e) => { const line = H * 0.46; scrollTo = clamp(scrollTo + (e.clientY - line), -40, LENGTH - GAP); });
+const readEl = document.getElementById("read");
+let readIdx = -1;
+
+// ── Each frame ─────────────────────────────────────────────────────────────────────
+let phase = 0, last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (building && now > buildAt) { const next = modules.find((m) => !m.on); if (next) { next.on = true; drawRack(); buildAt = now + 900; } else building = false; }
+  for (const m of modules) m.amt = lerp(m.amt, m.on ? 1 : 0, 0.06);
+  scroll = lerp(scroll, scrollTo, 0.09);
+  const A = (n) => M[n].amt;
+  phase += dt * params.rate * A("phase");
+
+  // each vertebra's phase: the one cycle, offset down the spine by how unlike its neighbour it is
+  let th = 0;
+  V.forEach((v, i) => { v.theta = phase + th; th += (1 - (v.sim ?? 0)) * params.coupling * 0.5; });
+
+  const line = H * 0.46, sx = W * 0.4;
+  const X = (v) => sx + Math.sin((v.y / LENGTH) * TAU * 1.0 + 0.6) * 46 * params.curve + Math.sin(TAU * v.theta) * 3 * A("phase");
+  const Y = (v) => line + v.y - scroll;
+
+  g.globalCompositeOperation = "source-over"; g.fillStyle = "#050506"; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = "lighter";
+
+  // the axis is a cord: one cycle runs down it as light, reaching each vertebra at its own offset
+  if (A("axis") > 0.01) {
+    g.lineWidth = 1;
+    for (let i = 0; i < V.length - 1; i++) {
+      const v = V[i], u = V[i + 1], y1 = Y(v), y2 = Y(u); if (y2 < -60 || y1 > H + 60) continue;
+      const steps = 10;
+      for (let k = 0; k < steps; k++) {
+        const t0 = k / steps, t1 = (k + 1) / steps, th = lerp(v.theta, u.theta, t0);
+        const pulse = A("phase") * Math.pow(Math.max(0, Math.cos(TAU * th)), 14);
+        const hue = lerp(v.hue, u.hue, t0);
+        g.strokeStyle = `hsla(${hue}, ${20 + 70 * pulse}%, ${55 + 30 * pulse}%, ${A("axis") * (0.14 + 0.75 * pulse)})`;
+        g.lineWidth = 1 + 1.4 * pulse;
+        g.beginPath(); g.moveTo(lerp(X(v), X(u), t0), lerp(y1, y2, t0)); g.lineTo(lerp(X(v), X(u), t1), lerp(y1, y2, t1)); g.stroke();
+      }
+    }
+  }
+
+  let nearest = -1, nd = 1e9;
+  V.forEach((v, i) => {
+    const y = Y(v); if (y < -120 || y > H + 120) return;
+    const x = X(v), d = Math.abs(y - line); if (d < nd) { nd = d; nearest = i; }
+    const focus = clamp(1 - d / (H * 0.55));                         // nearer the line of reading, more present
+    const breath = 1 + 0.06 * Math.sin(TAU * v.theta) * A("phase");
+    const n = Math.min(v.flow.length, 8);
+    const w = (v.head ? 46 : 22) + 7 * n, h = (v.head ? 12 : 7) + 2.6 * n;
+    const light = 52 + 26 * v.age;
+
+    // the disc below: the space between this one and the next
+    if (A("discs") > 0.01 && i < V.length - 1) {
+      const u = V[i + 1], y2 = Y(u), x2 = X(u), my = (y + y2) / 2, mx = (x + x2) / 2;
+      const meet = Math.max(0, Math.cos(TAU * v.theta) * Math.cos(TAU * u.theta));     // lit when their cycles meet
+      const thick = 3 + 30 * v.sim, ww = (w + ((u.head ? 46 : 22) + 7 * Math.min(u.flow.length, 8))) / 2 * 0.72;
+      const hue = v.region === u.region ? v.hue : (v.hue + u.hue) / 2;
+      const a = A("discs") * (0.06 + 0.7 * v.sim * (0.3 + 0.7 * lerp(0.6, meet, A("phase")))) * (0.3 + 0.7 * focus);
+      const rad = g.createRadialGradient(mx, my, 0, mx, my, ww / 2);
+      rad.addColorStop(0, `hsla(${hue}, 85%, 62%, ${clamp(a * 1.4, 0, 0.6)})`); rad.addColorStop(1, `hsla(${hue}, 85%, 50%, 0)`);
+      g.fillStyle = rad; g.save(); g.translate(mx, my); g.scale(1, thick / ww); g.translate(-mx, -my);
+      g.beginPath(); g.arc(mx, my, ww / 2, 0, TAU); g.fill(); g.restore();
+
+      // the words they share, written in that space
+      if (A("words") > 0.01 && v.shared.length) {
+        const t = v.shared.slice(0, 3).join("  ·  ");
+        g.font = `400 10px ${getComputedStyle(document.body).getPropertyValue("--mono")}`; g.textAlign = "right"; g.textBaseline = "middle";
+        g.fillStyle = `hsla(${hue}, 60%, 75%, ${A("words") * (0.12 + 0.7 * focus * focus)})`;
+        g.fillText(t, mx - ww / 2 - 22, my);
+      }
+    }
+
+    // the vertebra: a body on the axis, as large as what flows in it
+    if (A("vertebrae") > 0.01) {
+      const a = A("vertebrae") * (0.35 + 0.65 * focus);
+      const bw = w * breath, bh = h * breath, r = Math.min(bh / 2, 6);
+      g.lineWidth = v.head ? 1.6 : 1.1; g.strokeStyle = `hsla(${v.hue}, 85%, ${light}%, ${a})`;
+      g.fillStyle = `hsla(${v.hue}, 70%, 35%, ${0.12 * a})`;
+      g.beginPath(); g.moveTo(x - bw / 2, y);
+      g.bezierCurveTo(x - bw * 0.32, y - bh * 0.72, x + bw * 0.32, y - bh * 0.72, x + bw / 2, y);
+      g.bezierCurveTo(x + bw * 0.32, y + bh * 0.72, x - bw * 0.32, y + bh * 0.72, x - bw / 2, y); g.fill(); g.stroke();
+
+      // strata: its flow, top to bottom, each line lit by when it was born
+      if (A("strata") > 0.01 && n) for (let j = 0; j < n; j++) {
+        const yy = y - bh / 2 + (bh * (j + 0.5)) / n, ag = v.flowAge[j] ?? v.age;
+        g.strokeStyle = `hsla(${v.hue}, 90%, ${45 + 40 * ag}%, ${A("strata") * a * (0.25 + 0.75 * ag)})`;
+        g.lineWidth = v.flow[j] === "list" ? 0.6 : 1; g.setLineDash(v.flow[j] === "list" ? [2, 3] : []);
+        const half = (bw / 2 - 3) * Math.sqrt(Math.max(0, 1 - Math.pow((yy - y) / (bh * 0.55), 2)));
+        g.beginPath(); g.moveTo(x - half, yy); g.lineTo(x + half, yy); g.stroke(); g.setLineDash([]);
+      }
+
+      // processes: one for each part it holds, reaching out from both sides, each ending in a point
+      if (A("processes") > 0.01 && v.parts) for (let k = 0; k < Math.min(v.parts, 24); k++) {
+        const side = k % 2 ? 1 : -1, j = Math.floor(k / 2), m = Math.ceil(Math.min(v.parts, 24) / 2);
+        const ang = (-0.55 + (j + 0.5) / m * 1.1) + Math.sin(TAU * (v.theta + k * 0.07)) * 0.08 * A("phase");
+        const L = (v.head ? 34 : 18) + 10 * Math.sin(TAU * (v.theta * 2 + k / 7)) * A("phase") * 0.4;
+        const x0 = x + side * bw / 2, y0 = y, x1 = x0 + side * Math.cos(ang) * L * A("processes"), y1 = y0 + Math.sin(ang) * L * A("processes");
+        g.strokeStyle = `hsla(${v.hue}, 80%, ${light}%, ${0.55 * a * A("processes")})`; g.lineWidth = 0.8;
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+        g.fillStyle = `hsla(${v.hue}, 90%, 75%, ${0.8 * a * A("processes")})`; g.beginPath(); g.arc(x1, y1, 1.4, 0, TAU); g.fill();
+      }
+    }
+
+    // a region's name, where it begins
+    if (v.head && A("vertebrae") > 0.01) {
+      g.font = `400 10px ${getComputedStyle(document.body).getPropertyValue("--mono")}`; g.textAlign = "right"; g.textBaseline = "middle";
+      g.fillStyle = `hsla(${v.hue}, 50%, 78%, ${0.75 * A("vertebrae")})`;
+      g.fillText(v.name.toUpperCase().split("").join(" "), x - w / 2 - 46, y);
+    }
+  });
+
+  // reading: the brief at the line, its prose beside it
+  if (nearest !== readIdx && nearest >= 0) {
+    readIdx = nearest; const v = V[nearest];
+    readEl.querySelector(".facts").textContent = `${v.regionName}${v.head ? "" : " / " + v.name} · ${v.flow.length} in flow · ${v.parts} parts · ${day(v.facts.born)}`;
+    readEl.querySelector("h1").textContent = v.name; readEl.querySelector("h1").style.color = `hsl(${v.hue} 70% 82%)`;
+    readEl.querySelector("p").textContent = v.says.replace(/\*\*|`|^- /g, "").replace(/\*([^*]+)\*/g, "$1");
+  }
+  if (readIdx >= 0) { const v = V[readIdx]; readEl.style.left = X(v) + 150 + "px"; readEl.style.top = Y(v) + "px"; }
+  readEl.style.opacity = A("reading");
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

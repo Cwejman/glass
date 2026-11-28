@@ -1,0 +1,1091 @@
+[
+ {
+  "name": "The design",
+  "says": "The design is glass's primitives: what each one is, what in reality it takes inspiration from, and the practice that grows beneath it. Read it and you hold glass at its simplest; step into any primitive's practice to see it made real.",
+  "holds": [
+   {
+    "name": "The foundation",
+    "says": "The foundation is what glass is before anything is done with it: one field, the holons it is made of, the commits that change it, and the types that give it meaning.",
+    "holds": 4,
+    "facts": {
+     "id": "1M7JND1XQPFA050",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1794849015735
+     ],
+     "parts": 4
+    }
+   },
+   {
+    "name": "What is pure",
+    "says": "Two primitives are pure: the function, which derives from the field, and the component, which draws it, its purity proposed here. Each gives the same for the same, and changes nothing; what is in time stands on them. Both are applied alike, by a use, and both declare alike what they take; their types say who carries them out, the engine a function, a chassis, what draws components on one surface, ",
+    "holds": 2,
+    "facts": {
+     "id": "1M7JND1XQPFA058",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph",
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795033246684,
+      1795033246684
+     ],
+     "parts": 2
+    }
+   },
+   {
+    "name": "Programs",
+    "says": "Nothing holds the field but compute. Holons kept on a disk, the channels of an audio interface, a person's edits on a page: each is there only because something runs and answers for it. So the field is born of programs, and programs \"hold and project the field through the engine\" (16/44). *Leaning: \"Programs can answer, I guess, then to the law of the field, thus birthing the field upon compute, r",
+    "holds": 4,
+    "facts": {
+     "id": "1M7JND1XQPFA077",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1794849015735
+     ],
+     "parts": 4
+    }
+   },
+   {
+    "name": "The wire",
+    "says": "Upon the foundation every place must be joined, as all data is joined in the field. The wire joins them, and stands on the same values: open, unified, nothing shut inside. The author: \"from that foundation I guess there must be interconnection. That's why we have the wire, because it stands upon our values.\" (16/44). *Leaning.*",
+    "holds": 1,
+    "facts": {
+     "id": "1M7JND1XQPFA07B",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "brief"
+     ],
+     "flowBorn": [
+      1794849015735,
+      1794849015735,
+      1794849015735
+     ],
+     "parts": 0
+    }
+   },
+   {
+    "name": "The engine",
+    "says": "The engine moves the field the programs hold. It reads it, judges every change offered to it, and sees it committed, so the field stays whole and moving; without it, \"everything is crystal. There is no process, there is no movement, there is no evolution\" (15/13). It is called an engine because it motors on.",
+    "holds": 1,
+    "facts": {
+     "id": "1M7JND1XQPFA07H",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "brief"
+     ],
+     "flowBorn": [
+      1794849015735,
+      1794849015735,
+      1794849015735,
+      1794849015735,
+      1794849015735
+     ],
+     "parts": 0
+    }
+   },
+   {
+    "name": "How it moves",
+    "says": "The interface shows what components drew of what functions derived from the field, and subscribes, so it will be told when that changes. Someone, a person on a page or a program, offers a change. The engine sees what the change touches, waits only for changes under way that touch the same, judges it against the field and its types, gives what is new its ids, and offers it to every program holding ",
+    "holds": 0,
+    "facts": {
+     "id": "1M7JND1XQPFA07K",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795266131031
+     ],
+     "parts": 0
+    }
+   }
+  ],
+  "tokens": 20066,
+  "facts": {
+   "id": "1M7JND1XQPFA000",
+   "born": 1794849015735,
+   "types": [
+    "brief"
+   ],
+   "store": "wiki",
+   "flow": [
+    "paragraph",
+    "paragraph",
+    "paragraph",
+    "paragraph"
+   ],
+   "flowBorn": [
+    1795788598443,
+    1794849015735,
+    1794849015735,
+    1794849015735
+   ],
+   "parts": 6
+  }
+ },
+ {
+  "name": "The way from here",
+  "says": "This is what comes next, in order, so that what is next is read here and not asked of anyone. It is the one place the plan is kept; how far each part has come is said in the part itself. *The order, the foundation first and a clean rewrite after it, settled 2026-11-11; the steps proposed by the sessions.*",
+  "holds": [
+   {
+    "name": "What comes next",
+    "says": "Each step leaves the tests green and something working, and is designed whole before any code, as the twelfth session proposed (12/190) and the author took (12/191).",
+    "holds": 0,
+    "facts": {
+     "id": "1M7JND1XQPFA0QH",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph",
+      "paragraph",
+      "list",
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795643464634,
+      1795643464634,
+      1795788598443,
+      1795643464634
+     ],
+     "parts": 0
+    }
+   },
+   {
+    "name": "Beside the steps",
+    "says": "The root README is to be only an opener that tells a person or a session how to reach the store, and states nothing the store states: \"The store is the first-class experience, obviously. \u2026I want it to be a simple pointer. I want it to be a simple opener. I want it to be a simple instruction so that a session may reach the store.\" (15/9). *Settled, 15/9.*",
+    "holds": 0,
+    "facts": {
+     "id": "1M8AB1PXTCMG000",
+     "born": 1795643464634,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph",
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795643464634,
+      1795788598443
+     ],
+     "parts": 0
+    }
+   }
+  ],
+  "tokens": 1413,
+  "facts": {
+   "id": "1M7JND1XQPFA008",
+   "born": 1794849015735,
+   "types": [
+    "brief"
+   ],
+   "store": "wiki",
+   "flow": [
+    "paragraph",
+    "paragraph"
+   ],
+   "flowBorn": [
+    1795788598443,
+    1795643464634
+   ],
+   "parts": 2
+  }
+ },
+ {
+  "name": "How we work",
+  "says": "A session working on glass is shaped as a program in the field's own sense: it begins from the field, reading Knowledge, does its work, and returns to the field, kept whole, before it ends. *Proposed, the session's reading.* The culture inference will carry on glass is the author's to birth: \"The culture that we birth for how it reasons is at the same time mirrored in all aspects of its existence\" (15/19). Until he does, this is the ground sessions have found: how knowledge is written, how code is written, how the work goes well with the author, and how the field is kept.",
+  "holds": [
+   {
+    "name": "Knowledge under the rule",
+    "says": "Knowledge is written under the rule, the author's law for knowledge, kept at `github.com/Cwejman/the-rule`; it is carried beneath this brief unchanged, and a session that writes reads it whole first. What glass adds is how it is practised in the field.",
+    "holds": 1,
+    "facts": {
+     "id": "1M7JND1XQPFA0QX",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795690890583,
+      1794849015735,
+      1794849015735,
+      1795617785997,
+      1794849015735,
+      1795595734781
+     ],
+     "parts": 1
+    }
+   },
+   {
+    "name": "Beautiful code",
+    "says": "In the eleventh session the engine's top came to read as a table of contents, a few verbs each walked \"in a simple journey as I read through the code\" (11/85), where the earlier evaluator had grown to a thousand lines (10/78). That is the tone: a top that orchestrates, and beneath it the parts, \"each component is a landing place the codebase, antural navigation point\" (11/83), with not \"too many p",
+    "holds": 0,
+    "facts": {
+     "id": "1M7JND1XQPFA0RA",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "list",
+      "paragraph",
+      "paragraph"
+     ],
+     "flowBorn": [
+      1794849015735,
+      1794849015735,
+      1794849015735,
+      1794849015735,
+      1794849015735,
+      1794849015735,
+      1794849015735
+     ],
+     "parts": 0
+    }
+   },
+   {
+    "name": "With the author",
+    "says": "What goes well is embodying, not reciting: \"I want you to embody my directives\" (11/3). That means starting from what is, not from how it was before, since a session is drawn to the old shape: \"you will be biased to generate something that is similar to how it was before. \u2026I encourage you to not\" (15/7). It means understanding his words rather than cutting them up and saying them again (15/11), an",
+    "holds": 0,
+    "facts": {
+     "id": "1M7JND1XQPFA0RH",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "paragraph"
+     ],
+     "flowBorn": [
+      1794849015735,
+      1794849015735,
+      1794849015735,
+      1794849015735,
+      1794849015735,
+      1794849015735
+     ],
+     "parts": 0
+    }
+   },
+   {
+    "name": "Keeping the field",
+    "says": "What a session knows is in the field; memory is off (2/6). A session is kept whole: the author's words as said, its answers by their essence, read against the transcript by blank readers until nothing is distorted or lost (13/129, 23/138). What it came to is lifted as its brief, under Sessions, as A session's brief says.",
+    "holds": 1,
+    "facts": {
+     "id": "1M7JND1XQPFA0RP",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "paragraph",
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795788598443,
+      1795788598443,
+      1795643464634,
+      1795643464634,
+      1795643464634
+     ],
+     "parts": 1
+    }
+   }
+  ],
+  "tokens": 7436,
+  "facts": {
+   "id": "1M7JND1XQPFA009",
+   "born": 1794849015735,
+   "types": [
+    "brief"
+   ],
+   "store": "wiki",
+   "flow": [
+    "paragraph",
+    "paragraph",
+    "paragraph",
+    "paragraph"
+   ],
+   "flowBorn": [
+    1795788598443,
+    1794849015735,
+    1794849015735,
+    1794849015735
+   ],
+   "parts": 4
+  }
+ },
+ {
+  "name": "Words",
+  "says": "The words used across the parts without a brief of their own, each with its one meaning here; the primitives are given in the design. A word is gone over before what it names is built, and may change once it is (11/101).",
+  "holds": [
+   {
+    "name": "Of what glass is",
+    "says": "- **recreating field:** what glass is, as an operating system is what Unix is: one field that everything acts through, whose purpose is creating anew from what it holds, what is created becoming more of what it holds, nothing lost.",
+    "holds": 0,
+    "facts": {
+     "id": "1M86DQSKWR12007",
+     "born": 1795512067708,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "list",
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795788598443,
+      1795512067708
+     ],
+     "parts": 0
+    }
+   },
+   {
+    "name": "Of the foundation",
+    "says": "- **whole:** a holon as what holds its parts.",
+    "holds": 0,
+    "facts": {
+     "id": "1M7JND1XQPFA0RZ",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "list"
+     ],
+     "flowBorn": [
+      1794849015735
+     ],
+     "parts": 0
+    }
+   },
+   {
+    "name": "Of what is pure",
+    "says": "- **native:** a function written in code.",
+    "holds": 0,
+    "facts": {
+     "id": "1M7JND1XQPFA0S2",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "list"
+     ],
+     "flowBorn": [
+      1795552854866
+     ],
+     "parts": 0
+    }
+   },
+   {
+    "name": "Of programs",
+    "says": "- **serve:** of a program, to hold part of the field and answer for it: be read, be followed, and take a judged change.",
+    "holds": 0,
+    "facts": {
+     "id": "1M7JND1XQPFA0SA",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "list"
+     ],
+     "flowBorn": [
+      1795552854866
+     ],
+     "parts": 0
+    }
+   },
+   {
+    "name": "Of stores",
+    "says": "- **root:** a store's one holon of the type store, naming its dependencies and shape.",
+    "holds": 0,
+    "facts": {
+     "id": "1M7JND1XQPFA0SP",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "list"
+     ],
+     "flowBorn": [
+      1795266131031
+     ],
+     "parts": 0
+    }
+   },
+   {
+    "name": "Of the engine",
+    "says": "- **mount:** the engine's verb: to take a running program that holds the field, a store as it is written today, and follow its head.",
+    "holds": 0,
+    "facts": {
+     "id": "1M7JND1XQPFA0VV",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "list"
+     ],
+     "flowBorn": [
+      1794863413673
+     ],
+     "parts": 0
+    }
+   },
+   {
+    "name": "Of the interface and the work",
+    "says": "- **page:** what hosts glass in a browser, and decides little.",
+    "holds": 0,
+    "facts": {
+     "id": "1M7JND1XQPFA0W6",
+     "born": 1794849015735,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "list"
+     ],
+     "flowBorn": [
+      1795788598443
+     ],
+     "parts": 0
+    }
+   }
+  ],
+  "tokens": 1389,
+  "facts": {
+   "id": "1M7JND1XQPFA00A",
+   "born": 1794849015735,
+   "types": [
+    "brief"
+   ],
+   "store": "wiki",
+   "flow": [
+    "paragraph",
+    "paragraph"
+   ],
+   "flowBorn": [
+    1795788598443,
+    1794849015735
+   ],
+   "parts": 7
+  }
+ },
+ {
+  "name": "Sessions",
+  "says": "A brief of every working session, newest first: what each came to, true to its time, as A session's brief, under Keeping the field, says it is written. The sessions themselves are kept whole in the author's store.",
+  "holds": [
+   {
+    "name": "Session 25",
+    "says": "Session 25 drew the elevation over every session, as true as it could be to the whole field, and wrote Knowledge upon it before the author had looked. He asked for it so: what was said sliced into an ontology, its groups mapped in Knowledge, and he did not trust the previous session's work to be enough (25/1). The turn came when he saw what had been made. Highly skeptical, he said Knowledge was no",
+    "holds": 5,
+    "facts": {
+     "id": "1M8ED1PV1NNR01M",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 5
+    }
+   },
+   {
+    "name": "Session 24",
+    "says": "The twenty-fourth session drew the elevation for the first time: every session written as statements and topics, into the wiki's store beside Knowledge. The author arrived frustrated after the twenty-third, his patience low, and walls of text lost him (24/1, 24/11). The turn came at the end. He did not trust that work this delicate was done in one session, and leaned to a fresh session, starting w",
+    "holds": 3,
+    "facts": {
+     "id": "1M8ED1PV1NNR01J",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 3
+    }
+   },
+   {
+    "name": "Session 23",
+    "says": "The twenty-third session began in the author's review of the components and ended by reshaping how what is said is kept. Talk of links grew into how input, the menu and overlays should work; then the author asked to see the whole of the work so he could steer it, and the session turned to lifting what was said out of the sessions: the elevation. Both halves moved toward one principle: a thing says",
+    "holds": 6,
+    "facts": {
+     "id": "1M8ED1PV1NNR01G",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph",
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425,
+      1795779779425
+     ],
+     "parts": 6
+    }
+   },
+   {
+    "name": "Session 22",
+    "says": "The author began his review of the components and the chassis, and it turned on glue. Wherever two things were kept in step, or code was bound by a table, he asked why. Two values carried it. The field has one source of truth, which nothing copies and syncs (22/11): so the page's query became the browser's own address, held by the location, glass's first integration. And each thing stands whole by",
+    "holds": 7,
+    "facts": {
+     "id": "1M8ED1PV1NNR01D",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 7
+    }
+   },
+   {
+    "name": "Session 21",
+    "says": "The twenty-first session, on 2026-11-23, made components plain functions of what they are given and of the field. It began when the author found the pill, the first code he read, heavy to write for something so simple (21/3). Twice the session built machinery around components, a helper holding reads as signals and then nine actions on what a component is handed, and twice he asked what it was for",
+    "holds": 7,
+    "facts": {
+     "id": "1M8ED1PV1NNR01B",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 7
+    }
+   },
+   {
+    "name": "Session 20",
+    "says": "The twentieth session, on 2026-11-23, made reads cheaper by moving work into the language. A brief came to be read in one read, and finding a component became one expression stored in glass. The chassis was also broken away from the components. The turn came when the author asked the session to prove its first change was simple and not vibe coded (20/13). It could not, so it took its own additions",
+    "holds": 5,
+    "facts": {
+     "id": "1M8ED1PV1NNR019",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 5
+    }
+   },
+   {
+    "name": "Session 19",
+    "says": "The nineteenth session, on 2026-11-22, began as a small polish of the reader before taking the work into main, and turned into a hunt for why reading a brief was slow, which made no sense to the author against the design (19/57). The main cause was a fault: every brief read everything beneath it. On the way the session found a brief's prose held as a holon for every word, which the author had neve",
+    "holds": 8,
+    "facts": {
+     "id": "1M8ED1PV1NNR017",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 8
+    }
+   },
+   {
+    "name": "Session 18",
+    "says": "The eighteenth session, on 2026-11-17, set out to move the interface onto the new engine, and found it first had to say what a component is. That talk became the session's heart: functions and components take one shape, applied alike by a use held where it is consumed. The turn was the author's own, expressions made of holons, native functions linked together (18/39). He would not move the interfa",
+    "holds": 6,
+    "facts": {
+     "id": "1M8ED1PV1NNR015",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph",
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425,
+      1795779779425
+     ],
+     "parts": 6
+    }
+   },
+   {
+    "name": "Session 17",
+    "says": "The seventeenth session made the new engine work: it reads and commits over all five stores as the earlier engine read them, and a read of Knowledge's text came from 1.2 s to about 0.25 s. The author asked throughout for plain reasons, what needs what and why a thing is slow, and when given options he could not weigh, he wanted the facts instead (17/53, 17/55). Two rules of his carried beyond the ",
+    "holds": 6,
+    "facts": {
+     "id": "1M8ED1PV1NNR012",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 6
+    }
+   },
+   {
+    "name": "Session 16",
+    "says": "The sixteenth session asked again what glass's primitives are, taking up whether a source is a primitive of its own, and ended by writing the design in Knowledge anew, in an outline the author accepted (16/46). Its turn came when he refused to have things split into sources and programs: whatever holds the field is a program, and holons are read as the type asked of them. It moved the work toward ",
+    "holds": 4,
+    "facts": {
+     "id": "1M8ED1PV1NNR010",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 4
+    }
+   },
+   {
+    "name": "Session 15",
+    "says": "The fifteenth session wrote Knowledge anew, whole and from the top, after three sessions had overtaken it. The turn came when the author asked for regeneration, not patching, and gave the process philosophy behind it: consider what is to be conveyed, in the whole and in each brief, write it whole, and read it again in rounds until only small notices come back (15/5). The design came out as primiti",
+    "holds": 5,
+    "facts": {
+     "id": "1M8ED1PV1NNR00Y",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 5
+    }
+   },
+   {
+    "name": "Session 14",
+    "says": "The fourteenth session remade strata so that it is fast by its own form, not by work done around it. It began with the author's worry that indexing had grown slow and huge, and ended with strata small and quick, with no cache of its own and its stores published to the browser. The turn came midway. The author sensed that a decision had been lost, and it had: the commit as one thing, whole in every",
+    "holds": 6,
+    "facts": {
+     "id": "1M8ED1PV1NNR00W",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 6
+    }
+   },
+   {
+    "name": "Session 13",
+    "says": "The thirteenth session, of 2026-11-13 to 2026-11-15, settled how the things that run meet each other, then wrote strata and its storage, and converted the main store to measure them. Its turn came early. The session had the engine passing the store's code to its own workers, to run there; the author held that the store answers for itself, as its own running thing, always reached over the wire (13/",
+    "holds": 5,
+    "facts": {
+     "id": "1M8ED1PV1NNR00T",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 5
+    }
+   },
+   {
+    "name": "Session 12",
+    "says": "The twelfth session set out to write the engine anew, from the top down, on the design the eleventh session had drawn. It began by treating that design's steps as a migration of the old code. The author turned it: build anew from scratch, with nothing of how the engine was to bias the work (12/5, 12/11). What the session came to was not the engine but its ground: stores whole in themselves, and an",
+    "holds": 6,
+    "facts": {
+     "id": "1M8ED1PV1NNR00R",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph",
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425,
+      1795779779425
+     ],
+     "parts": 6
+    }
+   },
+   {
+    "name": "Session 11",
+    "says": "The eleventh session, on 2026-11-11 and 12, set out to plan a clean rewrite of the code and ended up rewriting the engine. The author asked it to embody his directives, not recite them, and to understand what it designs before writing it (11/3). The turn came when he doubted the session's building in layers, bottom up, and leaned to top down (11/27). Then he asked outright for the whole to be writ",
+    "holds": 9,
+    "facts": {
+     "id": "1M8ED1PV1NNR00N",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 9
+    }
+   },
+   {
+    "name": "Session 10",
+    "says": "The tenth session, on 2026-11-11, tried a new way of working, and it failed. The author let the session work on alone in cycles, with agents as peers reading its work, its questions raised as threads in the field, and him told only when what stood certain moved (10/8). Much was built that way. At the end he stopped the method (10/76). The session then read his own words directly and saw what was n",
+    "holds": 7,
+    "facts": {
+     "id": "1M8ED1PV1NNR00K",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 7
+    }
+   },
+   {
+    "name": "Session 9",
+    "says": "The ninth session, of 2026-11-10 and 11, set out to make the field faster and turned to how stores, integrations and the engine come together. Reading the code, the author saw that any store is an integration, and asked why the engine needs a store at all (9/17, 9/19). From there the work moved toward an engine that federates stores, each saying what its field is and nothing of how it is read. He ",
+    "holds": 6,
+    "facts": {
+     "id": "1M8ED1PV1NNR00H",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 6
+    }
+   },
+   {
+    "name": "Session 8",
+    "says": "The eighth session gave the field one language and put it to work. The seventh session had left a prototype evaluator, the kernel, which worked an expression out to a value but was wired into nothing. The eighth drew it into the engine, so glass came to have one evaluator, and said everything that asks the field in its language.",
+    "holds": 6,
+    "facts": {
+     "id": "1M8ED1PV1NNR00F",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph",
+      "paragraph",
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425,
+      1795779779425,
+      1795779779425
+     ],
+     "parts": 6
+    }
+   },
+   {
+    "name": "Session 7",
+    "says": "The seventh session set out, in the author's words, to see what the engine really gives, so that an agent at a command line and the reader could both stand on it simply (7/18). It began in the interface, where everything showed flat, and came to the levels of the holarchy and to carving away glue. Then, at the author's turn, it went down into expressions, and found beneath them a way of finding by",
+    "holds": 7,
+    "facts": {
+     "id": "1M8ED1PV1NNR00B",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 7
+    }
+   },
+   {
+    "name": "Session 6",
+    "says": "The fifth session's conversation, going on after that session was committed. The session brought glass's code onto the store of that time, lines of JSON in blocks, and made the wiki match it. Its turn was the author's correction of its wording: the engine is not added to by anyone, and what he wants of it is a bare, fast, native language on which pure functions are written in the field, which its ",
+    "holds": 5,
+    "facts": {
+     "id": "1M8ED1PV1NNR009",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 5
+    }
+   },
+   {
+    "name": "Session 5",
+    "says": "The fifth session settled the store's format by having six agents attack it, and came out simpler than it began. The author said plainly that he had little confidence in hashes, structures and indexes, and that the session was running ahead of him (5/5, 5/12). He took the store once it was made simpler, and then asked for the code to be brought to it (5/19, 5/20).",
+    "holds": 4,
+    "facts": {
+     "id": "1M8ED1PV1NNR007",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 4
+    }
+   },
+   {
+    "name": "Session 4",
+    "says": "The fourth session met the field just after references came to hold or only point. The author expected this to change the field drastically, since it was no longer flat but had roots, and the reader, the most prominent interface, would change with it (4/5). The session's turn was the brief, which it rethought as a flow and sections, so that a brief may hold anything in any order. The principle was",
+    "holds": 6,
+    "facts": {
+     "id": "1M8ED1PV1NNR005",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 6
+    }
+   },
+   {
+    "name": "Session 3",
+    "says": "The third session read the store through the probe, the tool then for reading it, leaving out the paper and the runs over it, and took ownership of what it held: the store mended, its log made into steps, and what was said marked with measures. The author asked it to judge whether what it held still mattered, with the curiosity he called respect, never assuming it knew what is good or knew everyth",
+    "holds": 5,
+    "facts": {
+     "id": "1M8ED1PV1NNR003",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 5
+    }
+   },
+   {
+    "name": "Session 2",
+    "says": "The second session, on 2026-11-06, is where the author named glass an operating system, and the first time two sessions ran at once, the first session weighing streams beside it. Two forks ran with it that day, on selecting text and on a paper's licence, and a third followed the next day, on reading the web. Only his words and the directions it noted were kept, not its answers, and most of those a",
+    "holds": 5,
+    "facts": {
+     "id": "1M8ED1PV1NNR001",
+     "born": 1795779779425,
+     "types": [
+      "brief"
+     ],
+     "store": "wiki",
+     "flow": [
+      "paragraph"
+     ],
+     "flowBorn": [
+      1795779779425
+     ],
+     "parts": 5
+    }
+   }
+  ],
+  "tokens": 18088,
+  "facts": {
+   "id": "1M8E3RXDGRWN001",
+   "born": 1795770054064,
+   "types": [
+    "brief"
+   ],
+   "store": "wiki",
+   "flow": [
+    "paragraph"
+   ],
+   "flowBorn": [
+    1795770054064
+   ],
+   "parts": 24
+  }
+ },
+ {
+  "name": "The name",
+  "says": "Glass is a working name. What glass is to be called is open: a name that says what it is as operating system says what Unix is, and that can be held as a mark for software.",
+  "holds": [],
+  "tokens": 249,
+  "facts": {
+   "id": "1M86DQSKWR1200C",
+   "born": 1795512067708,
+   "types": [
+    "brief"
+   ],
+   "store": "wiki",
+   "flow": [
+    "paragraph",
+    "paragraph",
+    "paragraph",
+    "paragraph"
+   ],
+   "flowBorn": [
+    1795512067708,
+    1795512067708,
+    1795512067708,
+    1795512067708
+   ],
+   "parts": 0
+  }
+ }
+]

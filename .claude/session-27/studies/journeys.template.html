@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Journeys through Knowledge</title>
+<style>
+  :root { --ink: #f4f2ec; --quiet: #8a867d;
+    --serif: "Source Serif 4", Charter, Georgia, serif; --mono: "Source Code Pro", ui-monospace, "SF Mono", Menlo, monospace; }
+  html, body { margin: 0; height: 100%; background: #000; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+  #space { position: fixed; inset: 0; pointer-events: none; }
+  .face { position: absolute; left: 0; top: 0; width: 25rem; transform-origin: 50% 50%; text-align: center; will-change: transform, opacity; }
+  .face .facts { font: 400 .6rem var(--mono); letter-spacing: .12em; color: var(--quiet); margin-bottom: 12px; text-transform: lowercase; }
+  .face h1 { font: 300 2.3rem/1.04 var(--serif); letter-spacing: -.015em; margin: 0 0 16px; text-shadow: 0 0 24px #000, 0 0 2px #000; }
+  .face p { font: 400 1rem/1.62 var(--serif); color: #e2dfd8; margin: 0; text-shadow: 0 0 14px #000, 0 0 3px #000; }
+  .face .cross { font: 400 .6rem var(--mono); letter-spacing: .1em; color: var(--quiet); margin-top: 16px; }
+  .face .cross b { font-weight: 400; color: var(--ink); }
+  .between { position: absolute; left: 0; top: 0; font: 400 .7rem var(--mono); letter-spacing: .32em; white-space: nowrap; transform-origin: 50% 50%; text-shadow: 0 0 10px #000; }
+  #rack { position: fixed; left: 28px; bottom: 24px; font: 400 .62rem/1.85 var(--mono); color: var(--quiet); user-select: none; }
+  #rack .j { cursor: pointer; } #rack .j.on { color: var(--ink); } #rack .j i { font-style: normal; display: inline-block; width: 18px; height: 1px; vertical-align: middle; margin-right: 10px; }
+  #rack .op { cursor: pointer; display: inline-block; margin-right: 12px; } #rack .op.on { color: var(--ink); }
+  #rack .ops { margin-top: 10px; max-width: 360px; }
+  #rack .p { margin-top: 8px; display: flex; gap: 16px; } #rack .p span { cursor: ew-resize; } #rack .p b { color: var(--ink); font-weight: 400; }
+  #where { position: fixed; right: 28px; bottom: 24px; font: 400 .62rem var(--mono); color: var(--quiet); text-align: right; letter-spacing: .06em; line-height: 1.8; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="space"></div>
+<div id="rack"></div>
+<div id="where"></div>
+<script type="application/json" id="knowledge">__KNOWLEDGE__</script>
+<script>
+// ════════════════════════════════════════════════════════════════════════════════════
+// There is not one spine. Every holon is placed once in space, as it is one in the field;
+// a journey is a whole that holds them in an order of its own, and so a spine: a curve
+// through those same holons. Facing down one journey you pass through its vertebrae, and
+// the other journeys are cords of light weaving through the same rings from elsewhere.
+// Where they meet is the same holon, and there one may turn onto another journey.
+// ════════════════════════════════════════════════════════════════════════════════════
+const K = JSON.parse(document.getElementById("knowledge").textContent);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const TAU = Math.PI * 2;
+const day = (ms) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const clean = (s) => s.replace(/\*\*|`|^- /g, "").replace(/\*([^*]+)\*/g, "$1");
+const pal = (h) => [0, 0.33, 0.67].map((o) => 0.5 + 0.5 * Math.cos(TAU * (h + o)));
+const v3 = { add: (a, b) => a.map((x, i) => x + b[i]), sub: (a, b) => a.map((x, i) => x - b[i]), mul: (a, s) => a.map((x) => x * s),
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len: (a) => Math.hypot(...a), norm: (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); },
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]] };
+
+// ── The holons, each once ─────────────────────────────────────────────────────────
+const STOP = new Set("that this with from what each have been they their them there which were when where into only than then also more most such some will would could should about after before being does done over under upon until while because between through itself these those other another every just like make made many much very once here says said held holds hold glass".split(" "));
+const words = (s) => new Set((s.toLowerCase().match(/[a-z][a-z'-]{3,}/g) || []).map((w) => w.replace(/'s$/, "")).filter((w) => !STOP.has(w)));
+const births = K.flatMap((p) => [p, ...p.holds]).flatMap((x) => [x.facts.born, ...x.facts.flowBorn]);
+const T0 = Math.min(...births), T1 = Math.max(...births), age = (ms) => (ms - T0) / (T1 - T0 || 1);
+const H = [];
+K.forEach((p, r) => { for (const [k, x] of [[-1, p], ...p.holds.map((c, k) => [k, c])])
+  H.push({ id: H.length, name: x.name, says: clean(x.says), facts: x.facts, region: r, regionName: p.name, head: k < 0, hue: r / K.length,
+           flow: x.facts.flow, flowAge: x.facts.flowBorn.map(age), age: age(x.facts.born), parts: x.facts.parts, words: words(x.says) }); });
+const N = H.length;
+const df = new Map(); for (const h of H) for (const w of h.words) df.set(w, (df.get(w) || 0) + 1);
+const idf = (w) => Math.log(N / (df.get(w) || 1));
+const wsum = (set) => [...set].reduce((t, w) => t + idf(w), 0);
+const shared = (a, b) => [...a.words].filter((w) => b.words.has(w)).sort((x, y) => idf(y) - idf(x));
+const sim = (a, b) => clamp(wsum(shared(a, b)) / Math.max(1, Math.min(wsum(a.words), wsum(b.words))) * 2.2);
+
+// ── Journeys: wholes holding the same holons, each in its own order ─────────────────
+const meaning = (() => { const out = [0], left = new Set(H.map((h) => h.id)); left.delete(0);
+  while (left.size) { const cur = H[out[out.length - 1]]; let best = null, bs = -1; for (const id of left) { const s = sim(cur, H[id]); if (s > bs) { bs = s; best = id; } } out.push(best); left.delete(best); }
+  return out; })();
+const journeys = [
+  { name: "knowledge", says: "as Knowledge is written", hue: 0.08, order: H.map((h) => h.id) },
+  { name: "time", says: "in the order each was born", hue: 0.14, order: [...H].sort((a, b) => a.facts.born - b.facts.born || a.id - b.id).map((h) => h.id) },
+  { name: "meaning", says: "each step to the one that shares the most", hue: 0.55, order: meaning },
+];
+for (const j of journeys) { j.at = new Map(j.order.map((id, i) => [id, i])); j.sim = j.order.map((id, i) => (i < N - 1 ? sim(H[id], H[j.order[i + 1]]) : 0)); }
+
+// ── Placing each holon once, so every journey can pass through: springs along each
+//    journey, every holon keeping a distance from every other, all held to a centre ──
+const S = 3.2;
+H.forEach((h, i) => { const a = i * 2.399, r = 6 + (i % 7); h.p = [Math.cos(a) * r, Math.sin(a) * r * 0.7, (i - N / 2) * 0.9]; h.v = [0, 0, 0]; });
+for (let it = 0; it < 900; it++) {
+  const cool = 1 - it / 900;
+  for (const a of H) a.f = [0, 0, 0];
+  for (let i = 0; i < N; i++) for (let k = i + 1; k < N; k++) {
+    const d = v3.sub(H[i].p, H[k].p), l = Math.max(0.5, v3.len(d)), f = v3.mul(d, 3.5 / (l * l * l));
+    H[i].f = v3.add(H[i].f, f); H[k].f = v3.sub(H[k].f, f); }
+  for (const j of journeys) for (let i = 0; i < N - 1; i++) {
+    const a = H[j.order[i]], b = H[j.order[i + 1]], d = v3.sub(b.p, a.p), l = v3.len(d) || 1, f = v3.mul(d, (l - S) / l * (j.name === "knowledge" ? 0.09 : 0.035));
+    a.f = v3.add(a.f, f); b.f = v3.sub(b.f, f); }
+  for (const a of H) { a.f = v3.sub(a.f, v3.mul(a.p, 0.004)); a.p = v3.add(a.p, v3.mul(a.f, 0.6 * cool + 0.05)); }
+}
+
+// a journey's curve: through its holons, smoothly
+const point = (j, s) => { s = clamp(s, 0, N - 1); const i = Math.min(N - 2, Math.floor(s)), t = s - i;
+  const P = (k) => H[j.order[clamp(k, 0, N - 1)]].p, p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+  return [0, 1, 2].map((c) => 0.5 * (2 * p1[c] + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t * t + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t * t * t)); };
+const tangent = (j, s) => v3.norm(v3.sub(point(j, s + 0.02), point(j, s - 0.02)));
+
+// ── The rack: journeys, operators, and the parameters that yield the most ──────────
+const ops = ["fold", "glow", "cords", "feedback", "prose"].map((name) => ({ name, on: true, amt: 0 }));
+const O = Object.fromEntries(ops.map((o) => [o.name, o]));
+const params = { rate: 0.1, coupling: 0.6, decay: 0.84, reach: 0.6 };
+let J = journeys[0];
+const rack = document.getElementById("rack");
+function drawRack() {
+  rack.innerHTML = "";
+  journeys.forEach((j, n) => { const d = document.createElement("div"); d.className = "j" + (j === J ? " on" : ""); d.title = j.says;
+    const c = pal(j.hue).map((x) => Math.round((x * 0.6 + 0.4) * 255)).join(" ");
+    d.innerHTML = `<i style="background: rgb(${c})"></i>${j.name}  <span style="opacity:.5">${j.says}</span>`; d.onclick = () => turnTo(j); rack.append(d); });
+  const os = document.createElement("div"); os.className = "ops";
+  ops.forEach((o, n) => { const d = document.createElement("span"); d.className = "op" + (o.on ? " on" : ""); d.textContent = `${n + 1} ${o.name}`; d.onclick = () => { o.on = !o.on; drawRack(); }; os.append(d); });
+  rack.append(os);
+  const p = document.createElement("div"); p.className = "p";
+  for (const k of Object.keys(params)) { const s = document.createElement("span"); s.innerHTML = `${k} <b>${params[k].toFixed(2)}</b>`;
+    s.onpointerdown = (e) => { const x0 = e.clientX, v0 = params[k]; s.setPointerCapture(e.pointerId);
+      s.onpointermove = (ev) => { params[k] = clamp(v0 + (ev.clientX - x0) / 300, 0, 0.99); s.querySelector("b").textContent = params[k].toFixed(2); }; };
+    s.onpointerup = () => (s.onpointermove = null); p.append(s); }
+  rack.append(p);
+}
+// turning onto another journey at the holon one stands at: it is the same holon in both
+let travel = 0, travelTo = 0, lastWheel = 0, turnFrom = null, turnT = 1;
+function turnTo(j) {
+  if (j === J) return;
+  const id = J.order[Math.round(travelTo)];
+  turnFrom = { j: J, s: travel }; turnT = 0;
+  J = j; travel = travelTo = j.at.get(id); drawRack();
+}
+drawRack();
+addEventListener("keydown", (e) => {
+  const n = +e.key; if (n >= 1 && n <= ops.length) { ops[n - 1].on = !ops[n - 1].on; drawRack(); }
+  if (e.key === "ArrowDown" || e.key === "j") travelTo = clamp(Math.round(travelTo) + 1, 0, N - 1);
+  if (e.key === "ArrowUp" || e.key === "k") travelTo = clamp(Math.round(travelTo) - 1, 0, N - 1);
+  if (e.key === "t") turnTo(journeys[(journeys.indexOf(J) + 1) % journeys.length]);
+});
+addEventListener("wheel", (e) => { travelTo = clamp(travelTo + e.deltaY * 0.004, 0, N - 1); lastWheel = performance.now(); }, { passive: true });
+
+// ── WebGL ─────────────────────────────────────────────────────────────────────────
+const cv = document.getElementById("c");
+const gl = cv.getContext("webgl2", { antialias: false });
+const halfFloat = !!gl.getExtension("EXT_color_buffer_float");
+const compile = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+const FS_VS = `#version 300 es
+  out vec2 uv; void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); uv = p; gl_Position = vec4(p * 2. - 1., 0., 1.); }`;
+const link = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, compile(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; };
+const PAL = `vec3 pal(float h){ return .5 + .5 * cos(6.28318 * (h + vec3(0., .33, .67))); }`;
+const NEAR = 7;
+
+// the near passage, marched: the vertebrae of the journey around the eye, each oriented along it
+const scene = link(FS_VS, `#version 300 es
+  precision highp float; in vec2 uv; out vec4 o;
+  uniform vec2 u_res; uniform float u_t, u_fold, u_glow;
+  uniform vec3 u_ro, u_fw, u_rt, u_up;
+  uniform vec4 u_c[${NEAR}];    // centre, present
+  uniform vec3 u_T[${NEAR}], u_U[${NEAR}];
+  uniform vec4 u_v[${NEAR}];    // radius, parts, hue, age
+  uniform vec4 u_w[${NEAR}];    // flow count, sim to next, theta, head
+  uniform vec4 u_fa[${NEAR * 2}];
+  ${PAL}
+  const float TAU = 6.28318;
+  float flowAge(int k, int j){ vec4 a = u_fa[k * 2 + j / 4]; int m = j % 4; return m == 0 ? a.x : m == 1 ? a.y : m == 2 ? a.z : a.w; }
+  float vert(vec3 q, int k, out float band, out float spike){
+    vec4 a = u_v[k], b = u_w[k];
+    float n = a.y, th = b.z, R = a.x * (1. + .05 * sin(TAU * th));
+    float ang = atan(q.y, q.x) + th * 1.3 * (mod(float(k), 2.) * 2. - 1.), r = length(q.xy);
+    if (u_fold > .01 && n >= 2.) { float seg = TAU / n; float fa = abs(mod(ang + seg * .5, seg) - seg * .5); ang = mix(ang, fa, u_fold * .0); }
+    float lobe = (n >= 2. && n <= 12.) ? .13 * cos(n * ang) : (n > 12. ? .03 * cos(n * ang) : 0.);
+    float Rl = R * (1. + lobe * (.4 + .6 * u_fold));
+    vec2 tq = vec2(r - Rl, q.z);
+    float dT = length(tq) - (.035 + .012 * b.x + .05 * b.w);
+    band = atan(tq.y, tq.x); spike = 0.;
+    float dS = 1e3;
+    if (n > .5) {
+      float seg = TAU / n, fa = mod(ang + seg * .5, seg) - seg * .5;
+      vec3 sp = vec3(cos(fa) * r - Rl, sin(fa) * r, q.z);
+      float L = (.22 + .5 / sqrt(n)) * (1. + .25 * sin(TAU * (th * 2. + float(k) * .13)));
+      float u = clamp(sp.x / L, 0., 1.); sp.x -= clamp(sp.x, 0., L);
+      dS = length(sp) - mix(.016, .004, u); spike = u;
+    }
+    return min(dT, dS);
+  }
+  float map(vec3 p, out vec4 mat){
+    float d = 1e3; mat = vec4(-1.);
+    for (int k = 0; k < ${NEAR}; k++) { if (u_c[k].w < .5) continue;
+      vec3 q = p - u_c[k].xyz; vec3 T = u_T[k], U = u_U[k], V = cross(T, U);
+      vec3 l = vec3(dot(q, U), dot(q, V), dot(q, T));
+      if (dot(l, l) > 9.) { d = min(d, length(l) - 2.4); continue; }
+      float band, spike; float dk = vert(l, k, band, spike);
+      if (dk < d) { d = dk; mat = vec4(float(k), band, spike, 0.); } }
+    return d;
+  }
+  void main(){
+    vec2 p = (gl_FragCoord.xy * 2. - u_res) / u_res.y;
+    vec3 rd = normalize(p.x * u_rt + p.y * u_up + 1.4 * u_fw);
+    vec3 col = vec3(0.), glow = vec3(0.);
+    float t = .05; vec4 mat = vec4(-1.); bool hit = false;
+    for (int i = 0; i < 100; i++) {
+      vec3 x = u_ro + rd * t; vec4 m; float d = map(x, m);
+      if (m.x >= 0.) { int k = int(m.x); glow += pal(u_v[k].z) * exp(-d * 18.) * .012 * u_glow * (.4 + u_v[k].w); }
+      if (d < .0015 * t) { hit = true; mat = m; break; }
+      t += d * .8; if (t > 40.) break;
+    }
+    if (hit) {
+      vec3 x = u_ro + rd * t; vec4 m; vec2 e = vec2(.0015, 0.);
+      vec3 nrm = normalize(vec3(map(x + e.xyy, m) - map(x - e.xyy, m), map(x + e.yxy, m) - map(x - e.yxy, m), map(x + e.yyx, m) - map(x - e.yyx, m)));
+      float rim = pow(1. - abs(dot(nrm, rd)), 2.2);
+      int k = int(mat.x); vec4 a = u_v[k]; vec4 b = u_w[k]; vec3 hue = pal(a.z);
+      float nf = max(b.x, 1.), j = floor((mat.y + 3.14159) / TAU * nf);
+      float ag = b.x > .5 ? flowAge(k, int(min(j, 7.))) : a.w;
+      float seam = smoothstep(0., .08, abs(fract((mat.y + 3.14159) / TAU * nf) - .5) * 2.);
+      col = hue * (.08 + 1.3 * rim) * mix(.25, 1.6, ag) * mix(.55, 1., seam) + hue * mat.z * mat.z * 1.4;
+      col *= exp(-t * .05);
+    }
+    o = vec4(col + glow, 1.);
+  }`);
+
+// the journeys as light, and every far holon as a point among them
+const dots = link(`#version 300 es
+  in vec2 a_pos; in vec4 a_dot; uniform vec2 u_res; uniform float u_dpr; out vec3 v;
+  void main(){ gl_Position = vec4(a_pos, 0., 1.); gl_PointSize = a_dot.x * u_dpr; v = a_dot.yzw; }`,
+`#version 300 es
+  precision mediump float; in vec3 v; out vec4 o; ${PAL}
+  void main(){ float r = length(gl_PointCoord - .5), a = smoothstep(.5, .1, r) * v.x; vec3 c = mix(vec3(.9), pal(v.z) * .9 + .15, v.y); o = vec4(c * a, a); }`);
+const echo = link(FS_VS, `#version 300 es
+  precision highp float; in vec2 uv; out vec4 o; uniform sampler2D u_now, u_prev; uniform float u_decay, u_on;
+  void main(){ vec2 c = (uv - .5) * .986 + .5; vec3 prev = texture(u_prev, c).rgb * u_decay * u_on; o = vec4(max(texture(u_now, uv).rgb, prev), 1.); }`);
+const show = link(FS_VS, `#version 300 es
+  precision highp float; in vec2 uv; out vec4 o; uniform sampler2D u_img; uniform float u_t;
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  void main(){ vec2 c = uv - .5; float r = dot(c, c);
+    vec3 col = vec3(texture(u_img, .5 + c * (1. + r * .025)).r, texture(u_img, uv).g, texture(u_img, .5 + c * (1. - r * .025)).b);
+    float lum = dot(col, vec3(.3, .59, .11)); col *= (1. - exp(-lum * 1.5)) / max(lum, 1e-4);
+    col *= 1. - r * .9; col += (hash(gl_FragCoord.xy + fract(u_t) * 71.) - .5) * .015; o = vec4(col, 1.); }`);
+const vao = gl.createVertexArray();
+const MAXD = 90000, STRIDE = 6, ddata = new Float32Array(MAXD * STRIDE);
+const vaoDots = gl.createVertexArray(); gl.bindVertexArray(vaoDots);
+const dbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, dbuf); gl.bufferData(gl.ARRAY_BUFFER, ddata.byteLength, gl.DYNAMIC_DRAW);
+const aP = gl.getAttribLocation(dots, "a_pos"), aD = gl.getAttribLocation(dots, "a_dot");
+gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, STRIDE * 4, 0);
+gl.enableVertexAttribArray(aD); gl.vertexAttribPointer(aD, 4, gl.FLOAT, false, STRIDE * 4, 8);
+gl.bindVertexArray(null);
+
+let W, Hh, RW, RH, texNow, texA, texB, fbNow, fbA, fbB, DPR;
+function target(w, h) {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, halfFloat ? gl.RGBA16F : gl.RGBA8, w, h, 0, gl.RGBA, halfFloat ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE, null);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return [t, f];
+}
+function resize() { DPR = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; Hh = innerHeight; cv.width = W * DPR; cv.height = Hh * DPR;
+  RW = Math.round(W * DPR * 0.75); RH = Math.round(Hh * DPR * 0.75); [texNow, fbNow] = target(RW, RH); [texA, fbA] = target(RW, RH); [texB, fbB] = target(RW, RH); }
+addEventListener("resize", resize); resize();
+
+// ── Faces and the words between ─────────────────────────────────────────────────
+const space = document.getElementById("space");
+const rgbOf = (h, k = 0.55) => pal(h).map((x) => Math.round(x * 255 * k + 255 * (1 - k))).join(" ");
+const faces = H.map((h) => {
+  const el = document.createElement("div"); el.className = "face";
+  el.innerHTML = `<div class="facts"></div><h1></h1><p></p><div class="cross"></div>`;
+  el.querySelector(".facts").textContent = (h.head ? "" : h.regionName + " · ") + `${h.flow.length} in flow · ${h.parts} parts · ${day(h.facts.born)}`;
+  el.querySelector("h1").textContent = h.name; el.querySelector("h1").style.color = `rgb(${rgbOf(h.hue)})`;
+  el.querySelector("p").textContent = h.says; el.style.display = "none"; space.append(el); return el;
+});
+const between = document.createElement("div"); between.className = "between"; space.append(between);
+
+// ── Each frame ─────────────────────────────────────────────────────────────────────
+let phase = 0, last = performance.now(), flip = false;
+const REST = 0.75;   // in steps of the journey: where the eye rests before a vertebra's face
+const DIST = 2.4;   // how far before a vertebra the eye rests, in space
+const restFor = (j, s) => { const i = clamp(Math.round(s), 1, N - 1); return clamp(DIST / (v3.len(v3.sub(H[j.order[i]].p, H[j.order[i - 1]].p)) || 1), 0.15, 0.9); };
+function camera(j, s) {
+  const r = restFor(j, s), ro = point(j, s - r), ta = point(j, s - r + 0.6);
+  const fw = v3.norm(v3.sub(ta, ro)); let rt = v3.cross([0, 1, 0], fw); if (v3.len(rt) < 0.01) rt = [1, 0, 0]; rt = v3.norm(rt);
+  return { ro, fw, rt, up: v3.cross(fw, rt) };
+}
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; const t = now / 1000;
+  for (const o of ops) o.amt = lerp(o.amt, o.on ? 1 : 0, 0.05);
+  if (now - lastWheel > 650) travelTo = lerp(travelTo, Math.round(travelTo), 0.08);
+  travel = lerp(travel, travelTo, 0.06);
+  turnT = Math.min(1, turnT + dt / 1.6);
+  phase += dt * params.rate;
+
+  // the phase, offset along the journey by how unlike each step is: each journey has its own
+  for (const j of journeys) { let th = 0; j.theta = new Map(); j.order.forEach((id, i) => { j.theta.set(id, phase + th); th += (1 - j.sim[i]) * params.coupling * 0.5; }); }
+
+  // the eye: on the journey, and while turning, swung from where it was
+  let cam = camera(J, travel);
+  if (turnT < 1 && turnFrom) { const c0 = camera(turnFrom.j, turnFrom.s), e = smooth(0, 1, turnT);
+    cam = { ro: cam.ro.map((x, i) => lerp(c0.ro[i], x, e)), fw: v3.norm(cam.fw.map((x, i) => lerp(c0.fw[i], x, e))) };
+    cam.rt = v3.norm(v3.cross([0, 1, 0], cam.fw)); cam.up = v3.cross(cam.fw, cam.rt); }
+  const project = (P) => { const d = v3.sub(P, cam.ro), cz = v3.dot(d, cam.fw); if (cz < 0.15) return null;
+    return { x: v3.dot(d, cam.rt) * 1.4 / cz, y: v3.dot(d, cam.up) * 1.4 / cz, cz }; };   // y in [-1, 1] by height
+  const aspect = W / Hh;
+
+  // the near vertebrae of this journey, oriented along it
+  const k0 = Math.round(travel), uc = new Float32Array(NEAR * 4), uT = new Float32Array(NEAR * 3), uU = new Float32Array(NEAR * 3),
+        uv = new Float32Array(NEAR * 4), uw = new Float32Array(NEAR * 4), ufa = new Float32Array(NEAR * 8), near = new Set();
+  for (let n = 0; n < NEAR; n++) {
+    const i = k0 - 2 + n; if (i < 0 || i >= N) continue;
+    const h = H[J.order[i]]; near.add(h.id);
+    const T = tangent(J, i); let U = v3.cross(Math.abs(T[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0], T); U = v3.norm(U);
+    uc.set([...h.p, 1], n * 4); uT.set(T, n * 3); uU.set(U, n * 3);
+    uv.set([0.92 + 0.28 * Math.min(1, h.flow.length / 6) + (h.head ? 0.3 : 0), h.parts, h.hue, h.age], n * 4);
+    uw.set([Math.min(h.flow.length, 8), J.sim[i], J.theta.get(h.id), h.head ? 1 : 0], n * 4);
+    h.flowAge.slice(0, 8).forEach((a, q) => (ufa[n * 8 + q] = a));
+  }
+
+  // the journeys as light: every journey's curve, its pulses where its phase crests; far holons as points
+  let nd = 0;
+  const emit = (x, y, size, alpha, tint, hue) => { if (nd >= MAXD || alpha < 0.003) return; const o = nd++ * STRIDE;
+    ddata[o] = x / aspect; ddata[o + 1] = y; ddata[o + 2] = size; ddata[o + 3] = alpha; ddata[o + 4] = tint; ddata[o + 5] = hue; };
+  if (O.cords.amt > 0.01) for (const j of journeys) {
+    const mine = j === J, steps = 14;
+    for (let i = 0; i < N - 1; i++) for (let q = 0; q < steps; q++) {
+      const s = i + q / steps, P = point(j, s), pr = project(P); if (!pr || Math.abs(pr.x) > aspect * 1.1 || Math.abs(pr.y) > 1.1) continue;
+      const th = lerp(j.theta.get(j.order[i]), j.theta.get(j.order[i + 1]), q / steps);
+      const pulse = Math.pow(Math.max(0, Math.cos(TAU * th)), 18);
+      const fade = clamp(1 - pr.cz / (16 + 30 * params.reach)) * smooth(0.3, 1.2, pr.cz);
+      emit(pr.x, pr.y, (1.3 + 3 * pulse) * clamp(4 / pr.cz, 0.7, 2.6), O.cords.amt * fade * (mine ? 0.12 + 0.9 * pulse : 0.55 + 1.2 * pulse), 0.9, j.hue);
+    }
+  }
+  for (const h of H) { if (near.has(h.id)) continue; const pr = project(h.p); if (!pr || pr.cz > 18 + 34 * params.reach) continue;
+    const fade = clamp(1 - pr.cz / (18 + 34 * params.reach)) * smooth(0.3, 1.5, pr.cz), r = 0.9 * 1.4 / pr.cz;
+    for (let a = 0; a < 18; a++) emit(pr.x + Math.cos(a / 18 * TAU) * r, pr.y + Math.sin(a / 18 * TAU) * r, 1.6, 0.4 * fade, 1, h.hue); }
+
+  gl.bindVertexArray(vao); gl.disable(gl.BLEND);
+  gl.useProgram(scene); gl.bindFramebuffer(gl.FRAMEBUFFER, fbNow); gl.viewport(0, 0, RW, RH);
+  const U = (n) => gl.getUniformLocation(scene, n);
+  gl.uniform2f(U("u_res"), RW, RH); gl.uniform1f(U("u_t"), t); gl.uniform1f(U("u_fold"), O.fold.amt); gl.uniform1f(U("u_glow"), O.glow.amt);
+  gl.uniform3fv(U("u_ro"), cam.ro); gl.uniform3fv(U("u_fw"), cam.fw); gl.uniform3fv(U("u_rt"), cam.rt); gl.uniform3fv(U("u_up"), cam.up);
+  gl.uniform4fv(U("u_c"), uc); gl.uniform3fv(U("u_T"), uT); gl.uniform3fv(U("u_U"), uU); gl.uniform4fv(U("u_v"), uv); gl.uniform4fv(U("u_w"), uw); gl.uniform4fv(U("u_fa"), ufa);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(dots); gl.bindVertexArray(vaoDots);
+  gl.uniform1f(gl.getUniformLocation(dots, "u_dpr"), DPR * 0.75);
+  gl.bindBuffer(gl.ARRAY_BUFFER, dbuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, ddata, 0, nd * STRIDE); gl.drawArrays(gl.POINTS, 0, nd);
+  gl.disable(gl.BLEND); gl.bindVertexArray(vao);
+  const [prevT, outF, outT] = flip ? [texA, fbB, texB] : [texB, fbA, texA]; flip = !flip;
+  gl.useProgram(echo); gl.bindFramebuffer(gl.FRAMEBUFFER, outF);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texNow); gl.uniform1i(gl.getUniformLocation(echo, "u_now"), 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, prevT); gl.uniform1i(gl.getUniformLocation(echo, "u_prev"), 1);
+  gl.uniform1f(gl.getUniformLocation(echo, "u_decay"), params.decay); gl.uniform1f(gl.getUniformLocation(echo, "u_on"), O.feedback.amt);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.useProgram(show); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, outT); gl.uniform1i(gl.getUniformLocation(show, "u_img"), 0); gl.uniform1f(gl.getUniformLocation(show, "u_t"), t);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  // faces: what each says, where it stands, seen through the same eye; and which journeys cross here
+  const at = (pr) => ({ x: W / 2 + pr.x * Hh / 2, y: Hh / 2 - pr.y * Hh / 2 });
+  H.forEach((h, id) => {
+    const el = faces[id], pr = project(h.p), i = J.at.get(id);
+    const ahead = pr ? pr.cz : -1, restCz = DIST;   // roughly the distance of a step
+    const o = pr && near.has(id) ? smooth(restCz * 2.1, restCz * 1.25, ahead) * smooth(restCz * 0.3, restCz * 0.75, ahead) * O.prose.amt : 0;
+    if (o < 0.01) { el.style.display = "none"; return; }
+    el.style.display = ""; el.style.opacity = o; const s = at(pr), sc = restCz / ahead;
+    el.style.transform = `translate(${s.x - el.offsetWidth / 2}px, ${s.y - el.offsetHeight / 2}px) scale(${sc})`;
+    el.style.filter = ahead < restCz * 0.95 ? `blur(${(restCz * 0.95 - ahead) * 5}px)` : "";
+    el.querySelector(".cross").innerHTML = journeys.filter((j) => j !== J).map((j) => {
+      const k = j.at.get(id), nx = j.order[k + 1]; return `${j.name} → <b>${nx != null ? H[nx].name : "end"}</b>`; }).join("&nbsp;&nbsp;&nbsp;");
+  });
+  // the words the next step shares, hung in the space between
+  const i = Math.round(travel), a = H[J.order[i]], b = H[J.order[i + 1]];
+  if (b && O.prose.amt > 0.01) { const mid = v3.mul(v3.add(a.p, b.p), 0.5), pr = project(mid);
+    if (pr) { const s = at(pr); between.style.display = ""; between.textContent = shared(a, b).filter((w) => idf(w) > 1.2).slice(0, 3).join("   ");
+      between.style.color = `rgb(${rgbOf(b.hue)})`; between.style.opacity = 0.75 * O.prose.amt * smooth(0.5, 2, pr.cz);
+      between.style.transform = `translate(${s.x - between.offsetWidth / 2}px, ${s.y + Hh * 0.36}px) scale(${clamp(4 / pr.cz, 0.6, 1.2)})`; } }
+  else between.style.display = "none";
+  document.getElementById("where").innerHTML = `${J.name} · ${a.regionName}${a.head ? "" : " / " + a.name}<br>${i + 1} of ${N} · t turns to the next journey`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Knowledge, as a landscape</title>
+<style>
+  :root {
+    --ground: #fbfaf7; --ink: #23211d; --quiet: #6f6a61; --line: #e4e0d7; --link: #3d5a80;
+    --serif: "Source Serif 4", Charter, Georgia, serif;
+    --sans: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono: "Source Code Pro", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  html, body { margin: 0; height: 100%; background: var(--ground); color: var(--ink); font-family: var(--sans); overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  main {
+    position: fixed; left: 50%; top: 9vh; transform: translateX(-50%);
+    width: min(32rem, 84vw); max-height: 44vh; overflow: auto; padding: 26px 32px 22px;
+    background: rgb(251 250 247 / 0.5); backdrop-filter: blur(10px) saturate(1.1); -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.045), 0 18px 50px -30px rgb(0 0 0 / 0.25);
+    scrollbar-width: none;
+  }
+  .crumb { font-size: .78rem; color: var(--quiet); cursor: pointer; margin-bottom: 6px; min-height: 1em; }
+  .crumb:hover { color: var(--link); }
+  main h1 { font-family: var(--serif); font-weight: 500; font-size: 1.8rem; margin: 0 0 10px; letter-spacing: -0.01em; }
+  main p { font-family: var(--serif); font-size: 1rem; line-height: 1.55; margin: 0 0 14px; }
+  main ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
+  main li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 10px; align-items: baseline; padding: 5px 8px; margin: 0 -8px; border-radius: 8px; cursor: pointer; transition: color .25s, background .25s; }
+  main li b { font-weight: 600; }
+  main li span { color: var(--quiet); font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  main li.lit { color: var(--link); background: rgb(61 90 128 / 0.06); }
+  main li.lit span { color: var(--link); }
+  .label { position: fixed; transform: translate(-50%, 0); font-size: .76rem; letter-spacing: .04em; text-transform: lowercase;
+    color: var(--quiet); padding: 4px 8px; white-space: nowrap; cursor: pointer; transition: color .25s, opacity .4s; }
+  .label.lit { color: var(--link); }
+  aside { position: fixed; left: 24px; bottom: 20px; display: grid; gap: 6px; font-size: .75rem; color: var(--quiet); }
+  aside label { display: grid; grid-template-columns: 5.2rem 8rem; align-items: center; gap: 8px; }
+  aside input[type=range] { accent-color: var(--link); height: 14px; }
+  #toggle { position: fixed; right: 24px; bottom: 20px; font: 500 .85rem var(--mono); color: var(--quiet); background: none; border: 0; cursor: pointer; }
+  #decl { position: fixed; right: 24px; bottom: 52px; width: min(26rem, 70vw); height: 52vh; display: none;
+    font: .72rem/1.45 var(--mono); color: var(--ink); background: rgb(251 250 247 / 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 0; border-radius: 10px; padding: 14px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06); resize: none; outline: none; }
+  #decl.open { display: block; }
+  #decl.bad { box-shadow: 0 0 0 1px #b3563f; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<main><div class="crumb" id="crumb"></div><h1 id="title"></h1><p id="says"></p><ul id="parts"></ul></main>
+<aside id="knobs"></aside>
+<button id="toggle">λ scene</button>
+<textarea id="decl" spellcheck="false"></textarea>
+
+<script type="application/json" id="knowledge">__KNOWLEDGE__</script>
+<script>
+// What the field holds: Knowledge's parts, each with what it says and what it holds.
+const knowledge = JSON.parse(document.getElementById("knowledge").textContent);
+
+// ── The scene, declared. Bodies are not placed by hand: they are derived from what
+// they are of. A body's sides are how many parts it holds, its size how much it says.
+let scene = {
+  type: "Landscape",
+  params: { horizon: 0.62, swell: 0.3, dissolve: 0.5, drift: 0.05, sag: 0.5, turn: 0.25 },
+  holds: [
+    { type: "Ground", rows: 44 },
+    { type: "Bodies", of: "Knowledge", distance: [4.2, 7.5] },
+    { type: "Ripple", from: "Sessions", every: 5, speed: 1.6 }
+  ]
+};
+
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const CAM = 1.15;
+
+// ── Derivations: pure functions from the declaration and the field to what is drawn ─
+const derive = {
+  // Every part of what it is of becomes a body around the eye, evenly, at a distance by weight.
+  Bodies(h) {
+    const max = Math.max(...knowledge.map((p) => p.tokens));
+    return knowledge.map((p, i) => {
+      const w = Math.log10(p.tokens) / Math.log10(max);
+      const n = p.holds.length;
+      return {
+        type: "Figure", name: p.name, part: p,
+        angle: (i / knowledge.length) * Math.PI * 2,
+        dist: lerp(h.distance[1], h.distance[0], w),
+        sides: n > 9 ? 0 : n,              // many parts read as a circle
+        size: 0.05 + 0.075 * w,
+        float: 0.2 + 0.18 * w,
+        threads: Math.max(n, 5)
+      };
+    });
+  }
+};
+
+// The camera: turned by yaw, the world seen from the middle of it.
+const toCam = (wx, wz, yaw) => [wx * Math.cos(yaw) - wz * Math.sin(yaw), wx * Math.sin(yaw) + wz * Math.cos(yaw)];
+const toWorld = (cx, cz, yaw) => [cx * Math.cos(yaw) + cz * Math.sin(yaw), -cx * Math.sin(yaw) + cz * Math.cos(yaw)];
+
+function land(wx, wz, ctx) {
+  const { P, t } = ctx;
+  const u = wx * 0.32, v = wz * 0.32 - t * P.drift;
+  let h = (Math.sin(u * 1.7 + v) * 0.5 + Math.sin(u * 0.63 - v * 1.9 + 1.3) * 0.35 + Math.sin(u * 3.1 + v * 2.3) * 0.15) * P.swell;
+  for (const f of ctx.figures) {
+    const dx = wx - f.wx, dz = wz - f.wz;
+    h += (0.1 + 0.5 * f.gather) * Math.exp(-(dx * dx + dz * dz) / 2.4);
+  }
+  for (const r of ctx.ripples) {
+    const d = Math.hypot(wx - r.wx, wz - r.wz);
+    h += r.amp * Math.sin((d - r.radius) * 3) * Math.exp(-((d - r.radius) ** 2) / 0.6);
+  }
+  return h;
+}
+const groundAt = (cx, cz, ctx) => { const [wx, wz] = toWorld(cx, cz, ctx.yaw); return ctx.hy - (CAM - land(wx, wz, ctx)) / cz; };
+const figureAt = (f, ctx) => {
+  const [cx, cz] = toCam(f.wx, f.wz, ctx.yaw);
+  if (cz < 0.9) return null;
+  return { x: cx / cz, y: groundAt(cx, cz, ctx) + f.float * (5 / cz), s: Math.min(0.2, f.size * (5 / cz)), cz };
+};
+
+// ── Drawers, found by type ───────────────────────────────────────────────────────
+const drawers = {
+  Ground(h, ctx, emit) {
+    const { P, aspect } = ctx;
+    for (let i = 0; i < h.rows; i++) {
+      const f = i / (h.rows - 1), z = 1 + Math.pow(f, 1.7) * 20;
+      const d = smooth(P.dissolve - 0.4, P.dissolve + 0.4, f), step = 0.003 + d * 0.05, span = aspect * 1.08;
+      for (let sx = -span + hash(i) * step; sx <= span; sx += step)
+        emit(sx, groundAt(sx * z, z, ctx), 1.1 + d * 2.4 * (1 - f * 0.6), (1 - f * 0.88) * (0.5 + 0.3 * d), 0);
+    }
+  },
+
+  Figure(h, ctx, emit) {
+    const at = figureAt(h, ctx); if (!at) return;
+    const { x: cx, y: cy, s } = at, g = h.gather, n = h.sides, r = s * (1 + 0.08 * g), fade = smooth(0.9, 2.2, at.cz);
+    const rot = ctx.t * 0.05 * (n % 2 ? 1 : -1) + Math.PI / 2;
+    const vtx = (k) => n >= 2 ? [cx + Math.cos(rot + (k / n) * Math.PI * 2) * r, cy + Math.sin(rot + (k / n) * Math.PI * 2) * r * (n === 2 ? 0.0 : 1)]
+                              : [cx + Math.cos(rot + (k / h.threads) * Math.PI * 2) * r, cy + Math.sin(rot + (k / h.threads) * Math.PI * 2) * r];
+    // n 2: a level line pointing on; n 0 or many: a circle; n 1: a point; else a polygon.
+    const outline = (k0, step, size, alpha) => {
+      if (n === 1) { emit(cx, cy, 5 + 3 * g, alpha * fade, g); return; }
+      if (n === 0) { for (let a = 0; a < 6.283; a += step / (r * k0)) emit(cx + Math.cos(a) * r * k0, cy + Math.sin(a) * r * k0, size, alpha * fade, g); return; }
+      for (let k = 0; k < (n === 2 ? 1 : n); k++) {
+        const [ax, ay] = vtx(k), [bx, by] = vtx(k + 1);
+        const L = Math.hypot(bx - ax, by - ay) * k0 + 1e-4;
+        for (let u = 0; u < 1; u += step / L) emit(cx + (lerp(ax, bx, u) - cx) * k0, cy + (lerp(ay, by, u) - cy) * k0, size, alpha * fade, g);
+      }
+    };
+    outline(1, 0.002, 1.4, 0.85);
+    outline(0.6, 0.016 - g * 0.01, 2.1, 0.45);
+
+    // A thread for each part it holds, meeting at the figure, dissolving as it reaches the land.
+    const P = ctx.P;
+    for (let k = 0; k < h.threads; k++) {
+      const lit = h.litThread === k, focus = h.litThread != null, gk = lit ? 1 : focus ? 0.15 : g, dim = focus && !lit ? 0.45 : 1;
+      const [sx0, sy0] = n >= 3 ? vtx(k % n) : n === 2 ? vtx(k % 2) : vtx(k);
+      const ang = hash(k * 5.3 + h.angle) * 6.283, rad = (0.8 + 1.7 * hash(k * 2.7 + 1)) * (1 - 0.4 * g);
+      const [c1x, c1z] = toCam(h.wx + Math.cos(ang) * rad, h.wz + Math.sin(ang) * rad, ctx.yaw);
+      if (c1z < 0.7) continue;
+      const sx1 = c1x / c1z, sy1 = groundAt(c1x, c1z, ctx);
+      const sway = Math.sin(ctx.t * 0.4 + k * 1.7) * 0.03 * (1 - gk);
+      const mx = (sx0 + sx1) / 2 + sway + (hash(k + 9) - 0.5) * 0.2 * P.sag * (1 - gk);
+      const my = (sy0 + sy1) / 2 + 0.1 * P.sag * (1 - gk * 0.8);
+      const L = Math.hypot(sx1 - sx0, sy1 - sy0) * 1.15 + 1e-3;
+      for (let u = 0; u <= 1;) {
+        const d = smooth(P.dissolve - 0.35, P.dissolve + 0.35, u) * (1 - 0.8 * gk), q = 1 - u;
+        emit(q * q * sx0 + 2 * q * u * mx + u * u * sx1, q * q * sy0 + 2 * q * u * my + u * u * sy1,
+             1 + d * 2.6 + (lit ? 0.6 : 0), (0.5 + 0.35 * gk) * (1 - 0.35 * u) * fade * dim, gk * (1 - u * 0.5));
+        u += (0.0025 + d * 0.04) / L;
+      }
+      // where the thread lands, the part it is: a small ring of dots
+      // where the thread lands, the part it is: a small figure of its own, sides by what it holds
+      const sub = h.part?.holds[k]?.holds ?? 0, rr = (lit ? 0.014 : 0.008) * (5 / c1z), al = (0.35 + 0.5 * gk) * fade * dim;
+      if (sub === 1) emit(sx1, sy1, 3.2, al, gk);
+      else if (sub < 2 || sub > 9) for (let a = 0; a < 6.283; a += 0.7) emit(sx1 + Math.cos(a) * rr, sy1 + Math.sin(a) * rr, 1.5, al, gk);
+      else for (let e = 0; e < sub; e++) {
+        const a0 = (e / sub) * 6.283 + ctx.t * 0.2, a1 = ((e + 1) / sub) * 6.283 + ctx.t * 0.2;
+        for (let u2 = 0; u2 < 1; u2 += 0.12) emit(sx1 + lerp(Math.cos(a0), Math.cos(a1), u2) * rr, sy1 + lerp(Math.sin(a0), Math.sin(a1), u2) * rr, 1.3, al, gk);
+      }
+    }
+  }
+};
+
+// ── WebGL ──────────────────────────────────────────────────────────────────────────
+const canvas = document.getElementById("gl");
+const gl = canvas.getContext("webgl2", { premultipliedAlpha: true, antialias: true });
+const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, `#version 300 es
+  in vec2 a_pos; in vec3 a_dot; uniform float u_aspect, u_dpr; out vec2 v_dot;
+  void main(){ gl_Position = vec4(a_pos.x / u_aspect, a_pos.y, 0., 1.); gl_PointSize = a_dot.x * u_dpr; v_dot = a_dot.yz; }`));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, `#version 300 es
+  precision mediump float; in vec2 v_dot; uniform vec3 u_ink, u_link; out vec4 o;
+  void main(){ float r = length(gl_PointCoord - .5); float a = smoothstep(.5, .28, r) * v_dot.x;
+    o = vec4(mix(u_ink, u_link, v_dot.y) * a, a); }`));
+gl.linkProgram(prog); gl.useProgram(prog);
+const MAX = 240000, STRIDE = 5, data = new Float32Array(MAX * STRIDE);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
+const aPos = gl.getAttribLocation(prog, "a_pos"), aDot = gl.getAttribLocation(prog, "a_dot");
+gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, STRIDE * 4, 0);
+gl.enableVertexAttribArray(aDot); gl.vertexAttribPointer(aDot, 3, gl.FLOAT, false, STRIDE * 4, 8);
+const U = (n) => gl.getUniformLocation(prog, n);
+gl.uniform3f(U("u_ink"), 0x23 / 255, 0x21 / 255, 0x1d / 255);
+gl.uniform3f(U("u_link"), 0x3d / 255, 0x5a / 255, 0x80 / 255);
+gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+let W = 0, H = 0, dpr = 1;
+function resize() { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr; gl.viewport(0, 0, canvas.width, canvas.height); }
+addEventListener("resize", resize); resize();
+
+// ── State of the page, not of the field: what is hovered, what the pane holds, where the eye looks
+const ui = { hover: null, pinned: null, litPart: null, yaw: 0, yawBase: 0, pointer: 0, facing: null };
+const gathers = new Map();
+const gatherOf = (name) => { if (!gathers.has(name)) gathers.set(name, 0); return gathers.get(name); };
+
+// ── The pane: Knowledge, or the part pinned; each row related to its body or thread
+const $ = (id) => document.getElementById(id);
+function pane() {
+  const p = ui.pinned && knowledge.find((k) => k.name === ui.pinned);
+  $("crumb").textContent = p ? "← Knowledge" : "";
+  $("title").textContent = p ? p.name : "Knowledge";
+  $("says").textContent = p ? p.says : "Glass is an operating system made anew: one field where data, knowledge, programs and interfaces live together, open to each other, so that nothing is a silo and everything built on it compounds.";
+  $("parts").replaceChildren(...(p ? p.holds : knowledge).map((item, k) => {
+    const li = document.createElement("li"); li.innerHTML = "<b></b><span></span>";
+    li.firstChild.textContent = item.name; li.lastChild.textContent = item.says;
+    li.onpointerenter = () => { if (p) ui.litPart = k; else { ui.hover = item.name; ui.facing = item.name; } };
+    li.onpointerleave = () => { ui.litPart = null; ui.hover = null; };
+    li.onclick = () => { if (!p) { ui.pinned = item.name; ui.facing = item.name; ui.hover = null; pane(); } };
+    li.dataset.name = item.name;
+    return li;
+  }));
+}
+$("crumb").onclick = () => { ui.pinned = null; ui.litPart = null; pane(); };
+pane();
+
+let labels = new Map();
+function relate(figs) {
+  if ([...labels.keys()].join() === figs.map((f) => f.name).join()) return;
+  labels.forEach((l) => l.remove()); labels = new Map();
+  for (const f of figs) {
+    const el = document.createElement("div"); el.className = "label"; el.textContent = f.name;
+    el.onpointerenter = () => (ui.hover = f.name);
+    el.onpointerleave = () => (ui.hover = null);
+    el.onclick = () => { ui.pinned = f.name; ui.facing = f.name; pane(); };
+    document.body.append(el); labels.set(f.name, el);
+  }
+}
+
+// ── Knobs and the declaration ────────────────────────────────────────────────────
+const decl = $("decl");
+function buildKnobs() {
+  $("knobs").replaceChildren(...Object.entries(scene.params).map(([k, v]) => {
+    const l = document.createElement("label"); l.innerHTML = `<span>${k}</span><input type="range" min="0" max="1" step="0.005">`;
+    const input = l.querySelector("input"); input.value = v;
+    input.oninput = () => { scene.params[k] = +input.value; decl.value = JSON.stringify(scene, null, 2); };
+    return l;
+  }));
+}
+buildKnobs();
+decl.value = JSON.stringify(scene, null, 2);
+$("toggle").onclick = () => decl.classList.toggle("open");
+decl.oninput = () => { try { const s = JSON.parse(decl.value); if (!Array.isArray(s.holds)) throw 0; scene = s; decl.classList.remove("bad"); buildKnobs(); } catch { decl.classList.add("bad"); } };
+addEventListener("pointermove", (e) => (ui.pointer = (e.clientX / W - 0.5)));
+
+// ── Each frame ─────────────────────────────────────────────────────────────────────
+const angleTo = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
+let last = performance.now(); const t0 = last;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const t = (now - t0) / 1000, aspect = W / H, P = scene.params;
+
+  // derive the bodies, then give each its world place and its gather
+  let figures = [];
+  for (const h of scene.holds) if (derive[h.type]) figures.push(...derive[h.type](h));
+  for (const h of scene.holds) if (h.type === "Figure") figures.push(h);
+  figures = figures.map((f) => {
+    const target = (ui.hover === f.name || ui.pinned === f.name) ? 1 : 0;
+    const g = gatherOf(f.name) + (target - gatherOf(f.name)) * 0.07; gathers.set(f.name, g);
+    return { ...f, gather: g, wx: Math.sin(f.angle) * f.dist, wz: Math.cos(f.angle) * f.dist,
+             litThread: ui.pinned === f.name ? ui.litPart : null };
+  });
+  relate(figures);
+
+  // the eye: turning slowly on its own, toward a body when one is asked for, and a little with the pointer
+  const facing = figures.find((f) => f.name === ui.facing);
+  // a body faced stands beside the pane, never behind it: the eye turns a little past it
+  const beside = facing && facing.angle - Math.atan(Math.min(0.95, 0.62 * aspect));
+  if (facing) { ui.yawBase += angleTo(ui.yawBase, beside) * 0.04; if (!ui.pinned && !ui.hover && Math.abs(angleTo(ui.yawBase, beside)) < 0.01) ui.facing = null; }
+  else if (!ui.hover) ui.yawBase += P.turn * 0.06 * dt;
+  ui.yaw += (ui.yawBase + ui.pointer * 0.35 - ui.yaw) * 0.05;
+
+  // ripples: one going out from what they come from, every so often, the last few still travelling
+  const ripples = [];
+  for (const h of scene.holds) if (h.type === "Ripple") {
+    const src = figures.find((f) => f.name === h.from); if (!src) continue;
+    for (let i = 0; i < 4; i++) { const age = (t % h.every) + i * h.every; ripples.push({ wx: src.wx, wz: src.wz, radius: age * h.speed, amp: 0.16 * Math.exp(-age * 0.1) }); }
+  }
+  const ctx = { P, t, aspect, yaw: ui.yaw, hy: 1 - 2 * P.horizon, figures, ripples };
+
+  let n = 0;
+  const emit = (x, y, size, alpha, c) => { if (n >= MAX || y < -1.05 || y > 1.05 || alpha <= 0.003) return;
+    const o = n++ * STRIDE; data[o] = x; data[o + 1] = y; data[o + 2] = size; data[o + 3] = alpha; data[o + 4] = c; };
+  for (const h of scene.holds) if (drawers[h.type]) drawers[h.type](h, ctx, emit);
+  for (const f of [...figures].sort((a, b) => b.dist - a.dist)) drawers.Figure(f, ctx, emit);
+
+  gl.clearColor(0xfb / 255, 0xfa / 255, 0xf7 / 255, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform1f(U("u_aspect"), aspect); gl.uniform1f(U("u_dpr"), dpr);
+  gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, n * STRIDE);
+  gl.drawArrays(gl.POINTS, 0, n);
+
+  for (const f of figures) {
+    const el = labels.get(f.name), at = figureAt(f, ctx);
+    if (!at || Math.abs(at.x) > aspect * 1.05) { el.style.opacity = 0; el.style.pointerEvents = "none"; continue; }
+    el.style.opacity = smooth(0.9, 2.2, at.cz); el.style.pointerEvents = "auto";
+    el.style.left = ((at.x / aspect) * 0.5 + 0.5) * W + "px";
+    el.style.top = (0.5 - (at.y - at.s * 1.3) * 0.5) * H + "px";
+    el.classList.toggle("lit", f.gather > 0.5);
+  }
+  for (const li of $("parts").children) li.classList.toggle("lit",
+    ui.pinned ? +[...li.parentNode.children].indexOf(li) === ui.litPart : (gathers.get(li.dataset.name) ?? 0) > 0.5);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

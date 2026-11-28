@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Knowledge, passed through</title>
+<style>
+  :root { --ink: #f4f2ec; --quiet: #8a867d;
+    --serif: "Source Serif 4", Charter, Georgia, serif; --mono: "Source Code Pro", ui-monospace, "SF Mono", Menlo, monospace; }
+  html, body { margin: 0; height: 100%; background: #000; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+  /* The prose stands in the same space as the spine, on the face of its vertebra. */
+  #space { position: fixed; inset: 0; pointer-events: none; }
+  .face { position: absolute; left: 0; top: 0; width: 25rem; transform-origin: 50% 50%; text-align: center; will-change: transform, opacity; }
+  .face .facts { font: 400 .6rem var(--mono); letter-spacing: .12em; color: var(--quiet); margin-bottom: 12px; text-transform: lowercase; }
+  .face h1 { font: 300 2.3rem/1.04 var(--serif); letter-spacing: -.015em; margin: 0 0 16px; text-shadow: 0 0 24px #000, 0 0 2px #000; }
+  .face p { font: 400 1rem/1.62 var(--serif); color: #e2dfd8; margin: 0; text-shadow: 0 0 14px #000, 0 0 3px #000; }
+  .face.head h1 { font-size: 3.4rem; letter-spacing: .02em; }
+  .between { position: absolute; left: 0; top: 0; font: 400 .7rem var(--mono); letter-spacing: .32em; white-space: nowrap; transform-origin: 50% 50%; text-shadow: 0 0 10px #000; }
+  /* The chain of operators, and their few parameters. */
+  #rack { position: fixed; left: 28px; bottom: 24px; font: 400 .62rem/1.85 var(--mono); color: var(--quiet); user-select: none; }
+  #rack .op { cursor: pointer; } #rack .op.on { color: var(--ink); } #rack .op i { font-style: normal; opacity: .45; margin-right: .8em; }
+  #rack .p { margin-top: 8px; display: flex; gap: 16px; } #rack .p span { cursor: ew-resize; } #rack .p b { color: var(--ink); font-weight: 400; }
+  #where { position: fixed; right: 28px; bottom: 24px; font: 400 .62rem var(--mono); color: var(--quiet); text-align: right; letter-spacing: .06em; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="space"></div>
+<div id="rack"></div>
+<div id="where"></div>
+<script type="application/json" id="knowledge">__KNOWLEDGE__</script>
+<script>
+// ════════════════════════════════════════════════════════════════════════════════════
+// Knowledge, faced along its axis. You travel down the spine. Every brief is a vertebra,
+// a ring you pass through: its parts give it its symmetry and the processes it reaches out
+// with, its flow gives the bands of light around its body, lit by when each was born, and
+// one phase, offset by how unlike each is to the one before, turns and breathes them all.
+// What it says stands on its face; what two neighbours share hangs in the space between.
+// The look is a short chain of operators, each with its few parameters.
+// ════════════════════════════════════════════════════════════════════════════════════
+const K = JSON.parse(document.getElementById("knowledge").textContent);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const TAU = Math.PI * 2;
+const day = (ms) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const clean = (s) => s.replace(/\*\*|`|^- /g, "").replace(/\*([^*]+)\*/g, "$1");
+
+// ── The vertebrae, from the field ─────────────────────────────────────────────────
+const STOP = new Set("that this with from what each have been they their them there which were when where into only than then also more most such some will would could should about after before being does done over under upon until while because between through itself these those other another every just like make made many much very once here says said held holds hold glass".split(" "));
+const words = (s) => new Set((s.toLowerCase().match(/[a-z][a-z'-]{3,}/g) || []).map((w) => w.replace(/'s$/, "")).filter((w) => !STOP.has(w)));
+const births = K.flatMap((p) => [p, ...p.holds]).flatMap((x) => [x.facts.born, ...x.facts.flowBorn]);
+const T0 = Math.min(...births), T1 = Math.max(...births), age = (ms) => (ms - T0) / (T1 - T0 || 1);
+const V = [];
+K.forEach((p, r) => {
+  const hue = r / K.length;
+  for (const [k, x] of [[-1, p], ...p.holds.map((c, k) => [k, c])])
+    V.push({ name: x.name, says: clean(x.says), facts: x.facts, region: r, regionName: p.name, head: k < 0, hue,
+             flow: x.facts.flow, flowAge: x.facts.flowBorn.map(age), age: age(x.facts.born), parts: x.facts.parts, words: words(x.says) });
+});
+const df = new Map(); for (const v of V) for (const w of v.words) df.set(w, (df.get(w) || 0) + 1);
+const idf = (w) => Math.log(V.length / (df.get(w) || 1));
+for (let i = 0; i < V.length; i++) {
+  const u = V[i + 1]; if (!u) { V[i].shared = []; V[i].sim = 0; continue; }
+  const a = V[i].words, b = u.words, shared = [...a].filter((w) => b.has(w)).sort((x, y) => idf(y) - idf(x));
+  const sum = (set) => [...set].reduce((t, w) => t + idf(w), 0);
+  V[i].shared = shared.filter((w) => idf(w) > 1.2); V[i].sim = clamp(sum(shared) / Math.max(1, Math.min(sum(a), sum(b))) * 2.2);
+}
+const N = V.length, S = 3.2;   // vertebrae, and the distance between them
+
+// ── The chain of operators: what the look is made of ────────────────────────────────
+const ops = [
+  ["field", "the spine itself, every vertebra from its holon"],
+  ["fold", "space folded by the parts of the region you are in"],
+  ["twist", "the passage turning as it goes"],
+  ["cord", "the one cycle, travelling down the centre as light"],
+  ["glow", "light given off into the space around each form"],
+  ["feedback", "each moment echoed into the next, drawn inward"],
+  ["prose", "what each says, on its face; what neighbours share, between"],
+].map(([name, says], i) => ({ name, says, i, on: true, amt: 0 }));
+const O = Object.fromEntries(ops.map((o) => [o.name, o]));
+const params = { rate: 0.1, coupling: 0.6, bend: 0.5, decay: 0.82 };
+const rack = document.getElementById("rack");
+function drawRack() {
+  rack.innerHTML = "";
+  for (const o of ops) { const d = document.createElement("div"); d.className = "op" + (o.on ? " on" : ""); d.title = o.says;
+    d.innerHTML = `<i>${o.i + 1}</i>${o.name}`; d.onclick = () => { o.on = !o.on; drawRack(); }; rack.append(d); }
+  const p = document.createElement("div"); p.className = "p";
+  for (const k of Object.keys(params)) { const s = document.createElement("span"); s.innerHTML = `${k} <b>${params[k].toFixed(2)}</b>`;
+    s.onpointerdown = (e) => { const x0 = e.clientX, v0 = params[k]; s.setPointerCapture(e.pointerId);
+      s.onpointermove = (ev) => { params[k] = clamp(v0 + (ev.clientX - x0) / 300, 0, 0.99); s.querySelector("b").textContent = params[k].toFixed(2); }; };
+    s.onpointerup = () => (s.onpointermove = null); p.append(s); }
+  rack.append(p);
+}
+drawRack();
+addEventListener("keydown", (e) => { const n = +e.key; if (n >= 1 && n <= ops.length) { ops[n - 1].on = !ops[n - 1].on; drawRack(); }
+  if (e.key === "ArrowDown" || e.key === "j") travelTo = clamp(Math.round(travelTo) + 1, 0, N - 1);
+  if (e.key === "ArrowUp" || e.key === "k") travelTo = clamp(Math.round(travelTo) - 1, 0, N - 1); });
+
+// ── WebGL: the scene raymarched, then echoed through feedback ────────────────────────
+const cv = document.getElementById("c");
+const gl = cv.getContext("webgl2", { antialias: false });
+const halfFloat = !!gl.getExtension("EXT_color_buffer_float");
+const compile = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+const VS = `#version 300 es
+  out vec2 uv; void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); uv = p; gl_Position = vec4(p * 2. - 1., 0., 1.); }`;
+const link = (fs) => { const p = gl.createProgram(); gl.attachShader(p, compile(gl.VERTEX_SHADER, VS)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; };
+const PAL = `vec3 pal(float h){ return .5 + .5 * cos(6.28318 * (h + vec3(0., .33, .67))); }`;
+
+const scene = link(`#version 300 es
+  precision highp float;
+  in vec2 uv; out vec4 o;
+  uniform vec2 u_res; uniform float u_t, u_camZ, u_bend, u_fold, u_foldN, u_twist, u_cord, u_glow, u_field, u_S;
+  uniform vec4 u_v[${N}];    // radius, parts, hue, age
+  uniform vec4 u_w[${N}];    // flow count, sim to next, theta, head
+  uniform vec4 u_fa[${N * 2}]; // ages of the flow, eight per vertebra
+  uniform int u_n;
+  ${PAL}
+  const float TAU = 6.28318;
+  vec2 path(float z){ return vec2(sin(z * .11) * 1.6, cos(z * .083) * 1.1) * u_bend; }
+  mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+  float flowAge(int k, int j){ vec4 a = u_fa[k * 2 + j / 4]; int m = j % 4; return m == 0 ? a.x : m == 1 ? a.y : m == 2 ? a.z : a.w; }
+  float theta(float z){ float f = clamp(z / u_S, 0., float(u_n - 1)); int k = int(floor(f)); int k2 = min(k + 1, u_n - 1); return mix(u_w[k].z, u_w[k2].z, fract(f)); }
+
+  // one vertebra: a ring lobed by its parts, its processes reaching out, breathing with its phase
+  float vert(vec3 q, int k, out float band, out float spike){
+    vec4 a = u_v[k], b = u_w[k];
+    float n = a.y, th = b.z, R = a.x * (1. + .05 * sin(TAU * th));
+    float ang = atan(q.y, q.x) + th * 1.3 * (mod(float(k), 2.) * 2. - 1.);
+    float r = length(q.xy);
+    float lobe = (n >= 2. && n <= 12.) ? .13 * cos(n * ang) : (n > 12. ? .03 * cos(n * ang) : 0.);
+    float Rl = R * (1. + lobe);
+    vec2 tq = vec2(r - Rl, q.z);
+    float minor = .035 + .012 * b.x + .05 * b.w;
+    float dT = length(tq) - minor;
+    band = atan(tq.y, tq.x);
+    spike = 0.;
+    float dS = 1e3;
+    if (n > .5) {
+      float seg = TAU / n, fa = mod(ang + seg * .5, seg) - seg * .5;
+      vec3 sp = vec3(cos(fa) * r - Rl, sin(fa) * r, q.z);
+      float L = (.22 + .5 / sqrt(n)) * (1. + .25 * sin(TAU * (th * 2. + float(k) * .13)));
+      float u = clamp(sp.x / L, 0., 1.); sp.x -= clamp(sp.x, 0., L);
+      dS = length(sp) - mix(.016, .004, u);
+      spike = u;
+    }
+    return min(dT, dS);
+  }
+  // the scene: the passage bent and turned, the spine within it, the cord at its centre
+  float map(vec3 p, out vec4 mat){
+    vec3 q = p; q.xy -= path(p.z);
+    q.xy *= rot(p.z * .06 * u_twist + u_t * .03 * u_twist);
+    // fold: space made symmetric by the parts of the region we are in
+    if (u_fold > .01) { float n = u_foldN, seg = TAU / n, a = atan(q.y, q.x), r = length(q.xy);
+      float fa = abs(mod(a + seg * .5, seg) - seg * .5); vec2 f = vec2(cos(fa), sin(fa)) * r; q.xy = mix(q.xy, f, u_fold); }
+    float d = 1e3; mat = vec4(-1.);
+    if (u_field > .01) {
+      int k0 = int(floor(q.z / u_S + .5));
+      for (int i = -1; i <= 1; i++) { int k = k0 + i; if (k < 0 || k >= u_n) continue;
+        float band, spike; float dk = vert(q - vec3(0., 0., float(k) * u_S), k, band, spike);
+        if (dk < d) { d = dk; mat = vec4(float(k), band, spike, 0.); } }
+      d = mix(1.5, d, u_field) ;
+    }
+    if (u_cord > .01) { float dc = length(q.xy) - .006 - .02 * pow(max(0., cos(TAU * theta(p.z))), 24.); if (dc < d) { d = dc; mat = vec4(-2., 0., 0., 0.); } }
+    return d;
+  }
+  void main(){
+    vec2 p = (gl_FragCoord.xy * 2. - u_res) / u_res.y;
+    vec3 ro = vec3(path(u_camZ), u_camZ);
+    vec3 ta = vec3(path(u_camZ + 3.), u_camZ + 3.);
+    vec3 fw = normalize(ta - ro), rt = normalize(cross(vec3(0., 1., 0.), fw)), up = cross(fw, rt);
+    vec3 rd = normalize(p.x * rt + p.y * up + 1.4 * fw);
+
+    vec3 col = vec3(0.), glow = vec3(0.);
+    float t = .05; vec4 mat = vec4(-1.); bool hit = false;
+    for (int i = 0; i < 110; i++) {
+      vec3 x = ro + rd * t; vec4 m; float d = map(x, m);
+      // light given off into the space near every form, and the space between two that share
+      if (m.x >= 0.) { int k = int(m.x); glow += pal(u_v[k].z) * exp(-d * 18.) * .012 * u_glow * (.4 + u_v[k].w); }
+      else if (m.x == -2.) { float th = theta(x.z); glow += vec3(.9, .95, 1.) * exp(-d * 90.) * .006 * u_cord * pow(max(0., cos(TAU * th)), 24.); }   // head-on the cord is only its pulses, beads of light ahead
+      { float f = clamp(x.z / u_S, 0., float(u_n - 1)); int k = int(floor(f)); float mid = abs(fract(f) - .5);
+        vec2 qq = x.xy - path(x.z); float sim = u_w[k].y;
+        glow += mix(pal(u_v[k].z), pal(u_v[min(k + 1, u_n - 1)].z), .5) * sim * exp(-mid * mid * 60.) * exp(-dot(qq, qq) * 1.2) * .006 * u_glow; }
+      if (d < .0015 * t) { hit = true; mat = m; break; }
+      t += d * .8; if (t > 42.) break;
+    }
+    if (hit) {
+      vec3 x = ro + rd * t; vec4 m; vec2 e = vec2(.0015, 0.);
+      vec3 nrm = normalize(vec3(map(x + e.xyy, m) - map(x - e.xyy, m), map(x + e.yxy, m) - map(x - e.yxy, m), map(x + e.yyx, m) - map(x - e.yyx, m)));
+      float rim = pow(1. - abs(dot(nrm, rd)), 2.2);
+      if (mat.x >= 0.) {
+        int k = int(mat.x); vec4 a = u_v[k]; vec4 b = u_w[k];
+        vec3 hue = pal(a.z);
+        // its flow, as bands of light around the body, each as bright as it is new
+        float nf = max(b.x, 1.), j = floor((mat.y + 3.14159) / TAU * nf);
+        float ag = b.x > .5 ? flowAge(k, int(min(j, 7.))) : a.w;
+        float seam = smoothstep(.0, .08, abs(fract((mat.y + 3.14159) / TAU * nf) - .5) * 2.);
+        float lit = mix(.25, 1.6, ag) * mix(.55, 1., seam);
+        col = hue * (.08 + 1.3 * rim) * lit + hue * mat.z * mat.z * 1.4;   // processes burn toward their tips
+      } else { float th = theta(x.z); col = vec3(.85, .9, 1.) * (.05 + 2.5 * pow(max(0., cos(TAU * th)), 24.)); }
+      col *= exp(-t * .045);
+    }
+    col += glow;
+    o = vec4(col, 1.);
+  }`);
+
+// feedback: each frame echoed into the next, drawn inward along the passage and turned by the phase
+const echo = link(`#version 300 es
+  precision highp float; in vec2 uv; out vec4 o;
+  uniform sampler2D u_now, u_prev; uniform float u_decay, u_on, u_turn;
+  void main(){
+    vec2 c = uv - .5; float a = u_turn; c = mat2(cos(a), -sin(a), sin(a), cos(a)) * c; c *= .985;
+    vec3 prev = texture(u_prev, c + .5).rgb * u_decay * u_on;
+    vec3 now = texture(u_now, uv).rgb;
+    o = vec4(max(now, prev) + now * .0, 1.);
+  }`);
+const show = link(`#version 300 es
+  precision highp float; in vec2 uv; out vec4 o; uniform sampler2D u_img; uniform vec2 u_res; uniform float u_t;
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  void main(){
+    vec2 c = uv - .5; float r = dot(c, c);
+    // a breath of chromatic spread toward the edges, as through a lens
+    vec3 col = vec3(texture(u_img, .5 + c * (1. + r * .025)).r, texture(u_img, uv).g, texture(u_img, .5 + c * (1. - r * .025)).b);
+    float lum = dot(col, vec3(.3, .59, .11)); col *= (1. - exp(-lum * 1.5)) / max(lum, 1e-4);
+    col *= 1. - r * .9;
+    col += (hash(gl_FragCoord.xy + fract(u_t) * 71.) - .5) * .015;
+    o = vec4(col, 1.);
+  }`);
+const vao = gl.createVertexArray();
+
+let W, H, RW, RH, texNow, texA, texB, fbNow, fbA, fbB;
+function target(w, h) {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, halfFloat ? gl.RGBA16F : gl.RGBA8, w, h, 0, gl.RGBA, halfFloat ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+  return [t, f];
+}
+function resize() {
+  const dpr = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
+  RW = Math.round(W * dpr * 0.75); RH = Math.round(H * dpr * 0.75);   // the scene is marched at three quarters, then echoed and shown
+  [texNow, fbNow] = target(RW, RH); [texA, fbA] = target(RW, RH); [texB, fbB] = target(RW, RH);
+}
+addEventListener("resize", resize); resize();
+
+// ── Travel: the wheel flies; when still, the passage rests at a vertebra's face ──────
+let travel = 0, travelTo = 0, lastWheel = 0;
+addEventListener("wheel", (e) => { travelTo = clamp(travelTo + e.deltaY * 0.004, 0, N - 1); lastWheel = performance.now(); }, { passive: true });
+let tStart = null;
+addEventListener("touchstart", (e) => (tStart = e.touches[0].clientY), { passive: true });
+addEventListener("touchmove", (e) => { if (tStart == null) return; travelTo = clamp(travelTo + (tStart - e.touches[0].clientY) * 0.01, 0, N - 1); tStart = e.touches[0].clientY; lastWheel = performance.now(); }, { passive: true });
+const REST = 2.4;   // how far before a vertebra the eye rests, where its face is read
+
+// ── The faces and the words between, as elements in the same space ─────────────────
+const space = document.getElementById("space");
+const faces = V.map((v, i) => {
+  const el = document.createElement("div"); el.className = "face" + (v.head ? " head" : "");
+  el.innerHTML = `<div class="facts"></div><h1></h1><p></p>`;
+  el.querySelector(".facts").textContent = (v.head ? "" : v.regionName + " · ") + `${v.flow.length} in flow · ${v.parts} parts · ${day(v.facts.born)}`;
+  el.querySelector("h1").textContent = v.name; el.querySelector("p").textContent = v.head ? "" : v.says;
+  if (v.head) el.querySelector("p").textContent = v.says;
+  const c = V[i].hue, rgb = [0, .33, .67].map((o) => Math.round((0.5 + 0.5 * Math.cos(TAU * (c + o))) * 255 * 0.55 + 255 * 0.45));
+  el.querySelector("h1").style.color = `rgb(${rgb.join(" ")})`;
+  el.style.display = "none"; space.append(el);
+  const bw = document.createElement("div"); bw.className = "between"; bw.textContent = v.shared.slice(0, 3).join("   ");
+  bw.style.color = `rgb(${rgb.join(" ")})`; bw.style.display = "none"; space.append(bw);
+  return { el, bw };
+});
+const pathJS = (z, bend) => [Math.sin(z * 0.11) * 1.6 * bend, Math.cos(z * 0.083) * 1.1 * bend];
+
+// ── Each frame ─────────────────────────────────────────────────────────────────────
+let phase = 0, last = performance.now(), flip = false;
+const uv = new Float32Array(N * 4), uw = new Float32Array(N * 4), ufa = new Float32Array(N * 8);
+V.forEach((v, k) => { uv.set([0.92 + 0.28 * Math.min(1, v.flow.length / 6) + (v.head ? 0.3 : 0), v.parts, v.hue, v.age], k * 4);
+  v.flowAge.slice(0, 8).forEach((a, j) => (ufa[k * 8 + j] = a)); });
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; const t = now / 1000;
+  for (const o of ops) o.amt = lerp(o.amt, o.on ? 1 : 0, 0.05);
+  if (now - lastWheel > 650) travelTo = lerp(travelTo, Math.round(travelTo), 0.08);
+  travel = lerp(travel, travelTo, 0.06);
+  const camZ = travel * S - REST;
+  phase += dt * params.rate;
+  let th = 0; V.forEach((v, k) => { uw.set([Math.min(v.flow.length, 8), v.sim, phase + th, v.head ? 1 : 0], k * 4); th += (1 - v.sim) * params.coupling * 0.5; });
+  const here = V[clamp(Math.round(travel), 0, N - 1)], head = V.find((v, i) => v.head && v.region === here.region);
+  const foldN = Math.max(2, Math.min(12, head.parts || 2));
+
+  gl.bindVertexArray(vao); gl.disable(gl.BLEND);
+  // the scene
+  gl.useProgram(scene); gl.bindFramebuffer(gl.FRAMEBUFFER, fbNow); gl.viewport(0, 0, RW, RH);
+  const U = (n) => gl.getUniformLocation(scene, n);
+  gl.uniform2f(U("u_res"), RW, RH);
+  for (const [k, v] of Object.entries({ u_t: t, u_camZ: camZ, u_bend: params.bend, u_fold: O.fold.amt * 0.85, u_foldN: foldN, u_twist: O.twist.amt,
+    u_cord: O.cord.amt, u_glow: O.glow.amt, u_field: O.field.amt, u_S: S })) gl.uniform1f(U(k), v);
+  gl.uniform1i(U("u_n"), N); gl.uniform4fv(U("u_v"), uv); gl.uniform4fv(U("u_w"), uw); gl.uniform4fv(U("u_fa"), ufa);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  // the echo
+  const [prevT, outF, outT] = flip ? [texA, fbB, texB] : [texB, fbA, texA]; flip = !flip;
+  gl.useProgram(echo); gl.bindFramebuffer(gl.FRAMEBUFFER, outF);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texNow); gl.uniform1i(gl.getUniformLocation(echo, "u_now"), 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, prevT); gl.uniform1i(gl.getUniformLocation(echo, "u_prev"), 1);
+  gl.uniform1f(gl.getUniformLocation(echo, "u_decay"), params.decay); gl.uniform1f(gl.getUniformLocation(echo, "u_on"), O.feedback.amt);
+  gl.uniform1f(gl.getUniformLocation(echo, "u_turn"), Math.sin(TAU * phase) * 0.004);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  // shown
+  gl.useProgram(show); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, outT); gl.uniform1i(gl.getUniformLocation(show, "u_img"), 0);
+  gl.uniform2f(gl.getUniformLocation(show, "u_res"), cv.width, cv.height); gl.uniform1f(gl.getUniformLocation(show, "u_t"), t);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  // the faces: placed where their vertebra stands, through the same eye
+  const [px0, py0] = pathJS(camZ, params.bend), [tx, ty] = pathJS(camZ + 3, params.bend);
+  const fx = tx - px0, fy = ty - py0, fz = 3, fl = Math.hypot(fx, fy, fz); const F = [fx / fl, fy / fl, fz / fl];
+  let R = [F[2], 0, -F[0]]; const rl = Math.hypot(...R); R = R.map((x) => x / rl);
+  const Up = [F[1] * R[2] - F[2] * R[1], F[2] * R[0] - F[0] * R[2], F[0] * R[1] - F[1] * R[0]];
+  const proj = (z) => { const [x, y] = pathJS(z, params.bend), d = [x - px0, y - py0, z - camZ];
+    const cz = d[0] * F[0] + d[1] * F[1] + d[2] * F[2]; if (cz < 0.2) return null;
+    const cx = d[0] * R[0] + d[1] * R[1] + d[2] * R[2], cy = d[0] * Up[0] + d[1] * Up[1] + d[2] * Up[2];
+    return { x: W / 2 + (cx * 1.4 / cz) * H / 2, y: H / 2 - (cy * 1.4 / cz) * H / 2, s: REST / cz, cz }; };
+  V.forEach((v, k) => {
+    const { el, bw } = faces[k], p = proj(k * S), a = O.prose.amt;
+    const o = p ? smooth(REST * 2.1, REST * 1.3, p.cz) * smooth(REST * 0.35, REST * 0.8, p.cz) * a : 0;
+    if (o < 0.01) el.style.display = "none";
+    else { el.style.display = ""; el.style.opacity = o; el.style.transform = `translate(${p.x - el.offsetWidth / 2}px, ${p.y - el.offsetHeight / 2}px) scale(${p.s})`;
+      el.style.filter = p.cz < REST * 0.95 ? `blur(${(REST * 0.95 - p.cz) * 6}px)` : ""; }
+    const pb = proj((k + 0.5) * S), ob = pb && v.shared.length ? smooth(REST * 3.4, REST * 1.2, pb.cz) * smooth(0.3, 0.9, pb.cz) * a : 0;
+    if (ob < 0.01) bw.style.display = "none";
+    else { bw.style.display = ""; bw.style.opacity = ob * 0.85; const yOff = 0.62 * H * 0.5 * 1.4 / pb.cz;
+      bw.style.transform = `translate(${pb.x - bw.offsetWidth / 2}px, ${pb.y + yOff}px) scale(${pb.s * 0.9})`; }
+  });
+  document.getElementById("where").textContent = `${here.regionName}${here.head ? "" : " / " + here.name} · ${Math.round(travel) + 1} of ${N}`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

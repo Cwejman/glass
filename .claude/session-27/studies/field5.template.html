@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Holons, drawn from their facts</title>
+<style>
+  :root {
+    --ground: #fbfaf7; --ink: #23211d; --quiet: #6f6a61; --line: #e4e0d7; --link: #3d5a80;
+    --serif: "Source Serif 4", Charter, Georgia, serif;
+    --sans: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono: "Source Code Pro", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  html, body { margin: 0; height: 100%; background: var(--ground); color: var(--ink); font-family: var(--sans); overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  /* The runway: prose read down one axis, set straight on the field, no surface of its own.
+     What scrolls fades out at both ends, so no edge is felt. */
+  :root { --rx: max(6vw, 40px); --rw: min(27rem, 78vw); }
+  #runway { position: fixed; left: var(--rx); top: 0; bottom: 0; width: var(--rw); overflow-y: auto; scrollbar-width: none;
+    padding: 16vh 0 42vh; box-sizing: border-box;
+    -webkit-mask-image: linear-gradient(transparent, #000 13vh, #000 70vh, transparent 96vh); mask-image: linear-gradient(transparent, #000 13vh, #000 70vh, transparent 96vh); }
+  #runway::-webkit-scrollbar { display: none; }
+  #axis { position: fixed; left: calc(var(--rx) - 22px); top: 0; bottom: 0; width: 1px; pointer-events: none;
+    background: linear-gradient(transparent, var(--hue-ink, var(--ink)) 18%, var(--hue-ink, var(--ink)) 82%, transparent); opacity: .28; transition: background .6s; }
+  #tick { position: fixed; left: calc(var(--rx) - 26px); width: 9px; height: 1px; background: var(--hue-ink, var(--ink)); opacity: .7; pointer-events: none; transition: top .35s ease; }
+  .crumb { font-size: .76rem; letter-spacing: .05em; text-transform: lowercase; color: var(--quiet); cursor: pointer; margin-bottom: 14px; min-height: 1em; }
+  .crumb:hover { color: var(--hue-ink, var(--link)); }
+  #runway h1 { font-family: var(--serif); font-weight: 400; font-size: 2.6rem; line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.015em; }
+  #runway p { font-family: var(--serif); font-size: 1.06rem; line-height: 1.62; margin: 0 0 18px; text-wrap: pretty; }
+  #runway section { margin-top: 34px; cursor: pointer; }
+  #runway h2 { font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; color: var(--quiet); transition: color .3s; }
+  #runway section p { color: color-mix(in srgb, var(--ink) 82%, transparent); transition: color .3s; }
+  #runway section.lit h2, #runway section.lit p { color: var(--hue-ink, var(--link)); }
+  /* Marks: the parts a body holds, named where its threads land in the land. */
+  .mark { position: fixed; transform: translate(10px, -50%); font-size: .7rem; color: var(--ink); opacity: .55; white-space: nowrap; cursor: pointer; transition: opacity .3s, color .3s; text-shadow: 0 0 6px rgb(251 250 247 / .9); }
+  .mark.lit { opacity: 1; color: var(--hue-ink, var(--link)); font-weight: 600; }
+  .label { position: fixed; transform: translate(-50%, 0); font-size: .76rem; letter-spacing: .04em; text-transform: lowercase;
+    color: var(--quiet); padding: 4px 8px; white-space: nowrap; cursor: pointer; transition: color .25s, opacity .4s; }
+  .label small { display: block; font-size: .64rem; letter-spacing: .02em; text-transform: none; opacity: 0; transition: opacity .4s; margin-top: 2px; }
+  .label:hover small, .label.lit small { opacity: .85; }
+  .label { text-align: center; }
+  .label.lit { color: var(--hue-ink, var(--link)); }
+  aside { position: fixed; right: 24px; bottom: 52px; opacity: 0; pointer-events: none; transition: opacity .3s; display: grid; gap: 6px; font-size: .75rem; color: var(--quiet); }
+  aside.open { opacity: 1; pointer-events: auto; }
+  #knobsToggle { position: fixed; right: 110px; bottom: 20px; font: 500 .85rem var(--mono); color: var(--quiet); background: none; border: 0; cursor: pointer; }
+  aside label { display: grid; grid-template-columns: 5.2rem 8rem; align-items: center; gap: 8px; }
+  aside input[type=range] { accent-color: var(--link); height: 14px; }
+  #toggle { position: fixed; right: 24px; bottom: 20px; font: 500 .85rem var(--mono); color: var(--quiet); background: none; border: 0; cursor: pointer; }
+  #decl { position: fixed; right: 260px; bottom: 52px; width: min(26rem, 70vw); height: 52vh; display: none;
+    font: .72rem/1.45 var(--mono); color: var(--ink); background: rgb(251 250 247 / 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 0; border-radius: 10px; padding: 14px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06); resize: none; outline: none; }
+  #decl.open { display: block; }
+  #decl.bad { box-shadow: 0 0 0 1px #b3563f; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="axis"></div><div id="tick"></div>
+<article id="runway"><div class="crumb" id="crumb"></div><h1 id="title"></h1><p id="says"></p><div id="parts"></div></article>
+<aside id="knobs"></aside>
+<button id="knobsToggle">knobs</button><button id="toggle">λ scene</button>
+<textarea id="decl" spellcheck="false"></textarea>
+
+<script type="application/json" id="knowledge">__KNOWLEDGE__</script>
+<script>
+// What the field holds: Knowledge's parts, each with what it says and what it holds.
+const knowledge = JSON.parse(document.getElementById("knowledge").textContent);
+
+// ── The scene, declared. Bodies are not placed by hand: they are derived from what
+// they are of. A body's sides are how many parts it holds, its size how much it says.
+let scene = {
+  type: "Landscape",
+  params: { horizon: 0.62, swell: 0.34, dissolve: 0.5, drift: 0.05, sag: 0.5, turn: 0.25, chroma: 0.75, hue: 0.0, contour: 0.45, grain: 0.35, dots: 0.45 },
+  holds: [
+    { type: "Ground", rows: 44 },
+    { type: "Bodies", of: "Knowledge", distance: [4.2, 7.5] },
+    { type: "Ripple", from: "Sessions", every: 5, speed: 1.6 }
+  ]
+};
+
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const CAM = 1.15;
+// The spectrum: one palette, the same in the page and in the shader. A hue in [0,1] gives a colour.
+const pal = (h) => [0, 0.33, 0.67].map((o) => 0.5 + 0.5 * Math.cos(6.28318 * (h + o)));
+const PAPER = [0xfb / 255, 0xfa / 255, 0xf7 / 255];
+const css = (c, a = 1) => `rgb(${c.map((v) => Math.round(Math.min(1, Math.max(0, v)) * 255)).join(" ")} / ${a})`;
+const mixc = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
+
+// The ages of everything shown, so a birth reads as a place between the first and the last.
+const allBorn = knowledge.flatMap((p) => [p, ...p.holds]).flatMap((x) => [x.facts.born, ...x.facts.flowBorn]);
+const BORN0 = Math.min(...allBorn), BORN1 = Math.max(...allBorn);
+const age = (b) => (b - BORN0) / (BORN1 - BORN0 || 1);
+const KIND = { paragraph: 0, list: 1, code: 1, brief: 2 };
+const day = (ms) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+// ── Derivations: pure functions from the declaration and the field to what is drawn ─
+const derive = {
+  // Every part of what it is of becomes a body around the eye, evenly, at a distance by weight.
+  Bodies(h) {
+    const max = Math.max(...knowledge.map((p) => p.tokens));
+    return knowledge.map((p, i) => {
+      const w = Math.log10(p.tokens) / Math.log10(max);
+      const n = p.holds.length;
+      return {
+        type: "Figure", name: p.name, part: p, hue: i / knowledge.length, facts: p.facts,
+        angle: (i / knowledge.length) * Math.PI * 2,
+        dist: lerp(h.distance[1], h.distance[0], w),
+        sides: n > 9 ? 0 : n,              // many parts read as a circle
+        size: 0.05 + 0.075 * w,
+        float: 0.2 + 0.18 * w,
+        threads: Math.max(n, 5)
+      };
+    });
+  }
+};
+
+// The camera: turned by yaw, the world seen from the middle of it.
+const toCam = (wx, wz, yaw) => [wx * Math.cos(yaw) - wz * Math.sin(yaw), wx * Math.sin(yaw) + wz * Math.cos(yaw)];
+const toWorld = (cx, cz, yaw) => [cx * Math.cos(yaw) + cz * Math.sin(yaw), -cx * Math.sin(yaw) + cz * Math.cos(yaw)];
+
+function land(wx, wz, ctx) {
+  const { P, t } = ctx;
+  const u = wx * 0.32, v = wz * 0.32 - t * P.drift;
+  let h = (Math.sin(u * 1.7 + v) * 0.5 + Math.sin(u * 0.63 - v * 1.9 + 1.3) * 0.35 + Math.sin(u * 3.1 + v * 2.3) * 0.15) * P.swell;
+  for (const f of ctx.figures) {
+    const dx = wx - f.wx, dz = wz - f.wz;
+    h += (0.1 + 0.5 * f.gather) * Math.exp(-(dx * dx + dz * dz) / 2.4);
+  }
+  for (const r of ctx.ripples) {
+    const d = Math.hypot(wx - r.wx, wz - r.wz);
+    h += r.amp * Math.sin((d - r.radius) * 3) * Math.exp(-((d - r.radius) ** 2) / 0.6);
+  }
+  return h;
+}
+const groundAt = (cx, cz, ctx) => { const [wx, wz] = toWorld(cx, cz, ctx.yaw); return ctx.hy - (CAM - land(wx, wz, ctx)) / cz; };
+const figureAt = (f, ctx) => {
+  const [cx, cz] = toCam(f.wx, f.wz, ctx.yaw);
+  if (cz < 0.9) return null;
+  return { x: cx / cz, y: groundAt(cx, cz, ctx) + f.float * (5 / cz), s: Math.min(0.2, f.size * (5 / cz)), cz };
+};
+
+const onRunway = (sx, ctx) => smooth(ctx.runway[0] - 0.003, ctx.runway[0] + 0.003, sx) * smooth(ctx.runway[1] + 0.06, ctx.runway[1] - 0.004, sx);
+// ── Drawers, found by type ───────────────────────────────────────────────────────
+const drawers = {
+  Ground(h, ctx, emit) {
+    const { P, aspect } = ctx;
+    for (let i = 0; i < h.rows; i++) {
+      const f = i / (h.rows - 1), z = 1 + Math.pow(f, 1.7) * 20;
+      const d = smooth(P.dissolve - 0.4, P.dissolve + 0.4, f), step = 0.003 + d * 0.05, span = aspect * 1.08;
+      for (let sx = -span + hash(i) * step; sx <= span; sx += step)
+        emit(sx, groundAt(sx * z, z, ctx), 1.1 + d * 2.4 * (1 - f * 0.6), (1 - f * 0.88) * (0.5 + 0.3 * d) * P.dots * (1 - 0.65 * onRunway(sx, ctx)), 0, 0);
+    }
+  },
+
+  Figure(h, ctx, emit0) {
+    const at = figureAt(h, ctx); if (!at) return;
+    const hue = h.hue + ctx.P.hue, emit = (x, y, s, a, c) => emit0(x, y, s, a * (1 - 0.85 * onRunway(x, ctx)), 0.55 + 0.45 * c, hue);
+    const { x: cx, y: cy, s } = at, g = h.gather, n = h.sides, r = s * (1 + 0.08 * g), fade = smooth(0.9, 2.2, at.cz);
+    const rot = ctx.t * 0.05 * (n % 2 ? 1 : -1) + Math.PI / 2;
+    const vtx = (k) => n >= 2 ? [cx + Math.cos(rot + (k / n) * Math.PI * 2) * r, cy + Math.sin(rot + (k / n) * Math.PI * 2) * r * (n === 2 ? 0.0 : 1)]
+                              : [cx + Math.cos(rot + (k / h.threads) * Math.PI * 2) * r, cy + Math.sin(rot + (k / h.threads) * Math.PI * 2) * r];
+    // n 2: a level line pointing on; n 0 or many: a circle; n 1: a point; else a polygon.
+    const outline = (k0, step, size, alpha) => {
+      if (n === 1) { emit(cx, cy, 5 + 3 * g, alpha * fade, g); return; }
+      if (n === 0) { for (let a = 0; a < 6.283; a += step / (r * k0)) emit(cx + Math.cos(a) * r * k0, cy + Math.sin(a) * r * k0, size, alpha * fade, g); return; }
+      for (let k = 0; k < (n === 2 ? 1 : n); k++) {
+        const [ax, ay] = vtx(k), [bx, by] = vtx(k + 1);
+        const L = Math.hypot(bx - ax, by - ay) * k0 + 1e-4;
+        for (let u = 0; u < 1; u += step / L) emit(cx + (lerp(ax, bx, u) - cx) * k0, cy + (lerp(ay, by, u) - cy) * k0, size, alpha * fade, g);
+      }
+    };
+    outline(1, 0.002, 1.4, 0.85);
+    outline(0.6, 0.016 - g * 0.01, 2.1, 0.45);
+
+    // A thread for each part it holds, meeting at the figure, dissolving as it reaches the land.
+    const P = ctx.P;
+    for (let k = 0; k < h.threads; k++) {
+      const lit = h.litThread === k, focus = h.litThread != null, gk = lit ? 1 : focus ? 0.15 : g, dim = focus && !lit ? 0.45 : 1;
+      const [sx0, sy0] = n >= 3 ? vtx(k % n) : n === 2 ? vtx(k % 2) : vtx(k);
+      const ang = hash(k * 5.3 + h.angle) * 6.283, rad = (0.8 + 1.7 * hash(k * 2.7 + 1)) * (1 - 0.4 * g);
+      const [c1x, c1z] = toCam(h.wx + Math.cos(ang) * rad, h.wz + Math.sin(ang) * rad, ctx.yaw);
+      if (c1z < 0.7) continue;
+      const sx1 = c1x / c1z, sy1 = groundAt(c1x, c1z, ctx);
+      const sway = Math.sin(ctx.t * 0.4 + k * 1.7) * 0.03 * (1 - gk);
+      const mx = (sx0 + sx1) / 2 + sway + (hash(k + 9) - 0.5) * 0.2 * P.sag * (1 - gk);
+      const my = (sy0 + sy1) / 2 + 0.1 * P.sag * (1 - gk * 0.8);
+      const L = Math.hypot(sx1 - sx0, sy1 - sy0) * 1.15 + 1e-3;
+      for (let u = 0; u <= 1;) {
+        const d = smooth(P.dissolve - 0.35, P.dissolve + 0.35, u) * (1 - 0.8 * gk), q = 1 - u;
+        emit(q * q * sx0 + 2 * q * u * mx + u * u * sx1, q * q * sy0 + 2 * q * u * my + u * u * sy1,
+             1 + d * 2.6 + (lit ? 0.6 : 0), (0.5 + 0.35 * gk) * (1 - 0.35 * u) * fade * dim, gk * (1 - u * 0.5));
+        u += (0.0025 + d * 0.04) / L;
+      }
+      // where the thread lands, the part it is: a small ring of dots
+      // where the thread lands, the part it is: a small figure of its own, sides by what it holds
+      if (ui.pinned === h.name && h.gather > 0.5 && h.part?.holds[k]) ctx.marks.push({ k, name: h.part.holds[k].name, x: sx1, y: sy1, lit, fade });
+      const sub = h.part?.holds[k]?.holds ?? 0, rr = (lit ? 0.014 : 0.008) * (5 / c1z), al = (0.35 + 0.5 * gk) * fade * dim;
+      if (sub === 1) emit(sx1, sy1, 3.2, al, gk);
+      else if (sub < 2 || sub > 9) for (let a = 0; a < 6.283; a += 0.7) emit(sx1 + Math.cos(a) * rr, sy1 + Math.sin(a) * rr, 1.5, al, gk);
+      else for (let e = 0; e < sub; e++) {
+        const a0 = (e / sub) * 6.283 + ctx.t * 0.2, a1 = ((e + 1) / sub) * 6.283 + ctx.t * 0.2;
+        for (let u2 = 0; u2 < 1; u2 += 0.12) emit(sx1 + lerp(Math.cos(a0), Math.cos(a1), u2) * rr, sy1 + lerp(Math.sin(a0), Math.sin(a1), u2) * rr, 1.3, al, gk);
+      }
+    }
+  }
+};
+
+// ── WebGL: two passes. First the fill: sky, land and bodies painted as colour, with
+// shade, contour and grain. Then the dots over it: line and texture, in each body's hue.
+const canvas = document.getElementById("gl");
+const gl = canvas.getContext("webgl2", { premultipliedAlpha: true, antialias: true });
+const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+const link = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, compile(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; };
+const PAL = `vec3 pal(float h){ return .5 + .5 * cos(6.28318 * (h + vec3(0., .33, .67))); }`;
+
+const fill = link(`#version 300 es
+  void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }`,
+`#version 300 es
+  precision highp float;
+  uniform vec2 u_res; uniform float u_aspect, u_hy, u_yaw, u_t, u_swell, u_drift, u_chroma, u_contour, u_grain, u_hueShift, u_faceHue, u_faceAmt;
+  uniform vec4 u_fig[8]; uniform int u_n;          // world x, world z, gather, hue
+  uniform vec4 u_shape[8]; uniform vec4 u_shape2[8]; // screen x, y, radius, sides ; rot, fade, -, -
+  uniform vec4 u_rip[4]; uniform vec2 u_runway; uniform vec2 u_flow[64]; uniform float u_flowN[8];
+  out vec4 o;
+  const float CAM = 1.15;
+  const vec3 PAPER = vec3(.984, .980, .969);
+  ${PAL}
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float land(vec2 w){
+    float u = w.x * .32, v = w.y * .32 - u_t * u_drift;
+    float h = (sin(u * 1.7 + v) * .5 + sin(u * .63 - v * 1.9 + 1.3) * .35 + sin(u * 3.1 + v * 2.3) * .15) * u_swell;
+    for (int i = 0; i < 8; i++) { if (i >= u_n) break; vec2 d = w - u_fig[i].xy; h += (.1 + .5 * u_fig[i].z) * exp(-dot(d, d) / 2.4); }
+    for (int i = 0; i < 4; i++) { float k = length(w - u_rip[i].xy) - u_rip[i].z; h += u_rip[i].w * sin(k * 3.) * exp(-k * k / .6); }
+    return h;
+  }
+  vec2 toWorld(float cx, float cz){ float c = cos(u_yaw), s = sin(u_yaw); return vec2(cx * c + cz * s, -cx * s + cz * c); }
+  // Where the land is coloured by the bodies near it: each body's hue, by nearness, over a quiet earth.
+  vec3 tint(vec2 w, float h){
+    // an earth of its own colour where no body reaches, deep and cool
+    vec3 earth = pal(.58 + u_hueShift) * .45 + .32;
+    vec3 acc = earth * .05; float wsum = .05;
+    for (int i = 0; i < 8; i++) { if (i >= u_n) break; vec2 d = w - u_fig[i].xy;
+      float k = exp(-dot(d, d) / (6. + 2.5 * u_fig[i].z));
+      k = k * k * k * (1. + 1.2 * u_fig[i].z);            // sharpened: each body holds a field, borders between
+      acc += (pal(u_fig[i].w + u_hueShift) * .85 + .08) * k; wsum += k; }
+    vec3 c = acc / wsum;
+    // terraces: the height stepped into bands, each a shade apart and a little turned in hue
+    float bands = 3. + 9. * u_contour, b = floor(h * bands);
+    c *= .84 + .16 * mod(b, 2.);
+    c = mix(c, c.gbr, .06 * sin(b * 1.3));
+    return mix(PAPER, c, u_chroma);
+  }
+  float sdShape(vec2 q, float r, float n, float rot){
+    if (n < .5 || n > 9.5) return length(q) - r;
+    if (n < 1.5) return length(q) - r * .3;
+    if (n < 2.5) return length(vec2(max(abs(q.x) - r, 0.), q.y)) - r * .1;
+    float seg = 6.28318 / n, a = mod(atan(q.y, q.x) - rot, seg) - seg * .5;
+    return length(q) * cos(a) - r * cos(seg * .5);
+  }
+  void main(){
+    vec2 p = (gl_FragCoord.xy / u_res * 2. - 1.) * vec2(u_aspect, 1.);
+    float px = 2. / u_res.y;
+    float grain = hash(gl_FragCoord.xy + floor(u_t * 10.)) - .5;
+
+    // the sky: paper above, warming toward the horizon in the hue of what is faced
+    float up = clamp((p.y - u_hy) / (1. - u_hy + 1e-3), 0., 1.);
+    vec3 glow = mix(PAPER, pal(u_faceHue + u_hueShift) * .8 + .25, u_chroma * (.16 + .18 * u_faceAmt));
+    vec3 col = mix(glow, PAPER, pow(up, .55));
+
+    if (p.y < u_hy) {
+      float dy = u_hy - p.y, z = CAM / dy, h = 0.; vec2 w;
+      for (int k = 0; k < 5; k++) { w = toWorld(p.x * z, z); h = land(w); z = max(.6, (CAM - h) / dy); }
+      w = toWorld(p.x * z, z); h = land(w);
+      float e = .04; vec3 nrm = normalize(vec3(-(land(w + vec2(e, 0.)) - h), e, -(land(w + vec2(0., e)) - h)));
+      vec2 sun2 = toWorld(.5, .4); float shade = clamp(dot(nrm, normalize(vec3(sun2.x, .9, sun2.y))), 0., 1.);
+      float m = smoothstep(u_runway.x - px, u_runway.x + px, p.x) * smoothstep(u_runway.y + px * 40., u_runway.y - px * 2., p.x);
+      vec3 c = tint(w, h) * (.78 + .3 * shade);
+      // along the runway the land is levelled to a quiet path: the colour drawn back to paper
+      // but for a trace, and its edges drawn as two clear lines, the axis carried into the land
+      vec3 path = mix(PAPER, c, .2);
+      float edge = (1. - smoothstep(0., px * 1.1, abs(p.x - u_runway.x))) * .6;
+      // contours: lines of equal height, drawn as the land's own texture
+      float f = h * (4. + 10. * u_contour), fw = fwidth(f);
+      float line = 1. - smoothstep(0., fw * 1.5, abs(fract(f) - .5) - .5 + fw);
+      c = mix(c, c * .78, line * u_contour * smoothstep(22., 3., z) * (1. - .55 * m));
+      c = mix(c, path, m * .88);
+      c = mix(c, c * .55, edge * smoothstep(26., 2., z));
+      // far land melts into the sky
+      col = mix(c, glow, smoothstep(5., 26., z));
+    }
+
+    // the bodies, filled: each a shape of colour with a fine turning texture, farther first;
+    // over the runway they step back, so nothing is painted over what is read
+    float onPath = smoothstep(u_runway.x - .02, u_runway.x + .02, p.x) * smoothstep(u_runway.y + .08, u_runway.y - .01, p.x);
+    for (int i = 0; i < 8; i++) { if (i >= u_n) break;
+      vec4 s = u_shape[i]; vec4 s2 = u_shape2[i]; if (s.z <= 0.) continue;
+      vec2 q = p - s.xy; float d = sdShape(q, s.z, s.w, s2.x);
+      float inside = smoothstep(px, -px, d);
+      if (inside <= 0. && d > s.z * .9) continue;
+      float g = u_fig[i].z; vec3 bc = pal(u_fig[i].w + u_hueShift);
+      float a = s2.x * 1.7; float stripe = .5 + .5 * sin(dot(q, vec2(cos(a), sin(a))) / s.z * 26.);
+      float radial = clamp(length(q) / s.z, 0., 1.);
+      vec3 fc = mix(bc * .9 + .1, bc * .5, radial * .85) * (.86 + .14 * stripe);
+      // strata: the holon's flow, top to bottom, one band per element in its order;
+      // its kind gives the band's texture, its birth the band's depth of colour
+      float N = u_flowN[i];
+      if (N > .5) {
+        float v = clamp(.5 - q.y / (2. * s.z), 0., .999), fv = v * N, b = floor(fv);
+        vec2 fl = u_flow[i * 8 + int(b)];
+        vec3 layer = mix(bc * .42 + .02, bc * .85 + .2, fl.y);
+        float tex;
+        if (fl.x < .5) tex = .5 + .5 * sin((q.y * 1. + q.x * .08) / s.z * 70.);                           // a paragraph: lines, as text runs
+        else if (fl.x < 1.5) tex = step(.55, fract((q.x - q.y) / s.z * 11.));                             // a list: hatched
+        else { vec2 cell = fract(q / s.z * 5.) - .5; tex = smoothstep(.3, .24, length(cell)) * 1.5; }     // a face: rings, briefs within
+        layer *= .8 + .2 * tex;
+        float dv = min(fract(fv), 1. - fract(fv)) / N * 2. * s.z;
+        layer = mix(layer, layer * .5, (1. - smoothstep(0., px * 1.3, dv)) * step(.5, b + (fract(fv) > .5 ? 1. : 0.)) * step(b, N - .5));
+        fc = layer * (1. - .22 * radial);
+      }
+      fc = mix(PAPER, fc, u_chroma * (.88 + .12 * g));
+      // a halo of the same hue on the sky around it
+      float halo = exp(-max(d, 0.) / (s.z * (.18 + .22 * g))) * (.1 + .18 * g) * u_chroma * s2.y * (1. - onPath);
+      col = mix(col, mix(col, bc * .7 + .3, .8), halo * (1. - inside));
+      col = mix(col, fc, inside * (.82 + .18 * g) * s2.y * (1. - .88 * onPath));
+    }
+    col += grain * u_grain * .09;
+    o = vec4(col, 1.);
+  }`);
+const vaoFill = gl.createVertexArray();
+
+const dots = link(`#version 300 es
+  in vec2 a_pos; in vec4 a_dot; uniform float u_aspect, u_dpr; out vec3 v_dot;
+  void main(){ gl_Position = vec4(a_pos.x / u_aspect, a_pos.y, 0., 1.); gl_PointSize = a_dot.x * u_dpr; v_dot = a_dot.yzw; }`,
+`#version 300 es
+  precision mediump float; in vec3 v_dot; uniform vec3 u_ink; uniform float u_hueShift; out vec4 o;
+  ${PAL}
+  void main(){ float r = length(gl_PointCoord - .5); float a = smoothstep(.5, .28, r) * v_dot.x;
+    vec3 c = mix(u_ink, pal(v_dot.z + u_hueShift) * .62, v_dot.y); o = vec4(c * a, a); }`);
+const MAX = 240000, STRIDE = 6, data = new Float32Array(MAX * STRIDE);
+const vaoDots = gl.createVertexArray(); gl.bindVertexArray(vaoDots);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
+const aPos = gl.getAttribLocation(dots, "a_pos"), aDot = gl.getAttribLocation(dots, "a_dot");
+gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, STRIDE * 4, 0);
+gl.enableVertexAttribArray(aDot); gl.vertexAttribPointer(aDot, 4, gl.FLOAT, false, STRIDE * 4, 8);
+gl.bindVertexArray(null);
+const Uf = (n) => gl.getUniformLocation(fill, n), Ud = (n) => gl.getUniformLocation(dots, n);
+let W = 0, H = 0, dpr = 1;
+function resize() { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr; gl.viewport(0, 0, canvas.width, canvas.height); }
+addEventListener("resize", resize); resize();
+
+// ── State of the page, not of the field: what is hovered, what the pane holds, where the eye looks
+const ui = { hover: null, pinned: null, litPart: null, yaw: 0, yawBase: 0, pointer: 0, facing: null };
+const gathers = new Map();
+const gatherOf = (name) => { if (!gathers.has(name)) gathers.set(name, 0); return gathers.get(name); };
+
+// ── The pane: Knowledge, or the part pinned; each row related to its body or thread
+const $ = (id) => document.getElementById(id);
+function pane() {
+  const p = ui.pinned && knowledge.find((k) => k.name === ui.pinned);
+  $("crumb").textContent = p ? "← knowledge" : "glass";
+  $("title").textContent = p ? p.name : "Knowledge";
+  $("says").textContent = p ? p.says : "Glass is an operating system made anew: one field where data, knowledge, programs and interfaces live together, open to each other, so that nothing is a silo and everything built on it compounds.";
+  $("parts").replaceChildren(...(p ? p.holds : knowledge).map((item, k) => {
+    const sec = document.createElement("section"); sec.innerHTML = "<h2></h2><p></p>";
+    sec.firstChild.textContent = item.name; sec.lastChild.textContent = item.says;
+    sec.onpointerenter = () => { if (p) ui.litPart = k; else { ui.hover = item.name; ui.facing = item.name; } };
+    sec.onpointerleave = () => { ui.litPart = null; ui.hover = null; };
+    sec.onclick = () => { if (!p) { ui.pinned = item.name; ui.facing = item.name; ui.hover = null; pane(); } };
+    sec.dataset.name = item.name;
+    return sec;
+  }));
+  $("runway").scrollTop = 0;
+}
+// Reading is moving: the section at the eye's line along the runway lights its body, as a hover would.
+$("runway").addEventListener("scroll", () => {
+  const line = innerHeight * 0.42; let at = null;
+  for (const [k, sec] of [...$("parts").children].entries()) { const r = sec.getBoundingClientRect(); if (r.top < line && r.bottom > line) at = [k, sec]; }
+  ui.reading = at;
+});
+$("crumb").onclick = () => { ui.pinned = null; ui.litPart = null; ui.reading = null; pane(); };
+pane();
+
+let labels = new Map();
+function relate(figs) {
+  if ([...labels.keys()].join() === figs.map((f) => f.name).join()) return;
+  labels.forEach((l) => l.remove()); labels = new Map();
+  for (const f of figs) {
+    const el = document.createElement("div"); el.className = "label";
+    const fx = f.facts, kinds = fx ? Object.entries(fx.flow.reduce((m, k) => ((m[k] = (m[k] || 0) + 1), m), {})).map(([k, n]) => `${n} ${k}${n > 1 ? "s" : ""}`).join(", ") : "";
+    el.innerHTML = "<span></span><small></small>"; el.firstChild.textContent = f.name;
+    el.lastChild.textContent = fx ? `${fx.types.join(" ")} · ${kinds} · ${fx.parts} parts · born ${day(fx.born)}` : "";
+    el.onpointerenter = () => (ui.hover = f.name);
+    el.onpointerleave = () => (ui.hover = null);
+    el.onclick = () => { ui.pinned = f.name; ui.facing = f.name; pane(); };
+    document.body.append(el); labels.set(f.name, el);
+  }
+}
+
+let markEls = [];
+function placeMarks(marks, aspect) {
+  while (markEls.length < marks.length) {
+    const el = document.createElement("div"); el.className = "mark"; document.body.append(el);
+    el.onpointerenter = () => (ui.litPart = +el.dataset.k); el.onpointerleave = () => (ui.litPart = null);
+    el.onclick = () => { const sec = $("parts").children[+el.dataset.k]; sec && $("runway").scrollTo({ top: sec.offsetTop - innerHeight * 0.36, behavior: "smooth" }); };
+    markEls.push(el);
+  }
+  const placed = [];
+  const order = marks.map((m, i) => i).sort((a, b) => (marks[b].lit - marks[a].lit));
+  const shown = new Set();
+  for (const i of order) { const m = marks[i]; const px = ((m.x / aspect) * 0.5 + 0.5) * W, py = (0.5 - m.y * 0.5) * H;
+    if (m.lit || !placed.some(([x, y]) => Math.abs(x - px) < 90 && Math.abs(y - py) < 15)) { placed.push([px, py]); shown.add(i); } }
+  markEls.forEach((el, i) => {
+    const m = marks[i];
+    if (!m || !shown.has(i) || Math.abs(m.x) > aspect || onRunway(m.x, { runway: runwayNow }) > 0.3) { el.style.display = "none"; return; }
+    el.style.display = ""; el.textContent = m.name; el.dataset.k = m.k;
+    el.style.left = ((m.x / aspect) * 0.5 + 0.5) * W + "px"; el.style.top = (0.5 - m.y * 0.5) * H + "px";
+    el.classList.toggle("lit", m.lit); el.style.opacity = m.lit ? 1 : 0.5 * m.fade;
+  });
+}
+let runwayNow = [0, 0];
+// ── Knobs and the declaration ────────────────────────────────────────────────────
+const decl = $("decl");
+function buildKnobs() {
+  $("knobs").replaceChildren(...Object.entries(scene.params).map(([k, v]) => {
+    const l = document.createElement("label"); l.innerHTML = `<span>${k}</span><input type="range" min="0" max="1" step="0.005">`;
+    const input = l.querySelector("input"); input.value = v;
+    input.oninput = () => { scene.params[k] = +input.value; decl.value = JSON.stringify(scene, null, 2); };
+    return l;
+  }));
+}
+buildKnobs();
+decl.value = JSON.stringify(scene, null, 2);
+$("knobsToggle").onclick = () => $("knobs").classList.toggle("open");
+$("toggle").onclick = () => decl.classList.toggle("open");
+decl.oninput = () => { try { const s = JSON.parse(decl.value); if (!Array.isArray(s.holds)) throw 0; scene = s; decl.classList.remove("bad"); buildKnobs(); } catch { decl.classList.add("bad"); } };
+addEventListener("pointermove", (e) => (ui.pointer = (e.clientX / W - 0.5)));
+
+// ── Each frame ─────────────────────────────────────────────────────────────────────
+const angleTo = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
+let last = performance.now(); const t0 = last;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const t = (now - t0) / 1000, aspect = W / H, P = scene.params;
+
+  // derive the bodies, then give each its world place and its gather
+  let figures = [];
+  for (const h of scene.holds) if (derive[h.type]) figures.push(...derive[h.type](h));
+  for (const h of scene.holds) if (h.type === "Figure") figures.push(h);
+  const readName = !ui.pinned && ui.reading ? ui.reading[1].dataset.name : null;
+  if (readName && !ui.hover) ui.facing = readName;
+  const readPart = ui.pinned && ui.reading ? ui.reading[0] : null;
+  figures = figures.map((f) => {
+    const target = (ui.hover === f.name || ui.pinned === f.name || readName === f.name) ? 1 : 0;
+    const g = gatherOf(f.name) + (target - gatherOf(f.name)) * 0.07; gathers.set(f.name, g);
+    return { ...f, gather: g, wx: Math.sin(f.angle) * f.dist, wz: Math.cos(f.angle) * f.dist,
+             litThread: ui.pinned === f.name ? (ui.litPart ?? readPart) : null };
+  });
+  relate(figures);
+
+  // the eye: turning slowly on its own, toward a body when one is asked for, and a little with the pointer
+  const facing = figures.find((f) => f.name === ui.facing);
+  // a body faced stands beside the pane, never behind it: the eye turns a little past it
+  const beside = facing && facing.angle - Math.atan(0.42 * aspect);
+  if (facing) { ui.yawBase += angleTo(ui.yawBase, beside) * 0.04; if (!ui.pinned && !ui.hover && Math.abs(angleTo(ui.yawBase, beside)) < 0.01) ui.facing = null; }
+  else if (!ui.hover) ui.yawBase += P.turn * 0.06 * dt;
+  ui.yaw += (ui.yawBase + ui.pointer * 0.35 - ui.yaw) * 0.05;
+
+  // ripples: one going out from what they come from, every so often, the last few still travelling
+  const ripples = [];
+  for (const h of scene.holds) if (h.type === "Ripple") {
+    const src = figures.find((f) => f.name === h.from); if (!src) continue;
+    for (let i = 0; i < 4; i++) { const age = (t % h.every) + i * h.every; ripples.push({ wx: src.wx, wz: src.wz, radius: age * h.speed, amp: 0.16 * Math.exp(-age * 0.1) }); }
+  }
+  const rr = $("runway").getBoundingClientRect();
+  const runway = [((rr.left - 22) / W * 2 - 1) * aspect, ((rr.right + 28) / W * 2 - 1) * aspect];
+  runwayNow = runway;
+  const ctx = { P, t, aspect, yaw: ui.yaw, hy: 1 - 2 * P.horizon, figures, ripples, runway, marks: [] };
+
+  let n = 0;
+  const emit = (x, y, size, alpha, tint, hue) => { if (n >= MAX || y < -1.05 || y > 1.05 || alpha <= 0.003) return;
+    const o = n++ * STRIDE; data[o] = x; data[o + 1] = y; data[o + 2] = size; data[o + 3] = alpha; data[o + 4] = tint; data[o + 5] = hue; };
+  for (const h of scene.holds) if (drawers[h.type]) drawers[h.type](h, ctx, emit);
+  const byDepth = [...figures].sort((a, b) => b.dist - a.dist);
+  for (const f of byDepth) drawers.Figure(f, ctx, emit);
+
+  // the fill pass: the bodies handed over as world places and as shapes on the screen
+  const fig = new Float32Array(32), shape = new Float32Array(32), shape2 = new Float32Array(32);
+  byDepth.slice(0, 8).forEach((f, i) => {
+    fig.set([f.wx, f.wz, f.gather, f.hue], i * 4);
+    const at = figureAt(f, ctx);
+    if (at) {
+      const rot = t * 0.05 * (f.sides % 2 ? 1 : -1) + Math.PI / 2;
+      shape.set([at.x, at.y, at.s * (1 + 0.08 * f.gather), f.sides], i * 4);
+      shape2.set([rot, smooth(0.9, 2.2, at.cz), 0, 0], i * 4);
+    }
+  });
+  const flow = new Float32Array(128), flowN = new Float32Array(8);
+  byDepth.slice(0, 8).forEach((f, i) => { const fx = f.facts; if (!fx) return;
+    const els = fx.flow.slice(0, 8); flowN[i] = els.length;
+    els.forEach((kind, j) => flow.set([KIND[kind] ?? 0, age(fx.flowBorn[j] ?? fx.born)], (i * 8 + j) * 2)); });
+  const rip = new Float32Array(16); ripples.slice(0, 4).forEach((r, i) => rip.set([r.wx, r.wz, r.radius, r.amp], i * 4));
+  const faced = figures.find((f) => f.name === (ui.pinned || ui.hover || ui.facing));
+  ui.faceHue = faced ? faced.hue : ui.faceHue ?? 0;
+  ui.faceAmt = (ui.faceAmt ?? 0) + ((faced ? 1 : 0) - (ui.faceAmt ?? 0)) * 0.05;
+
+  gl.disable(gl.BLEND);
+  gl.useProgram(fill); gl.bindVertexArray(vaoFill);
+  gl.uniform2f(Uf("u_res"), canvas.width, canvas.height);
+  for (const [k, v] of Object.entries({ u_aspect: aspect, u_hy: ctx.hy, u_yaw: ui.yaw, u_t: t, u_swell: P.swell, u_drift: P.drift,
+    u_chroma: P.chroma, u_contour: P.contour, u_grain: P.grain, u_hueShift: P.hue, u_faceHue: ui.faceHue, u_faceAmt: ui.faceAmt })) gl.uniform1f(Uf(k), v);
+  gl.uniform2f(Uf("u_runway"), runway[0], runway[1]);
+  gl.uniform2fv(Uf("u_flow"), flow); gl.uniform1fv(Uf("u_flowN"), flowN);
+  gl.uniform1i(Uf("u_n"), Math.min(8, byDepth.length));
+  gl.uniform4fv(Uf("u_fig"), fig); gl.uniform4fv(Uf("u_shape"), shape); gl.uniform4fv(Uf("u_shape2"), shape2); gl.uniform4fv(Uf("u_rip"), rip);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.useProgram(dots); gl.bindVertexArray(vaoDots);
+  gl.uniform1f(Ud("u_aspect"), aspect); gl.uniform1f(Ud("u_dpr"), dpr); gl.uniform1f(Ud("u_hueShift"), P.hue);
+  gl.uniform3f(Ud("u_ink"), 0x23 / 255, 0x21 / 255, 0x1d / 255);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, n * STRIDE);
+  gl.drawArrays(gl.POINTS, 0, n);
+
+  // the page takes the colour of what is faced: the pane's glass, the lit rows and labels
+  const fc = pal(ui.faceHue + P.hue), amt = ui.faceAmt * P.chroma;
+  document.documentElement.style.setProperty("--hue-ink", css(mixc([0.14, 0.13, 0.11], fc, 0.62)));
+  document.documentElement.style.setProperty("--hue-wash", css(fc, 0.1));
+
+  for (const f of figures) {
+    const el = labels.get(f.name), at = figureAt(f, ctx);
+    if (!at || Math.abs(at.x) > aspect * 1.05 || onRunway(at.x, ctx) > 0.3) { el.style.opacity = 0; el.style.pointerEvents = "none"; continue; }
+    el.style.opacity = smooth(0.9, 2.2, at.cz); el.style.pointerEvents = "auto";
+    el.style.left = ((at.x / aspect) * 0.5 + 0.5) * W + "px";
+    el.style.top = (0.5 - (at.y - at.s * 1.3) * 0.5) * H + "px";
+    el.classList.toggle("lit", f.gather > 0.5);
+  }
+  const litK = ui.litPart ?? readPart;
+  for (const [k, sec] of [...$("parts").children].entries()) sec.classList.toggle("lit", ui.pinned ? k === litK : (gathers.get(sec.dataset.name) ?? 0) > 0.5);
+  placeMarks(ctx.marks, aspect);
+  const litSec = [...$("parts").children].find((s) => s.classList.contains("lit"));
+  const tr = litSec ? litSec.getBoundingClientRect() : $("title").getBoundingClientRect();
+  $("tick").style.top = Math.max(0, tr.top + 10) + "px";
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The field</title>
+<style>
+  :root {
+    --ground: #050506; --ink: #f2f0ea; --quiet: #8d897f;
+    --serif: "Source Serif 4", Charter, Georgia, serif;
+    --sans: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono: "Source Code Pro", ui-monospace, "SF Mono", Menlo, monospace;
+    --rx: max(7vw, 44px); --rw: min(25rem, 76vw);
+  }
+  html, body { margin: 0; height: 100%; background: var(--ground); color: var(--ink); font-family: var(--sans); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+
+  /* Prose is read along something: one axis, and the text down it. Nothing else holds it. */
+  #axis { position: fixed; left: calc(var(--rx) - 24px); top: 0; bottom: 0; width: 1px; pointer-events: none;
+    background: linear-gradient(transparent 6%, var(--hue, var(--ink)) 30%, var(--hue, var(--ink)) 70%, transparent 94%); opacity: .35; }
+  #tick { position: fixed; left: calc(var(--rx) - 28px); width: 9px; height: 1px; background: var(--hue, var(--ink)); pointer-events: none; transition: top .4s cubic-bezier(.2,.7,.2,1); }
+  #runway { position: fixed; left: var(--rx); top: 0; bottom: 0; width: var(--rw); overflow-y: auto; scrollbar-width: none;
+    padding: 18vh 0 45vh; box-sizing: border-box;
+    -webkit-mask-image: linear-gradient(transparent, #000 14vh, #000 72vh, transparent 97vh); mask-image: linear-gradient(transparent, #000 14vh, #000 72vh, transparent 97vh); }
+  #runway::-webkit-scrollbar { display: none; }
+  .crumb { font: 500 .68rem var(--mono); letter-spacing: .06em; color: var(--quiet); cursor: pointer; margin-bottom: 22px; }
+  .crumb:hover { color: var(--hue, var(--ink)); }
+  #runway h1 { font-family: var(--serif); font-weight: 300; font-size: 3rem; line-height: 1.02; margin: 0 0 22px; letter-spacing: -0.02em; }
+  #runway p { font-family: var(--serif); font-size: 1.04rem; line-height: 1.66; margin: 0 0 18px; color: #e6e3dc; text-wrap: pretty; }
+  #runway section { margin-top: 40px; cursor: pointer; }
+  #runway h2 { font: 500 .68rem var(--mono); letter-spacing: .08em; margin: 0 0 10px; color: var(--quiet); transition: color .4s; }
+  #runway h2 i { font-style: normal; opacity: .55; margin-left: .8em; }
+  #runway section p { color: #bdb9b0; transition: color .4s; }
+  #runway section.lit h2 { color: var(--hue, var(--ink)); }
+  #runway section.lit p { color: var(--ink); }
+
+  /* What is typed stands in the field, where it is: names, and their facts. */
+  .name { position: fixed; transform: translate(-50%, -100%); text-align: center; white-space: nowrap; cursor: pointer; pointer-events: auto;
+    font: 400 .72rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: .8; padding: 6px 10px; transition: opacity .4s; text-shadow: 0 0 10px #000; }
+  .name small { display: block; font: 400 .62rem var(--mono); letter-spacing: .02em; text-transform: none; color: var(--quiet); margin-top: 4px; opacity: 0; transition: opacity .4s; }
+  .name.lit { color: var(--hue, var(--ink)); opacity: 1; }
+  .name.lit small, .name:hover small { opacity: 1; }
+  .part { position: fixed; transform: translate(8px, -50%); white-space: nowrap; cursor: pointer; font: 400 .64rem var(--mono); color: var(--ink); opacity: .45; transition: opacity .3s, color .3s; text-shadow: 0 0 8px #000; }
+  .part.lit { opacity: 1; color: var(--hue, var(--ink)); }
+
+  /* Time: the field as it stood, from its first commit to now. */
+  #time { position: fixed; right: 36px; bottom: 30px; width: 200px; font: 400 .62rem var(--mono); color: var(--quiet); user-select: none; }
+  #time .row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  #time .row b { color: var(--ink); font-weight: 400; }
+  #track { position: relative; height: 18px; cursor: ew-resize; }
+  #track::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 1px; background: #3a3935; }
+  #track .birth { position: absolute; top: 5px; width: 1px; height: 9px; background: #6a675f; }
+  #track .now { position: absolute; top: 2px; width: 1px; height: 15px; background: var(--hue, var(--ink)); }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="axis"></div><div id="tick"></div>
+<article id="runway"><div class="crumb" id="crumb"></div><h1 id="title"></h1><p id="says"></p><div id="parts"></div></article>
+<div id="time"><div class="row"><span>history</span><b id="when"></b></div><div id="track"></div></div>
+
+<script type="application/json" id="knowledge">__KNOWLEDGE__</script>
+<script>
+// ════════════════════════════════════════════════════════════════════════════════════
+// The field, drawn from what it is.
+//
+//   holon   a source in one field. Each raises the ground by its weight; the land is
+//           nothing but their sum, so where it rises is what is held there.
+//   whole   a body's form has the symmetry of its parts: n parts, n lobes, and on each
+//           lobe the part itself, a smaller source of the same kind.
+//   commit  every element of a body's flow was born at a moment its id records. Up a
+//           body's slope the lines of equal height are its flow in order, lit by age.
+//   time    the field can be read as it was at any commit: history replays the births,
+//           each rising on its day and sending a ripple out through the field.
+//   holding a part is held by its whole: light flows from part to whole, a line near the
+//           whole that comes apart into dots toward the part.
+//   type    what a holon is decides its colour family; here every body is a brief.
+// ════════════════════════════════════════════════════════════════════════════════════
+const knowledge = JSON.parse(document.getElementById("knowledge").textContent);
+const A = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const pal = (h) => [0, 0.33, 0.67].map((o) => 0.5 + 0.5 * Math.cos(6.28318 * (h + o)));
+const css = (c, a = 1) => `rgb(${c.map((v) => Math.round(clamp(v) * 255)).join(" ")} / ${a})`;
+const day = (ms) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+
+// ── Births: every moment anything shown was born, as a place in history from 0 to 1 ──
+const births = knowledge.flatMap((p) => [p, ...p.holds]).flatMap((x) => [x.facts.born, ...x.facts.flowBorn]);
+const T0 = Math.min(...births), T1 = Math.max(...births);
+const when = (ms) => (ms - T0) / (T1 - T0 || 1);
+
+// ── The sources, derived from the holons. Nothing here is placed by hand. ────────────
+const maxTokens = Math.max(...knowledge.map((p) => p.tokens));
+const bodies = knowledge.map((p, i) => {
+  const w = Math.log10(p.tokens) / Math.log10(maxTokens);           // how much it says
+  const n = p.holds.length;                                          // how many parts it holds
+  const angle = (i / knowledge.length) * Math.PI * 2, dist = lerp(6.5, 4.6, w);
+  const b = {
+    i, name: p.name, p, n, w, hue: i / knowledge.length,
+    x: Math.sin(angle) * dist, z: Math.cos(angle) * dist, angle,
+    height: 0.28 + 0.55 * w, sigma: 0.75 + 0.55 * w, rot: hash(i + 3) * Math.PI,
+    born: when(p.facts.born), flow: p.facts.flowBorn.map(when).slice(0, 8),
+  };
+  // its parts, each on a lobe: the same kind of source, smaller, at the lobe's crest
+  b.kids = p.holds.map((c, k) => {
+    const a = b.rot + (k / Math.max(1, n)) * Math.PI * 2, r = b.sigma * (n > 9 ? 1.35 : 1.55);
+    const cw = clamp((c.facts.flow.length + c.facts.parts) / 9);
+    return { k, name: c.name, c, x: b.x + Math.cos(a) * r, z: b.z + Math.sin(a) * r,
+             height: b.height * (0.22 + 0.25 * cw), sigma: n > 9 ? 0.16 : 0.22 + 0.12 * cw,
+             hue: b.hue + (k / Math.max(1, n) - 0.5) * 0.09, born: when(c.facts.born) };
+  });
+  return b;
+});
+const kids = bodies.flatMap((b) => b.kids.map((k) => ({ ...k, body: b })));
+
+// ── What changes: the page's own state, never the field's ───────────────────────────
+const P = { horizon: 0.36, swell: 0.12, density: 0.55, chroma: 0.9 };
+const ui = { hover: null, pinned: null, litPart: null, reading: null, yaw: 0, yawBase: -0.4, pointer: 0, facing: null,
+             time: 0, playing: true, gathers: new Map(), faceHue: 0, faceAmt: 0 };
+const gather = (name) => ui.gathers.get(name) ?? 0;
+const rise = (born) => smooth(born - 0.025, born + 0.004, ui.time);  // nothing stands before its birth
+
+// The field's height: the same sum the shader takes, for placing names and streams.
+function land(wx, wz, t) {
+  const u = wx * 0.3, v = wz * 0.3 - t * 0.02;
+  let h = (Math.sin(u * 1.7 + v) * 0.5 + Math.sin(u * 0.63 - v * 1.9 + 1.3) * 0.35) * P.swell;
+  for (const b of bodies) {
+    const dx = wx - b.x, dz = wz - b.z, r2 = dx * dx + dz * dz; if (r2 > 30) continue;
+    const lobe = b.n >= 3 && b.n <= 9 ? 1 + 0.2 * Math.cos(b.n * (Math.atan2(dz, dx) - b.rot)) : b.n === 2 ? 1 + 0.45 * Math.cos(2 * (Math.atan2(dz, dx) - b.rot)) : 1;
+    h += b.height * rise(b.born) * (1 + 0.25 * gather(b.name)) * Math.exp(-r2 / (b.sigma * b.sigma * lobe * lobe));
+  }
+  for (const k of kids) { const dx = wx - k.x, dz = wz - k.z, r2 = dx * dx + dz * dz; if (r2 > 2) continue; h += k.height * rise(k.born) * Math.exp(-r2 / (k.sigma * k.sigma)); }
+  return h;
+}
+
+// ── WebGL ─────────────────────────────────────────────────────────────────────────────
+const canvas = document.getElementById("gl");
+const gl = canvas.getContext("webgl2", { antialias: true, premultipliedAlpha: true });
+const compile = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+const link = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, compile(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; };
+const PAL = `vec3 pal(float h){ return .5 + .5 * cos(6.28318 * (h + vec3(0., .33, .67))); }`;
+const NB = 8, NK = 64;
+
+const fieldProg = link(`#version 300 es
+  void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }`,
+`#version 300 es
+  precision highp float;
+  uniform vec2 u_res; uniform float u_aspect, u_hy, u_yaw, u_t, u_time, u_swell, u_density, u_chroma, u_faceHue, u_faceAmt;
+  uniform vec2 u_runway;
+  uniform vec4 u_b[${NB}];    // x, z, height (risen, gathered), sigma
+  uniform vec4 u_b2[${NB}];   // parts, rot, hue, gather
+  uniform float u_bBorn[${NB}];
+  uniform float u_flow[${NB * 8}]; uniform float u_flowN[${NB}];
+  uniform vec4 u_k[${NK}];    // x, z, height (risen), sigma
+  uniform vec4 u_k2[${NK}];   // hue, born, lit, -
+  uniform int u_nb, u_nk;
+  out vec4 o;
+  const float CAM = 2.3;
+  const vec3 NIGHT = vec3(.018, .018, .024);
+  ${PAL}
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  vec2 toWorld(float cx, float cz){ float c = cos(u_yaw), s = sin(u_yaw); return vec2(cx * c + cz * s, -cx * s + cz * c); }
+  float lobe(vec2 d, float n, float rot){
+    float a = atan(d.y, d.x) - rot;
+    if (n >= 2.5 && n <= 9.5) return 1. + .2 * cos(n * a);
+    if (n >= 1.5 && n < 2.5) return 1. + .45 * cos(2. * a);
+    return 1.;
+  }
+  // a birth sends a ring out through the field, fading as it travels
+  float ripple(vec2 d, float born){
+    float since = u_time - born; if (since <= 0. || since > .2) return 0.;
+    float k = length(d) - since * 40.; return .05 * sin(k * 5.) * exp(-k * k * 2.) * (1. - since / .2);
+  }
+  // The field: the sum of every holon as a source, and nothing else but a faint swell.
+  float field(vec2 w){
+    float u = w.x * .3, v = w.y * .3 - u_t * .02;
+    float h = (sin(u * 1.7 + v) * .5 + sin(u * .63 - v * 1.9 + 1.3) * .35) * u_swell;
+    for (int i = 0; i < ${NB}; i++) { if (i >= u_nb) break; vec2 d = w - u_b[i].xy; float r2 = dot(d, d);
+      h += ripple(d, u_bBorn[i]);
+      if (r2 > 30.) continue; float l = lobe(d, u_b2[i].x, u_b2[i].y);
+      h += u_b[i].z * exp(-r2 / (u_b[i].w * u_b[i].w * l * l)); }
+    for (int i = 0; i < ${NK}; i++) { if (i >= u_nk) break; vec2 d = w - u_k[i].xy; float r2 = dot(d, d);
+      h += ripple(d, u_k2[i].y) * .5;
+      if (r2 > 2.) continue; h += u_k[i].z * exp(-r2 / (u_k[i].w * u_k[i].w)); }
+    return h;
+  }
+  void main(){
+    vec2 p = (gl_FragCoord.xy / u_res * 2. - 1.) * vec2(u_aspect, 1.);
+    float px = 2. / u_res.y;
+    float up = clamp((p.y - u_hy) / (1. - u_hy), 0., 1.);
+    vec3 faced = pal(u_faceHue);
+    vec3 horizon = NIGHT + faced * u_chroma * (.03 + .05 * u_faceAmt) + vec3(.012);
+    vec3 col = mix(horizon, NIGHT * .6, pow(up, .35));
+
+    if (p.y < u_hy) {
+      float dy = u_hy - p.y, z = CAM / dy, h = 0.; vec2 w;
+      for (int k = 0; k < 4; k++) { w = toWorld(p.x * z, z); h = field(w); z = max(.6, (CAM - h) / dy); }
+      w = toWorld(p.x * z, z); h = field(w);
+
+      // Who is here: each source's share of the height at this point, and so its hue.
+      vec3 hueAcc = vec3(0.); float share = 0., best = 0., bestLevel = 0.; int bi = -1;
+      for (int i = 0; i < ${NB}; i++) { if (i >= u_nb) break; vec2 d = w - u_b[i].xy; float r2 = dot(d, d); if (r2 > 30.) continue;
+        float l = lobe(d, u_b2[i].x, u_b2[i].y), c = u_b[i].z * exp(-r2 / (u_b[i].w * u_b[i].w * l * l));
+        hueAcc += pal(u_b2[i].z) * c; share += c;
+        if (c > best) { best = c; bi = i; bestLevel = c / max(u_b[i].z, 1e-3); } }
+      float kidLit = 0.;
+      for (int i = 0; i < ${NK}; i++) { if (i >= u_nk) break; vec2 d = w - u_k[i].xy; float r2 = dot(d, d); if (r2 > 2.) continue;
+        float c = u_k[i].z * exp(-r2 / (u_k[i].w * u_k[i].w)); hueAcc += pal(u_k2[i].x) * c * 1.4; share += c * 1.4; kidLit += c * u_k2[i].z; }
+      vec3 hue = share > 1e-4 ? hueAcc / share : vec3(.5);
+      float presence = 1. - exp(-share * 3.);                                        // how much is held here
+
+      // The ground is dark; it is seen by its lines of equal height, made of light.
+      float lines = 7. + 26. * u_density, f = h * lines, fw = fwidth(f);
+      float iso = 1. - smoothstep(0., fw * 1.15, .5 - abs(fract(f) - .5));
+      float major = 1. - smoothstep(0., fw * 1.15 * 5., (.5 - abs(fract(f / 5.) - .5)) * 5.);
+      // a line is drawn only while it can be seen as one: where they crowd closer than a few pixels they give way
+      iso *= smoothstep(.42, .14, fw); major *= smoothstep(1.6, .5, fw);
+      // up a body's slope the lines are its strata: its flow in order, each lit by how new it is
+      float strata = 1.;
+      if (bi >= 0 && bestLevel > .12) {
+        float N = 0.; for (int i = 0; i < ${NB}; i++) if (i == bi) N = u_flowN[i];
+        if (N > .5) { float j = min(floor((bestLevel - .12) / .88 * N), N - 1.); float age = 0.;
+          for (int i = 0; i < ${NB * 8}; i++) if (i == bi * 8 + int(j)) age = u_flow[i];
+          strata = age <= u_time ? mix(.45, 1.6, age) : .12; }
+      }
+      float g = 0.; for (int i = 0; i < ${NB}; i++) if (i == bi) g = u_b2[i].w;
+      float fade = smoothstep(30., 2.5, z);
+      vec3 ink = mix(vec3(.55), hue, u_chroma);
+      vec3 c = NIGHT + hue * presence * .05 * u_chroma;                                  // a breath of colour where something is held
+      c += ink * iso * (.05 + .8 * presence) * strata * (1. + .45 * g) * fade * .5;
+      c += ink * major * (.08 + .45 * presence) * fade * .3;
+      c += (ink * 1.1 + .15) * smoothstep(.92, 1., bestLevel) * presence * 1.1 * fade;      // a summit burns
+      c += ink * kidLit * 2.5 * fade;                                                     // the part being read
+      // the runway: where the land meets the text's axis it falls quiet and dark
+      float m = smoothstep(u_runway.y + .3, u_runway.y - .01, p.x);
+      c = mix(c, NIGHT * .5, m * .94);
+            col = mix(c, horizon, smoothstep(16., 40., z));
+    }
+    col += (hash(gl_FragCoord.xy + fract(u_t) * 91.) - .5) * .012;
+    float lum = dot(col, vec3(.3, .59, .11)); col *= (1. - exp(-lum * 1.4)) / max(lum, 1e-4);
+    o = vec4(col, 1.);
+  }`);
+const vaoField = gl.createVertexArray();
+
+const dotProg = link(`#version 300 es
+  in vec2 a_pos; in vec4 a_dot; uniform float u_aspect, u_dpr; out vec3 v;
+  void main(){ gl_Position = vec4(a_pos.x / u_aspect, a_pos.y, 0., 1.); gl_PointSize = a_dot.x * u_dpr; v = a_dot.yzw; }`,
+`#version 300 es
+  precision mediump float; in vec3 v; out vec4 o; ${PAL}
+  void main(){ float r = length(gl_PointCoord - .5), a = smoothstep(.5, .15, r) * v.x; vec3 c = mix(vec3(.9), pal(v.z) + .1, v.y); o = vec4(c * a, a); }`);
+const MAX = 120000, STRIDE = 6, data = new Float32Array(MAX * STRIDE);
+const vaoDots = gl.createVertexArray(); gl.bindVertexArray(vaoDots);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
+const aPos = gl.getAttribLocation(dotProg, "a_pos"), aDot = gl.getAttribLocation(dotProg, "a_dot");
+gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, STRIDE * 4, 0);
+gl.enableVertexAttribArray(aDot); gl.vertexAttribPointer(aDot, 4, gl.FLOAT, false, STRIDE * 4, 8);
+gl.bindVertexArray(null);
+const Uf = (n) => gl.getUniformLocation(fieldProg, n), Ud = (n) => gl.getUniformLocation(dotProg, n);
+
+let W = 0, H = 0, dpr = 1;
+function resize() { dpr = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; canvas.width = W * dpr; canvas.height = H * dpr; gl.viewport(0, 0, canvas.width, canvas.height); }
+addEventListener("resize", resize); resize();
+
+// ── The camera stands in the middle of the field and turns ───────────────────────────
+const CAM = 2.3;
+const toCam = (wx, wz, yaw) => [wx * Math.cos(yaw) - wz * Math.sin(yaw), wx * Math.sin(yaw) + wz * Math.cos(yaw)];
+const project = (wx, wz, h, ctx) => { const [cx, cz] = toCam(wx, wz, ctx.yaw); if (cz < 0.5) return null; return { x: cx / cz, y: ctx.hy - (CAM - h) / cz, z: cz }; };
+
+// ── The runway: Knowledge, or the body pinned, read down the axis ────────────────────
+const $ = (id) => document.getElementById(id);
+function read() {
+  const b = ui.pinned && bodies.find((x) => x.name === ui.pinned);
+  $("crumb").textContent = b ? "← knowledge" : "glass / knowledge";
+  $("title").textContent = b ? b.name : "Knowledge";
+  $("says").textContent = b ? b.p.says : "Glass is an operating system made anew: one field where data, knowledge, programs and interfaces live together, open to each other, so that nothing is a silo and everything built on it compounds.";
+  const items = b ? b.p.holds : knowledge;
+  $("parts").replaceChildren(...items.map((it, k) => {
+    const sec = document.createElement("section"); sec.innerHTML = "<h2><span></span><i></i></h2><p></p>";
+    sec.querySelector("span").textContent = it.name;
+    sec.querySelector("i").textContent = `${it.facts.flow.length} · ${it.facts.parts}`;
+    sec.querySelector("p").textContent = it.says;
+    sec.onpointerenter = () => { if (b) ui.litPart = k; else { ui.hover = it.name; ui.facing = it.name; } };
+    sec.onpointerleave = () => { ui.litPart = null; ui.hover = null; };
+    sec.onclick = () => { if (!b) pin(it.name); };
+    sec.dataset.name = it.name; return sec;
+  }));
+  $("runway").scrollTop = 0; ui.reading = null;
+}
+const pin = (name) => { ui.pinned = name; ui.facing = name; ui.hover = null; read(); };
+$("crumb").onclick = () => { ui.pinned = null; ui.litPart = null; read(); };
+$("runway").addEventListener("scroll", () => {
+  const line = innerHeight * 0.42; ui.reading = null;
+  [...$("parts").children].forEach((s, k) => { const r = s.getBoundingClientRect(); if (r.top < line && r.bottom > line) ui.reading = [k, s]; });
+});
+read();
+
+// ── Names in the field ─────────────────────────────────────────────────────────────
+const names = new Map(bodies.map((b) => {
+  const el = document.createElement("div"); el.className = "name";
+  const fx = b.p.facts, kinds = Object.entries(fx.flow.reduce((m, k) => ((m[k] = (m[k] || 0) + 1), m), {})).map(([k, n]) => `${n} ${k}${n > 1 ? "s" : ""}`).join(" · ");
+  el.innerHTML = "<span></span><small></small>"; el.firstChild.textContent = b.name;
+  el.lastChild.textContent = `${fx.types.join(" ")} · ${kinds} · ${fx.parts} parts · ${day(fx.born)}`;
+  el.onpointerenter = () => (ui.hover = b.name); el.onpointerleave = () => (ui.hover = null); el.onclick = () => pin(b.name);
+  document.body.append(el); return [b.name, el];
+}));
+const partEls = [];
+function placeParts(list) {
+  while (partEls.length < list.length) { const el = document.createElement("div"); el.className = "part"; document.body.append(el);
+    el.onpointerenter = () => (ui.litPart = +el.dataset.k); el.onpointerleave = () => (ui.litPart = null);
+    el.onclick = () => { const s = $("parts").children[+el.dataset.k]; s && $("runway").scrollTo({ top: s.offsetTop - innerHeight * 0.38, behavior: "smooth" }); };
+    partEls.push(el); }
+  const placed = [];
+  partEls.forEach((el, i) => { const m = list[i];
+    const ok = m && m.lit;
+    if (!ok) { el.style.display = "none"; return; }
+    placed.push([m.px, m.py]); el.style.display = ""; el.textContent = m.name; el.dataset.k = m.k;
+    el.style.left = m.px + "px"; el.style.top = m.py + "px"; el.classList.toggle("lit", m.lit); });
+}
+
+// ── History: births marked on a line, the present draggable ────────────────────────
+const track = $("track");
+[...new Set(births.map(when).map((x) => x.toFixed(3)))].forEach((x) => { const t = document.createElement("div"); t.className = "birth"; t.style.left = x * 100 + "%"; track.append(t); });
+const nowEl = document.createElement("div"); nowEl.className = "now"; track.append(nowEl);
+const scrub = (e) => { const r = track.getBoundingClientRect(); ui.time = clamp((e.clientX - r.left) / r.width, 0, 1.0); ui.playing = false; };
+track.onpointerdown = (e) => { scrub(e); track.setPointerCapture(e.pointerId); track.onpointermove = scrub; };
+track.onpointerup = () => (track.onpointermove = null);
+track.ondblclick = () => { ui.time = 0; ui.playStart = null; ui.playing = true; };
+addEventListener("pointermove", (e) => (ui.pointer = e.clientX / W - 0.5));
+
+// ── Each frame ─────────────────────────────────────────────────────────────────────
+const angleTo = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
+let last = performance.now(); const t0 = last;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const t = (now - t0) / 1000, aspect = W / H;
+  if (ui.playing) { ui.playStart ??= now - ui.time * 9000; ui.time = Math.min(1, (now - ui.playStart) / 9000); if (ui.time >= 1) ui.playing = false; }
+
+  // what is read, hovered or pinned gathers
+  const readName = !ui.pinned && ui.reading ? ui.reading[1].dataset.name : null;
+  if (readName && !ui.hover) ui.facing = readName;
+  const readPart = ui.pinned && ui.reading ? ui.reading[0] : null;
+  const litK = ui.litPart ?? readPart;
+  for (const b of bodies) { const target = [ui.hover, ui.pinned, readName].includes(b.name) ? 1 : 0; ui.gathers.set(b.name, lerp(gather(b.name), target, 0.06)); }
+
+  // the eye turns to what is asked for, so it stands in the open beside the runway
+  const facing = bodies.find((b) => b.name === ui.facing);
+  if (facing) { const aim = Math.atan2(facing.x, facing.z) - Math.atan(0.42 * aspect); ui.yawBase += angleTo(ui.yawBase, aim) * 0.035; }
+  else ui.yawBase += 0.012 * dt;
+  ui.yaw += (ui.yawBase + ui.pointer * 0.25 - ui.yaw) * 0.05;
+  const ctx = { t, aspect, yaw: ui.yaw, hy: 1 - 2 * P.horizon };
+  const rr = $("runway").getBoundingClientRect();
+  const runway = [((rr.left - 24) / W * 2 - 1) * aspect, ((rr.right + 24) / W * 2 - 1) * aspect];
+  const onRunway = (sx) => sx < runway[1] + 0.1;   // the open field begins past the text
+
+  // ── the streams: light from each part to its whole, a line near the whole, dots toward the part
+  let n = 0;
+  const emit = (x, y, size, alpha, tint, hue) => { if (n >= MAX || alpha < 0.004 || onRunway(x)) return;
+    const o = n++ * STRIDE; data[o] = x; data[o + 1] = y; data[o + 2] = size; data[o + 3] = alpha; data[o + 4] = tint; data[o + 5] = hue; };
+  const parts = [];
+  for (const b of bodies) {
+    const g = gather(b.name), rb = rise(b.born); if (rb < 0.01) continue;
+    const top = land(b.x, b.z, t);
+    for (const k of b.kids) {
+      const rk = rise(k.born); if (rk < 0.01) continue;
+      const lit = ui.pinned === b.name && litK === k.k, focus = ui.pinned === b.name && litK != null;
+      const kt = land(k.x, k.z, t), N = lit ? 90 : 26 + Math.round(30 * g);
+      for (let j = 0; j < N; j++) {
+        const v = (j / N + t * (0.05 + 0.04 * g)) % 1;
+        const u = 1 - Math.pow(1 - v, 2.4);                                   // crowded near the whole, sparse near the part
+        const wx = lerp(k.x, b.x, u), wz = lerp(k.z, b.z, u);
+        const hgt = lerp(kt, top, u) + Math.sin(Math.PI * u) * (0.18 + 0.12 * g) + 0.02;
+        const s = project(wx, wz, hgt, ctx); if (!s || s.z > 30) continue;
+        const near = clamp(3 / s.z);
+        emit(s.x, s.y, (0.9 + 2.4 * (1 - u)) * (0.6 + near), (lit ? 0.9 : focus ? 0.12 : 0.22 + 0.45 * g) * rk * rb * (0.5 + 0.5 * u), 0.85, k.hue);
+      }
+      if (ui.pinned === b.name && g > 0.5) { const s = project(k.x, k.z, kt, ctx); if (s && Math.abs(s.x) < aspect && !onRunway(s.x)) parts.push({ k: k.k, name: k.name, lit, px: (s.x / aspect * 0.5 + 0.5) * W, py: (0.5 - s.y * 0.5) * H }); }
+    }
+    // the summit: one point of light where the body is whole
+    const s = project(b.x, b.z, top + 0.03, ctx);
+    if (s && !onRunway(s.x)) emit(s.x, s.y, 3 + 4 * g, (0.6 + 0.4 * g) * rb, 1, b.hue);
+  }
+  placeParts(parts);
+
+  // ── uniforms: the sources as they stand now
+  const ub = new Float32Array(NB * 4), ub2 = new Float32Array(NB * 4), ubBorn = new Float32Array(NB), uflow = new Float32Array(NB * 8), uflowN = new Float32Array(NB);
+  bodies.forEach((b, i) => {
+    ub.set([b.x, b.z, b.height * rise(b.born) * (1 + 0.25 * gather(b.name)), b.sigma], i * 4);
+    ub2.set([b.n, b.rot, b.hue, gather(b.name)], i * 4); ubBorn[i] = b.born;
+    b.flow.forEach((a, j) => (uflow[i * 8 + j] = a)); uflowN[i] = b.flow.length;
+  });
+  const uk = new Float32Array(NK * 4), uk2 = new Float32Array(NK * 4);
+  kids.slice(0, NK).forEach((k, i) => {
+    uk.set([k.x, k.z, k.height * rise(k.born), k.sigma], i * 4);
+    uk2.set([k.hue, k.born, ui.pinned === k.body.name && litK === k.k ? 1 : 0, 0], i * 4);
+  });
+  const faced = bodies.find((b) => b.name === (ui.pinned || ui.hover || readName || ui.facing));
+  if (faced) ui.faceHue = faced.hue; ui.faceAmt = lerp(ui.faceAmt, faced ? 1 : 0, 0.05);
+
+  gl.disable(gl.BLEND); gl.useProgram(fieldProg); gl.bindVertexArray(vaoField);
+  gl.uniform2f(Uf("u_res"), canvas.width, canvas.height); gl.uniform2f(Uf("u_runway"), runway[0], runway[1]);
+  for (const [k, v] of Object.entries({ u_aspect: aspect, u_hy: ctx.hy, u_yaw: ui.yaw, u_t: t, u_time: ui.time, u_swell: P.swell, u_density: P.density, u_chroma: P.chroma, u_faceHue: ui.faceHue, u_faceAmt: ui.faceAmt })) gl.uniform1f(Uf(k), v);
+  gl.uniform1i(Uf("u_nb"), bodies.length); gl.uniform1i(Uf("u_nk"), Math.min(NK, kids.length));
+  gl.uniform4fv(Uf("u_b"), ub); gl.uniform4fv(Uf("u_b2"), ub2); gl.uniform1fv(Uf("u_bBorn"), ubBorn);
+  gl.uniform1fv(Uf("u_flow"), uflow); gl.uniform1fv(Uf("u_flowN"), uflowN);
+  gl.uniform4fv(Uf("u_k"), uk); gl.uniform4fv(Uf("u_k2"), uk2);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(dotProg); gl.bindVertexArray(vaoDots);
+  gl.uniform1f(Ud("u_aspect"), aspect); gl.uniform1f(Ud("u_dpr"), dpr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, n * STRIDE);
+  gl.drawArrays(gl.POINTS, 0, n);
+
+  // ── the page: names at summits, the hue of what is faced, the present in history
+  for (const b of bodies) {
+    const el = names.get(b.name), s = project(b.x, b.z, land(b.x, b.z, t) + 0.06, ctx), rb = rise(b.born);
+    if (!s || Math.abs(s.x) > aspect * 1.02 || onRunway(s.x) || rb < 0.5) { el.style.opacity = 0; el.style.pointerEvents = "none"; continue; }
+    el.style.pointerEvents = "auto"; el.style.opacity = "";
+    el.style.left = (s.x / aspect * 0.5 + 0.5) * W + "px"; el.style.top = (0.5 - s.y * 0.5) * H - 10 + "px";
+    el.classList.toggle("lit", gather(b.name) > 0.5);
+  }
+  const hc = pal(ui.faceHue).map((v) => lerp(v, 1, 0.35));
+  document.documentElement.style.setProperty("--hue", css(ui.faceAmt > 0.05 ? hc : [0.95, 0.94, 0.92]));
+  [...$("parts").children].forEach((s, k) => s.classList.toggle("lit", ui.pinned ? k === litK : gather(s.dataset.name) > 0.5));
+  const lit = [...$("parts").children].find((s) => s.classList.contains("lit")) || $("title");
+  $("tick").style.top = Math.max(0, lit.getBoundingClientRect().top + 9) + "px";
+  nowEl.style.left = ui.time * 100 + "%"; $("when").textContent = day(lerp(T0, T1, ui.time));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

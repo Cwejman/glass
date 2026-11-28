@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thoughtforms of Knowledge</title>
+<style>
+  :root { --ink: #f3f0e8; --quiet: #8b867b;
+    --serif: "Source Serif 4", Charter, Georgia, serif; --mono: "Source Code Pro", ui-monospace, "SF Mono", Menlo, monospace; }
+  html, body { margin: 0; height: 100%; background: #07070a; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+  #views { position: fixed; top: 24px; right: 28px; font: 400 .66rem var(--mono); letter-spacing: .1em; color: var(--quiet); display: flex; gap: 20px; user-select: none; }
+  #views span { cursor: pointer; } #views span.on { color: var(--ink); }
+  #views span i { font-style: normal; opacity: .45; margin-right: 6px; }
+  #title { position: fixed; top: 22px; left: 28px; font: 300 1.05rem var(--serif); letter-spacing: .02em; color: var(--ink); opacity: .9; }
+  #title small { font: 400 .62rem var(--mono); color: var(--quiet); letter-spacing: .08em; margin-left: 14px; }
+  /* the inner view's text: a name, its character, its purpose */
+  #inner { position: fixed; top: 0; bottom: 0; left: 15vw; width: min(25rem, 30vw); display: flex; flex-direction: column; justify-content: center; pointer-events: none; transition: opacity .6s; }
+  #inner .where { font: 400 .6rem var(--mono); letter-spacing: .1em; color: var(--quiet); margin-bottom: 14px; text-transform: lowercase; }
+  #inner h1 { font: 300 2.7rem/1.02 var(--serif); letter-spacing: -.015em; margin: 0 0 22px; }
+  #inner .character { font: 400 .64rem/1.95 var(--mono); color: #b5b0a5; margin-bottom: 22px; }
+  #inner .character b { color: var(--ink); font-weight: 400; }
+  #inner .character em { font-style: normal; color: var(--quiet); }
+  #inner p { font: 400 1.02rem/1.66 var(--serif); color: #e4e0d7; margin: 0; text-wrap: pretty; }
+  #hint { position: fixed; bottom: 22px; right: 28px; font: 400 .6rem var(--mono); color: var(--quiet); letter-spacing: .06em; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="title">Knowledge <small>49 thoughtforms</small></div>
+<div id="views"></div>
+<div id="inner"><div class="where"></div><h1></h1><div class="character"></div><p></p></div>
+<div id="hint"></div>
+<script type="application/json" id="knowledge">__KNOWLEDGE__</script>
+<script>
+// ════════════════════════════════════════════════════════════════════════════════════
+// Every holon given its thoughtform: a name, an appearance, a character and a purpose.
+// The appearance is a symmetric icon (Field & Golubitsky): one map,
+//     F(z) = (λ + α|z|² + β·Re(zⁿ) + ωi)·z + γ·z̄ⁿ⁻¹,
+// iterated until its attractor shows. Its parameters are the holon's facts:
+//     n          the parts it holds: so many parts, so many-fold
+//     ω          its youth: what came with the first import mirrors (Dₙ); what came after turns (Zₙ)
+//     λ α β γ    found from its rarest words, so what it means is its fingerprint
+//     colour     its region, as a code (as af Klint's colours were)
+// The same thoughtforms are composed three ways: as tiles, as the field where the whole
+// mirrors its parts, and from within, with the spine they stand on beside them. Their
+// motion is drift (Whitney): one phase, taken by each at its own rate.
+// ════════════════════════════════════════════════════════════════════════════════════
+const K = JSON.parse(document.getElementById("knowledge").textContent);
+const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => t * t * (3 - 2 * t);
+const day = (ms) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const clean = (s) => s.replace(/\*\*|`|^- /g, "").replace(/\*([^*]+)\*/g, "$1");
+
+// colours as a code: each region its own, warm against the dark
+const REGION = [[96, 150, 255], [255, 206, 84], [255, 112, 150], [104, 222, 150], [255, 146, 72], [190, 132, 255]];
+
+// ── The holons ──────────────────────────────────────────────────────────────────────
+const STOP = new Set("that this with from what each have been they their them there which were when where into only than then also more most such some will would could should about after before being does done over under upon until while because between through itself these those other another every just like make made many much very once here says said held holds hold glass".split(" "));
+const wordsOf = (s) => new Set((s.toLowerCase().match(/[a-z][a-z'-]{3,}/g) || []).map((w) => w.replace(/'s$/, "")).filter((w) => !STOP.has(w)));
+const births = K.flatMap((p) => [p, ...p.holds]).map((x) => x.facts.born);
+const T0 = Math.min(...births), T1 = Math.max(...births);
+const H = [];
+const root = { name: "Knowledge", says: "Glass is an operating system made anew: one field where data, knowledge, programs and interfaces live together, open to each other, so that nothing is a silo and everything built on it compounds.", region: -1, parts: K.length, flow: [], born: T0 };
+K.forEach((p, r) => { for (const [k, x] of [[-1, p], ...p.holds.map((c, k) => [k, c])])
+  H.push({ id: H.length, name: x.name, says: clean(x.says), region: r, regionName: p.name, head: k < 0, k,
+           parts: x.facts.parts, flow: x.facts.flow, born: x.facts.born, youth: (x.facts.born - T0) / (T1 - T0 || 1), words: wordsOf(x.name + " " + x.says) }); });
+const N = H.length;
+const df = new Map(); for (const h of H) for (const w of h.words) df.set(w, (df.get(w) || 0) + 1);
+const idf = (w) => Math.log(N / (df.get(w) || 1));
+const wsum = (set) => [...set].reduce((t, w) => t + idf(w), 0);
+for (const h of H) h.rare = [...h.words].sort((a, b) => idf(b) - idf(a) || a.localeCompare(b)).slice(0, 6);
+// what two share, weighed by how rare it is
+const assoc = H.map(() => []);
+for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+  const sh = [...H[i].words].filter((w) => H[j].words.has(w) && idf(w) > 1.4).sort((a, b) => idf(b) - idf(a));
+  const s = clamp(wsum(new Set(sh)) / Math.max(1, Math.min(wsum(H[i].words), wsum(H[j].words))) * 2.4);
+  if (s > 0.08) { assoc[i].push({ j, s, sh }); assoc[j].push({ j: i, s, sh }); } }
+assoc.forEach((a) => a.sort((x, y) => y.s - x.s));
+
+// ── The appearance: an icon found from the holon's facts ────────────────────────────
+const PRESETS = [[-2.08, 1, -0.1, 0.167], [1.56, -1, 0.1, -0.82], [-1.806, 1.806, 0, 1], [-2.7, 5, 1.5, 1], [2.409, -2.5, 0, 0.9],
+  [-2.5, 5, -1.9, 1], [-1.86, 2, 0, 1], [-2.34, 2, 0.2, 0.1], [2.6, -2, 0, -0.5], [1.5, -1, 0.1, -0.805]];
+function step(z, P) {   // one iteration of the icon map
+  const [x, y] = z, [l, a, b, g, w, n] = P; let rx = 1, ry = 0;
+  for (let k = 0; k < n - 1; k++) { const t = rx * x - ry * y; ry = rx * y + ry * x; rx = t; }
+  const p = l + a * (x * x + y * y) + b * (rx * x - ry * y);
+  z[0] = p * x - w * y + g * rx; z[1] = p * y + w * x - g * ry;
+}
+function probe(P) { const z = [0.01, 0.003]; const cells = new Set(); let R = 0;
+  for (let i = 0; i < 24000; i++) { step(z, P); if (!isFinite(z[0]) || z[0] * z[0] + z[1] * z[1] > 1e4) return null;
+    if (i > 800) { cells.add(Math.round(z[0] * 40) * 10000 + Math.round(z[1] * 40)); R = Math.max(R, Math.hypot(z[0], z[1])); } }
+  return cells.size > 700 ? R : null; }
+const seedOf = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+function character(h) {
+  const n = Math.max(3, Math.min(24, h.parts || 3));
+  const omega = h.youth > 0.05 ? 0.05 + 0.13 * h.youth : 0;
+  let s = seedOf(h.rare.join(" ") || h.name); const rand = () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) >>> 0) / 4294967296);
+  for (let tries = 0; tries < 160; tries++) {
+    const b = PRESETS[Math.floor(rand() * PRESETS.length)];
+    const P = [b[0] * (1 + (rand() - 0.5) * 0.06), b[1] * (1 + (rand() - 0.5) * 0.1), b[2] + (rand() - 0.5) * 0.1, b[3] * (1 + (rand() - 0.5) * 0.1), omega, n];
+    const R = probe(P); if (R) return { P, R, tries };
+  }
+  return { P: [-2.08, 1, -0.1, 0.167, 0, 7], R: 1.2, tries: -1 };
+}
+
+// the icon drawn as a density of its orbit, lit in its colour
+const G = 220;
+function render(h, iters) {
+  const { P, R } = h.ch, hist = new Float32Array(G * G), z = [0.01, 0.003], sc = (G / 2 - 2) / (R * 1.02);
+  for (let i = 0; i < iters; i++) { step(z, P); if (i < 200) continue;
+    const x = Math.round(G / 2 + z[0] * sc), y = Math.round(G / 2 + z[1] * sc); if (x >= 0 && y >= 0 && x < G && y < G) hist[y * G + x]++; }
+  let m = 0; for (const v of hist) m = Math.max(m, v); const lm = Math.log(1 + m);
+  const cv = document.createElement("canvas"); cv.width = cv.height = G; const g = cv.getContext("2d"), img = g.createImageData(G, G);
+  const col = h.region < 0 ? [240, 236, 226] : REGION[h.region];
+  for (let i = 0; i < G * G; i++) { const v = hist[i] ? Math.log(1 + hist[i]) / lm : 0; if (!v) continue;
+    const e = Math.pow(v, 0.55), hot = Math.pow(v, 2.2);
+    img.data[i * 4] = Math.min(255, col[0] * e + 255 * hot * 0.6); img.data[i * 4 + 1] = Math.min(255, col[1] * e + 255 * hot * 0.6);
+    img.data[i * 4 + 2] = Math.min(255, col[2] * e + 255 * hot * 0.6); img.data[i * 4 + 3] = Math.min(255, 255 * Math.pow(v, 0.35)); }
+  g.putImageData(img, 0, 0); return cv;
+}
+
+// ── Views ───────────────────────────────────────────────────────────────────────────
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+let W, Hh, DPR;
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; Hh = innerHeight; cv.width = W * DPR; cv.height = Hh * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); layout(); }
+const ui = { removed: new Set(), view: "web", focus: 0, hover: -1, phase: 0, viewT: 1 };
+const views = [["web", "as associations"], ["tiles", "as tiles"], ["field", "as the holarchy"], ["inner", "from within"]];
+const viewsEl = document.getElementById("views");
+function drawViews() { viewsEl.innerHTML = ""; views.forEach(([v, l], i) => { const s = document.createElement("span"); s.className = ui.view === v ? "on" : "";
+  s.innerHTML = `<i>${i + 1}</i>${l}`; s.onclick = () => go(v); viewsEl.append(s); }); }
+function go(v, focus) { if (focus != null) ui.focus = focus; ui.view = v; drawViews(); layout(); inner(); }
+
+// the web: no line and no grid. Each is pulled toward what it shares meaning with, and toward
+// its whole; all keep a distance; let one go and the rest settle, still held by one another.
+for (const h of H) { const a = h.id * 2.399, r = 60 + (h.id % 9) * 22; h.wp = [Math.cos(a) * r, Math.sin(a) * r]; h.wv = [0, 0]; }
+function settle(iters) {
+  const live = H.filter((h) => !ui.removed.has(h.id));
+  for (let it = 0; it < iters; it++) {
+    for (const h of live) h.wf = [-h.wp[0] * 0.004, -h.wp[1] * 0.004 * 1.4];
+    for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
+      const a = live[i], b = live[j], dx = a.wp[0] - b.wp[0], dy = a.wp[1] - b.wp[1], d2 = Math.max(400, dx * dx + dy * dy), f = 1800 / d2;
+      const d = Math.sqrt(d2); a.wf[0] += dx / d * f; a.wf[1] += dy / d * f; b.wf[0] -= dx / d * f; b.wf[1] -= dy / d * f; }
+    const pull = (a, b, rest, k) => { const dx = b.wp[0] - a.wp[0], dy = b.wp[1] - a.wp[1], d = Math.hypot(dx, dy) || 1, f = (d - rest) * k;
+      a.wf[0] += dx / d * f; a.wf[1] += dy / d * f; b.wf[0] -= dx / d * f; b.wf[1] -= dy / d * f; };
+    for (const a of live) for (const { j, s } of assoc[a.id]) if (j > a.id && !ui.removed.has(j)) pull(a, H[j], lerp(230, 60, s), 0.012 * s);
+    for (const a of live) if (!a.head) { const p = H.find((x) => x.head && x.region === a.region); if (!ui.removed.has(p.id)) pull(a, p, 120, 0.004); }
+    for (const h of live) { h.wv[0] = (h.wv[0] + h.wf[0]) * 0.82; h.wv[1] = (h.wv[1] + h.wf[1]) * 0.82; h.wp[0] += h.wv[0]; h.wp[1] += h.wv[1]; }
+  }
+}
+settle(400);
+function webLayout() {
+  const live = H.filter((h) => !ui.removed.has(h.id)); if (!live.length) return;
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const h of live) { x0 = Math.min(x0, h.wp[0]); x1 = Math.max(x1, h.wp[0]); y0 = Math.min(y0, h.wp[1]); y1 = Math.max(y1, h.wp[1]); }
+  const sc = Math.min((W - 160) / Math.max(1, x1 - x0), (Hh - 170) / Math.max(1, y1 - y0), 2.2), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  for (const h of H) h.to = ui.removed.has(h.id) ? { ...h.at, a: 0 } : { x: W / 2 + (h.wp[0] - cx) * sc, y: Hh / 2 + 20 + (h.wp[1] - cy) * sc,
+    s: (h.head ? 64 : 34) + 5 * Math.min(6, h.flow.length) + (h.parts > 6 ? 10 : 0), a: 1 };
+}
+// where each thoughtform stands in each view
+let rootPos = { x: 0, y: 0, s: 0, a: 0 };
+function layout() {
+  if (!W) return;
+  if (ui.view === "web") { rootPos = { x: W / 2, y: Hh / 2, s: 0, a: 0 }; webLayout(); }
+  else if (ui.view === "tiles") {
+    const cols = Math.max(6, Math.floor((W - 80) / 112)), cell = Math.min((W - 80) / cols, (Hh - 120) / 6.2);
+    let c = 0, r = 0, last = -1;
+    H.forEach((h) => { if (h.region !== last && c > 0) { c++; if (c >= cols) { c = 0; r++; } } last = h.region;
+      if (c >= cols) { c = 0; r++; }
+      h.to = { x: 40 + (c + 0.5) * cell, y: 92 + (r + 0.5) * cell * 1.08, s: cell * 0.78, a: 1 }; c++; });
+    rootPos = { x: W / 2, y: Hh / 2, s: 0, a: 0 };
+  } else if (ui.view === "field") {
+    const cx = W / 2, cy = Hh / 2 + 10, R1 = Math.min(W, Hh) * 0.25, R2 = Math.min(W, Hh) * 0.43;
+    rootPos = { x: cx, y: cy, s: Math.min(W, Hh) * 0.2, a: 1 };
+    const heads = H.filter((h) => h.head);
+    heads.forEach((p, i) => { const a = -Math.PI / 2 + (i / heads.length) * TAU; p.ang = a;
+      p.to = { x: cx + Math.cos(a) * R1, y: cy + Math.sin(a) * R1, s: Math.min(W, Hh) * 0.11, a: 1 };
+      const kids = H.filter((h) => h.region === p.region && !h.head), spread = Math.min(TAU / heads.length * 0.92, 0.09 * kids.length + 0.2);
+      kids.forEach((h, k) => { const b = a + (kids.length > 1 ? (k / (kids.length - 1) - 0.5) * spread : 0);
+        const rr = R2 + (kids.length > 12 ? (k % 2) * 34 : 0);
+        h.to = { x: cx + Math.cos(b) * rr, y: cy + Math.sin(b) * rr, s: kids.length > 12 ? 36 : 52, a: 1 }; }); });
+  } else {
+    const f = H[ui.focus], ax = W * 0.075, cx = W * 0.68, cy = Hh / 2, big = Math.min(W * 0.36, Hh * 0.72);
+    rootPos = { x: W / 2, y: Hh / 2, s: 0, a: 0 };
+    H.forEach((h) => (h.to = { x: cx, y: cy, s: 0, a: 0 }));
+    // the spine, seen from the side: the journey's neighbours stacked along an axis
+    for (let d = -4; d <= 4; d++) { const h = H[ui.focus + d]; if (!h) continue;
+      h.to = d === 0 ? { x: cx, y: cy, s: big, a: 1 } : { x: ax, y: cy + d * Hh * 0.105, s: 46 - Math.abs(d) * 5, a: 1 - Math.abs(d) * 0.16 }; }
+    // its associations, orbiting nearer the more they share
+    assoc[ui.focus].slice(0, 9).forEach(({ j, s }, k) => { const h = H[j]; if (Math.abs(j - ui.focus) <= 4) return;
+      const a = -Math.PI / 2 + (k / 9) * TAU + 0.3, r = big * (0.62 + 0.42 * (1 - s));
+      h.to = { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r * 0.9, s: 34 + 30 * s, a: 0.95 }; });
+  }
+}
+for (const h of H) h.at = { x: innerWidth / 2, y: innerHeight / 2, s: 0, a: 0 };
+addEventListener("resize", resize);
+
+// the inner view's text
+const IN = document.getElementById("inner");
+function inner() {
+  IN.style.opacity = ui.view === "inner" ? 1 : 0; if (ui.view !== "inner") return;
+  const h = H[ui.focus], [l, a, b, gm, w, n] = h.ch.P;
+  IN.querySelector(".where").textContent = h.head ? `a part of knowledge` : `${h.regionName} · ${h.k + 1} of ${K[h.region].holds.length}`;
+  IN.querySelector("h1").textContent = h.name; IN.querySelector("h1").style.color = `rgb(${REGION[h.region].map((c) => Math.round(c * 0.5 + 125)).join(" ")})`;
+  const kinds = Object.entries(h.flow.reduce((m, k) => ((m[k] = (m[k] || 0) + 1), m), {})).map(([k, c]) => `${c} ${k}${c > 1 ? "s" : ""}`).join(", ") || "nothing";
+  IN.querySelector(".character").innerHTML =
+    `<b>${n}-fold</b> <em>· it holds ${h.parts} part${h.parts === 1 ? "" : "s"}${h.parts < 3 ? ", and an icon is at least threefold" : ""}</em><br>` +
+    `<b>${w ? "turning, ω " + w.toFixed(3) : "mirrored, ω 0"}</b> <em>· born ${day(h.born)}${w ? ", after the first import" : ", with the first import"}</em><br>` +
+    `<b>λ ${l.toFixed(3)}  α ${a.toFixed(3)}  β ${b.toFixed(3)}  γ ${gm.toFixed(3)}</b><br><em>· found from its rarest words: ${h.rare.slice(0, 4).join(", ")}</em><br>` +
+    `<b>${h.flow.length} in its flow</b> <em>· ${kinds}</em>`;
+  IN.querySelector("p").textContent = h.says;
+}
+
+// navigation: keys and the pointer
+addEventListener("keydown", (e) => {
+  if (e.key === "1") go("web"); if (e.key === "2") go("tiles"); if (e.key === "3") go("field"); if (e.key === "4") go("inner");
+  if (e.key === "r") { ui.removed.clear(); settle(60); layout(); }
+  if (e.key === "Escape") go("web");
+  if (ui.view === "inner" && (e.key === "ArrowDown" || e.key === "ArrowRight")) go("inner", Math.min(N - 1, ui.focus + 1));
+  if (ui.view === "inner" && (e.key === "ArrowUp" || e.key === "ArrowLeft")) go("inner", Math.max(0, ui.focus - 1));
+});
+const hit = (x, y) => { let best = -1, bd = 1e9; H.forEach((h, i) => { if (h.at.a < 0.3 || ui.removed.has(i)) return; const d = Math.hypot(h.at.x - x, h.at.y - y); if (d < h.at.s * 0.5 && d < bd) { bd = d; best = i; } }); return best; };
+cv.addEventListener("pointermove", (e) => { ui.hover = hit(e.clientX, e.clientY); cv.style.cursor = ui.hover >= 0 ? "pointer" : ""; });
+cv.addEventListener("click", (e) => { const i = hit(e.clientX, e.clientY); if (i < 0) return;
+  if (e.shiftKey) { ui.removed.add(i); ui.hover = -1; layout(); return; }   // let it go: the rest still hold one another
+  go("inner", i); });
+document.getElementById("hint").textContent = "1–4 · click to enter · shift-click lets one go · r returns all · ↑ ↓ · esc";
+
+// ── Thoughtforms appear one by one, each found and drawn from its facts ─────────────
+let made = 0;
+function make() { const t0 = performance.now(); while (made < N && performance.now() - t0 < 30) { const h = H[made]; h.ch = character(h); h.img = render(h, 60000 + 25000 * Math.min(6, h.flow.length)); made++; }
+  if (!root.img) { root.ch = { P: [-2.08, 1, -0.1, 0.167, 0, K.length], R: 1.25 }; if (!probe(root.ch.P)) root.ch = character({ ...root, rare: ["knowledge"], youth: 0 }); root.img = render({ ...root, ch: root.ch }, 200000); }
+  if (made < N) setTimeout(make, 0); else inner(); }
+make();
+
+// a live icon for the one seen from within: its orbit drawn as it is iterated, drifting
+const LG = 360, live = { hist: new Float32Array(LG * LG), img: null, cv: document.createElement("canvas"), id: -1, z: [0.01, 0.003] };
+live.cv.width = live.cv.height = LG; const lg = live.cv.getContext("2d"); live.img = lg.createImageData(LG, LG);
+function liveStep(h, phase) {
+  if (live.id !== h.id) { live.hist.fill(0); live.id = h.id; live.z = [0.01, 0.003]; }
+  const P = h.ch.P.slice(); P[4] = P[4] + 0.012 * Math.sin(TAU * phase);   // drift: the spin breathes
+  P[0] = P[0] * (1 + 0.004 * Math.sin(TAU * phase * 0.5));
+  const sc = (LG / 2 - 2) / (h.ch.R * 1.06), hist = live.hist;
+  for (let i = 0; i < LG * LG; i++) hist[i] *= 0.965;
+  for (let i = 0; i < 40000; i++) { step(live.z, P); if (!isFinite(live.z[0]) || Math.abs(live.z[0]) > 50) live.z = [0.01, 0.003];
+    const x = Math.round(LG / 2 + live.z[0] * sc), y = Math.round(LG / 2 + live.z[1] * sc); if (x >= 0 && y >= 0 && x < LG && y < LG) hist[y * LG + x] += 1; }
+  let m = 0; for (let i = 0; i < hist.length; i += 7) m = Math.max(m, hist[i]); const lm = Math.log(1 + m) || 1, col = REGION[h.region], d = live.img.data;
+  for (let i = 0; i < LG * LG; i++) { const v = hist[i] > 0.05 ? Math.min(1, Math.log(1 + hist[i]) / lm) : 0;
+    const e = Math.pow(v, 0.55), hot = Math.pow(v, 2.4);
+    d[i * 4] = Math.min(255, col[0] * e + 255 * hot * 0.55); d[i * 4 + 1] = Math.min(255, col[1] * e + 255 * hot * 0.55);
+    d[i * 4 + 2] = Math.min(255, col[2] * e + 255 * hot * 0.55); d[i * 4 + 3] = 255 * Math.pow(v, 0.35); }
+  lg.putImageData(live.img, 0, 0);
+}
+
+// ── Drawing ─────────────────────────────────────────────────────────────────────────
+function thread(a, b, s, words, col, alpha, bend = 0.18) {
+  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, cx = mx - dy * bend, cy = my + dx * bend;
+  g.strokeStyle = `rgba(${col.join(",")}, ${alpha})`; g.lineWidth = 0.6 + 1.6 * s;
+  g.beginPath(); g.moveTo(a.x, a.y); g.quadraticCurveTo(cx, cy, b.x, b.y); g.stroke();
+  if (words && alpha > 0.25) {   // the words they share, written along the thread
+    const t = 0.5, x = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * cx + t * t * b.x, y = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * cy + t * t * b.y;
+    const ang = Math.atan2(2 * (1 - t) * (cy - a.y) + 2 * t * (b.y - cy), 2 * (1 - t) * (cx - a.x) + 2 * t * (b.x - cx));
+    g.save(); g.translate(x, y); g.rotate(Math.abs(ang) > Math.PI / 2 ? ang + Math.PI : ang);
+    g.font = `italic 300 12px ${getComputedStyle(document.body).getPropertyValue("--serif")}`; g.textAlign = "center"; g.textBaseline = "bottom";
+    g.fillStyle = `rgba(${col.join(",")}, ${Math.min(1, alpha * 1.4)})`; g.fillText(words, 0, -3); g.restore();
+  }
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; ui.phase += dt * 0.07;
+  g.globalCompositeOperation = "source-over"; g.fillStyle = "#07070a"; g.fillRect(0, 0, W, Hh);
+  if (ui.view === "web") { settle(2); webLayout(); }
+  const k = 0.075;
+  for (const h of H) if (h.to) for (const p of ["x", "y", "s", "a"]) h.at[p] = lerp(h.at[p], h.to[p], k);
+  for (const p of ["x", "y", "s", "a"]) root.at = root.at || { x: W / 2, y: Hh / 2, s: 0, a: 0 }, root.at[p] = lerp(root.at[p], rootPos[p], k);
+
+  // the threads of association: in the field and from within, all faint; who is hovered or seen, bright
+  g.globalCompositeOperation = "lighter";
+  const lit = ui.view === "inner" ? ui.focus : ui.hover;
+  if (ui.view === "field") {
+    H.forEach((h) => { if (h.head) thread(root.at, h.at, 0.6, null, [200, 196, 186], 0.18 * h.at.a, 0);
+      else { const p = H.find((x) => x.head && x.region === h.region); thread(p.at, h.at, 0.3, null, REGION[h.region], 0.22 * h.at.a, 0.05); } });
+  }
+  if (ui.view === "web") for (const a of H) { if (ui.removed.has(a.id)) continue;
+    for (const { j, s, sh } of assoc[a.id]) { if (j < a.id || s < 0.22 || ui.removed.has(j) || a.at.a < 0.2 || H[j].at.a < 0.2) continue;   // only what is truly shared is drawn if (lit === a.id || lit === j) continue;
+      const mix = REGION[a.region].map((c, q) => Math.round((c + REGION[H[j].region][q]) / 2 * 0.6 + 60));
+      thread(a.at, H[j].at, s * 0.7, s > 0.42 ? sh[0] : null, mix, (0.05 + 0.4 * s) * (lit >= 0 ? 0.45 : 1), 0.12); } }
+  if (lit >= 0 && !ui.removed.has(lit)) assoc[lit].filter(({ j }) => !ui.removed.has(j)).slice(0, ui.view === "inner" ? 9 : 6).forEach(({ j, s, sh }) => {
+    const a = H[lit].at, b = H[j].at; if (b.a < 0.2) return;
+    thread(a, b, s, sh.slice(0, 2).join(" · "), REGION[H[j].region].map((c) => Math.round(c * 0.6 + 100)), 0.15 + 0.6 * s, ui.view === "tiles" ? 0.25 : 0.12); });
+  if (ui.view === "inner") { const f = H[ui.focus];   // the spine, laterally: its axis, and the step from here
+    g.strokeStyle = "rgba(240,236,226,.16)"; g.lineWidth = 1; g.beginPath(); g.moveTo(W * 0.075, 40); g.lineTo(W * 0.075, Hh - 40); g.stroke();
+    const sp = H[ui.focus].at; g.strokeStyle = `rgba(${REGION[f.region].join(",")},.35)`; g.beginPath(); g.moveTo(W * 0.075 + 30, Hh / 2); g.lineTo(W * 0.075 + 60, Hh / 2); g.stroke(); }
+
+  // the thoughtforms, each turning at its own rate: n-fold turns are slow, few-fold quick (drift)
+  const drawForm = (h, at, img) => { if (!img || at.a < 0.01 || at.s < 2) return;
+    const turn = TAU * ui.phase / Math.max(3, h.ch ? h.ch.P[5] : 6) * (h.ch && h.ch.P[4] ? 1 : 0.25);
+    g.save(); g.globalAlpha = at.a * (lit >= 0 && ui.view !== "inner" && h.id !== lit && !assoc[lit].slice(0, 6).some((x) => x.j === h.id) ? 0.35 : 1);
+    g.translate(at.x, at.y); g.rotate(turn); g.drawImage(img, -at.s / 2, -at.s / 2, at.s, at.s); g.restore(); };
+  drawForm(root, root.at, root.img);
+  for (const h of H) { if (ui.view === "inner" && h.id === ui.focus && h.ch) { liveStep(h, ui.phase); drawForm(h, h.at, live.cv); } else drawForm(h, h.at, h.img); }
+
+  // names, sprinkled: small, set where the form is
+  g.globalCompositeOperation = "source-over";
+  g.textAlign = "center"; g.textBaseline = "top";
+  for (const h of H) { if (h.at.a < 0.3 || h.at.s < 20) continue; if (ui.view === "inner" && h.id === ui.focus) continue;
+    if (ui.removed.has(h.id)) continue;
+    const show = ui.view === "tiles" || (ui.view === "web" && (h.head || h.at.s > 50)) || h.head || h.id === lit || (ui.view === "inner") || (lit >= 0 && assoc[lit].slice(0, 6).some((x) => x.j === h.id));
+    if (!show) continue;
+    g.font = `400 ${ui.view === "tiles" ? 9.5 : 10}px ${getComputedStyle(document.body).getPropertyValue("--mono")}`;
+    g.fillStyle = h.id === lit ? `rgb(${REGION[h.region].join(",")})` : `rgba(200,196,186,${0.7 * h.at.a})`;
+    const label = h.name.length > 22 ? h.name.slice(0, 21) + "…" : h.name;
+    g.fillText(ui.view === "field" && h.head ? label.toUpperCase() : label, h.at.x, h.at.y + h.at.s * 0.5 + 4); }
+  if (ui.view === "tiles") { let last = -1; H.forEach((h) => { if (h.region !== last && h.at.a > 0.3) { g.textAlign = "left";
+      g.font = `400 9px ${getComputedStyle(document.body).getPropertyValue("--mono")}`; g.fillStyle = `rgba(${REGION[h.region].join(",")},.9)`;
+      g.fillText(h.regionName.toUpperCase(), h.at.x - h.at.s / 2, h.at.y - h.at.s / 2 - 14); } last = h.region; }); }
+  if (ui.view === "field" && root.at.a > 0.3) { g.textAlign = "center"; g.font = `300 15px ${getComputedStyle(document.body).getPropertyValue("--serif")}`;
+    g.fillStyle = "rgba(240,236,226,.85)"; g.fillText("Knowledge", root.at.x, root.at.y + root.at.s * 0.5 + 6); }
+  requestAnimationFrame(frame);
+}
+resize(); drawViews();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
