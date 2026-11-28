@@ -14,13 +14,17 @@
 //
 // The head of a store the reader writes, such as the home, is moved under a Web Lock,
 // which every tab and worker of the site shares, and each move is told to the others on a
-// BroadcastChannel.
+// BroadcastChannel. A published store may be written in this browser too: its head is the
+// site's until the browser first moves it, and its own, kept in its folder, from then on,
+// so what the reader changes stays with them. A head of its own no longer follows the
+// site: a store published again is not taken in where this browser has written it.
 
 import { Missing, nameOf, type Storage } from "./storage.ts";
 
 // Where a store is kept: its folder in OPFS, and, for a store published with the site,
-// the URL its blobs and head are served from, ending in a slash.
-export type Kept = { folder: string; from?: string };
+// the URL its blobs and head are served from, ending in a slash, and whether this browser
+// writes it too.
+export type Kept = { folder: string; from?: string; written?: boolean };
 
 // A browser's storage, which can also be asked to keep blobs before any read needs them.
 export type BrowserStorage = Storage & { keep(names: string[]): Promise<void> };
@@ -30,15 +34,16 @@ export type BrowserStorage = Storage & { keep(names: string[]): Promise<void> };
 export async function browserStorages({
   folder,
   from,
+  written,
 }: Kept): Promise<{ history: BrowserStorage; index: BrowserStorage }> {
   return {
-    history: await browserStorage({ folder, from }),
-    index: await browserStorage({ folder: `${folder}/index`, from: from && `${from}index/` }),
+    history: await browserStorage({ folder, from, written }),
+    index: await browserStorage({ folder: `${folder}/index`, from: from && `${from}index/`, written }),
   };
 }
 
 // The storage in a folder, which may lie within another, as a/b.
-export async function browserStorage({ folder, from }: Kept): Promise<BrowserStorage> {
+export async function browserStorage({ folder, from, written = false }: Kept): Promise<BrowserStorage> {
   let kept = await navigator.storage.getDirectory();
   for (const name of ["glass", ...folder.split("/")])
     kept = await kept.getDirectoryHandle(name, { create: true });
@@ -49,9 +54,9 @@ export async function browserStorage({ folder, from }: Kept): Promise<BrowserSto
     put: (bytes) => put(blobs, bytes),
     read: (name, offset, length) => read(blobs, opened, from, name, offset, length),
     remove: (name) => remove(blobs, opened, name),
-    head: () => head(kept, from),
-    moveHead: (before, to) => moveHead(kept, folder, from, before, to),
-    watchHead: (listener) => watchHead(folder, from, listener),
+    head: () => head(kept, from, written),
+    moveHead: (before, to) => moveHead(kept, folder, from, written, before, to),
+    watchHead: (listener) => watchHead(folder, from && !written ? from : undefined, listener),
     keep: (names) => keep(blobs, from, names),
   };
 }
@@ -117,10 +122,12 @@ async function remove(blobs: Folder, opened: Map<string, Promise<Opened>>, name:
 }
 
 // A published store's head is read from the site once: it moves only when the site is
-// published again.
+// published again. Written in this browser, the head it keeps of its own comes first.
 const served = new Map<string, Promise<string | null>>();
 
-async function head(kept: Folder, from: string | undefined) {
+async function head(kept: Folder, from: string | undefined, written = false) {
+  const file = from && !written ? null : await fileIn(kept, "head");
+  if (file) return (await file.text()) || null;
   if (from) {
     if (!served.has(from)) {
       const reading = fetch(`${from}head`, { cache: "no-store" }).then(async (answer) => {
@@ -133,22 +140,21 @@ async function head(kept: Folder, from: string | undefined) {
     }
     return served.get(from)!;
   }
-
-  const file = await fileIn(kept, "head");
-  return file ? (await file.text()) || null : null;
+  return null;
 }
 
 async function moveHead(
   kept: Folder,
   folder: string,
   from: string | undefined,
+  written: boolean,
   before: string | null,
   to: string,
 ) {
-  if (from) throw new Error(`the store published at ${from} is read here, not written`);
+  if (from && !written) throw new Error(`the store published at ${from} is read here, not written`);
 
   return navigator.locks.request(`glass ${folder} head`, async () => {
-    if ((await head(kept, undefined)) !== before) return false;
+    if ((await head(kept, from, written)) !== before) return false;
 
     await write(kept, "head", new TextEncoder().encode(to));
     new BroadcastChannel(`glass ${folder} head`).postMessage(to);
@@ -157,7 +163,7 @@ async function moveHead(
 }
 
 // A published store's head moves only when the site is published again, so it is not
-// watched.
+// watched, unless this browser writes it.
 function watchHead(folder: string, from: string | undefined, listener: (head: string | null) => void) {
   if (from) return () => {};
 
