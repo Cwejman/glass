@@ -1,0 +1,8 @@
+{"body":{"contents":[{"$holds":true,"$ref":"1M8HE0ZJBCEY002"}],"dependencies":[{"$holds":true,"$ref":"1M8HE0ZJBCEY001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8HE0ZJBCEY000","instance":["1M75HB35AC75002"],"name":"instruments"}
+{"body":{"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8HE0ZJBCEY001","instance":["1M75HB35AC75001"],"name":"glass"}
+{"body":{"parameters":[{"$holds":true,"$ref":"1M8HE0ZJBCEY003"},{"$holds":true,"$ref":"1M8HE0ZJBCEY004"},{"$holds":true,"$ref":"1M8HE0ZJBCEY005"},{"$holds":true,"$ref":"1M8HE0ZJBCEY006"},{"$holds":true,"$ref":"1M8HE0ZJBCEY007"}]},"id":"1M8HE0ZJBCEY002","instance":["1M8HE0ZFTM7H004"],"name":"A first being"}
+{"body":{"high":1,"low":0,"value":0.7},"id":"1M8HE0ZJBCEY003","instance":["1M8HE0ZFTM7H003"],"name":"Ember"}
+{"body":{"high":1,"low":0,"value":0.45},"id":"1M8HE0ZJBCEY004","instance":["1M8HE0ZFTM7H003"],"name":"Tide"}
+{"body":{"high":1,"low":0,"value":0.3},"id":"1M8HE0ZJBCEY005","instance":["1M8HE0ZFTM7H003"],"name":"Moss"}
+{"body":{"high":1,"low":0,"value":0.55},"id":"1M8HE0ZJBCEY006","instance":["1M8HE0ZFTM7H003"],"name":"Iris"}
+{"body":{"high":1,"low":0,"value":0.2},"id":"1M8HE0ZJBCEY007","instance":["1M8HE0ZFTM7H003"],"name":"Halo"}

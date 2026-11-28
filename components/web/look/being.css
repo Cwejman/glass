@@ -1,0 +1,22 @@
+/* Being: the light of its members on the dark, square, and beneath it its parameters in
+   a row, each in the colour of the member it is. */
+
+.being {
+  display: grid;
+  justify-items: center;
+  gap: var(--s3);
+  margin: 0;
+}
+.being-light {
+  display: block;
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: #050507;
+}
+.being-members {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s2);
+}

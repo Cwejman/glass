@@ -1,0 +1,56 @@
+/* Knob: a parameter as a turn. The dial's arc runs from the least to where it stands,
+   in the colour of the member it is, where a being gives one, else the link's. */
+
+.knob {
+  --knob: 56px;
+  display: inline-grid;
+  justify-items: center;
+  gap: var(--s1);
+  padding: var(--s2);
+  border-radius: var(--radius);
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+.knob:focus-visible {
+  background: var(--wash);
+}
+.knob .dial {
+  position: relative;
+  width: var(--knob);
+  height: var(--knob);
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--ground) 72%, transparent 73%),
+    conic-gradient(
+      from 225deg,
+      var(--member, var(--link)) calc(var(--turned) * 270deg),
+      var(--line) calc(var(--turned) * 270deg) 270deg,
+      transparent 270deg
+    );
+}
+.knob .mark {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(-135deg + var(--turned) * 270deg));
+}
+.knob .mark::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1.5px);
+  top: 14%;
+  width: 3px;
+  height: 24%;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.knob-name {
+  font-size: var(--size-small);
+  color: var(--ink);
+}
+.knob-value {
+  font: var(--size-small) / 1 var(--mono);
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
