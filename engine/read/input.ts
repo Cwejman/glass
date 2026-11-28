@@ -113,6 +113,23 @@ function fitsType(
     if (isFunctionType(type)) return isClosure(value) || holonIs(value, (found) => found.applicable);
     const of = kindOf(type);
     if (of) return of === "value" || kind(value) === of;
-    return holonIs(value, (found) => found.holon.instance.includes(type.id));
+    return isRef(value) && after(known(value.$ref), (found) => instanceOf(found, type, known));
+  });
+}
+
+// Whether a holon found is of a type: an instance of it, or a use whose function says it
+// gives it, so pointing at the use, which takes what it gives, fits as what it gives does.
+function instanceOf(
+  found: Known | null,
+  type: Holon,
+  known: (id: string) => Maybe<Known | null>,
+): Maybe<boolean> {
+  if (!found) return false;
+  if (found.holon.instance.includes(type.id)) return true;
+  const fn = found.use ? found.holon.body.fn : undefined;
+  if (!isRef(fn)) return false;
+  return after(known(fn.$ref), (applied) => {
+    const gives = applied?.holon.body.gives;
+    return isRef(gives) && gives.$ref === type.id;
   });
 }

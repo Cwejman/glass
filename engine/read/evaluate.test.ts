@@ -79,6 +79,7 @@ const language: Holon[] = [
       input: { says: "", shape: { list: "ref" }, holds: true, optional: true },
       native: { says: "", shape: "string", optional: true },
       body: { says: "", shape: "ref", holds: true, optional: true },
+      gives: { says: "", shape: "ref", optional: true },
     },
     body: {},
   },
@@ -379,6 +380,29 @@ describe("reading over stores", () => {
     );
     expect((await read(use(showing, ref(101), 2), holons)).value).toBe("Glass holds holons 2");
     expect((await read(use(showing, 4), holons)).value).toBe("4");
+  });
+
+  test("an offer of a use fills a placeholder of the type its function says it gives, and no other", async () => {
+    const read = await field();
+    const { holons, use, offering, placeholder, function: held } = carried();
+    // A function giving a note, and a use of it, offered as a reference.
+    const giving = held([], ref(101));
+    Object.assign(holons.find(({ id }) => id === giving.$ref)!.body, { gives: ref(100) });
+    const given = use(giving);
+    // Held where it is offered, the placeholder takes the reference to the use, which a
+    // read quoting it takes what it gives from, live.
+    const shown = placeholder(id(100), "note");
+    const showing = held([optional(shown)], shown);
+    const counted = placeholder(kinds.number, "count");
+    const counting = held([optional(counted)], counted);
+
+    expect((await read(offering([{ $ref: given.$ref }], showing), holons)).value).toEqual({
+      $ref: given.$ref,
+    });
+    expect((await read(offering([{ $ref: given.$ref }], counting), holons)).value).toBeNull();
+    // A use of a function saying nothing of what it gives fits no type of the field.
+    const plain = use(held([], ref(101)));
+    expect((await read(offering([{ $ref: plain.$ref }], showing), holons)).value).toBeNull();
   });
 
   test("a placeholder of the type use is given the use itself, any other what it gives", async () => {
