@@ -25,6 +25,7 @@ import { q } from "../../language/shipped.ts";
 import type { IO, Realization } from "../../chassis/web/chassis.ts";
 import { block, refsOf, type Holons, type Read } from "./prose.tsx";
 import { cardOf } from "./value.tsx";
+import { unfoldControl, unfoldingOf, type Unfolding } from "./unfold.tsx";
 
 export const brief: Realization = ([given = null, unfolded = null], io) => {
   if (!isRef(given)) return <article class="brief">{noted("What is given is no brief.")}</article>;
@@ -89,38 +90,13 @@ const noted = (text: string) => <p class="note">{text}</p>;
 function faceOf(brief: Read, io: IO, drawn: (id: string) => Child, unfolding?: Unfolding): Node {
   const open = unfolding?.open.has(brief.id) ?? false;
   const name = brief.name ?? `@${brief.id}`;
-  const toggle = unfolding && (
-    <button
-      type="button"
-      class="unfold"
-      aria-expanded={String(open)}
-      aria-label={`${open ? "Fold" : "Unfold"} ${name}`}
-      onClick={() => void unfolding.toggle(brief.id)}
-    >
-      {open ? "−" : "+"}
-    </button>
-  );
+  const toggle = unfolding && unfoldControl(unfolding, brief.id, name);
   return (
     <div class={open ? "face unfolded" : "face"}>
       {toggle}
       {open ? drawn(brief.id) : cardOf(io, brief.id, name)}
     </div>
   );
-}
-
-// What is unfolded, as the holon offered holds it, and how a face is unfolded or folded:
-// proposed as that holon holding it, or no longer; nothing where nothing is offered.
-type Unfolding = { open: Set<string>; toggle(id: string): Promise<boolean> };
-
-function unfoldingOf(unfolded: Value, io: IO): Unfolding | undefined {
-  if (!isRef(unfolded)) return undefined;
-  const held = io.read(q`get(${unfolded}, "holons")`);
-  const ids = (Array.isArray(held) ? held : []).flatMap((one) => (isRef(one) ? [one.$ref] : []));
-  return {
-    open: new Set(ids),
-    toggle: (id) =>
-      io.propose({ holons: (ids.includes(id) ? ids.filter((one) => one !== id) : [...ids, id]).map(ref) }, 1),
-  };
 }
 
 // What sections gives, the holons of every whole, as one.

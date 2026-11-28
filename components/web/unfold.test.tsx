@@ -28,7 +28,7 @@ const settled = async (test: () => unknown, within = 8000) => {
 const repo = join(import.meta.dir, "../..");
 const load = (path: string) => import(join(repo, path)).then((module) => module.default);
 
-test("a face unfolds in place and folds again, what is unfolded held in the address, its history the way back", async () => {
+test("a face, and a card in a list, unfolds in place and folds again, what is unfolded held in the address, its history the way back", async () => {
   // Every store as it is kept, read only, but the location, running over the browser.
   const kept = new Map([...(await storesHere())].filter(([name]) => name !== "location"));
   engine = await engineOver(kept);
@@ -84,5 +84,20 @@ test("a face unfolds in place and folds again, what is unfolded held in the addr
   history.pushState(null, "", `/?q=@${id}&unfold=${opened}`);
   window.dispatchEvent(new PopStateEvent("popstate"));
   await settled(() => into.querySelector(".face.unfolded .brief h1"));
+
+  // A card in a list unfolds the same way: the wiki's store, its contents as cards, one
+  // drawn in place across the list by the component its type finds.
+  const wiki = await engine.read(await parsed('find(?s, [?s, "name", "wiki"], [?s, "store", "wiki"])'));
+  const [store] = (wiki as { value: Ref[] }).value;
+  history.pushState(null, "", `/?q=@${store!.$ref}`);
+  window.dispatchEvent(new PopStateEvent("popstate"));
+  const card = () => into.querySelector<HTMLButtonElement>(".rows > li > .unfold");
+  await settled(() => card());
+  card()!.click();
+  await settled(() => into.querySelector(".rows > li.unfolded [data-component]"));
+  expect(new URLSearchParams(location.search).get("unfold")).toMatch(/^[0-9A-Z]{15}$/);
+  into.querySelector<HTMLButtonElement>(".rows > li.unfolded > .unfold")!.click();
+  await settled(() => !into.querySelector(".rows > li.unfolded"));
+  expect(new URLSearchParams(location.search).get("unfold")).toBeNull();
   stop();
 }, 30000);

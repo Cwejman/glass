@@ -22,6 +22,7 @@ import { isRecord, isRef, ref, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
 import { isDrawing, type IO, type Realization } from "../../chassis/web/chassis.ts";
 import { inline as inlineProse, type Holons } from "./prose.tsx";
+import { unfoldControl, unfoldingOf, type Unfolding } from "./unfold.tsx";
 import { ledeOf, modeFor, saidOf, sharedKeys, summaryOf, titleOf, type Mode, type Said } from "./summary.ts";
 
 // So many items of a list or a record are drawn, and the rest counted.
@@ -31,15 +32,16 @@ const inline = 4;
 // So long a text may be and still stand beside its key.
 const short = 140;
 
-export const value: Realization = ([given = null], io) => {
-  if (!isRef(given)) return <div class="value">{topDrawn(given, io)}</div>;
+export const value: Realization = ([given = null, unfolded = null], io) => {
+  const unfolding = unfoldingOf(unfolded, io);
+  if (!isRef(given)) return <div class="value">{topDrawn(given, io, unfolding)}</div>;
   const holon = io.read(q`holon(${given})`);
-  return <div class="value">{holon === undefined ? null : holonDrawn(holon, io)}</div>;
+  return <div class="value">{holon === undefined ? null : holonDrawn(holon, io, unfolding)}</div>;
 };
 
 // A value given to be drawn on its own: a list of holons as such, nothing said as such,
 // and a number or a truth, as a count is, a figure to be read at a glance.
-function topDrawn(shown: Value, io: IO): Node {
+function topDrawn(shown: Value, io: IO, unfolding?: Unfolding): Node {
   if (shown === null) return noted("Nothing.");
   if (typeof shown === "number" || typeof shown === "boolean")
     return <p class="figure">{typeof shown === "number" ? shown.toLocaleString("en") : String(shown)}</p>;
@@ -48,9 +50,9 @@ function topDrawn(shown: Value, io: IO): Node {
     return holonsOf(
       io,
       shown.map(({ $ref }) => $ref),
-      { place: placeOf(shown) },
+      { place: placeOf(shown), unfolding },
     );
-  return <div class="shown">{drawer(io)(shown)}</div>;
+  return <div class="shown">{drawer(io, undefined, unfolding)(shown)}</div>;
 }
 
 const noted = (text: string) => <p class="note">{text}</p>;
@@ -77,7 +79,7 @@ const holonList = (value: Value): value is { $ref: string }[] =>
 
 // A holon as the native holon reads it: its name, its types and store, what it says,
 // its short fields, then its long ones, and the fields it takes where it is a type.
-function holonDrawn(holon: Value, io: IO): Node {
+function holonDrawn(holon: Value, io: IO, unfolding?: Unfolding): Node {
   if (!isRecord(holon)) return noted("No store mounted here keeps this holon.");
 
   const { id, name, store, instance, body, mould } = holon as Record<string, Value>;
@@ -86,7 +88,7 @@ function holonDrawn(holon: Value, io: IO): Node {
   const says = typeof own.says === "string" ? own.says : undefined;
   const fields = Object.entries(own).filter(([key]) => !(key === "says" && says !== undefined));
   const takes = Object.entries(isRecord(mould) ? mould : {});
-  const drawnOf = drawer(io, String(id));
+  const drawnOf = drawer(io, String(id), unfolding);
   // What it says, or else the words of the paragraph its flow opens with.
   const lede = ledeOf(saidOf(holon));
 
@@ -101,7 +103,7 @@ function holonDrawn(holon: Value, io: IO): Node {
         </p>
         {says ? <p class="lede">{says}</p> : lede && ledeDrawn(io, lede)}
       </header>
-      {fieldsOf(fields, drawnOf, io, String(id))}
+      {fieldsOf(fields, drawnOf, io, String(id), unfolding)}
       {!fields.length && !takes.length && <p class="note">It keeps nothing beyond its name.</p>}
       {takes.length > 0 && (
         <section class="field takes">
@@ -136,6 +138,7 @@ function fieldsOf(
   drawnOf: (value: Value, key?: string) => Child,
   io: IO,
   place?: string,
+  unfolding?: Unfolding,
 ) {
   const besides = fields.filter(([, inner]) => isShort(inner));
   const sections = fields.filter(([, inner]) => !isShort(inner));
@@ -156,7 +159,7 @@ function fieldsOf(
           ? holonsOf(
               io,
               inner.map(({ $ref }) => $ref),
-              { title: key, place: `${place ?? placeOf(inner)}/${key}` },
+              { title: key, place: `${place ?? placeOf(inner)}/${key}`, unfolding },
             )
           : [<h2 class="key">{key}</h2>, drawnOf(inner, key)]}
       </section>
@@ -200,7 +203,7 @@ const placeOf = (value: Value) => {
 // A value as what it is, each drawing in it drawn by the chassis, at the next index. A
 // list of holons within it is remembered by the place given, and the key it stands at;
 // a value given on its own, by what it is.
-function drawer(io: IO, place?: string) {
+function drawer(io: IO, place?: string, unfolding?: Unfolding) {
   let drawn = 0;
 
   return function drawnOf(value: Value, key?: string): Child {
@@ -217,7 +220,7 @@ function drawer(io: IO, place?: string) {
       if (value.every(isRef)) {
         const ids = value.map(({ $ref }) => $ref);
         if (ids.length <= inline) return <span class="inline">{ids.map((id) => link(io, id))}</span>;
-        return holonsOf(io, ids, { place: `${place ?? placeOf(value)}/${key ?? ""}` });
+        return holonsOf(io, ids, { place: `${place ?? placeOf(value)}/${key ?? ""}`, unfolding });
       }
       if (saidInline(value)) return <span class="inline">{value.map((item) => drawnOf(item))}</span>;
       return (
@@ -234,7 +237,7 @@ function drawer(io: IO, place?: string) {
     if (!fields.length) return <span class="meta">nothing</span>;
     return (
       <div class="record">
-        {fieldsOf(fields.slice(0, most), drawnOf, io, place)}
+        {fieldsOf(fields.slice(0, most), drawnOf, io, place, unfolding)}
         {fields.length > most && <p class="meta">{`${fields.length - most} more`}</p>}
       </div>
     );
@@ -303,7 +306,11 @@ export function cardOf(io: IO, id: string, name?: string, read: Summed = summed(
 // A list of holons: shown as cards, rows or a table, by the reader's choice, kept for the
 // place given in this browser. Choosing changes how it is shown on the page at once; the
 // choice kept, it is drawn so again.
-function holonsOf(io: IO, ids: string[], { title, place }: { title?: string; place?: string }): Node {
+function holonsOf(
+  io: IO,
+  ids: string[],
+  { title, place, unfolding }: { title?: string; place?: string; unfolding?: Unfolding },
+): Node {
   const shownIds = ids.slice(0, most);
   const reads = new Map(shownIds.map((id) => [id, summed(io, id)]));
 
@@ -344,8 +351,11 @@ function holonsOf(io: IO, ids: string[], { title, place }: { title?: string; pla
         </span>
       </header>
       <ul class="rows" data-mode={mode === "table" ? "rows" : mode} hidden={mode === "table"}>
-        {shownIds.map((id) => (
-          <li>{cardOf(io, id, undefined, reads.get(id))}</li>
+        {shownIds.map((id, index) => (
+          <li class={unfolding?.open.has(id) ? "unfolded" : undefined}>
+            {unfolding && unfoldControl(unfolding, id, reads.get(id)?.summary.title ?? `@${id}`)}
+            {unfolding?.open.has(id) ? io.draw(ref(id), index) : cardOf(io, id, undefined, reads.get(id))}
+          </li>
         ))}
         {ids.length > most && <li class="meta more">{`${(ids.length - most).toLocaleString("en")} more`}</li>}
       </ul>
