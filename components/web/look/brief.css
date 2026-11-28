@@ -101,10 +101,26 @@
 .brief .unfold:focus-visible {
   color: var(--link);
 }
-.brief .face.unfolded > :not(.unfold) {
+.brief .face.unfolded {
   padding-left: var(--s4);
   border-left: 2px solid var(--line);
 }
+.brief .face.unfolded > .unfold {
+  left: calc(-1 * var(--s5) - var(--s4) - 2px);
+}
 .brief .waiting {
   min-height: 4rem;
+}
+/* A brief unfolded within another reads as a centre within a centre: its headings a step
+   below the brief around it, and the line at its side repeated at every depth. */
+.brief .face.unfolded .brief h1 {
+  font-size: var(--size-h3);
+  margin-top: 0;
+}
+.brief .face.unfolded .brief h2 {
+  font-size: var(--size-h4);
+}
+.brief .face.unfolded .brief h3,
+.brief .face.unfolded .brief h4 {
+  font-size: calc(var(--size-body) * 1.1);
 }
