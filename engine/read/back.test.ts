@@ -28,8 +28,11 @@ const language: Holon[] = [
   { id: id(3), instance: [], name: "component", mould: { input: declared }, body: {} },
   { id: id(4), instance: [], name: "string", mould: {}, body: {} },
   { id: id(5), instance: [], name: "list", mould: {}, body: {} },
+  { id: id(6), instance: [], name: "holon", mould: {}, body: {} },
   ...natives.map((name) => ({ id: fn(name).$ref, instance: [id(1)], name, body: { native: name } })),
   { id: text, instance: [], name: "text", body: { text: "[3]", kept: true, texts: ["[1]", "[2]"] } },
+  { id: id(101), instance: [], name: "unfolded", mould: { holons: declared }, body: {} },
+  { id: id(102), instance: [id(101)], name: "unfolded", body: { holons: [], kept: true } },
 ];
 
 // Parse and print as a pair, each naming the other its reverse.
@@ -313,5 +316,46 @@ describe("the way back", () => {
     const asked = proposed(["~input"], [parsed]);
     const { value } = await read(asked.gives, [...holons, ...asked.holons]);
     expect((value as { holons: Holon[] }).holons[0]!.body.texts).toEqual(["[5]"]);
+  });
+
+  test("to an optional placeholder an offer filled, a change to the offered holon, its body holding the value's keys", async () => {
+    const read = await field();
+    const { holons, use } = carried();
+    holons.push(
+      { id: "~shown", instance: [id(6)], body: {} },
+      { id: "~unfolding", instance: [id(101)], body: {} },
+      {
+        id: "~view",
+        instance: [id(3)],
+        body: {
+          input: [
+            { $ref: "~shown", $holds: true },
+            { $ref: "~unfolding", $holds: true, $optional: true },
+          ],
+        },
+      },
+    );
+    // As the chassis applies a component within offers: what it was given quoted, the
+    // offers on the use.
+    use("~asked", { $ref: "~view" }, use("~quoted", fn("quote"), { $ref: text }));
+    holons.find(({ id }) => id === "~asked")!.body.offer = [{ $ref: id(102) }];
+
+    const asked = proposed(["~asked"], { holons: [{ $ref: text }] });
+    expect((await read(asked.gives, [...holons, ...asked.holons])).value).toEqual({
+      holons: [
+        { id: id(102), instance: [id(101)], name: "unfolded", body: { holons: [{ $ref: text }], kept: true } },
+      ],
+      says: "holons of unfolded set",
+      at: {},
+    });
+
+    // What was given still walks back as it was written: a quote has no way back.
+    const given = proposed(["~asked"], "x");
+    expect((await read(given.gives, [...holons, ...given.holons])).value).toBeNull();
+
+    // Where no offer of its type stands, there is no way back.
+    holons.find(({ id }) => id === "~asked")!.body.offer = [{ $ref: text }];
+    const unoffered = proposed(["~asked"], { holons: [] });
+    expect((await read(unoffered.gives, [...holons, ...unoffered.holons])).value).toBeNull();
   });
 });

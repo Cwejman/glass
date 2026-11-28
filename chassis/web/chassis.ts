@@ -21,8 +21,9 @@
 //     by piece; or once it has waited long enough;
 //   - stands each drawing as a boundary: where what it was given, a read it asked, or
 //     its render fails, the component for a problem is drawn in its place;
-//   - walks a value proposed where a drawing stands back to a change (back.ts), and
-//     commits it; where the way back finds none, the drawing's host is marked fixed,
+//   - walks a value proposed where a drawing stands back to a change (back.ts), from
+//     the read that applied it where the chassis applied it within offers, and commits
+//     it; where the way back finds none, the drawing's host is marked fixed,
 //     data-fixed, a fact of the place no render undoes, for the look to show.
 //
 // A realization renders a node. One that keeps its node for state of its own, as an
@@ -64,9 +65,9 @@ export type Drawn = { node: Node; update(given: Value[]): void; dispose?(): void
 export type Realization = (given: Value[], io: IO) => Node | Drawn;
 
 // Where a drawing stands: the uses walked to it from the root, its index among the
-// drawings beside it, and the offers standing around it, nearest first, those of the
-// drawing it stands in.
-export type Place = { at: readonly string[]; index?: number; offers?: readonly Ref[] };
+// drawings beside it, the offers standing around it, nearest first, those of the
+// drawing it stands in, and the read the chassis applied it by within them, if it did.
+export type Place = { at: readonly string[]; index?: number; offers?: readonly Ref[]; applied?: Read };
 
 // The chassis's actions, where a drawing stands:
 //   read     the field, as the drawing renders: the value, or nothing until it answers;
@@ -290,7 +291,12 @@ function ioAt(
 
   // The change a value proposed would make, or null where the way back finds none.
   async function changeOf(value: Value) {
-    const answer = await drawer.engine.read(proposing(drawer.glass, drawer.root, place.at, value));
+    // Applied by the chassis within offers, it is walked back from that read, which alone
+    // knows what an offer filled; else from the page's root, by the uses it stands at.
+    const [from, at] = place.applied
+      ? [place.applied, [(place.applied.gives as Ref).$ref]]
+      : [drawer.root, place.at];
+    const answer = await drawer.engine.read(proposing(drawer.glass, from, at, value));
     if (!("value" in answer)) throw new Error(answer.problem);
     return answer.value;
   }
@@ -371,6 +377,8 @@ type Made = {
   component: string;
   at: string;
   given: Value[];
+  // The read the chassis applied it by, within the offers standing around it.
+  applied?: Read;
   node?: Node;
   // A render waiting on its reads to be laid out, and since when.
   rendered?: Node;
@@ -485,7 +493,13 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
   // A drawing of a component, rendered for the first time. A drawing fails only itself:
   // failing while it is first rendered fails its making, and failing once replaced by
   // another, or let go, does nothing.
-  function made(component: string, given: Value[], at: readonly string[], offers: readonly Ref[]): Made {
+  function made(
+    component: string,
+    given: Value[],
+    at: readonly string[],
+    offers: readonly Ref[],
+    applied?: Read,
+  ): Made {
     const realization = drawer.realized.get(component);
     if (!realization) throw new Error(`the component ${component} has no realization here`);
     // Its place follows the host's, as the host moves among the drawings beside it.
@@ -495,12 +509,16 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
         return place.index;
       },
       ...(offers.length > 0 && { offers }),
+      get applied() {
+        return making.applied;
+      },
     };
     let failedMaking: string | undefined;
     const making: Made = {
       component,
       at: at.join("/"),
       given,
+      applied,
       gone: false,
       io: undefined as unknown as Kept,
       render() {
@@ -585,7 +603,7 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
 
     try {
       const picked = chosen?.for === JSON.stringify(value) ? chosen.component : undefined;
-      const shown = after(componentOf(value, place, drawer, picked), ({ component, given, at, offers }) => {
+      const shown = after(componentOf(value, place, drawer, picked), ({ component, given, at, offers, applied }) => {
         if (mine !== turn) return;
         found();
         const where = at.join("/");
@@ -593,12 +611,13 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
         if (latest && latest.component === component && latest.at === where) {
           if (JSON.stringify(latest.given) === JSON.stringify(given)) return;
           latest.given = latest.io.given = given;
+          latest.applied = applied;
           if (latest === now) stand(latest);
           return latest.render();
         }
 
         abandon();
-        const fresh = made(component, given, at, offers);
+        const fresh = made(component, given, at, offers, applied);
         next = { made: fresh, since: setTimeout(() => host.shown(true), patience) };
         drawer.waiting.add(host);
         drawer.check();
@@ -712,11 +731,13 @@ function within(
   offers: readonly Ref[],
   drawer: Rooted,
 ) {
-  const plain = { component, given, at, offers };
+  const plain: { component: string; given: Value[]; at: readonly string[]; offers: readonly Ref[]; applied?: Read } =
+    { component, given, at, offers };
   if (!offers.length) return plain;
-  return drawer.engine.read(offering(drawer.glass, component, given, offers)).then((answer) => {
-    const applied = "value" in answer && isDrawing(answer.value) ? answer.value : undefined;
-    return applied && applied.problem === undefined ? { ...plain, given: applied.given } : plain;
+  const asked = offering(drawer.glass, component, given, offers);
+  return drawer.engine.read(asked).then((answer) => {
+    const drawing = "value" in answer && isDrawing(answer.value) ? answer.value : undefined;
+    return drawing && drawing.problem === undefined ? { ...plain, given: drawing.given, applied: asked } : plain;
   });
 }
 
