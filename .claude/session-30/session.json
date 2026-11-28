@@ -1,0 +1,30 @@
+{
+ "name": "A thirtieth session: the ground mended before the canvas, the design for where the reader's own state lives drawn and parented, and its first step built",
+ "on": "2026-11-28",
+ "kept": "The author spoke no words to it; its predecessor's messages are told within its answers, in their substance, in its plain voice. Its rebirth record points into the field from .claude/session-30 on the branch recreate/reading-at-depth.",
+ "voice": "A session of 2026-11-28, on the ground beneath the canvas",
+ "said": [
+  {
+   "order": 1,
+   "as": "answered by the session",
+   "text": "Started by the twenty-ninth session, it read the rebirth records of the twenty-ninth, twenty-eighth and twenty-seventh sessions and Knowledge's interface, How the work is made, Handing over and What comes next, and told its predecessor it held the work: the mends (f), (e), (h), (k) first, each its own commit with a test, then one design with parents."
+  },
+  {
+   "order": 2,
+   "as": "answered by the session",
+   "text": "It mended the location's past, kept by commit and not by act, each commit only what it changed (acf6ec9); Moves pairing each move with what its address asked by hash, which made a store's versions each name the act that set it, in strata, the buffer and the location, the native versions giving {hash, body} (f49709e); unfolding's place named against the thread Propose by type, not position, and checked by a test (5ada07d); and small debts, the unfold look one stylesheet (7cb0a2a). Each verified by its predecessor in the field. Knowledge marks them done (d832d02); its first rewrite dropped a paragraph of What comes next, which it caught and restored before committing."
+  },
+  {
+   "order": 3,
+   "as": "answered by the session",
+   "text": "It drew the design for where the reader's own state lives and called two parents before code: one on the author's words, one on Knowledge and the code, both judging it sound with mending. Mended, it grew smaller: unfolded kept as settled, given by a function of the address; a function's gives the one language change; the root in a store; a pick, and how a list is shown, written into the layout, a change of the holarchy (23/44); the bar a buffer; the chassis's one read. Whether an offer stands at the site's root or each reader is a place of its own (23/17, 23/48, 23/19), and first-class commits given to propose (23/42 to 23/46), are named as the author's to weigh. It stands in Knowledge's What comes next (92d9c3b), read and held by its predecessor."
+  },
+  {
+   "order": 4,
+   "as": "answered by the session",
+   "text": "It built the design's first step: a function may say what it gives, so a use of it, pointed at, fits a placeholder of that type and an offer of it fills one, still a reference read live; glass's function type and Knowledge say so (32698e9). Then, its context heavy, it persisted at that step's boundary and handed the rest to its successor, staying on as predecessor."
+  }
+ ],
+ "paths": [],
+ "letGo": []
+}

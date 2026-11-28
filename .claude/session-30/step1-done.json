@@ -1,0 +1,37 @@
+[
+ {
+  "id": "1M7JND1XQPFA0QH",
+  "flow": [
+   {
+    "keep": 0
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3
+   },
+   {
+    "keep": 4,
+    "change": [
+     [
+      "The order, each a commit with a test: `gives` and the type it fits;",
+      "The order, each a commit with a test: `gives` and the type it fits, done;"
+     ]
+    ]
+   },
+   {
+    "keep": 5
+   },
+   {
+    "keep": 6
+   }
+  ]
+ },
+ {
+  "says": "What comes next marks the design's first step done"
+ }
+]
