@@ -12,12 +12,24 @@
 //     the reverse makes of the value, the other arguments held as they are;
 //   - a placeholder goes on in the use one step out, at the placeholder's place in the
 //     input of the component that use applies;
+//   - an optional placeholder the use left unfilled, and an offer standing filled, ends
+//     it at the offered holon: the change is that holon, its body holding the value's keys;
 //   - anything else has no way back, and gives null.
 //
 // The walk only reads; whether the change is committed is for whoever proposed it.
 
 import type { Holon } from "../../stores/store.ts";
-import { inputOf, isComponentType, knownAs, type Known } from "./input.ts";
+import {
+  fits,
+  inputOf,
+  isComponentType,
+  knownAs,
+  matched,
+  placeAs,
+  type Given,
+  type Known,
+  type Place,
+} from "./input.ts";
 import type { Calling, Native } from "./natives/natives.ts";
 import { isRecord, isRef, type Rec, type Value } from "./values.ts";
 
@@ -49,15 +61,57 @@ export function back({ field, apply }: Calling): Record<string, Native> {
   }
 
   // The argument of the last use of at that a function's input takes at a place. Where
-  // an optional placeholder comes at or before it, what it takes depends on what fits,
-  // and the walk stops.
+  // an optional placeholder comes at or before it, what each takes is matched as the
+  // evaluator matches it, by what the arguments give, where each is a value written or
+  // quoted; one given anything else stops the walk. An optional placeholder left
+  // unfilled was given the nearest offer of its type, and the walk ends at that holon.
   async function argument(at: readonly string[], place: number, value: Value): Promise<Value> {
     const use = at.length ? await useOf(at.at(-1)!) : null;
-    if (!use || !(place in use.args)) return null;
+    if (!use) return null;
 
     const input = inputOf(use.fn);
-    if (input?.slice(0, place + 1).some((link) => link.$optional)) return null;
-    return expression(use.args[place], at, value);
+    if (!input?.slice(0, place + 1).some((link) => link.$optional))
+      return place in use.args ? expression(use.args[place], at, value) : null;
+
+    const places = await Promise.all(input.map(async (link) => {
+      const found = await known(link.$ref);
+      return found && placeAs(link, found);
+    }));
+    const given = await Promise.all(use.args.map(givenOf));
+    if (places.some((place) => !place) || given.some((arg) => !arg)) return null;
+
+    const fit = (place: Place, arg: Given) => fits(place.types, arg, known);
+    const { taking } = await matched(places as Place[], given as Given[], fit);
+    const taken = taking[place];
+    if (taken !== undefined) return expression(use.args[taken], at, value);
+    return places[place]?.optional ? offeredBack(places[place]!, at, value) : null;
+  }
+
+  // What an argument gives, where it is written as a value or quoted: a holon pointed
+  // at, what a quote holds as written, or a value itself; else nothing, since what it
+  // gives would have to be read.
+  async function givenOf(written: unknown): Promise<Given | null> {
+    const as = (value: Value): Given => ({ written, value: () => value });
+    if (!isRef(written)) return isLiteral(written) ? as(written as Value) : null;
+    const use = await useOf(written.$ref);
+    if (!use) return (await known(written.$ref))?.use ? null : as({ $ref: written.$ref });
+    return use.fn.body.native === "quote" ? as((use.args[0] ?? null) as Value) : null;
+  }
+
+  // An optional placeholder left unfilled, proposed a value: the nearest offer of its
+  // type standing where the uses of at offer, nearest first, changed so its body holds
+  // the value's keys, the rest kept.
+  async function offeredBack(place: Place, at: readonly string[], value: Value): Promise<Value> {
+    if (!isRecord(value)) return null;
+    for (const id of [...at].reverse()) {
+      const offers = (await known(id))?.holon.body.offer;
+      for (const offer of Array.isArray(offers) ? offers.filter(isRef) : []) {
+        const offered = { $ref: offer.$ref };
+        if (await fits(place.types, { written: offered, value: () => offered }, known))
+          return changed(offer.$ref, value as Rec);
+      }
+    }
+    return null;
   }
 
   // An expression written in the last use of at, proposed a value.
@@ -102,19 +156,25 @@ export function back({ field, apply }: Calling): Record<string, Native> {
   // The change get(holon, key) is walked back to: the holon, its body's key the value.
   async function set([holon, key]: unknown[], value: Value): Promise<Value> {
     if (!isRef(holon) || typeof key !== "string" || own.includes(key)) return null;
+    return changed(holon.$ref, { [key]: value }, key);
+  }
 
-    const found = await known(holon.$ref);
-    if (!found || found.use) return null;
+  // The change setting keys of a holon's body, the rest kept; none where it is a use, or
+  // a key is its own.
+  async function changed(of: string, keys: Rec, key?: string): Promise<Value> {
+    const found = await known(of);
+    if (!found || found.use || Object.keys(keys).some((key) => own.includes(key))) return null;
 
     const { id, instance, name, mould, body } = found.holon;
-    const changed: Holon = {
+    const holon: Holon = {
       id,
       instance,
       ...(name !== undefined && { name }),
       ...(mould !== undefined && { mould }),
-      body: { ...body, [key]: value },
+      body: { ...body, ...keys },
     };
-    return { holons: [changed], says: `${key} of ${name ?? id} set`, at: {} } as unknown as Value;
+    const says = `${key ?? Object.keys(keys).join(", ")} of ${name ?? id} set`;
+    return { holons: [holon], says, at: {} } as unknown as Value;
   }
 
   return {

@@ -524,6 +524,63 @@ describe("drawing what an engine gives", () => {
     expect(applied).toHaveLength(1);
   });
 
+  test("a component found and applied within offers proposes from the read that applied it, so what an offer filled walks back to the offered holon", async () => {
+    const { engine, giving } = engineOf();
+    const proposed: Read[] = [];
+    const committed: unknown[] = [];
+    engine.read = async (read) => {
+      if (read.holons?.some(({ id }) => id === "~proposed")) {
+        proposed.push(read);
+        return { at: {}, value: { holons: [], says: "unfolded set", at: {} } as unknown as Value };
+      }
+      const use = read.holons?.find(({ id }) => id === "~asked");
+      if (!use?.body.offer) return { at: {}, value: null };
+      const given = (use.body.args as { $ref: string }[]).map(
+        ({ $ref }) => read.holons!.find(({ id }) => id === $ref)!.body.args,
+      );
+      const offer = (use.body.offer as Value[])[0]!;
+      return { at: {}, value: { $draw: use.body.fn, given: [...given.flat(), offer], at: [] } as Value };
+    };
+    engine.commit = async (change) => (committed.push(change), { landed: {}, ids: {} }) as never;
+    const unfolding: Realization = ([holon], io) => (
+      <button type="button" onClick={() => void io.propose({ holons: [holon!] }, 1)}>
+        {(holon as { $ref: string }).$ref}
+      </button>
+    );
+    const page = document.createElement("main");
+    await draw(
+      page,
+      { gives: null },
+      {
+        engine,
+        glass,
+        realized: new Map([
+          [listId, list],
+          ["unfolding", unfolding],
+        ]),
+        find: () => ({ component: "unfolding", by: "type" }),
+        ...told,
+      },
+    );
+
+    giving({ $draw: { $ref: listId }, given: [[{ $ref: "a" }]], at: ["l"], offers: [{ $ref: "unfolded" }] });
+    await settled(() => page.querySelector("button")?.textContent === "a");
+    page.querySelector("button")!.click();
+    await settled(() => committed.length === 1);
+
+    // Walked back from the use that applied it, which carries the offers, at the place
+    // the offer filled; not from the root, which never saw it.
+    const [read] = proposed;
+    const back = read!.holons!.find(({ id }) => id === "~proposed")!;
+    const quoted = (back.body.args as { $ref: string }[]).map(
+      ({ $ref }) => (read!.holons!.find(({ id }) => id === $ref)!.body.args as Value[])[0],
+    );
+    expect(quoted).toEqual([["~asked"], 1, { holons: [{ $ref: "a" }] }]);
+    const applying = read!.holons!.find(({ id }) => id === "~asked")!;
+    expect(applying.body.offer).toEqual([{ $ref: "unfolded" }]);
+    expect(page.querySelector("[data-fixed]")).toBeNull();
+  });
+
   test("a use naming no component, or one not realized here, is drawn by the one found for it", async () => {
     const { engine, giving } = engineOf();
     const page = document.createElement("main");
