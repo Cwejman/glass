@@ -1,0 +1,43 @@
+/* What unfolds in place (unfold.tsx), alike for a face in a brief and a card in a list: a
+   quiet control beside it, and the holon, once unfolded, read behind a line at its side as
+   a centre within a centre, its headings a step below what holds it, the line repeated at
+   every depth. Where each control stands is its component's (brief.css, value.css). */
+.brief .face > .unfold,
+.rows > li > .unfold {
+  position: absolute;
+  width: var(--s4);
+  height: var(--s4);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+.brief .face > .unfold:hover,
+.brief .face > .unfold:focus-visible,
+.rows > li > .unfold:hover,
+.rows > li > .unfold:focus-visible {
+  color: var(--link);
+}
+.brief .face.unfolded,
+.rows > li.unfolded {
+  padding-left: var(--s4);
+  border-left: 2px solid var(--line);
+}
+.brief .face.unfolded .brief h1,
+.rows > li.unfolded .brief h1,
+.rows > li.unfolded .holon h1 {
+  font-size: var(--size-h3);
+}
+.brief .face.unfolded .brief h2,
+.rows > li.unfolded .brief h2 {
+  font-size: var(--size-h4);
+}
+.brief .face.unfolded .brief h3,
+.brief .face.unfolded .brief h4,
+.rows > li.unfolded .brief h3,
+.rows > li.unfolded .brief h4 {
+  font-size: calc(var(--size-body) * 1.1);
+}

@@ -61,7 +61,8 @@ function section(
   const Heading = `h${Math.min(depth, 6)}`;
   const flow = refsOf(brief.body.prose).map((inner) => {
     const holon = holons[inner];
-    if (block(holons, inner)) return block(holons, inner);
+    const asBlock = block(holons, inner);
+    if (asBlock) return asBlock;
     return holon?.types.includes("brief") ? faceOf(holon, io, drawn, unfolding) : drawn(inner);
   });
   const parts = refsOf(brief.body.parts).filter((part) => !reached.has(part));

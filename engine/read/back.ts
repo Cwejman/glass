@@ -165,7 +165,7 @@ export function back({ field, apply }: Calling): Record<string, Native> {
   // a key is its own.
   async function changed(of: string, keys: Rec, key?: string): Promise<Value> {
     const found = await known(of);
-    if (!found || found.use || Object.keys(keys).some((key) => own.includes(key))) return null;
+    if (!found || found.use || Object.keys(keys).some((one) => own.includes(one))) return null;
 
     const { id, instance, name, mould, body } = found.holon;
     const holon: Holon = {

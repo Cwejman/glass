@@ -337,43 +337,16 @@ pre.text {
     grid-row: 2;
   }
 }
-/* A card unfolds in place: a quiet control at its corner, and the holon, once unfolded,
-   taking the whole width of the list behind a line at its side, a centre within a centre. */
+/* A card unfolds in place, its control at its corner (unfold.css), and once unfolded
+   takes the whole width of the list. */
 .rows > li {
   position: relative;
 }
 .rows > li > .unfold {
-  position: absolute;
   top: var(--s1);
   right: var(--s1);
   z-index: 1;
-  width: var(--s4);
-  height: var(--s4);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--quiet);
-  font: inherit;
-  line-height: 1;
-  cursor: pointer;
-}
-.rows > li > .unfold:hover,
-.rows > li > .unfold:focus-visible {
-  color: var(--link);
 }
 .rows > li.unfolded {
   grid-column: 1 / -1;
-  padding-left: var(--s4);
-  border-left: 2px solid var(--line);
-}
-.rows > li.unfolded .holon h1,
-.rows > li.unfolded .brief h1 {
-  font-size: var(--size-h3);
-}
-.rows > li.unfolded .brief h2 {
-  font-size: var(--size-h4);
-}
-.rows > li.unfolded .brief h3,
-.rows > li.unfolded .brief h4 {
-  font-size: calc(var(--size-body) * 1.1);
 }

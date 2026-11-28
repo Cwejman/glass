@@ -76,34 +76,13 @@
   cursor: help;
 }
 .brief .face {
+  position: relative;
   margin: 0 0 var(--s4);
 }
-/* A face unfolds in place: a quiet control at its side, and the brief, once unfolded,
-   read within its flow behind a line, as a reading of its own. */
-.brief .face {
-  position: relative;
-}
-.brief .unfold {
-  position: absolute;
+/* A face unfolds in place, its control at its side (unfold.css). */
+.brief .face > .unfold {
   left: calc(-1 * var(--s5));
   top: var(--s2);
-  width: var(--s4);
-  height: var(--s4);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--quiet);
-  font: inherit;
-  line-height: 1;
-  cursor: pointer;
-}
-.brief .unfold:hover,
-.brief .unfold:focus-visible {
-  color: var(--link);
-}
-.brief .face.unfolded {
-  padding-left: var(--s4);
-  border-left: 2px solid var(--line);
 }
 .brief .face.unfolded > .unfold {
   left: calc(-1 * var(--s5) - var(--s4) - 2px);
@@ -111,16 +90,8 @@
 .brief .waiting {
   min-height: 4rem;
 }
-/* A brief unfolded within another reads as a centre within a centre: its headings a step
-   below the brief around it, and the line at its side repeated at every depth. */
+/* A brief unfolded within another starts at its line, its headings a step below
+   (unfold.css). */
 .brief .face.unfolded .brief h1 {
-  font-size: var(--size-h3);
   margin-top: 0;
-}
-.brief .face.unfolded .brief h2 {
-  font-size: var(--size-h4);
-}
-.brief .face.unfolded .brief h3,
-.brief .face.unfolded .brief h4 {
-  font-size: calc(var(--size-body) * 1.1);
 }
