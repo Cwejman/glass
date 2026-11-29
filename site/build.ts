@@ -78,7 +78,10 @@ if (!built.success) throw new AggregateError(built.logs, "building the page");
 
 // The chassis's look, its tokens and what it makes itself, the components' look, shipped
 // with them, and the page's own menus': a stylesheet each, and the faces the components name.
+// The look's numbers are written first, from the theme the components ship, beside their
+// look, which imports them: written anew at every build, never edited, and kept out of git.
 const look = join(repo, "components/web/look");
+writeFileSync(join(look, "theme.css"), await themeCss());
 const styled = await Bun.build({
   entrypoints: [
     join(repo, "chassis/web/look/chassis.css"),
@@ -92,10 +95,7 @@ const styled = await Bun.build({
 if (!styled.success) throw new AggregateError(styled.logs, "building the look");
 cpSync(join(look, "fonts"), join(dist, "fonts"), { recursive: true });
 
-// The look's numbers, as the theme the components ship gives them, each in the unit its
-// type's mould gives it: written from the field at every build, so the stylesheet keeps
-// none of its own, and the page is drawn by them before it reads the field.
-writeFileSync(join(dist, "theme.css"), await themeCss());
+
 
 // The page, and the page again as 404.html, which a static host such as GitHub's pages
 // serves at every path it holds nothing at: so the page opens at any path of the site,

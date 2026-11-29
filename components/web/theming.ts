@@ -10,6 +10,13 @@ import type { IO } from "../../chassis/web/chassis.ts";
 import { isRecord, isRef, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
 
+// A node a component keeps, set to the theme it is given now, or to none.
+export function themeOn(node: HTMLElement, io: IO, theme: Value) {
+  const style = themeStyle(io, theme);
+  if (style) node.setAttribute("style", style);
+  else node.removeAttribute("style");
+}
+
 // The style a component taking a theme sets on its own element, read as it renders; none
 // where it takes no theme, or until the theme is read.
 export function themeStyle(io: IO, theme: Value): string | undefined {

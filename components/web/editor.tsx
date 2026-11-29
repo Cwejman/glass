@@ -6,15 +6,16 @@
 // opened over the holon makes them (site/editing.ts).
 
 import { h } from "./jsx.ts";
+import { themeStyle } from "./theming.ts";
 import { isRecord, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
 import type { Realization } from "../../chassis/web/chassis.ts";
 
-export const editor: Realization = ([holon = null, fields = null], io) => {
+export const editor: Realization = ([holon = null, fields = null, theme = null], io) => {
   const types = io.read(q`map(get(${holon}, "instance"), type => get(type, "name"))`);
   const each = Array.isArray(fields) ? fields.filter(isRecord) : [];
   return (
-    <section class="editor" aria-label="This holon">
+    <section class="editor" aria-label="This holon" style={themeStyle(io, theme)}>
       {Array.isArray(types) && types.length > 0 && (
         <p class="types">{types.filter((type): type is string => typeof type === "string").join(" · ")}</p>
       )}

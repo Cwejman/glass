@@ -1,7 +1,6 @@
 // The look's numbers as a stylesheet: the theme the components ship, each number set on
-// the page's root in the unit its type's mould gives it. The build writes it beside the
-// page; the host on this machine writes it again for every page it serves, from the
-// store as it stands, so it is never behind the field.
+// the page's root in the web's unit for its kind. The build writes it beside the
+// components' look, which imports it.
 
 import { holonsHere } from "../stores.ts";
 import { variablesOf } from "../components/web/theming.ts";

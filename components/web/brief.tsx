@@ -13,13 +13,14 @@
 
 import { hrefTo } from "./link.ts";
 import { h, type Child } from "./jsx.ts";
+import { themeStyle } from "./theming.ts";
 import { isRecord, isRef, ref, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
 import type { IO, Realization } from "../../chassis/web/chassis.ts";
 import { block, refsOf, type Holons, type Read } from "./prose.tsx";
 import { cardOf } from "./value.tsx";
 
-export const brief: Realization = ([given = null], io) => {
+export const brief: Realization = ([given = null, theme = null], io) => {
   if (!isRef(given)) return <article class="brief">{noted("What is given is no brief.")}</article>;
 
   // The brief and all it holds in one read, sections: the brief and each brief it holds
@@ -27,7 +28,7 @@ export const brief: Realization = ([given = null], io) => {
   // but not entered.
   const wholes = io.read(q`sections(${given})`);
   return (
-    <article class="brief">
+    <article class="brief" style={themeStyle(io, theme)}>
       {wholes === undefined ? null : section(holonsOf(wholes), given.$ref, 1, new Set(), drawer(io), io)}
     </article>
   );

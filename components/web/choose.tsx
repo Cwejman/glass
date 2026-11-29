@@ -3,12 +3,13 @@
 // keep, for the page.
 
 import { h } from "./jsx.ts";
+import { themeStyle } from "./theming.ts";
 import { isRef, ref } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
 import type { Realization } from "../../chassis/web/chassis.ts";
 
-export const choose: Realization = ([components = null], io) => (
-  <div class="choose">
+export const choose: Realization = ([components = null, , theme = null], io) => (
+  <div class="choose" style={themeStyle(io, theme)}>
     <span class="meta">Drawn by</span>
     {(Array.isArray(components) ? components : []).filter(isRef).map(({ $ref: id }) => {
       const name = io.read(q`${ref(id)}.name`);

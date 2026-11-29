@@ -6,15 +6,16 @@
 // moment, the new one read from its top.
 
 import { h, type Child } from "./jsx.ts";
+import { themeStyle } from "./theming.ts";
 import type { Read } from "../../engine/engine.ts";
 import { isRecord, isRef, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
 import type { IO, Realization } from "../../chassis/web/chassis.ts";
 import { homeTrail, saidTrail, trailTo } from "./trail.tsx";
 
-export const answer: Realization = ([read = null], io) => {
+export const answer: Realization = ([read = null, theme = null], io) => {
   if (read !== null && !(isRecord(read) && "gives" in read))
-    return laidOut(homeTrail(), <p class="note">What answer is given is no read to draw.</p>);
+    return laidOut(homeTrail(), <p class="note">What answer is given is no read to draw.</p>, "", themeStyle(io, theme));
 
   const start = read === null;
   const value = io.read(start ? q`roots()` : (read as unknown as Read));
@@ -29,12 +30,13 @@ export const answer: Realization = ([read = null], io) => {
     trail,
     [start && startOf(), value === undefined ? null : io.draw(value)],
     JSON.stringify(read),
+    themeStyle(io, theme),
   );
 };
 
 // The answer keyed by what was asked, so another answer is read from its top.
-const laidOut = (trail: Child, content: Child, asked = "") => (
-  <div class="answer">
+const laidOut = (trail: Child, content: Child, asked = "", style?: string) => (
+  <div class="answer" style={style}>
     <div class="trail-at">{trail}</div>
     <div class="answered" data-key={asked}>
       {content}

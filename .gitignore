@@ -12,3 +12,4 @@ site/home/
 # a strata store's index, rebuilt from its history when the store is opened
 **/index/head*
 **/index/blobs/
+components/web/look/theme.css

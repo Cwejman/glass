@@ -18,6 +18,7 @@
 
 import { href, hrefTo } from "./link.ts";
 import { h, type Child } from "./jsx.ts";
+import { themeStyle } from "./theming.ts";
 import { isRecord, isRef, ref, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
 import { isDrawing, type IO, type Realization } from "../../chassis/web/chassis.ts";
@@ -31,10 +32,20 @@ const inline = 4;
 // So long a text may be and still stand beside its key.
 const short = 140;
 
-export const value: Realization = ([given = null], io) => {
-  if (!isRef(given)) return <div class="value">{topDrawn(given, io)}</div>;
+export const value: Realization = ([given = null, theme = null], io) => {
+  const style = themeStyle(io, theme);
+  if (!isRef(given))
+    return (
+      <div class="value" style={style}>
+        {topDrawn(given, io)}
+      </div>
+    );
   const holon = io.read(q`holon(${given})`);
-  return <div class="value">{holon === undefined ? null : holonDrawn(holon, io)}</div>;
+  return (
+    <div class="value" style={style}>
+      {holon === undefined ? null : holonDrawn(holon, io)}
+    </div>
+  );
 };
 
 // A value given to be drawn on its own: a list of holons as such, nothing said as such,

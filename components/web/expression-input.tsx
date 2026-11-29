@@ -20,6 +20,7 @@
 import { h } from "./jsx.ts";
 import type { Value } from "../../engine/read/values.ts";
 import { asking } from "./asking.ts";
+import { themeOn } from "./theming.ts";
 import { q } from "../../language/shipped.ts";
 import { valueOf, type Drawn, type Realization } from "../../chassis/web/chassis.ts";
 import { completer, completing, taken, type Completing, type Option } from "./complete.ts";
@@ -227,7 +228,8 @@ export const expressionInput: Realization = (given, io): Drawn => {
     }
   });
 
-  function update([text = null]: Value[]) {
+  function update([text = null, theme = null]: Value[]) {
+    themeOn(node, io, theme);
     const shown = typeof text === "string" ? text : "";
     if (shown === echo) {
       echo = undefined;

@@ -16,6 +16,7 @@ import { h } from "./jsx.ts";
 import { isRef, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
 import type { Drawn, IO, Realization } from "../../chassis/web/chassis.ts";
+import { themeOn } from "./theming.ts";
 
 type Kind = "words" | "number" | "truth" | "holon" | "list" | "record";
 
@@ -32,7 +33,7 @@ const kindOf = (value: Value): Kind =>
             ? "list"
             : "record";
 
-export const field: Realization = ([value = null, about = null], io): Drawn => {
+export const field: Realization = ([value = null, about = null, theme = null], io): Drawn => {
   const told = aboutOf(about);
   let shown = value;
   let kind = kindOf(value);
@@ -127,11 +128,14 @@ export const field: Realization = ([value = null, about = null], io): Drawn => {
     kind === "words" ? text : text.trim() === "" || Number.isNaN(Number(text)) ? undefined : Number(text);
 
   const holder = (<span class="edit-holder">{node}</span>) as HTMLElement;
+  themeOn(holder, io, theme);
   return {
     node: holder,
     // A value typed into is taken in place; a truth ticked or not; anything else, and a
-    // holon, whose name may since have been read, made again.
-    update([next = null]) {
+    // holon, whose name may since have been read, made again; and the theme it is given
+    // set on it anew.
+    update([next = null, , given = null]) {
+      themeOn(holder, io, given);
       if (kindOf(next) === kind && taking) return taking(next);
       if (kindOf(next) === kind && kind === "truth") return void ((node as HTMLInputElement).checked = next as boolean);
       shown = next;
