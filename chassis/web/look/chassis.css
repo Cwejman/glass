@@ -60,8 +60,10 @@
   flex: 1 1 auto;
   min-height: 0;
 }
-/* An overlay holding a reader is as wide as a reading wants. */
+/* An overlay holding a reader is as wide as a reading wants, and as tall as the window
+   allows, so the answer has a length to grow into. */
 .overlay:has(.answer) {
   width: min(44rem, calc(100vw - 2 * var(--s6)));
   max-width: none;
+  height: min(80dvh, calc(100dvh - 2 * var(--s6)));
 }
