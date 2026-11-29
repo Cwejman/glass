@@ -46,6 +46,14 @@
         "/Users/jcwejman/git/glass/.claude/session-26/explorer/serve.ts"
       ],
       "port": 4341
+    },
+    {
+      "name": "glass-wysiwyg",
+      "runtimeExecutable": "/Users/jcwejman/.bun/bin/bun",
+      "runtimeArgs": [
+        "/private/tmp/claude-502/-Users-jcwejman--claude-spares-spare-0apOs2/3c13bf82-e993-4739-b5e0-4fd6c333bf73/scratchpad/view/serve-4331.ts"
+      ],
+      "port": 4331
     }
   ]
 }

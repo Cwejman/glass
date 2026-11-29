@@ -91,21 +91,19 @@ export const list: Realization = ([items = null, direction = null, sizes = null]
     </div>
   ) as HTMLElement;
 
-  // The edge before the item at index, moving it and the one before it.
-  function edge(index: number, row: boolean): HTMLElement {
-    const line = (
-      <div
-        class="edge"
-        role="separator"
-        tabindex="0"
-        aria-orientation={row ? "vertical" : "horizontal"}
-        aria-label="Move the edge between these two"
-        onPointerDown={(event: PointerEvent) => dragging(event, line, index, row)}
-        onKeyDown={(event: KeyboardEvent) => keyed(event, index, row)}
-      />
-    ) as HTMLElement;
-    return line;
-  }
+  // The edge before the item at index, moving it and the one before it. Its handlers work
+  // from the edge pressed, the one on the page, never this render's own.
+  const edge = (index: number, row: boolean) => (
+    <div
+      class="edge"
+      role="separator"
+      tabindex="0"
+      aria-orientation={row ? "vertical" : "horizontal"}
+      aria-label="Move the edge between these two"
+      onPointerDown={(event: PointerEvent) => dragging(event, index, row)}
+      onKeyDown={(event: KeyboardEvent) => keyed(event, index, row)}
+    />
+  );
 
   // The items' shares where the list stands on the page: an edge's own list, since a render
   // laid over another keeps the nodes already shown, never this render's.
@@ -130,15 +128,17 @@ export const list: Realization = ([items = null, direction = null, sizes = null]
     if (!(await proposeSizes(io, sizes, next))) lay(within, sized!);
   }
 
-  function dragging(event: PointerEvent, line: HTMLElement, index: number, row: boolean) {
+  function dragging(event: PointerEvent, index: number, row: boolean) {
     if (event.button !== 0) return;
     event.preventDefault();
+    const line = event.currentTarget as HTMLElement;
     const within = line.parentElement!;
     const pair = shares(within).slice(index - 1, index + 1);
     const from: [number, number] = [lengthOf(pair[0]!, row), lengthOf(pair[1]!, row)];
     const start = row ? event.clientX : event.clientY;
     let next = sized!;
-    line.setPointerCapture(event.pointerId);
+    // Held by the edge while dragged, so the pointer leaving it does not let go.
+    if (event.isTrusted) line.setPointerCapture(event.pointerId);
     line.classList.add("moving");
 
     const move = (moving: PointerEvent) => {
