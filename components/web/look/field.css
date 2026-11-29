@@ -100,3 +100,11 @@ input.edit[type="checkbox"] {
 .knob.turning .value {
   stroke: var(--ink);
 }
+/* A number takes the width a number needs beside its knob, never the row's. */
+.edit-holder .number {
+  display: inline-flex;
+}
+.edit-holder .number input.edit {
+  width: 6.5em;
+  flex: none;
+}

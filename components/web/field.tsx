@@ -155,7 +155,8 @@ function arc(share: number): string {
 const stepOf = (value: number) => (Math.abs(value) >= 8 ? 1 : 0.01);
 
 // A knob for a number: its arc running from nothing to twice what it began at, turned a
-// whole range by 150 pixels of dragging, a tenth of it with shift held, or by the wheel.
+// whole range by 150 pixels of dragging, a tenth of it with shift held, or by the wheel,
+// and never below nothing unless it began there.
 export function knob(start: number, told: { turning(value: number): void; turned(value: number): void }) {
   const range = Math.max(Math.abs(start), 1) * 2;
   const step = stepOf(start);
@@ -181,7 +182,9 @@ export function knob(start: number, told: { turning(value: number): void; turned
   };
   meter(start);
   const round = (n: number) => Math.round(n / step) * step;
-  const settle = (n: number) => Number(round(n).toFixed(step < 1 ? 2 : 0));
+  // Never turned below nothing, unless it began there.
+  const least = Math.min(0, start);
+  const settle = (n: number) => Math.max(least, Number(round(n).toFixed(step < 1 ? 2 : 0)));
 
   node.addEventListener("pointerdown", (event) => {
     if (event.button !== 0) return;
