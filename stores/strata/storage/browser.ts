@@ -1,21 +1,29 @@
 // A storage in a browser. Blobs and the head are kept in OPFS, in a folder of the store's
-// own, laid out as a folder on a machine is: blobs/ and head, and a strata store's index in
-// index/ within its history's folder. A blob read is kept open, as
-// a file is on a machine: in a worker, through a synchronous handle opened read-only, so
+// own, laid out as a folder on a machine is: blobs/ and the head, and a strata store's index
+// in index/ within its history's folder. The head is kept as a log of heads, heads.ts.
+// A blob read is kept open, as a file is on a machine: in a worker, through a synchronous
+// handle opened read-only, so
 // any number of tabs and workers may hold one on the same blob; elsewhere, as the File
 // read once. Blobs never change, so what is kept open always reads right. The browser
 // keeps no page cache for OPFS; pool.ts stands in for one, over this storage.
 //
-// A store published with a site names where the site serves it. Its head is the one the
-// site serves, and it is read here, never written. A blob it does not keep yet is fetched
+// A store published with a site names where the site serves it, and is the reader's clone
+// of it. Its head is the one the site serves until the reader writes it; from then on the
+// head kept here, its new blobs kept beside those fetched. Where the site takes writes, as
+// the host on this machine does (site/host.ts), a move of a history's head is sent to it
+// too: the blobs written here since the last move, then the head, moved there only if it
+// still holds what it held here before, as any head moves; once it has, the head here is
+// let go and the site's followed again. A site that refuses the move leaves the clone
+// moved here alone, said in the console. A store's index is derived, never sent. A blob it does not keep yet is fetched
 // from the site once, served gzipped as the site's build writes it, unpacked, checked
 // against its name, and kept. A blob a read waits on is fetched at once; blobs asked to be
 // kept beforehand are fetched behind them, a few at a time, only while no read waits.
 //
-// The head of a store the reader writes, such as the home, is moved under a Web Lock,
-// which every tab and worker of the site shares, and each move is told to the others on a
-// BroadcastChannel.
+// The head of a store the reader writes, such as the home or a clone, is moved under a Web
+// Lock, which every tab and worker of the site shares, laid after the heads before it, and
+// each move is told to the others on a BroadcastChannel.
 
+import { headLog, type HeadLog } from "./heads.ts";
 import { Missing, nameOf, type Storage } from "./storage.ts";
 
 // Where a store is kept: its folder in OPFS, and, for a store published with the site,
@@ -32,26 +40,61 @@ export async function browserStorages({
   from,
 }: Kept): Promise<{ history: BrowserStorage; index: BrowserStorage }> {
   return {
-    history: await browserStorage({ folder, from }),
-    index: await browserStorage({ folder: `${folder}/index`, from: from && `${from}index/` }),
+    history: await browserStorage({ folder, from }, { sending: true, reaches: (head) => [head] }),
+    index: await browserStorage(
+      { folder: `${folder}/index`, from: from && `${from}index/` },
+      {
+        reaches: (head) =>
+          head
+            .split("\n")
+            .slice(1)
+            .map((run) => run.split(" ")[0]!),
+      },
+    ),
   };
 }
 
+// How a storage is kept: whether its moves are sent to a site that takes them, and the
+// blobs of its own a head reaches, which a head kept here needs to stand (heads.ts).
+export type Keeping = { sending?: boolean; reaches?: (head: string) => string[] };
+
 // The storage in a folder, which may lie within another, as a/b.
-export async function browserStorage({ folder, from }: Kept): Promise<BrowserStorage> {
+export async function browserStorage(
+  { folder, from }: Kept,
+  { sending = false, reaches = () => [] }: Keeping = {},
+): Promise<BrowserStorage> {
   let kept = await navigator.storage.getDirectory();
   for (const name of ["glass", ...folder.split("/")])
     kept = await kept.getDirectoryHandle(name, { create: true });
   const blobs = await kept.getDirectoryHandle("blobs", { create: true });
+  // A blob a head reaches stands kept here, or, for a published store, served by the site;
+  // a site that cannot be reached cannot say it is not, and the head stands.
+  const served = (name: string) =>
+    fetch(`${from}blobs/${name}`, { method: "HEAD" }).then(
+      (answer) => answer.ok,
+      () => true,
+    );
+  const stands = async (head: string) => {
+    for (const name of reaches(head))
+      if (!(await keptWhole(blobs, name)) && !(from && (await served(name)))) return false;
+    return true;
+  };
+  const log = await headLog(kept, `glass ${folder} head`, stands);
   const opened = new Map<string, Promise<Opened>>();
+  // The blobs written here since the head last moved at the site.
+  const unsent = new Map<string, Uint8Array>();
 
   return {
-    put: (bytes) => put(blobs, bytes),
+    put: async (bytes) => {
+      const name = await put(blobs, bytes);
+      if (sending && from) unsent.set(name, bytes);
+      return name;
+    },
     read: (name, offset, length) => read(blobs, opened, from, name, offset, length),
-    remove: (name) => remove(blobs, opened, name),
-    head: () => head(kept, from),
-    moveHead: (before, to) => moveHead(kept, folder, from, before, to),
-    watchHead: (listener) => watchHead(folder, from, listener),
+    remove: (name) => (unsent.delete(name), remove(blobs, opened, name)),
+    head: () => head(log, from),
+    moveHead: (before, to) => moveHead(log, folder, from, before, to, sending ? unsent : undefined),
+    watchHead: (listener) => watchHead(folder, listener),
     keep: (names) => keep(blobs, from, names),
   };
 }
@@ -117,50 +160,89 @@ async function remove(blobs: Folder, opened: Map<string, Promise<Opened>>, name:
 }
 
 // A published store's head is read from the site once: it moves only when the site is
-// published again.
+// published again, or when this page sends it a move. Whether the site takes writes is
+// said with the head.
 const served = new Map<string, Promise<string | null>>();
+const takesWrites = new Set<string>();
 
-async function head(kept: Folder, from: string | undefined) {
-  if (from) {
-    if (!served.has(from)) {
-      const reading = fetch(`${from}head`, { cache: "no-store" }).then(async (answer) => {
-        if (answer.status === 404) return null;
-        if (!answer.ok) throw new Error(`the site did not serve the head of ${from}: ${answer.status}`);
-        return (await answer.text()).trim() || null;
-      });
-      served.set(from, reading);
-      reading.catch(() => served.delete(from));
-    }
-    return served.get(from)!;
+function servedHead(from: string) {
+  if (!served.has(from)) {
+    const reading = fetch(`${from}head`, { cache: "no-store" }).then(async (answer) => {
+      if (answer.headers.get("x-glass-writes") === "yes") takesWrites.add(from);
+      if (answer.status === 404) return null;
+      if (!answer.ok) throw new Error(`the site did not serve the head of ${from}: ${answer.status}`);
+      return (await answer.text()).trim() || null;
+    });
+    served.set(from, reading);
+    reading.catch(() => served.delete(from));
   }
+  return served.get(from)!;
+}
 
-  const file = await fileIn(kept, "head");
-  return file ? (await file.text()) || null : null;
+// The head kept here, where the reader wrote it; else, for a published store, the site's.
+async function head(log: HeadLog, from: string | undefined) {
+  const here = await log.last();
+  if (here !== undefined) return here;
+  return from ? servedHead(from) : null;
 }
 
 async function moveHead(
-  kept: Folder,
+  log: HeadLog,
   folder: string,
   from: string | undefined,
   before: string | null,
   to: string,
+  unsent?: Map<string, Uint8Array>,
 ) {
-  if (from) throw new Error(`the store published at ${from} is read here, not written`);
-
   return navigator.locks.request(`glass ${folder} head`, async () => {
-    if ((await head(kept, undefined)) !== before) return false;
+    if ((await head(log, from)) !== before) return false;
 
-    await write(kept, "head", new TextEncoder().encode(to));
-    new BroadcastChannel(`glass ${folder} head`).postMessage(to);
+    await log.lay(to);
+    if (from && unsent) {
+      await servedHead(from).catch(() => null);
+      if (takesWrites.has(from)) await send(log, from, before, to, unsent);
+    }
+    // Told and closed: a channel left open slows every later move in the worker.
+    const channel = new BroadcastChannel(`glass ${folder} head`);
+    channel.postMessage(to);
+    channel.close();
     return true;
   });
 }
 
-// A published store's head moves only when the site is published again, so it is not
-// watched.
-function watchHead(folder: string, from: string | undefined, listener: (head: string | null) => void) {
-  if (from) return () => {};
+// A move sent to the site that takes it: the blobs written since, then the head; once the
+// site's head has moved, the head here let go, and the site's followed again.
+async function send(
+  log: HeadLog,
+  from: string,
+  before: string | null,
+  to: string,
+  unsent: Map<string, Uint8Array>,
+) {
+  try {
+    for (const [name, bytes] of unsent) {
+      const put = await fetch(`${from}blobs/${name}`, { method: "PUT", body: bytes as BufferSource });
+      if (!put.ok) throw new Error(`the site took no blob ${name}: ${put.status}`);
+    }
+    const moved = await fetch(`${from}head`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ from: before, to }),
+    });
+    if (!moved.ok || !((await moved.json()) as { moved?: boolean }).moved)
+      throw new Error("the site's head had moved since this page read it");
+    unsent.clear();
+    served.set(from, Promise.resolve(to));
+    await log.lay("");
+  } catch (failed) {
+    console.warn(
+      `the store at ${from} moved here alone: ${failed instanceof Error ? failed.message : failed}`,
+    );
+  }
+}
 
+// A head moved by another tab or worker of the site, told on the channel every move is.
+function watchHead(folder: string, listener: (head: string | null) => void) {
   const channel = new BroadcastChannel(`glass ${folder} head`);
   channel.onmessage = ({ data }) => listener(data as string);
   return () => channel.close();
