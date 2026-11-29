@@ -100,6 +100,9 @@ export function fieldOf(stores: Stores, heads: Heads, carried: readonly Holon[] 
     const kept = keptBy.get(name)!;
     if (!kept.has(id)) {
       const asking = { ...Promise.withResolvers<Holon | undefined>(), id };
+      // A read waiting on it is told why it failed; one asked ahead that nothing waits on
+      // any longer, as when a store is unmounted under a read, fails quietly.
+      asking.promise.catch(() => {});
       kept.set(id, asking.promise);
       if (!waiting.size) nextTurn(askWaiting);
       waiting.set(name, [...(waiting.get(name) ?? []), asking]);
@@ -130,7 +133,11 @@ export function fieldOf(stores: Stores, heads: Heads, carried: readonly Holon[] 
   const diverged = new Set<string>();
 
   function versionsOf(id: string) {
-    if (!versions.has(id)) versions.set(id, Promise.all(names.map((name) => keptIn(name, id))));
+    if (!versions.has(id)) {
+      const each = Promise.all(names.map((name) => keptIn(name, id)));
+      each.catch(() => {});
+      versions.set(id, each);
+    }
     return versions.get(id)!;
   }
 

@@ -572,9 +572,11 @@ describe("the page's read over glass, the interface shipped", () => {
     await engine.mount("location", await startLocation({ scope }), { write: true });
     const drawn = await drawing('Reader(get(@location:params, "q"))');
     // The drawing stopped and the location let go, so it follows the browser no longer.
-    const stop = () => {
+    const stop = async () => {
       drawn();
-      void engine.unmount("location");
+      await engine.unmount("location");
+      // Reads under way as the location went settle before the next test begins.
+      await Bun.sleep(20);
     };
     const asked = await engine.read(applying(glass, "parse", 'get(@location:params, "q")'));
     if (!("value" in asked)) throw new Error(asked.problem);
@@ -622,7 +624,7 @@ describe("the page's read over glass, the interface shipped", () => {
     });
     // The location refuses it, and so it lands nowhere.
     expect(entries).toMatchObject({ landed: {}, missed: { location: { refused: [{ rule: "location" }] } } });
-    stop();
+    await stop();
   });
 
   test("a location takes only its page, unless it takes its whole origin, as a single-page app", async () => {
@@ -653,7 +655,7 @@ describe("the page's read over glass, the interface shipped", () => {
         expect(location.pathname).toBe("/other/");
         expect(decodeURIComponent(location.search)).toBe("?q=@First");
       }
-      stop();
+      await stop();
     }
   });
 
@@ -670,7 +672,7 @@ describe("the page's read over glass, the interface shipped", () => {
     await settled(() => heads.at(-1) === "@Second");
 
     unsubscribe();
-    stop();
+    await stop();
     await Bun.sleep(20);
     const told = heads.length;
     history.replaceState(null, "", "/next/?q=@First");
@@ -695,7 +697,7 @@ describe("the page's read over glass, the interface shipped", () => {
     expect(into.querySelector<HTMLInputElement>(".expression-input input")!.value).toBe("");
     expect(history.length).toBe(steps + 1);
     expect(decodeURIComponent(location.search)).toBe("?q=add(1, 3)");
-    stop();
+    await stop();
   });
 
   test("× says the holons left by their names, and the last one taken out leaves the address blank", async () => {
@@ -717,7 +719,7 @@ describe("the page's read over glass, the interface shipped", () => {
     await settled(() => into.querySelector(".answered header.start"));
     expect(into.querySelector(".note")).toBeNull();
     expect(location.search).toBe("");
-    stop();
+    await stop();
   });
 
   test("the browser moving through its history moves the query", async () => {
@@ -729,7 +731,7 @@ describe("the page's read over glass, the interface shipped", () => {
     window.dispatchEvent(new Event("popstate"));
     await settled(() => into.querySelector("h1")?.textContent === "Second");
     expect(await held()).toBe("@Second");
-    stop();
+    await stop();
   });
 
   test("with the Navigation API, a link followed within the scope moves the location, no page loaded", async () => {
@@ -760,7 +762,7 @@ describe("the page's read over glass, the interface shipped", () => {
 
       await settled(() => into.querySelector("h1")?.textContent === "Second");
       expect(await held()).toBe(`@${notes.second}`);
-      stop();
+      await stop();
     } finally {
       delete (globalThis as { navigation?: EventTarget }).navigation;
     }

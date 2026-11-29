@@ -121,7 +121,12 @@ async function learn(field: Field, gives: unknown) {
     return [...alone(instance), ...idsIn(fn).map((id) => ({ id, whole: true })), ...alone(idsIn(rest))];
   };
   // Every holon learned is asked of every store, as reading it would, alongside the rest.
-  const asking = (id: string) => asked.push(Promise.resolve().then(() => field.holon(id)));
+  // Asked ahead: a read that fails meets it again as it is worked out, so it fails quietly here.
+  const asking = (id: string) => {
+    const ahead = Promise.resolve().then(() => field.holon(id));
+    ahead.catch(() => {});
+    asked.push(ahead);
+  };
 
   for (let layer = alone(idsIn(gives)); layer.length; ) {
     // Each id once, asked whole if any way it was reached asks it so.
