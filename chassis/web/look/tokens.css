@@ -1,5 +1,7 @@
 /* The web chassis's tokens: the values the components' look is made of, each opened as a
-   variable to be tuned, and one day to be taken from the field. A palette in light and
+   variable to be tuned. Its numbers are what a theme in the field gives, where the page is
+   themed (components/web/themed.tsx): these are what stand until it is read, and what a
+   theme does not give. A palette in light and
    dark. One spacing scale, 4 8 12 16 24 32 48; one gutter at the page's edges, and
    nothing inset again within it; prose kept to a measure. One type scale: body text for
    everything read, card and field and bar alike, a lede too; small for what is said about
@@ -26,7 +28,9 @@
   --s5: 24px;
   --s6: 32px;
   --s7: 48px;
-  --gutter: var(--s6);
+  --gutter-wide: 32px;
+  --gutter-narrow: 16px;
+  --gutter: var(--gutter-wide);
   --measure: 42rem;
   --radius: 10px;
   /* Where what scrolls meets an edge it fades itself out, eased, so no edge is felt. */
@@ -78,7 +82,9 @@
   --size-body: 1rem;
   --size-up: 1.125rem;
   --size-title: 1.25rem;
-  --ratio: 1.35;
+  --ratio-wide: 1.35;
+  --ratio-narrow: 1.25;
+  --ratio: var(--ratio-wide);
   --size-h5: var(--size-up);
   --size-h4: calc(var(--size-body) * var(--ratio) * 1.1);
   --size-h3: calc(var(--size-h4) * var(--ratio));
@@ -101,7 +107,7 @@
 }
 @media (max-width: 640px) {
   :root {
-    --gutter: var(--s4);
-    --ratio: 1.25;
+    --gutter: var(--gutter-narrow);
+    --ratio: var(--ratio-narrow);
   }
 }

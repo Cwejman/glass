@@ -71,6 +71,7 @@ export const field: Realization = ([value = null], io): Drawn => {
     input.value = said(shown);
 
     let editing = false;
+    let meter: ((value: Value) => void) | undefined;
     input.addEventListener("focus", () => (editing = true));
     input.addEventListener("keydown", (event) => {
       const key = event as KeyboardEvent;
@@ -97,8 +98,26 @@ export const field: Realization = ([value = null], io): Drawn => {
     taking = (value) => {
       shown = value;
       if (!editing) input.value = said(value);
+      meter?.(value);
     };
-    return input;
+    if (kind !== "number") return input;
+
+    // A number has a knob beside it, turned by dragging up or right, or by the wheel: the
+    // number moves as it turns, and once let go it is proposed, as a number typed is.
+    const knobbed = knob(Number(shown), {
+      turning: (value) => (input.value = said(value)),
+      turned: async (value) => {
+        input.value = said(value);
+        await done();
+      },
+    });
+    meter = knobbed.meter;
+    return (
+      <span class="number">
+        {knobbed.node}
+        {input}
+      </span>
+    ) as HTMLElement;
   }
 
   // What is typed, as the kind of value shown: undefined where it does not read.
@@ -120,6 +139,94 @@ export const field: Realization = ([value = null], io): Drawn => {
     },
   };
 };
+
+// The arc a knob draws, from its start round to a share of the way, as on a meter: three
+// quarters of a circle, opening at the foot.
+function arc(share: number): string {
+  const at = (t: number) => {
+    const angle = Math.PI * (0.75 + 1.5 * t);
+    return `${20 + 15 * Math.cos(angle)} ${20 + 15 * Math.sin(angle)}`;
+  };
+  const t = Math.max(0.002, Math.min(1, share));
+  return `M ${at(0)} A 15 15 0 ${t > 2 / 3 ? 1 : 0} 1 ${at(t)}`;
+}
+
+// How finely a number turns: whole steps for a number of eight or more, a hundredth below.
+const stepOf = (value: number) => (Math.abs(value) >= 8 ? 1 : 0.01);
+
+// A knob for a number: its arc running from nothing to twice what it began at, turned a
+// whole range by 150 pixels of dragging, a tenth of it with shift held, or by the wheel.
+export function knob(start: number, told: { turning(value: number): void; turned(value: number): void }) {
+  const range = Math.max(Math.abs(start), 1) * 2;
+  const step = stepOf(start);
+  let value = start;
+  const shown = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  shown.setAttribute("class", "value");
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 40 40");
+  const track = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  track.setAttribute("class", "track");
+  track.setAttribute("d", arc(1));
+  svg.append(track, shown);
+  const node = (
+    <span class="knob" role="slider" tabindex="0" aria-valuenow={String(start)} aria-label="Turn">
+      {svg}
+    </span>
+  ) as HTMLElement;
+  const meter = (next: Value) => {
+    if (typeof next !== "number") return;
+    value = next;
+    shown.setAttribute("d", arc(value / range));
+    node.setAttribute("aria-valuenow", String(value));
+  };
+  meter(start);
+  const round = (n: number) => Math.round(n / step) * step;
+  const settle = (n: number) => Number(round(n).toFixed(step < 1 ? 2 : 0));
+
+  node.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    try {
+      node.setPointerCapture(event.pointerId);
+    } catch {}
+    node.classList.add("turning");
+    const from = { x: event.clientX, y: event.clientY, value };
+    let moved = false;
+    const move = (moving: PointerEvent) => {
+      const by = from.y - moving.clientY + (moving.clientX - from.x);
+      if (!moved && Math.abs(by) < 4) return;
+      moved = true;
+      meter(settle(from.value + (by / 150) * range * (moving.shiftKey ? 0.1 : 1)));
+      told.turning(value);
+    };
+    const release = () => {
+      node.removeEventListener("pointermove", move);
+      node.removeEventListener("pointerup", release);
+      node.removeEventListener("pointercancel", release);
+      node.classList.remove("turning");
+      if (moved) told.turned(value);
+    };
+    node.addEventListener("pointermove", move);
+    node.addEventListener("pointerup", release);
+    node.addEventListener("pointercancel", release);
+  });
+  let wheeled: ReturnType<typeof setTimeout> | undefined;
+  node.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    meter(settle(value - Math.sign(event.deltaY) * step * (event.shiftKey ? 10 : 1)));
+    told.turning(value);
+    clearTimeout(wheeled);
+    wheeled = setTimeout(() => told.turned(value), 400);
+  });
+  node.addEventListener("keydown", (event) => {
+    const by = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[event.key];
+    if (!by) return;
+    event.preventDefault();
+    meter(settle(value + by * step * (event.shiftKey ? 10 : 1)));
+    told.turned(value);
+  });
+  return { node, meter };
+}
 
 // A value shown as what it is, nothing in it changed: a holon by its name, a list its items
 // in a line, a record each key beside what it holds, anything else as it is said.

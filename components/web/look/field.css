@@ -60,3 +60,43 @@ input.edit[type="checkbox"] {
   color: var(--quiet);
   font-size: var(--size-small);
 }
+/* A number with its knob beside it: a meter after the rule's surface's, its track faint,
+   its value in the link's colour, turned up or right. */
+.edit-holder .number {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.knob {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  border-radius: 50%;
+}
+.knob:focus-visible {
+  outline: none;
+  background: var(--wash);
+}
+.knob svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.knob .track,
+.knob .value {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.knob .track {
+  stroke: var(--line);
+}
+.knob .value {
+  stroke: var(--link);
+}
+.knob.turning .value {
+  stroke: var(--ink);
+}

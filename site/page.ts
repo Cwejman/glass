@@ -2,7 +2,8 @@
 // its own, mounts the stores, finds what glass ships for it, gives the chassis the
 // components the field realizes on the web, and draws its root read,
 // written in the language: Reader, given what the address asks, its param q, as the
-// location projects it (integrations/location/location.ts).
+// location projects it (integrations/location/location.ts), drawn with the theme the
+// components ship (components/web/themed.tsx).
 //
 // The site's stores are listed here, in its code. Each published store is the reader's
 // clone of it: its blobs fetched from the site, the whole once it opens, and kept in OPFS,
@@ -19,6 +20,10 @@ import { draw } from "../chassis/web/chassis.ts";
 import { working } from "./busy.ts";
 import { placing } from "./place.tsx";
 import { overlays } from "../chassis/web/overlay.ts";
+import { keyed } from "../chassis/web/keys.ts";
+import { buffer } from "../stores/buffer/buffer.ts";
+import { begun } from "../stores/buffer/string.ts";
+import { isRecord } from "../engine/read/values.ts";
 import { realizedOn } from "../chassis/web/realized.ts";
 import { sameThread, workers } from "../runtime/runtime.ts";
 import { portChannel } from "../wire/port.ts";
@@ -32,8 +37,8 @@ const engineCode = new URL("../engine/browser.ts", import.meta.url);
 const strataCode = new URL("../stores/strata/browser.ts", import.meta.url);
 const locationCode = new URL("../integrations/location/browser.ts", import.meta.url);
 
-// What the page draws: Reader, given what the address asks.
-const root = 'Reader(get(@location:params, "q"))';
+// What the page draws: Reader, given what the address asks, with the components' theme.
+const root = 'Themed(@components:Theme, Reader(get(@location:params, "q")))';
 
 // Each kept whole: once opened, what it holds is fetched in the background, its index first
 // and then its commits from the newest back, behind any read waiting, so moving within the
@@ -90,7 +95,34 @@ try {
   // outlined with the command key held, and a place pressed with the other button opened
   // in one, its levels to the root, each to be edited.
   const drawer = { engine, glass, ...components };
-  placing(page, { drawer, overlays: overlays(drawer), root: read.value as unknown as Read });
+  const layered = overlays(drawer);
+  placing(page, { drawer, overlays: layered, root: read.value as unknown as Read });
+
+  // What an overlay's reader asks, kept apart from the address: a string buffer of its
+  // own, on the page's thread, served to the engine over the wire as the location is.
+  const asking = new MessageChannel();
+  serveObject(portChannel(asking.port2), buffer());
+  await engine.mount("asking", objectServedOn<Store>(portChannel(asking.port1)), { write: true });
+  await engine.commit(begun("asking", glass));
+
+  // The keys the page answers, as the field holds them (components:Keys): each opens the
+  // expression it is given in an overlay, near the top of the window.
+  const bound = await engine.read(applying(glass, "parse", "holon(@components:Keys)"));
+  const said = "value" in bound ? await engine.read(bound.value as unknown as Read) : bound;
+  const body = "value" in said && isRecord(said.value) ? (said.value as Record<string, unknown>).body : null;
+  const bindings = isRecord(body as never) ? Object.entries(body as Record<string, unknown>) : [];
+  keyed(
+    bindings
+      .filter((binding): binding is [string, string] => typeof binding[1] === "string" && binding[0] !== "says")
+      .map(([keys, text]) => ({
+        keys,
+        act: async () => {
+          const opened = await engine.read(applying(glass, "parse", text));
+          if ("value" in opened && isRecord(opened.value))
+            layered.open(opened.value as unknown as Read, { x: Math.max(16, innerWidth / 2 - 256), y: 56 });
+        },
+      })),
+  );
   askingByKey(document);
 } catch (problem) {
   // The page could not be opened: said as a line, there being no chassis to draw it.

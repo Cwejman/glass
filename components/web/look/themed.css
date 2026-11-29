@@ -1,0 +1,4 @@
+/* Themed draws nothing of its own: what it is given stands as if it held it alone. */
+.themed {
+  display: contents;
+}
