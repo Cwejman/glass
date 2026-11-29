@@ -105,7 +105,20 @@ export function overlays(given: Drawer, within: Element = document.body): Overla
     node.setAttribute("role", "dialog");
     layer.append(node);
 
-    let focused = false;
+    // What is typed into is focused once it is drawn; until then, whatever can be focused
+    // first, so the keys reach the overlay.
+    let typedFocused = false;
+    const focusing = () => {
+      if (typedFocused) return;
+      const typing = node.querySelector<HTMLElement>(typed);
+      if (typing) {
+        typedFocused = true;
+        typing.focus();
+        drawn.disconnect();
+      } else if (!node.contains(document.activeElement)) node.querySelector<HTMLElement>(focusable)?.focus();
+    };
+    const drawn = new MutationObserver(focusing);
+    drawn.observe(node, { childList: true, subtree: true });
     const place = () => {
       const { left, top } = placed(
         { width: node.offsetWidth, height: node.offsetHeight },
@@ -114,12 +127,7 @@ export function overlays(given: Drawer, within: Element = document.body): Overla
       );
       node.style.left = `${left}px`;
       node.style.top = `${top}px`;
-      // Once it shows what can be focused, what is typed into first, else what comes first.
-      if (focused || node.offsetHeight === 0) return;
-      const first = node.querySelector<HTMLElement>(typed) ?? node.querySelector<HTMLElement>(focusable);
-      if (!first) return;
-      focused = true;
-      first.focus();
+
     };
     const sized = new ResizeObserver(place);
     sized.observe(node);
@@ -134,6 +142,7 @@ export function overlays(given: Drawer, within: Element = document.body): Overla
         // Focus held within it goes back to where it was before it opened.
         const held = node.contains(document.activeElement);
         sized.disconnect();
+        drawn.disconnect();
         stop?.();
         node.remove();
         stack.splice(stack.indexOf(opened), 1);
