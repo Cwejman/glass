@@ -1,5 +1,5 @@
 // The document: a program holding the page's document in the field, serving a store of its
-// own and consuming the engine. Its store holds one holon, document, saying how the page
+// own and consuming the engine. Its store holds one holon, page, saying how the page
 // stands as a document:
 //
 //   theme  the theme the page is drawn with: each number it holds set on the page's root
@@ -57,7 +57,8 @@ export type Begun = { theme: Ref; asks: string; name: string };
 export const documentStore = (): Store => buffer();
 
 // The change that begins the document, in the store mounted under the name given: its
-// root, and the document holon, given what it is begun with.
+// root, and the holon page, given what it is begun with, named apart from the root so an
+// address finds it alone.
 export function begun(name: string, glass: Glass, given: Begun): Change {
   return {
     holons: [
@@ -67,7 +68,7 @@ export function begun(name: string, glass: Glass, given: Begun): Change {
         name,
         body: { shape: { $ref: "~shape" }, contents: [{ $ref: "~document", $holds: true }] },
       },
-      { id: "~document", instance: [], name: "document", body: { ...given } },
+      { id: "~document", instance: [], name: "page", body: { ...given } },
       { id: "~shape", instance: [glass.shape], name: `${name}'s own`, body: {} },
     ],
     says: "the document begun",

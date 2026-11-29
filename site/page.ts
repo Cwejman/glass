@@ -85,7 +85,7 @@ try {
         name: "Glass",
       }),
     );
-    await documented(engine, glass, "@document:document");
+    await documented(engine, glass, "@document:page");
   }
 
   const read = await engine.read(applying(glass, "parse", root));
