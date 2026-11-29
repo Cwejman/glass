@@ -93,13 +93,13 @@ function carried() {
 
 // The read asking the way back from a place: what it gives, and the uses it carries, the
 // value quoted, so the references within it stay its own.
-const proposed = (at: string[], value: Value) => ({
+const proposed = (at: string[], value: Value, bound?: Record<string, Value>) => ({
   gives: { $ref: "~back", $holds: true },
   holons: [
     {
       id: "~back",
       instance: [id(2)],
-      body: { fn: fn("back"), args: [at, { $ref: "~value", $holds: true }] },
+      body: { fn: fn("back"), args: [at, { $ref: "~value", $holds: true }, ...(bound ? [bound] : [])] },
     },
     { id: "~value", instance: [id(2)], body: { fn: fn("quote"), args: [value] } },
   ] as Holon[],
@@ -202,6 +202,21 @@ describe("the way back", () => {
     });
     for (const asked of [proposed(["~named"], ""), proposed(["~typed"], [])])
       expect((await read(asked.gives, [...holons, ...asked.holons])).value).toBeNull();
+  });
+
+  test("through a get of what a lambda bound, the holon and key it was bound to", async () => {
+    const read = await field();
+    const { holons, use, component } = carried();
+    const view = component("~view", ["~shown"]);
+    holons.push({ id: "~h", instance: [], body: {} }, { id: "~k", instance: [], body: {} });
+    use("~input", view, use("~got", fn("get"), { $ref: "~h" }, { $ref: "~k" }));
+
+    const bound = proposed(["~input"], "set by key", { "~h": { $ref: text }, "~k": "text" });
+    const { value } = await read(bound.gives, [...holons, ...bound.holons]);
+    expect((value as { holons: Holon[] }).holons[0]).toMatchObject({ id: text, body: { text: "set by key" } });
+
+    const unbound = proposed(["~input"], "x");
+    expect((await read(unbound.gives, [...holons, ...unbound.holons])).value).toBeNull();
   });
 
   test("to the one placeholder whose type the value fits, never by position", async () => {

@@ -37,7 +37,7 @@
 
 import type { Change } from "../../engine/commit/change.ts";
 import type { Answer, Engine, Read } from "../../engine/engine.ts";
-import { after, waits } from "../../engine/read/maybe.ts";
+import { after, waits, type Maybe } from "../../engine/read/maybe.ts";
 import { isRecord, isRef, ref, type Ref, type Value } from "../../engine/read/values.ts";
 import {
   applying,
@@ -67,7 +67,17 @@ export type Realization = (given: Value[], io: IO) => Node | Drawn;
 // Where a drawing stands: the uses walked to it from the root, its index among the
 // drawings beside it, the offers standing around it, nearest first, those of the
 // drawing it stands in, and the read the chassis applied it by within them, if it did.
-export type Place = { at: readonly string[]; index?: number; offers?: readonly Ref[]; applied?: Read };
+export type Place = {
+  at: readonly string[];
+  index?: number;
+  offers?: readonly Ref[];
+  applied?: Read;
+  // What the lambdas it was drawn within bound, for the way back to read.
+  bound?: Readonly<Record<string, Value>>;
+  // The read its uses stand in, where it is not the root's: one the chassis applied a
+  // component made of data by.
+  read?: Read;
+};
 
 // The chassis's actions, where a drawing stands:
 //   read     the field, as the drawing renders: the value, or nothing until it answers;
@@ -92,6 +102,8 @@ export type Drawer = {
   // The components realized here, and what each is called, by id.
   realized: ReadonlyMap<string, Realization>;
   names: ReadonlyMap<string, string>;
+  // The components made of data, drawn by what their bodies give, by id.
+  composed?: readonly string[];
   // The component drawn where several could draw a value, given them and the value; the
   // one drawing what no component takes by a type of the field; and the one drawn in
   // place of a drawing that failed, given the problem.
@@ -108,7 +120,14 @@ export type Drawer = {
 // A drawing as it leaves the engine: the component it names, or none, what it was given,
 // where it stands, and the offers standing there; or, where what it is given failed, the
 // problem, said in its place.
-export type Drawing = { $draw: Ref | null; given: Value[]; at: string[]; offers?: Ref[]; problem?: string };
+export type Drawing = {
+  $draw: Ref | null;
+  given: Value[];
+  at: string[];
+  offers?: Ref[];
+  bound?: Record<string, Value>;
+  problem?: string;
+};
 
 export const isDrawing = (value: unknown): value is Drawing =>
   isRecord(value) && "$draw" in value && Array.isArray(value.given) && Array.isArray(value.at);
@@ -145,7 +164,12 @@ const patience = 2000;
 export async function draw(into: Element, root: Read, given: Drawer): Promise<() => void> {
   const find =
     given.find ??
-    finder((read) => given.engine.read(read), given.glass, [...given.realized.keys()], given.fallback);
+    finder(
+      (read) => given.engine.read(read),
+      given.glass,
+      [...given.realized.keys(), ...(given.composed ?? [])],
+      given.fallback,
+    );
   const standIns = new WeakMap<Node, Node>();
   const hostNodes = new WeakSet<Node>();
   const drawer: Rooted = {
@@ -279,7 +303,11 @@ function ioAt(
     if (!hosts.has(key))
       hosts.set(
         key,
-        hostAt({ at: place.at, index, ...(place.offers && { offers: place.offers }) }, drawer, io),
+        hostAt(
+          { at: place.at, index, ...(place.offers && { offers: place.offers }), ...(place.read && { read: place.read }) },
+          drawer,
+          io,
+        ),
       );
     const host = hosts.get(key)!;
     host.place.index = index;
@@ -295,8 +323,8 @@ function ioAt(
     // knows what an offer filled; else from the page's root, by the uses it stands at.
     const [from, at] = place.applied
       ? [place.applied, [(place.applied.gives as Ref).$ref]]
-      : [drawer.root, place.at];
-    const answer = await drawer.engine.read(proposing(drawer.glass, from, at, value));
+      : [place.read ?? drawer.root, place.at];
+    const answer = await drawer.engine.read(proposing(drawer.glass, from, at, value, place.bound));
     if (!("value" in answer)) throw new Error(answer.problem);
     return answer.value;
   }
@@ -499,6 +527,8 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
     at: readonly string[],
     offers: readonly Ref[],
     applied?: Read,
+    bound?: Readonly<Record<string, Value>>,
+    read?: Read,
   ): Made {
     const realization = drawer.realized.get(component);
     if (!realization) throw new Error(`the component ${component} has no realization here`);
@@ -509,6 +539,8 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
         return place.index;
       },
       ...(offers.length > 0 && { offers }),
+      ...(bound && { bound }),
+      ...(read && { read }),
       get applied() {
         return making.applied;
       },
@@ -603,7 +635,7 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
 
     try {
       const picked = chosen?.for === JSON.stringify(value) ? chosen.component : undefined;
-      const shown = after(componentOf(value, place, drawer, picked), ({ component, given, at, offers, applied }) => {
+      const shown = after(componentOf(value, place, drawer, picked), ({ component, given, at, offers, applied, bound, read }) => {
         if (mine !== turn) return;
         found();
         const where = at.join("/");
@@ -617,7 +649,7 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
         }
 
         abandon();
-        const fresh = made(component, given, at, offers, applied);
+        const fresh = made(component, given, at, offers, applied, bound, read);
         next = { made: fresh, since: setTimeout(() => host.shown(true), patience) };
         drawer.waiting.add(host);
         drawer.check();
@@ -700,23 +732,54 @@ function checker(drawer: Rooted) {
 // drawing names, where it is realized here; else the one picked for it; else the one
 // found for what it was given; or, where several are found, the one that chooses, given
 // them and the value.
-function componentOf(value: Value, place: Place, drawer: Rooted, chosen?: string) {
+function componentOf(value: Value, place: Place, drawer: Rooted, chosen?: string): Maybe<Shown> {
   const drawing = isDrawing(value) ? value : undefined;
   if (drawing?.problem !== undefined) throw new Error(drawing.problem);
   const given = drawing ? drawing.given : [value];
   const at = drawing ? drawing.at : place.at;
   const offers = drawing?.offers ?? place.offers ?? [];
+  const bound = drawing?.bound ?? place.bound;
+  const read = place.read;
   const named = drawing?.$draw?.$ref;
-  if (named && drawer.realized.has(named)) return { component: named, given, at, offers };
+  if (named && drawer.realized.has(named)) return { component: named, given, at, offers, bound, read };
 
   const use = useOf(value);
   const picked = chosen ?? (use && drawer.picked.get(use));
-  if (picked) return within(picked, given, at, offers, drawer);
+  const drawnBy = (component: string) =>
+    drawer.realized.has(component)
+      ? after(within(component, given, at, offers, drawer), (found) => ({ ...found, bound, read }))
+      : composed(component, given, offers, place, drawer);
+  if (picked) return drawnBy(picked);
 
   return after(drawer.find(given), (found) => {
     if ("among" in found)
-      return { component: drawer.choose, given: [found.among.map(ref), given[0] ?? null], at, offers };
-    return within(found.component, given, at, offers, drawer);
+      return { component: drawer.choose, given: [found.among.map(ref), given[0] ?? null], at, offers, bound, read };
+    return drawnBy(found.component);
+  });
+}
+
+// What the chassis shows where a drawing stands: the component drawing it, what it is
+// given, where it stands, the offers standing there, what lambdas bound, the read the
+// chassis applied it by within offers, and the read its uses stand in.
+type Shown = {
+  component: string;
+  given: Value[];
+  at: readonly string[];
+  offers: readonly Ref[];
+  bound?: Readonly<Record<string, Value>>;
+  applied?: Read;
+  read?: Read;
+};
+
+// A component made of data, found for what it was given: applied by the engine, within the
+// offers standing there, and what its body gives drawn in its place, by what draws that,
+// standing in the read that applied it, so what is drawn within it walks back from there.
+function composed(component: string, given: Value[], offers: readonly Ref[], place: Place, drawer: Rooted) {
+  const asked = offering(drawer.glass, component, given, offers);
+  return drawer.engine.read(asked).then((answer) => {
+    if (!("value" in answer)) throw new Error(answer.problem);
+    if (!isDrawing(answer.value)) throw new Error(`${component}, made of data, draws nothing`);
+    return componentOf(answer.value, { ...place, read: asked }, drawer);
   });
 }
 

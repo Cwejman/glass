@@ -40,7 +40,17 @@ export const isClosure = (value: unknown): value is Closure =>
 // beneath as it fills within a read. Only the evaluator makes one, as it does a lambda, so
 // nothing written as data can pass for one; as it leaves the engine it is the record it
 // holds.
-export type Drawing = { $draw: Ref | null; given: Value[]; at: string[]; offers?: Ref[]; problem?: string };
+// It carries too what the lambdas it was drawn within bound, where each is a plain value,
+// a holon pointed at, words, a number, a truth, by the placeholder's id: the way back
+// (back.ts) reads a placeholder there as what it was bound to.
+export type Drawing = {
+  $draw: Ref | null;
+  given: Value[];
+  at: string[];
+  offers?: Ref[];
+  bound?: Record<string, Value>;
+  problem?: string;
+};
 const drawings = new WeakSet<object>();
 
 export function drawing(
@@ -49,12 +59,14 @@ export function drawing(
   at: readonly string[],
   offers: readonly Ref[] = [],
   problem?: string,
+  bound: Record<string, Value> = {},
 ): Value {
   const made = {
     $draw,
     given,
     at: [...at],
     ...(offers.length > 0 && { offers: offers.map(({ $ref }) => ({ $ref })) }),
+    ...(Object.keys(bound).length > 0 && { bound }),
     ...(problem !== undefined && { problem }),
   };
   drawings.add(made);

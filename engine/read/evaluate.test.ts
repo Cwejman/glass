@@ -464,15 +464,15 @@ describe("drawing", () => {
     ]);
   });
 
-  test("a component applied within a lambda is placed where the lambda was written", async () => {
+  test("a component applied within a lambda is placed where the lambda was written, carrying what it bound", async () => {
     const read = await field();
     const { holons, use, placeholder, function: held, view, drawn } = components();
     const x = placeholder(kinds.number, "x");
     const each = use(view, x);
 
     expect((await read(use("map", [1, 2], held([x], each)), holons)).value).toEqual([
-      drawn([1], [each.$ref]),
-      drawn([2], [each.$ref]),
+      { ...drawn([1], [each.$ref]), bound: { [x.$ref]: 1 } },
+      { ...drawn([2], [each.$ref]), bound: { [x.$ref]: 2 } },
     ]);
   });
 

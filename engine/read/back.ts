@@ -8,7 +8,8 @@
 // a set matched by type, not a list in order (23/17). Where none fits, or more than one
 // does, there is no way back. From that argument the walk goes outward:
 //   - a use of get(holon, key) ends it: the change is that holon with key set to the value,
-//     or, of the key name, the holon named the value;
+//     or, of the key name, the holon named the value; where either is a placeholder a
+//     lambda bound as the drawing was made, it is what it was bound to;
 //   - a use of each(list, fn) goes on into its list, given each item of the value taken
 //     back: a drawing of the component fn gives back what it was given first, any other
 //     item what the reverse fn names makes of it;
@@ -71,14 +72,14 @@ export function back({ field, apply }: Calling): Record<string, Native> {
   // arguments give, where each is a value written or quoted; one given anything else
   // stops the walk. An optional placeholder left unfilled was given the nearest offer of
   // its type, and the walk ends at that holon.
-  async function argument(at: readonly string[], place: number, value: Value): Promise<Value> {
+  async function argument(at: readonly string[], place: number, value: Value, bound: Rec): Promise<Value> {
     const use = at.length ? await useOf(at.at(-1)!) : null;
     if (!use) return null;
 
     const input = inputOf(use.fn);
     const each = input?.length === use.args.length;
     if (each || !input?.slice(0, place + 1).some((link) => link.$optional))
-      return place in use.args ? expression(use.args[place], at, value) : null;
+      return place in use.args ? expression(use.args[place], at, value, bound) : null;
 
     const places = await Promise.all(
       input.map(async (link) => {
@@ -92,7 +93,7 @@ export function back({ field, apply }: Calling): Record<string, Native> {
     const fit = (place: Place, arg: Given) => fits(place.types, arg, known);
     const { taking } = await matched(places as Place[], given as Given[], fit);
     const taken = taking[place];
-    if (taken !== undefined) return expression(use.args[taken], at, value);
+    if (taken !== undefined) return expression(use.args[taken], at, value, bound);
     return places[place]?.optional ? offeredBack(places[place]!, at, value) : null;
   }
 
@@ -154,29 +155,29 @@ export function back({ field, apply }: Calling): Record<string, Native> {
   }
 
   // An expression written in the last use of at, proposed a value.
-  async function expression(written: unknown, at: readonly string[], value: Value): Promise<Value> {
+  async function expression(written: unknown, at: readonly string[], value: Value, bound: Rec): Promise<Value> {
     if (!isRef(written)) return null;
 
     const use = await useOf(written.$ref);
     if (use) {
       const { native, reverse } = use.fn.body;
-      if (native === "get") return set(use.args, value);
-      if (native === "each") return unapplied(use.args, at, value);
+      if (native === "get") return set(use.args.map((arg) => boundTo(arg, bound)), value);
+      if (native === "each") return unapplied(use.args, at, value, bound);
       if (!isRef(reverse) || !use.args.length) return null;
 
       const [first, ...rest] = use.args;
       if (!rest.every(isLiteral)) return null;
-      return expression(first, at, await apply(reverse, [value, ...(rest as Value[])]));
+      return expression(first, at, await apply(reverse, [value, ...(rest as Value[])]), bound);
     }
 
     const around = at.length > 1 ? await useOf(at.at(-2)!) : null;
     const place = around && inputOf(around.fn)?.findIndex((link) => link.$ref === written.$ref);
     if (place === null || place === undefined || place < 0) return null;
-    return argument(at.slice(0, -1), place, value);
+    return argument(at.slice(0, -1), place, value, bound);
   }
 
   // each(list, fn) given a list: the list it would be given, item by item, walked on.
-  async function unapplied([items, fn]: unknown[], at: readonly string[], value: Value): Promise<Value> {
+  async function unapplied([items, fn]: unknown[], at: readonly string[], value: Value, bound: Rec): Promise<Value> {
     const applying = isRef(fn) && !(fn as { $holds?: boolean }).$holds ? await known(fn.$ref) : null;
     if (!applying?.applicable || !Array.isArray(value)) return null;
 
@@ -189,7 +190,7 @@ export function back({ field, apply }: Calling): Record<string, Native> {
 
     const given = await Promise.all(value.map(back));
     if (given.some((item) => item === undefined)) return null;
-    return expression(items, at, given as Value[]);
+    return expression(items, at, given as Value[], bound);
   }
 
   // The change get(holon, key) is walked back to: the holon, its body's key the value; or,
@@ -225,13 +226,14 @@ export function back({ field, apply }: Calling): Record<string, Native> {
   }
 
   return {
-    // back(at, value): the change that would make the drawing at at be given the value,
-    // at the placeholder it fits, or null where there is no way back.
-    back: async ([at, value]) => {
+    // back(at, value, bound): the change that would make the drawing at at be given the
+    // value, at the placeholder it fits, a placeholder a lambda bound read as what it was
+    // bound to, or null where there is no way back.
+    back: async ([at, value, bound]) => {
       if (!Array.isArray(at) || !at.every((id) => typeof id === "string")) return null;
       const proposed = value ?? null;
       const place = await fitting(at as string[], proposed);
-      return place === null ? null : argument(at as string[], place, proposed);
+      return place === null ? null : argument(at as string[], place, proposed, isRecord(bound ?? null) ? (bound as Rec) : {});
     },
   };
 }
@@ -241,6 +243,11 @@ function isDrawingOf(value: Value, component: string): value is { given: Value[]
   const { $draw, given } = isRecord(value) ? (value as Rec) : {};
   return isRef($draw) && $draw.$ref === component && Array.isArray(given);
 }
+
+// An argument written as a placeholder a lambda bound, as what it was bound to; any other
+// as it is written.
+const boundTo = (written: unknown, bound: Rec): unknown =>
+  isRef(written) && Object.hasOwn(bound, written.$ref) ? bound[written.$ref] : written;
 
 // A value written as it is: no reference anywhere in it, so it gives itself.
 function isLiteral(written: unknown): boolean {

@@ -229,8 +229,8 @@ export async function shipInterface(
       ]),
       native(
         "back",
-        "The way back: the change that would make the drawing standing at the uses given be given the value, at the one placeholder of its input whose type it fits, or null where there is none.",
-        [placeholder("at", kinds.list!), placeholder("value", kinds.value!)],
+        "The way back: the change that would make the drawing standing at the uses given be given the value, at the one placeholder of its input whose type it fits, a placeholder a lambda bound read as what it was bound to, or null where there is none.",
+        [placeholder("at", kinds.list!), placeholder("value", kinds.value!), placeholder("bound", kinds.record!, true)],
       ),
       native(
         "each",

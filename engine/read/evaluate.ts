@@ -75,7 +75,7 @@ export type Frame = {
 
 // Where a function is applied: the uses walked to the frame applying it, and the use
 // applying it, where a use does.
-type Where = { around: readonly string[]; use?: string; up?: Frame };
+type Where = { around: readonly string[]; use?: string; up?: Frame; within?: Frame };
 
 // The most steps one read may take, so a function that never ends is stopped.
 const most = 10_000_000;
@@ -307,7 +307,7 @@ export function evaluator(field: Field) {
       const given = () => args.map((arg) => givenAt(arg, within));
 
       if (!fn)
-        return drawn(null, [...frame.at, id], within.offers, () => all(given().map(({ value }) => value())));
+        return drawn(null, [...frame.at, id], within.offers, within, () => all(given().map(({ value }) => value())));
 
       return after(argOf(fn, within), (applying) => {
         if (isClosure(applying)) return applied(applying, given(), within.offers, { around: frame.at });
@@ -317,7 +317,7 @@ export function evaluator(field: Field) {
         return after(functionOf(applying.$ref), ({ native }) => {
           if (native && structural[native]) return structural[native]!(args, writtenAt(within));
           if (native && lazy[native]) return lazy[native]!(args.map((arg) => deferredAt(arg, within)));
-          return applied(applying, given(), within.offers, { around: frame.at, use: id });
+          return applied(applying, given(), within.offers, { around: frame.at, use: id, within });
         });
       });
     });
@@ -356,7 +356,7 @@ export function evaluator(field: Field) {
   // its placeholders bound, within the frame it was written in, if it was held there. A
   // component is drawn where it is applied, or its body worked out a step further there.
   function called(id: string, given: Given[], offers: readonly Ref[], where: Where): Maybe<Value> {
-    const { around, use, up } = where;
+    const { around, use, up, within } = where;
     const place = use === undefined ? around : [...around, use];
 
     return after(functionOf(id), ({ name, native, input, body, component }) => {
@@ -367,7 +367,7 @@ export function evaluator(field: Field) {
       if (native && byValue[native]) return after(valuesOf(input, given, offers), byValue[native]!);
 
       if (component && body === undefined)
-        return drawn(ref(id), place, offers, () => valuesOf(input, given, offers));
+        return drawn(ref(id), place, offers, within, () => valuesOf(input, given, offers));
       if (body === undefined) throw new Error(`${name} names no native and holds no body`);
 
       const at = component ? place : (up?.at ?? around);
@@ -375,18 +375,21 @@ export function evaluator(field: Field) {
     });
   }
 
-  // A drawing of what it is given, or of the problem working that out met.
+  // A drawing of what it is given, or of the problem working that out met, with what the
+  // lambdas around where it was drawn bound.
   function drawn(
     component: Ref | null,
     at: readonly string[],
     offers: readonly Ref[],
+    frame: Frame | undefined,
     given: () => Maybe<Value[]>,
   ): Maybe<Value> {
+    const bound = boundAll(frame);
     const failed = (problem: unknown) =>
-      drawing(component, [], at, offers, problem instanceof Error ? problem.message : String(problem));
+      drawing(component, [], at, offers, problem instanceof Error ? problem.message : String(problem), bound);
 
     try {
-      const values = after(given(), (values) => drawing(component, values, at, offers));
+      const values = after(given(), (values) => drawing(component, values, at, offers, undefined, bound));
       return waits(values) ? values.catch(failed) : values;
     } catch (problem) {
       return failed(problem);
@@ -527,6 +530,17 @@ function valued(value: Value): Deferred {
   });
 }
 
+// What every frame from this one out bound to a plain value, a holon pointed at, words, a
+// number or a truth, the nearer binding standing where two bind one placeholder.
+function boundAll(frame: Frame | undefined): Record<string, Value> {
+  const all: Record<string, Value> = {};
+  for (let at = frame; at; at = at.up)
+    for (const [key, value] of at.bound)
+      if (!(key in all) && (value === null || ["string", "number", "boolean"].includes(typeof value) || isRef(value)))
+        all[key] = isRef(value) ? { $ref: value.$ref } : value;
+  return all;
+}
+
 function boundIn(frame: Frame | undefined, key: string): Value | undefined {
   for (let at = frame; at; at = at.up) if (at.bound.has(key)) return at.bound.get(key)!;
   return undefined;
@@ -537,12 +551,13 @@ function boundIn(frame: Frame | undefined, key: string): Value | undefined {
 function outward(value: Value): Value {
   if (isClosure(value)) return { function: value.fn };
   if (isDrawing(value)) {
-    const { $draw, given, at, offers, problem } = value;
+    const { $draw, given, at, offers, bound, problem } = value;
     return {
       $draw,
       given: given.map(outward),
       at,
       ...(offers && { offers }),
+      ...(bound && { bound }),
       ...(problem !== undefined && { problem }),
     };
   }

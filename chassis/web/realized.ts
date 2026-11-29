@@ -1,5 +1,6 @@
 // The components realized on a surface, as the field says: each component whose holon
-// names its code there, under realized, is drawn by that code's default export. Whoever
+// names its code there, under realized, is drawn by that code's default export; and those
+// made of data, holding a body and no code, drawn by what their bodies give. Whoever
 // starts the chassis says how code is loaded, the page from what was built, a test from
 // the source, and which components the chassis draws for its own cases, by route.
 //
@@ -25,13 +26,13 @@ export async function realizedOn(
   surface: string,
   load: Load,
   own: Own,
-): Promise<Pick<Drawer, "realized" | "names" | keyof Own>> {
+): Promise<Pick<Drawer, "realized" | "names" | "composed" | keyof Own>> {
   const asked = await read(
     applying(
       glass,
       "parse",
       `find(?c, [?c, "instance", @glass:interface/component])
-        | map(c => {component: c, name: c.name, code: c.realized.${surface}})`,
+        | map(c => {component: c, name: c.name, code: c.realized.${surface}, made: c.body})`,
     ),
   );
   if (!("value" in asked)) throw new Error(asked.problem);
@@ -39,8 +40,8 @@ export async function realizedOn(
   if (!("value" in answer)) throw new Error(answer.problem);
 
   // Every component, by its id: what it is called, and its code here, where it has some.
-  const each = (answer.value as { component: Value; name: string; code: string | null }[]).flatMap(
-    ({ component, name, code }) => (isRef(component) ? [{ id: component.$ref, name, code }] : []),
+  const each = (answer.value as { component: Value; name: string; code: string | null; made: Value }[]).flatMap(
+    ({ component, name, code, made }) => (isRef(component) ? [{ id: component.$ref, name, code, made }] : []),
   );
   const coded = each.filter(({ code }) => code);
   const loaded = await Promise.all(coded.map(({ code }) => load(code!)));
@@ -48,6 +49,7 @@ export async function realizedOn(
   return {
     realized: new Map(coded.map(({ id }, i) => [id, loaded[i]!])),
     names: new Map(each.map(({ id, name }) => [id, name])),
+    composed: each.filter(({ code, made }) => !code && made !== null && made !== undefined).map(({ id }) => id),
     ...(await found(read, own)),
   };
 }
