@@ -12,6 +12,7 @@ import type { BunPlugin } from "bun";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { holonsHere, storesHere } from "../stores.ts";
+import { themeCss } from "./theme.ts";
 import { blobsOf } from "../stores/strata/head.ts";
 import { folderStorages } from "../stores/strata/storage/folder.ts";
 
@@ -91,6 +92,11 @@ const styled = await Bun.build({
 if (!styled.success) throw new AggregateError(styled.logs, "building the look");
 cpSync(join(look, "fonts"), join(dist, "fonts"), { recursive: true });
 
+// The look's numbers, as the theme the components ship gives them, each in the unit its
+// type's mould gives it: written from the field at every build, so the stylesheet keeps
+// none of its own, and the page is drawn by them before it reads the field.
+writeFileSync(join(dist, "theme.css"), await themeCss());
+
 // The page, and the page again as 404.html, which a static host such as GitHub's pages
 // serves at every path it holds nothing at: so the page opens at any path of the site,
 // a single-page app, its location taking every path (page.ts). Everything the page names
@@ -142,3 +148,4 @@ for (const [name, { folder }] of await storesHere()) {
 }
 
 for (const output of built.outputs) console.log(output.path.slice(repo.length + 1));
+

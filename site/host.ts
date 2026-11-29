@@ -19,6 +19,8 @@ import { nameOf } from "../stores/strata/storage/storage.ts";
 
 type Hosting = {
   port: number;
+  // The look's numbers, written anew for each page served, where the host is given how.
+  theme?: () => Promise<string>;
   // Each store by the name it is served by, and the folder that keeps it.
   stores: Record<string, string>;
   site: string;
@@ -26,7 +28,7 @@ type Hosting = {
 
 const blobName = /^[0-9a-f]{64}$/;
 
-export function host({ port, stores, site }: Hosting) {
+export function host({ port, stores, site, theme }: Hosting) {
   const headers = { "access-control-allow-origin": "*", "cache-control": "no-cache" };
 
   // A store's file as the page asks for it: a head, or a blob, gzipped; none else.
@@ -88,6 +90,9 @@ export function host({ port, stores, site }: Hosting) {
             : await storeWrite(stores[name]!, rest, request);
         return answer ?? new Response("not here", { status: 404 });
       }
+
+      if (path === "/theme.css" && theme)
+        return new Response(await theme(), { headers: { ...headers, "content-type": "text/css" } });
 
       const file = Bun.file(join(site, path.endsWith("/") ? `${path}index.html` : path));
       if (await file.exists()) return new Response(file, { headers });

@@ -46,7 +46,7 @@ beforeAll(async () => {
   await Bun.write(join(site, "index.html"), '<html lang="en"></html>');
   await Bun.write(join(site, "404.html"), '<html lang="en"></html>');
   await committed([{ id: "1M75HB35AC75004", instance: [], name: "notes", body: {} }], "a note");
-  hosted = host({ port: 0, stores: { notes: folder }, site });
+  hosted = host({ port: 0, stores: { notes: folder }, site, theme: async () => ":root { --s2: 8px; }" });
 });
 
 afterAll(() => {
@@ -110,4 +110,10 @@ test("a history's head says the host takes writes: a blob kept where its bytes a
   expect(await (await fetch(`${at}head`)).text()).toBe(name);
   // The head put back, so the store stays readable for the tests after.
   await fetch(`${at}head`, { method: "POST", body: JSON.stringify({ from: name, to: before }) });
+});
+
+test("the look's numbers are written anew for each page, where the host is given how", async () => {
+  const served = await fetch(`${hosted.url}theme.css`);
+  expect(served.headers.get("content-type")).toBe("text/css");
+  expect(await served.text()).toBe(":root { --s2: 8px; }");
 });

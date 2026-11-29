@@ -1,7 +1,8 @@
 /* The web chassis's tokens: the values the components' look is made of, each opened as a
-   variable to be tuned. Its numbers are what a theme in the field gives, where the page is
-   themed (components/web/themed.tsx): these are what stand until it is read, and what a
-   theme does not give. A palette in light and
+   variable to be tuned. Its numbers are not here: the theme in the field gives them, in
+   theme.css, written from the components' Theme at every build (site/build.ts), and live
+   wherever the page is themed (components/web/themed.tsx). What stands here is the palette
+   and what is worked out from the numbers. A palette in light and
    dark. One spacing scale, 4 8 12 16 24 32 48; one gutter at the page's edges, and
    nothing inset again within it; prose kept to a measure. One type scale: body text for
    everything read, card and field and bar alike, a lede too; small for what is said about
@@ -21,18 +22,7 @@
   --serif: "Source Serif 4", Charter, Georgia, serif;
   --sans: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --mono: "Source Code Pro", ui-monospace, "SF Mono", Menlo, monospace;
-  --s1: 4px;
-  --s2: 8px;
-  --s3: 12px;
-  --s4: 16px;
-  --s5: 24px;
-  --s6: 32px;
-  --s7: 48px;
-  --gutter-wide: 32px;
-  --gutter-narrow: 16px;
   --gutter: var(--gutter-wide);
-  --measure: 42rem;
-  --radius: 10px;
   /* Where what scrolls meets an edge it fades itself out, eased, so no edge is felt. */
   --fade-in: linear-gradient(
     transparent,
@@ -62,28 +52,15 @@
   );
   /* The bar: its controls' height, its place from the top, and how much of the page it
      covers; the title stands a gap below it. */
-  --control: 28px;
-  --bar-top: var(--s4);
   --bar-height: calc(var(--bar-top) + var(--control) + var(--s2));
-  --title-gap: 64px;
   /* What scrolls is gone behind the bar, fades in over fade-top below it, the title at
      rest standing just clear of it, and fades out over fade-bottom at the foot. */
   --fade-from: var(--bar-height);
-  --fade-top: 64px;
-  --fade-bottom: 64px;
   /* How long a surface takes to change: pointed at, and let go. */
-  --quick: 0.25s;
-  --slow: 0.6s;
   /* Three registers, and prose headings above them. Small for what frames the page (the
      bar, keys, the breadcrumb, quiet lines), body for what is read, a notch up for what
      names a card or opens a brief. Headings climb from body by one ratio, h5 kept to the
      notch, and the page title takes the next step on top. */
-  --size-small: 0.8125rem;
-  --size-body: 1rem;
-  --size-up: 1.125rem;
-  --size-title: 1.25rem;
-  --ratio-wide: 1.35;
-  --ratio-narrow: 1.25;
   --ratio: var(--ratio-wide);
   --size-h5: var(--size-up);
   --size-h4: calc(var(--size-body) * var(--ratio) * 1.1);
