@@ -21,7 +21,7 @@ import { working } from "./busy.ts";
 import { placing } from "./place.tsx";
 import { overlays } from "../chassis/web/overlay.ts";
 import { keyed } from "../chassis/web/keys.ts";
-import { documented } from "../integrations/document/document.ts";
+import { begun as documentBegun, documentStore, documented } from "../integrations/document/document.ts";
 import { buffer } from "../stores/buffer/buffer.ts";
 import { begun } from "../stores/buffer/string.ts";
 import { isRecord } from "../engine/read/values.ts";
@@ -76,12 +76,16 @@ try {
   const theme = "value" in home ? await engine.read(home.value as unknown as Read) : home;
   if ("value" in theme && theme.value && typeof theme.value === "object" && "$ref" in theme.value) {
     const held = new MessageChannel();
-    serveObject(portChannel(held.port2), buffer());
-    await documented(engine, glass, objectServedOn<Store>(portChannel(held.port1)), {
-      theme: theme.value as { $ref: string },
-      asks: 'get(@location:params, "q")',
-      name: "Glass",
-    });
+    serveObject(portChannel(held.port2), documentStore());
+    await engine.mount("document", objectServedOn<Store>(portChannel(held.port1)), { write: true });
+    await engine.commit(
+      documentBegun("document", glass, {
+        theme: theme.value as { $ref: string },
+        asks: 'get(@location:params, "q")',
+        name: "Glass",
+      }),
+    );
+    await documented(engine, glass, "@document:document");
   }
 
   const read = await engine.read(applying(glass, "parse", root));

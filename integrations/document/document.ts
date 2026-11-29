@@ -10,58 +10,80 @@
 //   name   the site's name: the tab says what is asked, then the name, or the name alone.
 //
 // Change the holon and the page follows: another theme, or another title. It keeps only
-// the present, as a buffer does, and lives as long as the page.
+// the present, as a buffer does, and lives as long as the page. Whoever sets glass up
+// starts its store, mounts it and begins it (documentStore, begun), as any store is; the
+// document then only follows the holon it is told of (documented).
 
 import type { Answer, Engine, Read } from "../../engine/engine.ts";
 import { isRecord, isRef, type Ref, type Value } from "../../engine/read/values.ts";
 import { applying, type Glass } from "../../language/shipped.ts";
 import type { Store } from "../../stores/store.ts";
+import type { Change } from "../../engine/commit/change.ts";
+import { buffer } from "../../stores/buffer/buffer.ts";
 
-// The variables a theme sets, each a number in its unit, by its name.
+// The variables a theme sets on the page: each number its body holds, by the key's name,
+// in the unit its type's mould gives that key.
 export function variablesOf(theme: Value, moulds: Value): Record<string, string> {
-  const units: Record<string, string> = {};
-  for (const mould of Array.isArray(moulds) ? moulds : [])
-    if (isRecord(mould))
-      for (const [key, field] of Object.entries(mould as Record<string, Value>))
-        if (isRecord(field) && typeof (field as Record<string, Value>).unit === "string")
-          units[key] = (field as Record<string, Value>).unit as string;
-  const held = isRecord(theme) ? (theme as Record<string, Value>).body : undefined;
-  const body = isRecord(held ?? null) ? (held as Record<string, Value>) : {};
+  const units = unitsOf(moulds);
+  const numbers = Object.entries(recordOf(recordOf(theme).body)).filter(isNumber);
+
+  return Object.fromEntries(numbers.map(([key, value]) => [`--${key}`, `${value}${units[key] ?? ""}`]));
+}
+
+// The unit each key is given, by the moulds of a holon's types, where one says it.
+function unitsOf(moulds: Value): Record<string, string> {
+  const entries = (Array.isArray(moulds) ? moulds : []).flatMap((mould) => Object.entries(recordOf(mould)));
+
   return Object.fromEntries(
-    Object.entries(body)
-      .filter((entry): entry is [string, number] => typeof entry[1] === "number" && Number.isFinite(entry[1]))
-      .map(([key, value]) => [`--${key}`, `${value}${units[key] ?? ""}`]),
+    entries.flatMap(([key, field]) => {
+      const { unit } = recordOf(field);
+      return typeof unit === "string" ? [[key, unit]] : [];
+    }),
   );
 }
+
+// A value as a record, or an empty one where it is none.
+const recordOf = (value: Value | undefined): Record<string, Value> =>
+  value !== undefined && isRecord(value) ? (value as Record<string, Value>) : {};
+
+const isNumber = (entry: [string, Value]): entry is [string, number] =>
+  typeof entry[1] === "number" && Number.isFinite(entry[1]);
 
 // What the document is begun with.
 export type Begun = { theme: Ref; asks: string; name: string };
 
-type Following = Pick<Engine, "read" | "subscribe" | "commit" | "mount">;
+// The store the document is kept in: the present alone, as a buffer keeps it, living as
+// long as the page. Whoever sets glass up starts it and mounts it, as any store.
+export const documentStore = (): Store => buffer();
 
-// The document begun in a store of its own, mounted as document, and followed: the page's
-// root given the theme's numbers, the tab its title. The function returned lets it go.
-export async function documented(
-  engine: Following,
-  glass: Glass,
-  store: Store,
-  begun: Begun,
-  root: HTMLElement = document.documentElement,
-): Promise<() => void> {
-  await engine.mount("document", store, { write: true });
-  const made = await engine.commit({
+// The change that begins the document, in the store mounted under the name given: its
+// root, and the document holon, given what it is begun with.
+export function begun(name: string, glass: Glass, given: Begun): Change {
+  return {
     holons: [
-      { id: "~store", instance: [glass.store], name: "document", body: { shape: { $ref: "~shape" }, contents: [{ $ref: "~document", $holds: true }] } },
-      { id: "~document", instance: [], name: "document", body: { ...begun } },
-      { id: "~shape", instance: [glass.shape], name: "the document's own", body: {} },
+      {
+        id: "~store",
+        instance: [glass.store],
+        name,
+        body: { shape: { $ref: "~shape" }, contents: [{ $ref: "~document", $holds: true }] },
+      },
+      { id: "~document", instance: [], name: "document", body: { ...given } },
+      { id: "~shape", instance: [glass.shape], name: `${name}'s own`, body: {} },
     ],
     says: "the document begun",
-    into: "document",
+    into: name,
     at: {},
-  } as never);
-  if (!("ids" in made)) throw new Error(`the document could not be begun: ${JSON.stringify(made)}`);
-  const id = (made.ids as Record<string, string>)["~document"]!;
+  };
+}
 
+// The document followed, by the read naming it: the page's root given the theme's
+// numbers, the tab its title. The function returned lets it go.
+export async function documented(
+  engine: Pick<Engine, "read" | "subscribe">,
+  glass: Glass,
+  named: string,
+  root: HTMLElement = document.documentElement,
+): Promise<() => void> {
   // A read written as text, read once by the language.
   const parsed = async (text: string): Promise<Read> => {
     const answer = await engine.read(applying(glass, "parse", text));
@@ -113,7 +135,7 @@ export async function documented(
     } else document.title = name;
   }
 
-  const stop = await engine.subscribe(await parsed(`holon(@${id})`), (answer) => void follow(valued(answer)));
+  const stop = await engine.subscribe(await parsed(`holon(${named})`), (answer) => void follow(valued(answer)));
   return () => {
     stop();
     letGo();
