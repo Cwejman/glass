@@ -101,3 +101,12 @@
 .start .lede {
   color: var(--quiet);
 }
+
+/* The answer stands as a column, where it stands and then what it gives, the latter
+   scrolling within whatever length the answer is given. */
+.answer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}

@@ -23,6 +23,9 @@
 }
 .overlay {
   position: fixed;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   pointer-events: auto;
   max-width: min(32rem, calc(100vw - 2 * var(--s6)));
   max-height: calc(100dvh - 2 * var(--s6));
@@ -51,6 +54,11 @@
 }
 .layer > .outline[hidden] {
   display: none;
+}
+/* What an overlay draws is given its length, so a list down it bounds its shares. */
+.overlay > .drawn > * {
+  flex: 1 1 auto;
+  min-height: 0;
 }
 /* An overlay holding a reader is as wide as a reading wants. */
 .overlay:has(.answer) {

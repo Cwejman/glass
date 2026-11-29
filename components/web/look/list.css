@@ -61,3 +61,13 @@
 .list.sized > .edge:focus-visible {
   outline: none;
 }
+/* A sized list down the page bounds each share to its length, so what a growing share
+   holds fills it and scrolls within, as an answer does, and nothing runs past the list. */
+.list.sized:not(.row) > .share {
+  display: flex;
+  flex-direction: column;
+}
+.list.sized:not(.row) > .share > .drawn > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}

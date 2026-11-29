@@ -34,7 +34,7 @@ const written = {
     text | parse | steps | each(Pill) | List(@glass:interface/row),
     ExpressionInput(text)
   ], @glass:interface/row)`,
-  Reader: "text => List([Search(text), Answer(parse(text))])",
+  Reader: "text => List([Search(text), Answer(parse(text))], {each: [{fit: true}, {grow: 1}]})",
 };
 
 // The functions the interface reads by, written in the language upon the natives, each
