@@ -4,10 +4,12 @@
 // written in the language: Reader, given what the address asks, its param q, as the
 // location projects it (integrations/location/location.ts).
 //
-// The site's stores are listed here, in its code. Published stores are read-only: their
-// blobs are fetched from the site, each store's whole once it opens, and kept in OPFS.
-// The home is the reader's own, kept only in this browser; it and the location are the
-// stores written to.
+// The site's stores are listed here, in its code. Each published store is the reader's
+// clone of it: its blobs fetched from the site, the whole once it opens, and kept in OPFS,
+// and written to here, its head then the clone's own; where the site takes writes, as the
+// host on this machine does, each move is sent to it too, so an edit lands in the store on
+// disk (stores/strata/storage/browser.ts). The home is the reader's own, kept only in this
+// browser; it and the location are written to too.
 
 import type { Engine, Read } from "../engine/engine.ts";
 
@@ -47,7 +49,7 @@ try {
   const engine = await runtime.run<Engine>(engineCode);
 
   for (const name of ["glass", "components", "wiki", "author", "paper", "paper-readings"])
-    await engine.mount(name, await runtime.run<Store>(strataCode, published(name)));
+    await engine.mount(name, await runtime.run<Store>(strataCode, published(name)), { write: true });
 
   await engine.mount("home", await runtime.run<Store>(strataCode, { folder: "home" }), { write: true });
 

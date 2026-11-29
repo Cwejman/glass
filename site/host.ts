@@ -5,8 +5,17 @@
 // head and blobs, and its index's within at index/; a blob, named by its hash and never
 // changed, gzipped as the build writes it, a head read fresh each time. The page starts
 // its own engine over what it is served, so the host runs none.
+//
+// It takes writes, as a published site does not, and says so with a history's head: a
+// page's clone of a store sends it each move of its history's head (stores/strata/
+// storage/browser.ts), the blobs written first, each kept only where its bytes match its
+// name, then the head, moved only if it still holds what the page last read, as strata
+// moves any head. So an edit made in a page served here lands in the store on disk. A
+// store's index is derived, and its store on disk catches it up from its history.
 
 import { join, normalize } from "node:path";
+import { folderStorage } from "../stores/strata/storage/folder.ts";
+import { nameOf } from "../stores/strata/storage/storage.ts";
 
 type Hosting = {
   port: number;
@@ -30,7 +39,8 @@ export function host({ port, stores, site }: Hosting) {
 
     if (kind === "head" && name === undefined) {
       const file = Bun.file(join(within, "head"));
-      return (await file.exists()) ? new Response(file, { headers }) : null;
+      const said = first === "index" ? headers : { ...headers, "x-glass-writes": "yes" };
+      return (await file.exists()) ? new Response(file, { headers: said }) : new Response("", { status: 404, headers: said });
     }
     if (kind === "blobs" && name && blobName.test(name)) {
       const file = Bun.file(join(within, "blobs", name));
@@ -38,6 +48,26 @@ export function host({ port, stores, site }: Hosting) {
       return new Response(Bun.gzipSync(new Uint8Array(await file.arrayBuffer())), {
         headers: { ...headers, "cache-control": "max-age=31536000, immutable" },
       });
+    }
+    return null;
+  }
+
+  // A write a page sends a store's history: a blob, kept where its bytes match its name, or
+  // the head, moved only if it still holds what the page read.
+  async function storeWrite(folder: string, rest: string[], request: Request): Promise<Response | null> {
+    const [kind, name, more] = rest;
+    if (more !== undefined) return null;
+    const history = folderStorage(folder);
+    if (request.method === "PUT" && kind === "blobs" && name && blobName.test(name)) {
+      const bytes = new Uint8Array(await request.arrayBuffer());
+      if ((await nameOf(bytes)) !== name) return new Response("its bytes are not its name", { status: 400, headers });
+      await history.put(bytes);
+      return new Response(null, { status: 204, headers });
+    }
+    if (request.method === "POST" && kind === "head" && name === undefined) {
+      const { from, to } = (await request.json()) as { from: string | null; to: string };
+      if (typeof to !== "string" || !blobName.test(to)) return new Response("no head", { status: 400, headers });
+      return Response.json({ moved: await history.moveHead(from ?? null, to) }, { headers });
     }
     return null;
   }
@@ -51,8 +81,13 @@ export function host({ port, stores, site }: Hosting) {
       if (!path.startsWith("/") || path.includes("..")) return new Response("not here", { status: 404 });
 
       const [, first, name, ...rest] = path.split("/");
-      if (first === "strata" && name && Object.hasOwn(stores, name))
-        return (await storeFile(stores[name]!, rest)) ?? new Response("not here", { status: 404 });
+      if (first === "strata" && name && Object.hasOwn(stores, name)) {
+        const answer =
+          request.method === "GET" || request.method === "HEAD"
+            ? await storeFile(stores[name]!, rest)
+            : await storeWrite(stores[name]!, rest, request);
+        return answer ?? new Response("not here", { status: 404 });
+      }
 
       const file = Bun.file(join(site, path.endsWith("/") ? `${path}index.html` : path));
       if (await file.exists()) return new Response(file, { headers });

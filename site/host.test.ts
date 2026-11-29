@@ -90,3 +90,24 @@ test("a path holding nothing is served the page, as 404.html, so the page opens 
   expect(served.headers.get("content-type")).toContain("text/html");
   expect(await served.text()).toBe('<html lang="en"></html>');
 });
+
+test("a history's head says the host takes writes: a blob kept where its bytes are its name, the head moved only from what it holds", async () => {
+  const at = `${hosted.url}strata/notes/`;
+  expect((await fetch(`${at}head`)).headers.get("x-glass-writes")).toBe("yes");
+  expect((await fetch(`${at}index/head`)).headers.get("x-glass-writes")).toBeNull();
+
+  const bytes = new TextEncoder().encode("a blob a page wrote");
+  const name = await hashOf(bytes);
+  expect((await fetch(`${at}blobs/${"0".repeat(64)}`, { method: "PUT", body: bytes })).status).toBe(400);
+  expect((await fetch(`${at}blobs/${name}`, { method: "PUT", body: bytes })).status).toBe(204);
+  expect(Bun.gunzipSync(new Uint8Array(await (await fetch(`${at}blobs/${name}`)).arrayBuffer()))).toEqual(bytes);
+
+  const move = (from: string | null) =>
+    fetch(`${at}head`, { method: "POST", body: JSON.stringify({ from, to: name }) }).then((answer) => answer.json());
+  expect(await move("f".repeat(64))).toEqual({ moved: false });
+  const before = await (await fetch(`${at}head`)).text();
+  expect(await move(before)).toEqual({ moved: true });
+  expect(await (await fetch(`${at}head`)).text()).toBe(name);
+  // The head put back, so the store stays readable for the tests after.
+  await fetch(`${at}head`, { method: "POST", body: JSON.stringify({ from: name, to: before }) });
+});
