@@ -1,3 +1,5 @@
+import { isListed, listedNameOf } from "../../listed.ts";
+
 // Where strata's bytes rest, in whatever place it runs: the one thing that differs
 // between a machine and a browser. A storage knows nothing of holons or acts. It keeps
 // blobs, each named by the SHA-256 of its bytes and never changed once written, and one
@@ -42,8 +44,10 @@ export class Missing extends Error {
   }
 }
 
-// A blob's name: the hex SHA-256 of its bytes, by Web Crypto, in a browser or on a machine.
+// A blob's name: the hex SHA-256 of its bytes, by Web Crypto, in a browser or on a machine;
+// or, for a listed blob, the hash of its list, once every line it holds is found there.
 export async function nameOf(bytes: Uint8Array): Promise<string> {
+  if (isListed(bytes)) return listedNameOf(bytes);
   const digest = await crypto.subtle.digest("SHA-256", bytes as BufferSource);
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }

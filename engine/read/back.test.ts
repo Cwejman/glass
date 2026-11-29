@@ -5,7 +5,7 @@ import { afterAll, describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { contentOf, hashOf, partOf } from "../../stores/act.ts";
+import { contentOf, hashOf, partHashOf } from "../../stores/act.ts";
 import type { Act, Holon } from "../../stores/store.ts";
 import { folderStorages } from "../../stores/strata/storage/folder.ts";
 import { strata } from "../../stores/strata/strata.ts";
@@ -41,13 +41,12 @@ async function field() {
   made.push(folder);
   const store = strata(folderStorages(folder));
 
-  const part = partOf(language);
   const said = {
     when: "2026-11-18T00:00:00.000Z",
     at: [] as Act["at"],
     says: "a test",
     gone: [],
-    parts: [["glass", part && (await hashOf(part))]] as Act["parts"],
+    parts: [["glass", await partHashOf(language)]] as Act["parts"],
   };
   const reply = await store.offer({
     ...said,

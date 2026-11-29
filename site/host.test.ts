@@ -7,7 +7,7 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { contentOf, hashOf, partOf } from "../stores/act.ts";
+import { contentOf, hashOf, partHashOf } from "../stores/act.ts";
 import type { Act, Head, Holon } from "../stores/store.ts";
 import { folderStorages } from "../stores/strata/storage/folder.ts";
 import { strata } from "../stores/strata/strata.ts";
@@ -22,13 +22,12 @@ let hosted: ReturnType<typeof host>;
 
 // A commit of the holons given, as the engine offers one.
 async function committed(holons: Holon[], says: string) {
-  const part = partOf(holons);
   const said = {
     when: new Date().toISOString(),
     says,
     at: [],
     gone: [],
-    parts: [["R", part && (await hashOf(part))]] as Act["parts"],
+    parts: [["R", await partHashOf(holons)]] as Act["parts"],
   };
   const reply = await store.offer({
     ...said,

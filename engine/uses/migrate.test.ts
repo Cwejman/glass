@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Expression } from "../../language/expression.ts";
 import { sameThread } from "../../runtime/runtime.ts";
-import { contentOf, hashOf, partOf } from "../../stores/act.ts";
+import { contentOf, hashOf, partHashOf } from "../../stores/act.ts";
 import type { Act, Holon, Store } from "../../stores/store.ts";
 import { folderStorages } from "../../stores/strata/storage/folder.ts";
 import { strata } from "../../stores/strata/strata.ts";
@@ -200,13 +200,12 @@ async function begun(holons: Holon[], root: string): Promise<Store> {
   const folder = mkdtempSync(join(tmpdir(), "glass-migrate-"));
   made.push(folder);
   const store = strata(folderStorages(folder));
-  const part = partOf(holons);
   const said = {
     when: "2026-11-18T00:00:00.000Z",
     at: [] as Act["at"],
     says: "begun",
     gone: [],
-    parts: [[root, part && (await hashOf(part))]] as Act["parts"],
+    parts: [[root, await partHashOf(holons)]] as Act["parts"],
   };
   const reply = await store.offer({
     ...said,

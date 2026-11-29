@@ -7,7 +7,7 @@
 // the heads its maker had read of the stores it touches, what it takes out, and every
 // store's share, each store named by the id of its root.
 
-import { contentOf, hashOf, partOf } from "../../stores/act.ts";
+import { contentOf, hashOf, partHashOf } from "../../stores/act.ts";
 import type { Act, Head, Problem } from "../../stores/store.ts";
 import type { Heads } from "../engine.ts";
 import type { Change } from "./change.ts";
@@ -30,10 +30,7 @@ export async function land(
   heads: Heads,
 ): Promise<Landed | { changed: Heads }> {
   const parts = await Promise.all(
-    plan.shares.map(async ({ root, holons }) => {
-      const part = partOf(holons);
-      return [root, part && (await hashOf(part))] as [string, string | null];
-    }),
+    plan.shares.map(async ({ root, holons }) => [root, await partHashOf(holons)] as [string, string | null]),
   );
 
   // What the maker had read of the stores the commit touches, and nothing of any other.

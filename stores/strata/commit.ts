@@ -1,5 +1,6 @@
 // Taking an act. Into the history go its part, the holons this store keeps of it, as
-// partOf in ../act.ts writes them, so its name is the hash the act names for this store;
+// partOf in ../act.ts writes them, a listed blob named by the hash the act names for this
+// store;
 // and its commit, over the latest. Into the index goes its run: its entries for every
 // tree, only what changed, each fact the old versions said that the new ones do not taken
 // out, and each fact only the new ones say put in, and the act itself, by its content
@@ -7,6 +8,7 @@
 // written by whoever catches it up.
 
 import { byId, lineOf, partOf } from "../act.ts";
+import { wholeStart } from "../listed.ts";
 import type { Act, Holon } from "../store.ts";
 import { entriesOf, factChanges, heldBy, keyOf, type Change, type Changes, type Tree } from "./entries.ts";
 import { commitAt, commitBytes, type View } from "./head.ts";
@@ -17,14 +19,16 @@ import type { Storage, Storages } from "./storage/storage.ts";
 const encoder = new TextEncoder();
 
 // What an act's run is worked out from: what its commit and its part keep of it. born
-// only spares looking for versions before, so an act read back from history names none.
-export type Indexed = Pick<Act, "hash" | "own" | "parts" | "holons" | "gone" | "born">;
+// only spares looking for versions before, so an act read back from history names none;
+// start is where the holons begin in the part as kept, which a part kept in part, its
+// list written before them, says for itself.
+export type Indexed = Pick<Act, "hash" | "own" | "parts" | "holons" | "gone" | "born"> & { start?: number };
 
 // Writes the act's part into the history, and gives its name, or null where the store
 // keeps none of the act's holons.
 export async function writePart(history: Storage, act: Act) {
-  const part = partOf(act.holons);
-  return part && history.put(part);
+  const part = await partOf(act.holons);
+  return part && history.put(part.bytes);
 }
 
 // Writes the act's run into the index, against the store as of a view, and gives the run.
@@ -39,7 +43,7 @@ export async function writeRun(storages: Storages, view: View | null, act: Index
   // Where each holon lies in the part.
   const part = act.parts.find(([store]) => store === act.own)?.[1] ?? null;
   const places = new Map<string, [number, number]>();
-  let offset = 0;
+  let offset = act.start ?? wholeStart;
   for (const holon of [...act.holons].sort(byId)) {
     const length = encoder.encode(lineOf(holon)).length;
     places.set(holon.id, [offset, length]);

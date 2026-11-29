@@ -8,7 +8,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { sameThread } from "../../runtime/runtime.ts";
-import { contentOf, hashOf, partOf } from "../../stores/act.ts";
+import { contentOf, hashOf, partHashOf } from "../../stores/act.ts";
 import type { Act, Holon, Store } from "../../stores/store.ts";
 import { folderStorages } from "../../stores/strata/storage/folder.ts";
 import { strata } from "../../stores/strata/strata.ts";
@@ -185,13 +185,12 @@ export async function storeOf(holons: Holon[]): Promise<Store> {
   made.push(folder);
   const store = strata(folderStorages(folder));
 
-  const part = partOf(holons);
   const said = {
     when: "2026-11-19T00:00:00.000Z",
     at: [] as Act["at"],
     says: "a test",
     gone: [],
-    parts: [[id(90), part && (await hashOf(part))]] as Act["parts"],
+    parts: [[id(90), await partHashOf(holons)]] as Act["parts"],
   };
   const reply = await store.offer({
     ...said,

@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { sameThread, workers } from "../runtime/runtime.ts";
-import { contentOf, hashOf, partOf } from "../stores/act.ts";
+import { contentOf, hashOf, partHashOf } from "../stores/act.ts";
 import type { Act, Head, Holon, Store } from "../stores/store.ts";
 import { folderStorages } from "../stores/strata/storage/folder.ts";
 import { strata } from "../stores/strata/strata.ts";
@@ -104,13 +104,12 @@ function folder() {
 // A store begun with these holons, as one act, its root the one of the type store.
 async function begun(store: Store, holons: Holon[]) {
   const root = holons.find(({ instance }) => instance.includes(id(2)))!.id;
-  const part = partOf(holons);
   const said = {
     when: "2026-11-16T00:00:00.000Z",
     at: [] as Act["at"],
     says: "begun",
     gone: [],
-    parts: [[root, part && (await hashOf(part))]] as Act["parts"],
+    parts: [[root, await partHashOf(holons)]] as Act["parts"],
   };
   const reply = await store.offer({
     ...said,

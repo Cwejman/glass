@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { contentOf, hashOf, partOf } from "../act.ts";
+import { contentOf, hashOf, partHashOf } from "../act.ts";
 import type { Act, Head, Holon, Question, Store } from "../store.ts";
 import { buffer } from "./buffer.ts";
 
@@ -8,13 +8,12 @@ let acts = 0;
 
 // An act as an engine makes it, over a head, for the buffer named here.
 async function act(over: Head | null, holons: Holon[], gone: string[] = []): Promise<Act> {
-  const part = partOf(holons);
   const said = {
     when: new Date(acts++).toISOString(),
     at: [] as Act["at"],
     says: "typed",
     gone,
-    parts: [["here", part && (await hashOf(part))]] as Act["parts"],
+    parts: [["here", await partHashOf(holons)]] as Act["parts"],
   };
 
   return {

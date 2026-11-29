@@ -2,7 +2,7 @@ import { afterAll, expect, test } from "bun:test";
 import { cpSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { contentOf, hashOf, partOf } from "../act.ts";
+import { contentOf, hashOf, partHashOf } from "../act.ts";
 import type { Act, Head, Holon, Question, Store } from "../store.ts";
 import { indexNow, latestCommit } from "./head.ts";
 import { rebuild } from "./rebuild.ts";
@@ -22,13 +22,12 @@ const id = (n: number) => String(n).padStart(15, "0");
 let acts = 0;
 
 async function act(over: Head | null, holons: Holon[], gone: string[] = []): Promise<Act> {
-  const part = partOf(holons);
   const said = {
     when: new Date(acts++).toISOString(),
     at: [] as Act["at"],
     says: "a test",
     gone,
-    parts: [["here", part && (await hashOf(part))]] as Act["parts"],
+    parts: [["here", await partHashOf(holons)]] as Act["parts"],
   };
 
   return {

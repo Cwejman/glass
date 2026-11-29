@@ -13,6 +13,7 @@
 // that has just laid a commit gives its act as offered, so it is not read back.
 
 import { contentOf, hashOf } from "../act.ts";
+import { linesOf, linesStart } from "../listed.ts";
 import type { Holon } from "../store.ts";
 import { writeRun, type Indexed } from "./commit.ts";
 import { compact } from "./compact.ts";
@@ -100,12 +101,9 @@ async function commitsAfter(history: Storage, latest: string, since: string | nu
 // holons of its part.
 async function actOf(history: Storage, { act, own }: Commit): Promise<Indexed> {
   const part = act.parts.find(([store]) => store === own)?.[1];
-  const holons = part
-    ? decoder
-        .decode(await history.read(part))
-        .split("\n")
-        .map((line) => JSON.parse(line) as Holon)
-    : [];
+  const bytes = part ? await history.read(part) : null;
+  const holons = bytes ? linesOf(bytes).map((line) => JSON.parse(decoder.decode(line)) as Holon) : [];
+  const start = bytes ? linesStart(bytes) : undefined;
 
-  return { hash: await hashOf(contentOf(act)), own, parts: act.parts, gone: act.gone, holons, born: [] };
+  return { hash: await hashOf(contentOf(act)), own, parts: act.parts, gone: act.gone, holons, born: [], start };
 }

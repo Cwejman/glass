@@ -2,7 +2,7 @@ import { afterAll, describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { contentOf, hashOf, partOf } from "../../stores/act.ts";
+import { contentOf, hashOf, partHashOf } from "../../stores/act.ts";
 import type { Act, Head, Holon, Store } from "../../stores/store.ts";
 import { folderStorages } from "../../stores/strata/storage/folder.ts";
 import { strata } from "../../stores/strata/strata.ts";
@@ -22,13 +22,12 @@ async function storeOf(root: string, holons: Holon[]): Promise<{ store: Store; h
   const store = strata(folderStorages(folder));
   if (!holons.length) return { store, head: null };
 
-  const part = partOf(holons);
   const said = {
     when: "2026-11-16T00:00:00.000Z",
     at: [] as Act["at"],
     says: "a test",
     gone: [],
-    parts: [[root, part && (await hashOf(part))]] as Act["parts"],
+    parts: [[root, await partHashOf(holons)]] as Act["parts"],
   };
   const reply = await store.offer({
     ...said,

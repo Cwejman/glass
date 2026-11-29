@@ -5,7 +5,7 @@
 // that keeps it, and each store applies what it keeps. The rules over meaning, and which
 // types a store admits, are judged by the engine.
 
-import { contentOf, hashOf, partOf } from "../act.ts";
+import { contentOf, hashOf, partHashOf } from "../act.ts";
 import type { Act, Problem } from "../store.ts";
 
 const id = /^[0-9A-HJKMNP-TV-Z]{15}$/;
@@ -23,9 +23,8 @@ export async function refusals(act: Act): Promise<Problem[]> {
   if ((await hashOf(contentOf(act))) !== act.hash)
     problems.push({ rule: "hash", says: "the act's hash is not the hash of what it says" });
 
-  const part = partOf(act.holons);
   const named = act.parts.filter(([store]) => store === act.own);
-  if (named.length !== 1 || named[0]![1] !== (part && (await hashOf(part))))
+  if (named.length !== 1 || named[0]![1] !== (await partHashOf(act.holons)))
     problems.push({
       rule: "part",
       says: "the act does not name this store's part as the holons offered make it",

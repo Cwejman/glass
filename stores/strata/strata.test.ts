@@ -2,7 +2,7 @@ import { afterAll, describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { contentOf, hashOf, partOf } from "../act.ts";
+import { contentOf, hashOf, partHashOf } from "../act.ts";
 import type { Act, Head, Holon, Question, Store } from "../store.ts";
 import { headAt, indexNow } from "./head.ts";
 import { folderStorages } from "./storage/folder.ts";
@@ -31,13 +31,12 @@ async function act(
   touches?: Act["touches"],
   others: Act["parts"] = [],
 ): Promise<Act> {
-  const part = partOf(holons);
   const said = {
     when: new Date(acts++).toISOString(),
     at: [] as Act["at"],
     says: "a test",
     gone,
-    parts: [["here", part && (await hashOf(part))], ...others] as Act["parts"],
+    parts: [["here", await partHashOf(holons)], ...others] as Act["parts"],
   };
 
   return {

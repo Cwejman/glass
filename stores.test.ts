@@ -6,7 +6,7 @@ import { afterEach, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { contentOf, hashOf, partOf } from "./stores/act.ts";
+import { contentOf, hashOf, partHashOf } from "./stores/act.ts";
 import type { Act, Holon } from "./stores/store.ts";
 import { folderStorages } from "./stores/strata/storage/folder.ts";
 import { strata } from "./stores/strata/strata.ts";
@@ -29,13 +29,12 @@ const id = () => `1M75HB35AC7${String(++minted).padStart(4, "0")}`;
 async function storeAt(folder: string, name: string | null, beside: Holon[] = []) {
   const root: Holon = { id: id(), instance: [], ...(name !== null && { name }), body: { contents: [] } };
   const holons = name === null ? beside : [root, ...beside];
-  const part = partOf(holons);
   const said = {
     when: "2026-11-21T00:00:00.000Z",
     says: "a store",
     at: [],
     gone: [],
-    parts: [[root.id, part && (await hashOf(part))]] as Act["parts"],
+    parts: [[root.id, await partHashOf(holons)]] as Act["parts"],
   };
   mkdirSync(folder, { recursive: true });
   const reply = await strata(folderStorages(join(folder, ".glass"))).offer({
