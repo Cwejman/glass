@@ -14,6 +14,7 @@ import type { Head, Holon, Question } from "../../../store.ts";
 import { factChanges, heldBy, partsOf, prefixOf, trees, wordsOf, factsOf } from "../../entries.ts";
 import { commitAt, headAt, latestCommit, type Commit } from "../../head.ts";
 import { folderStorages } from "../folder.ts";
+import { linesOf } from "../../../listed.ts";
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -45,10 +46,7 @@ async function commitsOf(folder: string) {
   for (const { name, commit } of commits) {
     const part = commit.act.parts.find(([store]) => store === commit.own)?.[1];
     const holons = part
-      ? decoder
-          .decode(await history.read(part))
-          .split("\n")
-          .map((line) => JSON.parse(line) as Holon)
+      ? linesOf(await history.read(part)).map((line) => JSON.parse(decoder.decode(line)) as Holon)
       : [];
     withHolons.push({ name, commit, holons });
   }
