@@ -37,7 +37,8 @@ export async function binding(
       await engine.subscribe({ gives: { $ref: one.from, $holds: true } } as Read, async (answer) => {
         const given = valued(answer);
         const target = await holonOf(one.to);
-        if (!isRecord(given) || !target) return;
+        if (!isRecord(given) || !target)
+          return console.warn(`a binding read nothing to give: ${"problem" in answer ? answer.problem : "no holon to give it to"}`);
         if (JSON.stringify(target.body) === JSON.stringify(given)) return;
 
         const { id, instance, name } = target as { id: string; instance: Value[]; name?: string };
@@ -47,7 +48,10 @@ export async function binding(
           ...(typeof name === "string" && { name }),
           body: given as Holon["body"],
         };
-        await engine.commit({ holons: [holon], says: `${name ?? id} given by its binding`, at: {} } as never);
+        const done = await engine.commit({ holons: [holon], says: `${name ?? id} given by its binding`, at: {} } as never);
+        // Nothing fails silently: a binding that could not give its target says why.
+        if (!("landed" in done) || Object.keys((done as { missed?: object }).missed ?? {}).length)
+          console.warn(`the binding to ${name ?? id} did not land:`, JSON.stringify(done));
       }),
     );
   }
