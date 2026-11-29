@@ -16,3 +16,48 @@
   min-width: 0;
   max-width: 36rem;
 }
+
+/* A list given sizes: its row no longer wraps, each item in a share of its length, and
+   between two whose edge can move, a thin edge, shown as the pointer nears or it is
+   focused, dragged along the list. */
+.list.sized {
+  gap: 0;
+}
+.list.row.sized {
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+.list.sized > .share {
+  min-width: 0;
+  min-height: 0;
+}
+.list.sized > .edge {
+  flex: 0 0 var(--s3);
+  align-self: stretch;
+  position: relative;
+  cursor: col-resize;
+  touch-action: none;
+}
+.list:not(.row).sized > .edge {
+  cursor: row-resize;
+}
+.list.sized > .edge::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 1px);
+  border-radius: 1px;
+  background: var(--line);
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.list:not(.row).sized > .edge::after {
+  inset: calc(50% - 1px) 0;
+}
+.list.sized > .edge:hover::after,
+.list.sized > .edge:focus-visible::after,
+.list.sized > .edge.moving::after {
+  opacity: 1;
+}
+.list.sized > .edge:focus-visible {
+  outline: none;
+}

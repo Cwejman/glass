@@ -53,14 +53,15 @@ export function back({ field, apply }: Calling): Record<string, Native> {
   }
 
   // The argument of the last use of at that a function's input takes at a place. Where
-  // an optional placeholder comes at or before it, what it takes depends on what fits,
-  // and the walk stops.
+  // an optional placeholder comes at or before it, and the use does not give every
+  // placeholder, what it takes depends on what fits, and the walk stops.
   async function argument(at: readonly string[], place: number, value: Value): Promise<Value> {
     const use = at.length ? await useOf(at.at(-1)!) : null;
     if (!use || !(place in use.args)) return null;
 
     const input = inputOf(use.fn);
-    if (input?.slice(0, place + 1).some((link) => link.$optional)) return null;
+    const each = input?.length === use.args.length;
+    if (!each && input?.slice(0, place + 1).some((link) => link.$optional)) return null;
     return expression(use.args[place], at, value);
   }
 

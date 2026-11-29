@@ -415,6 +415,33 @@ describe("the page's read over glass, the interface shipped", () => {
     stop();
   });
 
+  test("a list given sizes shares its length so; an edge moved by the arrows proposes the sizes back", async () => {
+    const { engine, glass, into, drawing } = await page();
+    const made = await engine.commit({
+      holons: [{ id: "~layout", instance: [], name: "Layout", body: { sizes: { each: [{ fixed: 200 }, { grow: 1 }] } } }],
+      into: "glass",
+      says: "a layout's sizes",
+      at: {},
+    } as never);
+    if (!("ids" in made)) throw new Error(JSON.stringify(made));
+    const layout = made.ids["~layout"]!;
+    const stop = await drawing(`List([@First, @Second], @glass:interface/row, get(@${layout}, "sizes"))`);
+    const shares = () => [...into.querySelectorAll<HTMLElement>(".list.sized > .share")];
+    await settled(() => shares().length === 2 && into.querySelector(".list.sized .edge"));
+    expect(shares().map((share) => share.style.flex)).toEqual(["0 0 200px", "1 1 0px"]);
+
+    for (const share of shares()) Object.defineProperty(share, "offsetWidth", { value: 300 });
+    const edge = into.querySelector<HTMLElement>(".list.sized .edge")!;
+    edge.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }));
+
+    const sizes = async () => {
+      const answer = await engine.read(applying(glass, "get", { $ref: layout }, "sizes"));
+      return "value" in answer ? JSON.stringify(answer.value) : answer.problem;
+    };
+    await settled(async () => (await sizes()) === JSON.stringify({ each: [{ fixed: 308 }, { grow: 1 }] }));
+    stop();
+  });
+
   test("pressed with the other button, the holon there opens in an overlay, its name edited in place and committed", async () => {
     const { engine, glass, told, into, stop } = await reading("@First");
     await settled(() => into.querySelector("h1")?.textContent === "First");

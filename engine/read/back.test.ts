@@ -230,6 +230,30 @@ describe("the way back", () => {
     expect((words.value as { holons: Holon[] }).holons[0]).toMatchObject({ id: text, body: { text: "typed" } });
   });
 
+  test("past an optional placeholder, where the use gives every placeholder, each its own", async () => {
+    const read = await field();
+    const { holons, use } = carried();
+    holons.push(
+      { id: "~maybe", instance: [id(5)], body: {} },
+      { id: "~shown", instance: [id(4)], body: {} },
+      {
+        id: "~view",
+        instance: [id(3)],
+        body: {
+          input: [
+            { $ref: "~maybe", $holds: true, $optional: true },
+            { $ref: "~shown", $holds: true },
+          ],
+        },
+      },
+    );
+    use("~input", { $ref: "~view" }, ["a"], use("~text", fn("get"), { $ref: text }, "text"));
+    const asked = proposed(["~input"], "x");
+
+    const { value } = await read(asked.gives, [...holons, ...asked.holons]);
+    expect((value as { holons: Holon[] }).holons[0]!.body.text).toBe("x");
+  });
+
   test("where more than one placeholder fits, there is no way back", async () => {
     const read = await field();
     const { holons, use, component } = carried();

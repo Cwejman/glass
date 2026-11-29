@@ -64,7 +64,7 @@ const says = {
   Answer: "A read, drawn as what it gives, again whenever that changes.",
   ExpressionInput: "A text, typed into: what is typed proposed back as what it is given, on Enter.",
   Pill: "A step of a read, said as text, which may be taken out of the read.",
-  List: "A list, each item drawn in turn by what draws it: in a column, or in a row where it is given one.",
+  List: "A list, each item drawn in turn by what draws it: in a column, or in a row where it is given one; where given sizes, its items sharing its length as each says, fixed, growing or fitting, the edges between them moved in place.",
   Choose: "The components that could draw a value, for the one drawing it to be chosen: none is guessed.",
   Problem:
     "What failed, said in place of the drawing that failed: drawn by the chassis wherever what a drawing is given, a read it asked, or its making fails.",
@@ -275,7 +275,11 @@ export async function shipInterface(
       await declared("List", {
         ...onWeb("list"),
         says: says.List,
-        input: [placeholder("items", kinds.list!), placeholder("direction", direction.id, true)],
+        input: [
+          placeholder("items", kinds.list!),
+          placeholder("direction", direction.id, true),
+          placeholder("sizes", kinds.record!, true),
+        ],
       }),
       await declared("Answer", {
         ...onWeb("answer"),

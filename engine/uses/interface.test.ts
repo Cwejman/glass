@@ -54,7 +54,7 @@ describe("the interface shipped", () => {
     const { engine, stores } = await shipped();
     expect((await shipInterface(engine, stores)).commits).toEqual([]);
 
-    expect(await valueOf(engine, 'size(get(@glass:components/List, "input"))')).toBe(2);
+    expect(await valueOf(engine, 'size(get(@glass:components/List, "input"))')).toBe(3);
     expect(await valueOf(engine, 'get(@glass:interface/row, "says")')).toContain("Side by side");
   });
 
