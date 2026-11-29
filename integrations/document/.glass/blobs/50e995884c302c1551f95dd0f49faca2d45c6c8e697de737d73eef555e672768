@@ -1,0 +1,3 @@
+whole
+{"body":{"says":"What is set on the document's root: each key a variable, each value as the web says it."},"id":"1M8MVFKHR8GK003","instance":[],"mould":{"variables":{"says":"Each variable set on the document's root, by its name, its value as the web says it.","shape":"json"}},"name":"style"}
+{"body":{"variables":{}},"id":"1M8MVFKHR8GK004","instance":["1M8MVFKHR8GK003"],"name":"style"}

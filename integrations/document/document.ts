@@ -1,6 +1,6 @@
 // The document: an integration projecting the page's document into the field, both ways.
 // What it is it ships in its own store, the .glass beside it: its root, standing on glass;
-// the type style; and the holon style, whose body the document gives as it runs: each
+// the type style; and the holon style, whose variables the document gives as it runs: each
 // variable set on the document's root, by its name, each value as the web says it.
 //
 // Running, it serves that same store, the same holons under the same ids and addresses,
@@ -31,11 +31,12 @@ export async function documentStore(own: Store, root: HTMLElement = document.doc
   const listeners = new Set<(head: Head | null) => void>();
   let head: Head | null = null;
 
-  // The variables set on the root, as a style's body.
-  const projected = (): Holon["body"] =>
-    Object.fromEntries(
+  // The variables set on the root, as a style holds them.
+  const projected = (): Holon["body"] => ({
+    variables: Object.fromEntries(
       [...root.style].filter((name) => name.startsWith("--")).map((name) => [name, root.style.getPropertyValue(name)]),
-    );
+    ),
+  });
 
   // The store moved to the document as it stands, named by the act that moved it.
   async function move(act: string) {
@@ -70,7 +71,7 @@ export async function documentStore(own: Store, root: HTMLElement = document.doc
     if (problem) return { refused: [{ rule: "document", says: problem }] };
     if ((act.over?.commit ?? null) !== head?.commit) return { changed: head! };
 
-    const given = act.holons.find((holon) => holon.id === style!.id)?.body ?? {};
+    const given = (act.holons.find((holon) => holon.id === style!.id)?.body.variables ?? {}) as Record<string, unknown>;
     for (const name of [...root.style]) if (name.startsWith("--") && !(name in given)) root.style.removeProperty(name);
     for (const [name, value] of Object.entries(given)) root.style.setProperty(name, String(value));
 
@@ -83,8 +84,11 @@ export async function documentStore(own: Store, root: HTMLElement = document.doc
     if (act.gone.length) return "the document's holons are the document's, and are never taken out";
     for (const { id, body } of act.holons) {
       if (id !== style!.id) return "the document holds only its style";
-      for (const [name, value] of Object.entries(body))
-        if (!name.startsWith("--") || typeof value !== "string") return "a style is variables, each a text";
+      const variables = body.variables;
+      if (variables === null || typeof variables !== "object" || Array.isArray(variables))
+        return "a style holds its variables";
+      for (const [name, value] of Object.entries(variables))
+        if (!name.startsWith("--") || typeof value !== "string") return "a style's variables are each a text";
     }
   }
 

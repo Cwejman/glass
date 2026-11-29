@@ -1,6 +1,6 @@
 // Bindings: what keeps one holon given by an expression. A binding is a holon of the site's,
-// from, a use, and to, a holon: whatever from gives, to's body is made, again whenever it
-// changes. It knows nothing of what it binds; the site's bindings are data, held under
+// from, a use, to, a holon, and key, where it gives one: whatever from gives, to's body is
+// made, or its key alone, again whenever it changes. It knows nothing of what it binds; the site's bindings are data, held under
 // bindings in its store, as the document's style given by the components' theme.
 //
 // It is a program consuming the engine, started by whoever sets glass up; no integration
@@ -11,7 +11,7 @@ import { isRecord, isRef, type Value } from "../engine/read/values.ts";
 import { applying, type Glass } from "../language/shipped.ts";
 import type { Holon } from "../stores/store.ts";
 
-type Binding = { from: string; to: string };
+type Binding = { from: string; to: string; key?: string };
 
 // Every binding the holon named holds kept, until the function returned is called.
 export async function binding(
@@ -39,14 +39,16 @@ export async function binding(
         const target = await holonOf(one.to);
         if (!isRecord(given) || !target)
           return console.warn(`a binding read nothing to give: ${"problem" in answer ? answer.problem : "no holon to give it to"}`);
-        if (JSON.stringify(target.body) === JSON.stringify(given)) return;
+        const now = (isRecord(target.body) ? target.body : {}) as Record<string, Value>;
+        const body = one.key === undefined ? (given as Record<string, Value>) : { ...now, [one.key]: given };
+        if (JSON.stringify(now) === JSON.stringify(body)) return;
 
         const { id, instance, name } = target as { id: string; instance: Value[]; name?: string };
         const holon: Holon = {
           id,
           instance: instance.map(String),
           ...(typeof name === "string" && { name }),
-          body: given as Holon["body"],
+          body: body as Holon["body"],
         };
         const done = await engine.commit({ holons: [holon], says: `${name ?? id} given by its binding`, at: {} } as never);
         // Nothing fails silently: a binding that could not give its target says why.
@@ -62,6 +64,10 @@ export async function binding(
 async function bindingOf(holon: Record<string, Value> | null): Promise<Binding | undefined> {
   const body = holon && isRecord(holon.body) ? (holon.body as Record<string, Value>) : {};
   return isRef(body.from ?? null) && isRef(body.to ?? null)
-    ? { from: (body.from as { $ref: string }).$ref, to: (body.to as { $ref: string }).$ref }
+    ? {
+        from: (body.from as { $ref: string }).$ref,
+        to: (body.to as { $ref: string }).$ref,
+        ...(typeof body.key === "string" && { key: body.key }),
+      }
     : undefined;
 }
