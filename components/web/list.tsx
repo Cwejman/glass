@@ -138,8 +138,11 @@ export const list: Realization = ([items = null, direction = null, sizes = null]
     const from: [number, number] = [lengthOf(pair[0]!, row), lengthOf(pair[1]!, row)];
     const start = row ? event.clientX : event.clientY;
     let next = sized!;
-    // Held by the edge while dragged, so the pointer leaving it does not let go.
-    if (event.isTrusted) line.setPointerCapture(event.pointerId);
+    // Held by the edge while dragged, so the pointer leaving it does not let go, where the
+    // browser has the pointer to hold.
+    try {
+      line.setPointerCapture(event.pointerId);
+    } catch {}
     line.classList.add("moving");
 
     const move = (moving: PointerEvent) => {
