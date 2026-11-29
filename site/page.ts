@@ -15,7 +15,7 @@
 import type { Engine, Read } from "../engine/engine.ts";
 
 import { askingByKey } from "../components/web/asking.ts";
-import { applying, found } from "../language/shipped.ts";
+import { applying, found, type Glass } from "../language/shipped.ts";
 import { draw } from "../chassis/web/chassis.ts";
 import { working } from "./busy.ts";
 import { placing } from "./place.tsx";
@@ -37,8 +37,9 @@ const engineCode = new URL("../engine/browser.ts", import.meta.url);
 const strataCode = new URL("../stores/strata/browser.ts", import.meta.url);
 const locationCode = new URL("../integrations/location/browser.ts", import.meta.url);
 
-// What the page draws: Reader, given what the address asks, with the components' theme.
-const root = 'Themed(@components:Theme, Reader(get(@location:params, "q")))';
+// What the page draws: Reader, given what the address asks, with the reader's own theme,
+// which lies over the components' (homeTheme).
+const root = 'Themed(@home:theme, Reader(get(@location:params, "q")))';
 
 // Each kept whole: once opened, what it holds is fetched in the background, its index first
 // and then its commits from the newest back, behind any read waiting, so moving within the
@@ -59,6 +60,7 @@ try {
   await engine.mount("home", await runtime.run<Store>(strataCode, { folder: "home" }), { write: true });
 
   const glass = await found((read) => engine.read(read));
+  await homeTheme(engine, glass);
 
   // The browser's address and history, projected by the location on the page's own
   // thread, where they are, and served to the engine over the wire. It takes every path
@@ -132,4 +134,47 @@ try {
   page.replaceChildren(said);
 } finally {
   document.body.classList.remove("opening");
+}
+
+// The reader's own theme, in the home, kept only in this browser: made the first time the
+// page opens, lying over the theme the components ship and holding nothing of its own, so
+// what is turned there is the reader's alone and everything else follows the components'.
+async function homeTheme(engine: Engine, glass: Glass) {
+  const valueOf = async (text: string) => {
+    const parsed = await engine.read(applying(glass, "parse", text));
+    if (!("value" in parsed)) return undefined;
+    const answer = await engine.read(parsed.value as unknown as Read);
+    return "value" in answer ? answer.value : undefined;
+  };
+  if ((await valueOf("@home:theme")) != null) return;
+
+  const shipped = (await valueOf("@components:Theme")) as { $ref: string } | undefined;
+  const types = (await valueOf('get(@components:Theme, "instance")')) as { $ref: string }[] | undefined;
+  if (!shipped || !types?.length) return;
+  const theme = { id: "~theme", instance: types.map(({ $ref }) => $ref), name: "theme", body: { over: shipped } };
+  const roots = (await valueOf(`find(?s, [?s, "instance", @${glass.store}], [?s, "store", "home"])`)) as
+    | { $ref: string }[]
+    | undefined;
+  const held = { $ref: "~theme", $holds: true };
+  if (roots?.length) {
+    const root = (await valueOf(`holon(@${roots[0]!.$ref})`)) as { id: string; instance: string[]; name?: string; body: Record<string, unknown> };
+    const contents = Array.isArray(root.body.contents) ? root.body.contents : [];
+    await engine.commit({
+      holons: [theme, { id: root.id, instance: root.instance, ...(root.name && { name: root.name }), body: { ...root.body, contents: [...contents, held] } }],
+      says: "the reader's own theme, over the components'",
+      into: "home",
+      at: {},
+    } as never);
+    return;
+  }
+  await engine.commit({
+    holons: [
+      { id: "~home", instance: [glass.store], name: "home", body: { shape: { $ref: "~shape" }, contents: [held] } },
+      theme,
+      { id: "~shape", instance: [glass.shape], name: "home's own", body: {} },
+    ],
+    says: "the home begun, with the reader's own theme over the components'",
+    into: "home",
+    at: {},
+  } as never);
 }

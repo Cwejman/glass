@@ -224,6 +224,21 @@ describe("reading over stores", () => {
     expect((await read(ref(101))).value).toEqual(ref(101));
   });
 
+  test("a key a layer does not hold is the key as what it lies over gives it", async () => {
+    const read = await field();
+    const { holons, use } = carried();
+    holons.push(
+      { id: "~layer", instance: [], body: { over: ref(101), mine: 1 } },
+      { id: "~changed", instance: [], body: { over: { $ref: "~layer" }, text: "changed" } },
+    );
+
+    expect((await read(use("get", { $ref: "~layer" }, "text"), holons)).value).toBe("Glass holds holons");
+    expect((await read(use("get", { $ref: "~layer" }, "mine"), holons)).value).toBe(1);
+    expect((await read(use("get", { $ref: "~changed" }, "text"), holons)).value).toBe("changed");
+    expect((await read(use("get", { $ref: "~changed" }, "mine"), holons)).value).toBe(1);
+    expect((await read(use("get", { $ref: "~changed" }, "none"), holons)).value).toBeNull();
+  });
+
   test("a whole is read a layer at a time, each layer one question of every store", async () => {
     const read = await field();
     const { holons, use } = carried();

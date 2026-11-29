@@ -1,0 +1,25 @@
+whole
+{"body":{"body":{"$holds":true,"$ref":"1M8MR95017FG001"},"input":[{"$holds":true,"$ref":"1M8MR95017FG000"}],"says":"A theme to be tuned: its name and each of its numbers drawn by Field, given get of the theme there, so each number shows its knob."},"id":"1M8MM9TT4ZNT00D","instance":["1M6YD90YH1TJ003"],"name":"Tuning"}
+{"body":{},"id":"1M8MR95017FG000","instance":["1M8MH8RV1NCX000"],"name":"theme"}
+{"body":{"args":[{"$ref":"1M8MR95017FG000"},{"$holds":true,"$ref":"1M8MR95017FG002"}],"fn":{"$ref":"1M8M68KX5TRX002"}},"id":"1M8MR95017FG001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"key":"name","value":{"$holds":true,"$ref":"1M8MR95017FG003"}}],{"$holds":true,"$ref":"1M8MR95017FG005"}],"fn":{"$ref":"1M734SKYDXQ200M"}},"id":"1M8MR95017FG002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MR95017FG004"}],"fn":{"$ref":"1M8M68KX5TRX004"}},"id":"1M8MR95017FG003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8MR95017FG000"},"name"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8MR95017FG004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MR95017FG006"},{"$holds":true,"$ref":"1M8MR95017FG00C"}],"fn":{"$ref":"1M734SKYDXQ2008"}},"id":"1M8MR95017FG005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MR95017FG007"},["over"]],"fn":{"$ref":"1M734SKYDXQ200N"}},"id":"1M8MR95017FG006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MR95017FG008"}],"fn":{"$ref":"1M734SKYDXQ200K"}},"id":"1M8MR95017FG007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MR95017FG009"},{"$holds":true,"$ref":"1M8MR95017FG00B"}],"fn":{"$ref":"1M734SKYDXQ200M"}},"id":"1M8MR95017FG008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MR95017FG00A"}],"fn":{"$ref":"1M734SKYDXQ2005"}},"id":"1M8MR95017FG009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8MR95017FG000"},"over"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8MR95017FG00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8MR95017FG000"}],"fn":{"$ref":"1M734SKYDXQ2005"}},"id":"1M8MR95017FG00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"key":{"$ref":"1M8MR95017FG00D"},"value":{"$holds":true,"$ref":"1M8MR95017FG00E"}},"input":[{"$holds":true,"$ref":"1M8MR95017FG00D"}]},"id":"1M8MR95017FG00C","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8MR95017FG00D","instance":["1M7Z0CEYH385001"],"name":"k"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MR95017FG00F"},{"$holds":true,"$ref":"1M8MR95017FG00G"}],"fn":{"$ref":"1M8M68KX5TRX004"}},"id":"1M8MR95017FG00E","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8MR95017FG000"},{"$ref":"1M8MR95017FG00D"}],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8MR95017FG00F","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MR95017FG00H"},{"$ref":"1M8MR95017FG00D"}],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8MR95017FG00G","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MR95017FG00J"}],"fn":{"$ref":"1M734SKYDXQ200F"}},"id":"1M8MR95017FG00H","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MR95017FG00K"},{"$holds":true,"$ref":"1M8MR95017FG00M"}],"fn":{"$ref":"1M734SKYDXQ2008"}},"id":"1M8MR95017FG00J","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8MR95017FG000"},"instance"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8MR95017FG00K","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8MR95017FG00P"},"input":[{"$holds":true,"$ref":"1M8MR95017FG00N"}]},"id":"1M8MR95017FG00M","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8MR95017FG00N","instance":["1M7Z0CEYH385001"],"name":"ty"}
+{"body":{"args":[{"$ref":"1M8MR95017FG00N"},"mould"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8MR95017FG00P","instance":["1M7Z0CEYH385000"]}

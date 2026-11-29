@@ -21,8 +21,11 @@ export function holons(calling: Calling): Record<string, Native> {
   return {
     stores: () => [...field.stores],
 
-    get: ([value, key]) =>
-      after(keptOf(value), (kept) => {
+    // A key of a holon: what it says of itself, else its body's; and where its body holds no
+    // such key but lies over another, under over, the key as that one gives it, so a layer
+    // holds only what it changes and gives the rest as what it lies over, a few layers deep.
+    get: function got([value, key], depth = 0): ReturnType<Native> {
+      return after(keptOf(value), (kept) => {
         if (kept) {
           const { holon, store } = kept;
           const own: Record<string, Value> = {
@@ -32,13 +35,17 @@ export function holons(calling: Calling): Record<string, Native> {
             instance: holon.instance.map(ref),
             mould: (holon.mould as Value) ?? null,
           };
-          return String(key) in own ? own[String(key)]! : asValue(holon.body[String(key)]);
+          if (String(key) in own) return own[String(key)]!;
+          if (String(key) in holon.body) return asValue(holon.body[String(key)]);
+          const under = holon.body.over;
+          return isRef(under) && depth < 8 ? got([{ $ref: under.$ref }, key], depth + 1) : null;
         }
 
         if (Array.isArray(value)) return typeof key === "number" ? (value[key] ?? null) : null;
         if (isRecord(value)) return (value as Rec)[String(key)] ?? null;
         return null;
-      }),
+      });
+    } as Native,
 
     keys: ([value]) =>
       after(keptOf(value), (kept) => (kept ? Object.keys(kept.holon.body) : values.keys!([value]))),
