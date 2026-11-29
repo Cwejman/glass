@@ -225,12 +225,8 @@ export async function shipInterface(
       ]),
       native(
         "back",
-        "The way back: the change that would make the drawing standing at the uses given be given the value at the place given, or null where there is none.",
-        [
-          placeholder("at", kinds.list!),
-          placeholder("place", kinds.number!),
-          placeholder("value", kinds.value!),
-        ],
+        "The way back: the change that would make the drawing standing at the uses given be given the value, at the one placeholder of its input whose type it fits, or null where there is none.",
+        [placeholder("at", kinds.list!), placeholder("value", kinds.value!)],
       ),
       native(
         "each",

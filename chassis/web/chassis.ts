@@ -70,15 +70,15 @@ export type Place = { at: readonly string[]; index?: number };
 //   read     the field, as the drawing renders: the value, or nothing until it answers;
 //   ask      the field, once, as a handler does;
 //   draw     a value within it, at an index among what it draws, by what draws that;
-//   propose  a value in place of what it was given at arg, committed where the way back
-//            finds a change; true once it lands;
+//   propose  a value in place of what it was given where the value fits its type, never
+//            by position, committed where the way back finds a change; true once it lands;
 //   remove   proposes it taken out of the list it is drawn in;
 //   pick     the component drawing it, where it is to be chosen.
 export type IO = {
   read(asked: Asked): Value | undefined;
   ask(asked: Asked): Promise<Said>;
   draw(value: Value, index?: number): Node;
-  propose(value: Value, arg?: number): Promise<boolean>;
+  propose(value: Value): Promise<boolean>;
   remove(): Promise<boolean>;
   pick(component: string): void;
 };
@@ -281,15 +281,15 @@ function ioAt(
     return standIn;
   }
 
-  // The change a value proposed at arg would make, or null where the way back finds none.
-  async function changeOf(value: Value, arg: number) {
-    const answer = await drawer.engine.read(proposing(drawer.glass, drawer.root, place.at, arg, value));
+  // The change a value proposed would make, or null where the way back finds none.
+  async function changeOf(value: Value) {
+    const answer = await drawer.engine.read(proposing(drawer.glass, drawer.root, place.at, value));
     if (!("value" in answer)) throw new Error(answer.problem);
     return answer.value;
   }
 
-  async function propose(value: Value, arg = 0) {
-    const change = await changeOf(value, arg);
+  async function propose(value: Value) {
+    const change = await changeOf(value);
     if (!isRecord(change)) {
       hosting.fixed();
       return false;

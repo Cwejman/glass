@@ -26,6 +26,8 @@ const language: Holon[] = [
   { id: id(1), instance: [], name: "function", mould: { input: declared }, body: {} },
   { id: id(2), instance: [], name: "use", mould: { fn: declared, args: declared }, body: {} },
   { id: id(3), instance: [], name: "component", mould: { input: declared }, body: {} },
+  { id: id(4), instance: [], name: "string", mould: {}, body: {} },
+  { id: id(5), instance: [], name: "list", mould: {}, body: {} },
   ...natives.map((name) => ({ id: fn(name).$ref, instance: [id(1)], name, body: { native: name } })),
   { id: text, instance: [], name: "text", body: { text: "[3]", kept: true, texts: ["[1]", "[2]"] } },
 ];
@@ -88,13 +90,13 @@ function carried() {
 
 // The read asking the way back from a place: what it gives, and the uses it carries, the
 // value quoted, so the references within it stay its own.
-const proposed = (at: string[], place: number, value: Value) => ({
+const proposed = (at: string[], value: Value) => ({
   gives: { $ref: "~back", $holds: true },
   holons: [
     {
       id: "~back",
       instance: [id(2)],
-      body: { fn: fn("back"), args: [at, place, { $ref: "~value", $holds: true }] },
+      body: { fn: fn("back"), args: [at, { $ref: "~value", $holds: true }] },
     },
     { id: "~value", instance: [id(2)], body: { fn: fn("quote"), args: [value] } },
   ] as Holon[],
@@ -105,7 +107,7 @@ describe("the way back", () => {
     const read = await field();
     const { holons, use, component } = carried();
     use("~input", component("~view", ["~shown"]), use("~text", fn("get"), { $ref: text }, "text"));
-    const asked = proposed(["~input"], 0, "[4]");
+    const asked = proposed(["~input"], "[4]");
 
     expect((await read(asked.gives, [...holons, ...asked.holons])).value).toEqual({
       holons: [
@@ -122,7 +124,7 @@ describe("the way back", () => {
     const view = component("~view", ["~shown"]);
     const framing = component("~framing", ["~framed"], use("~inner", view, { $ref: "~framed" }));
     use("~root", framing, use("~text", fn("get"), { $ref: text }, "text"));
-    const asked = proposed(["~root", "~inner"], 0, "typed");
+    const asked = proposed(["~root", "~inner"], "typed");
 
     const { value } = await read(asked.gives, [...holons, ...asked.holons]);
     expect((value as { holons: Holon[] }).holons[0]!.body.text).toBe("typed");
@@ -139,7 +141,7 @@ describe("the way back", () => {
     const { holons, use, component } = carried();
     const view = component("~view", ["~shown"]);
     use("~input", view, use("~parsed", fn("parse"), use("~text", fn("get"), { $ref: text }, "text")));
-    const asked = proposed(["~input"], 0, parsed!);
+    const asked = proposed(["~input"], parsed!);
 
     const { value } = await read(asked.gives, [...holons, ...asked.holons]);
     expect((value as { holons: Holon[] }).holons[0]!.body.text).toBe("[1, 2]");
@@ -155,7 +157,7 @@ describe("the way back", () => {
     use("~loose", view, { $ref: "~shown" });
 
     for (const at of [["~written"], ["~added"], ["~kept"], ["~loose"], [id(999)]]) {
-      const asked = proposed(at, 0, "x");
+      const asked = proposed(at, "x");
       expect((await read(asked.gives, [...holons, ...asked.holons])).value).toBeNull();
     }
   });
@@ -164,8 +166,8 @@ describe("the way back", () => {
     const read = await field();
     const { holons, use } = carried();
     holons.push(
-      { id: "~maybe", instance: [], body: {} },
-      { id: "~shown", instance: [], body: {} },
+      { id: "~maybe", instance: [id(4)], body: {} },
+      { id: "~shown", instance: [id(5)], body: {} },
       {
         id: "~view",
         instance: [id(3)],
@@ -178,7 +180,46 @@ describe("the way back", () => {
       },
     );
     use("~input", { $ref: "~view" }, use("~text", fn("get"), { $ref: text }, "text"));
-    const asked = proposed(["~input"], 0, "x");
+    const asked = proposed(["~input"], "x");
+
+    expect((await read(asked.gives, [...holons, ...asked.holons])).value).toBeNull();
+  });
+
+  test("to the one placeholder whose type the value fits, never by position", async () => {
+    const read = await field();
+    const { holons, use } = carried();
+    holons.push(
+      { id: id(101), instance: [], name: "many", body: { items: ["a"] } },
+      { id: "~words", instance: [id(4)], body: {} },
+      { id: "~many", instance: [id(5)], body: {} },
+      {
+        id: "~view",
+        instance: [id(3)],
+        body: { input: [{ $ref: "~words", $holds: true }, { $ref: "~many", $holds: true }] },
+      },
+    );
+    use(
+      "~input",
+      { $ref: "~view" },
+      use("~text", fn("get"), { $ref: text }, "text"),
+      use("~items", fn("get"), { $ref: id(101) }, "items"),
+    );
+
+    const listed = proposed(["~input"], ["b", "c"]);
+    const { value } = await read(listed.gives, [...holons, ...listed.holons]);
+    expect((value as { holons: Holon[] }).holons[0]).toMatchObject({ id: id(101), body: { items: ["b", "c"] } });
+
+    const typed = proposed(["~input"], "typed");
+    const words = await read(typed.gives, [...holons, ...typed.holons]);
+    expect((words.value as { holons: Holon[] }).holons[0]).toMatchObject({ id: text, body: { text: "typed" } });
+  });
+
+  test("where more than one placeholder fits, there is no way back", async () => {
+    const read = await field();
+    const { holons, use, component } = carried();
+    const view = component("~view", ["~one", "~other"]);
+    use("~input", view, use("~text", fn("get"), { $ref: text }, "text"), "fixed");
+    const asked = proposed(["~input"], "x");
 
     expect((await read(asked.gives, [...holons, ...asked.holons])).value).toBeNull();
   });
@@ -205,12 +246,12 @@ describe("the way back", () => {
     expect(steps).toHaveLength(3);
 
     // The second step taken out: the chain closes over it.
-    const asked = proposed(["~pills"], 0, [drawn(steps[0]!), drawn(steps[2]!)]);
+    const asked = proposed(["~pills"], [drawn(steps[0]!), drawn(steps[2]!)]);
     const { value } = await read(asked.gives, [...holons, ...asked.holons]);
     expect((value as { holons: Holon[] }).holons[0]!.body.text).toBe("add(1, 3)");
 
     // An item drawn by another component has no way back.
-    const stranger = proposed(["~pills"], 0, [{ $draw: { $ref: "~list" }, given: [steps[0]!], at: [] }]);
+    const stranger = proposed(["~pills"], [{ $draw: { $ref: "~list" }, given: [steps[0]!], at: [] }]);
     expect((await read(stranger.gives, [...holons, ...stranger.holons])).value).toBeNull();
   });
 
@@ -229,7 +270,7 @@ describe("the way back", () => {
       ])
     ).value!;
 
-    const asked = proposed(["~input"], 0, [parsed]);
+    const asked = proposed(["~input"], [parsed]);
     const { value } = await read(asked.gives, [...holons, ...asked.holons]);
     expect((value as { holons: Holon[] }).holons[0]!.body.texts).toEqual(["[5]"]);
   });

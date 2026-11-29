@@ -2,8 +2,11 @@
 // expression that gave it to a change that would make the expression give it.
 //
 // A drawing stands at the uses walked from the root to the one that drew it (values.ts),
-// and what it was given is that use's arguments, in the order of its component's input.
-// From the argument a value is proposed for, the walk goes outward:
+// and what it was given is that use's arguments, matched to its component's input by
+// type. A value proposed names no argument: it is proposed for the one placeholder of
+// that input whose type it fits, never by its position, since what a component takes is
+// a set matched by type, not a list in order (23/17). Where none fits, or more than one
+// does, there is no way back. From that argument the walk goes outward:
 //   - a use of get(holon, key) ends it: the change is that holon with key set to the value;
 //   - a use of each(list, fn) goes on into its list, given each item of the value taken
 //     back: a drawing of the component fn gives back what it was given first, any other
@@ -17,7 +20,7 @@
 // The walk only reads; whether the change is committed is for whoever proposed it.
 
 import type { Holon } from "../../stores/store.ts";
-import { inputOf, isComponentType, knownAs, type Known } from "./input.ts";
+import { fits, inputOf, isComponentType, knownAs, placeAs, type Known } from "./input.ts";
 import type { Calling, Native } from "./natives/natives.ts";
 import { isRecord, isRef, type Rec, type Value } from "./values.ts";
 
@@ -58,6 +61,25 @@ export function back({ field, apply }: Calling): Record<string, Native> {
     const input = inputOf(use.fn);
     if (input?.slice(0, place + 1).some((link) => link.$optional)) return null;
     return expression(use.args[place], at, value);
+  }
+
+  // The place in the input of the last use of at whose type the value fits, where exactly
+  // one does; a placeholder taking a use itself is never proposed a value.
+  async function fitting(at: readonly string[], value: Value): Promise<number | null> {
+    const use = at.length ? await useOf(at.at(-1)!) : null;
+    const input = use && inputOf(use.fn);
+    if (!input) return null;
+
+    const fitted = await Promise.all(
+      input.map(async (link) => {
+        const found = await known(link.$ref);
+        if (!found) return false;
+        const place = placeAs(link, found);
+        return !place.itself && (await fits(place.types, { written: value, value: () => value }, known));
+      }),
+    );
+    const places = fitted.flatMap((fit, place) => (fit ? [place] : []));
+    return places.length === 1 ? places[0]! : null;
   }
 
   // An expression written in the last use of at, proposed a value.
@@ -118,12 +140,14 @@ export function back({ field, apply }: Calling): Record<string, Native> {
   }
 
   return {
-    // back(at, place, value): the change that would make the drawing at at be given the
-    // value at that place, or null where there is no way back.
-    back: ([at, place, value]) =>
-      Array.isArray(at) && at.every((id) => typeof id === "string") && typeof place === "number"
-        ? argument(at as string[], place, value ?? null)
-        : null,
+    // back(at, value): the change that would make the drawing at at be given the value,
+    // at the placeholder it fits, or null where there is no way back.
+    back: async ([at, value]) => {
+      if (!Array.isArray(at) || !at.every((id) => typeof id === "string")) return null;
+      const proposed = value ?? null;
+      const place = await fitting(at as string[], proposed);
+      return place === null ? null : argument(at as string[], place, proposed);
+    },
   };
 }
 

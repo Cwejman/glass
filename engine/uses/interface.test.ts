@@ -147,7 +147,7 @@ describe("the interface shipped", () => {
       gives: held("~proposed"),
       holons: [
         ...(read.holons ?? []),
-        use("~proposed", (back as { $ref: string }).$ref, [pills!.at, 0, held("~kept")]),
+        use("~proposed", (back as { $ref: string }).$ref, [pills!.at, held("~kept")]),
         use("~kept", (quote as { $ref: string }).$ref, [kept]),
       ],
     });

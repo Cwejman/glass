@@ -182,18 +182,18 @@ function apart(glass: Glass, { gives, holons = [] }: Read, prefix: string): Read
   };
 }
 
-// The way back from a place within a read: what the drawing at at, given value at place,
-// would be changed by (back.ts), worked out over the holons the read carries.
+// The way back from a place within a read: what the drawing at at, given value at the
+// placeholder it fits, would be changed by (back.ts), worked out over the holons the read
+// carries.
 export function proposing(
   glass: Glass,
   within: Read,
   at: readonly string[],
-  place: number,
   value: Value,
 ): Read {
   return {
     gives: held("~proposed"),
-    holons: [...(within.holons ?? []), ...uses(glass, "~proposed", glass.back, [[...at], place, value])],
+    holons: [...(within.holons ?? []), ...uses(glass, "~proposed", glass.back, [[...at], value])],
   };
 }
 
