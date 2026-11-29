@@ -77,8 +77,7 @@ export const list: Realization = ([items = null, direction = null, sizes = null]
   const row = direction !== null && io.read(q`${direction}.name`) === "row";
   const each = Array.isArray(items) ? items : [items];
   const sized = sizesOf(sizes, each.length);
-  if (!sized)
-    return <div class={row ? "list row" : "list"}>{each.map((item, i) => io.draw(item, i))}</div>;
+  if (!sized) return <div class={row ? "list row" : "list"}>{each.map((item, i) => io.draw(item, i))}</div>;
 
   const node = (
     <div class={row ? "list row sized" : "list sized"}>
@@ -93,17 +92,19 @@ export const list: Realization = ([items = null, direction = null, sizes = null]
 
   // The edge before the item at index, moving it and the one before it. Its handlers work
   // from the edge pressed, the one on the page, never this render's own.
-  const edge = (index: number, row: boolean) => (
-    <div
-      class="edge"
-      role="separator"
-      tabindex="0"
-      aria-orientation={row ? "vertical" : "horizontal"}
-      aria-label="Move the edge between these two"
-      onPointerDown={(event: PointerEvent) => dragging(event, index, row)}
-      onKeyDown={(event: KeyboardEvent) => keyed(event, index, row)}
-    />
-  );
+  function edge(index: number, row: boolean) {
+    return (
+      <div
+        class="edge"
+        role="separator"
+        tabindex="0"
+        aria-orientation={row ? "vertical" : "horizontal"}
+        aria-label="Move the edge between these two"
+        onPointerDown={(event: PointerEvent) => dragging(event, index, row)}
+        onKeyDown={(event: KeyboardEvent) => keyed(event, index, row)}
+      />
+    );
+  }
 
   // The items' shares where the list stands on the page: an edge's own list, since a render
   // laid over another keeps the nodes already shown, never this render's.
@@ -131,7 +132,7 @@ export const list: Realization = ([items = null, direction = null, sizes = null]
   function dragging(event: PointerEvent, index: number, row: boolean) {
     if (event.button !== 0) return;
     event.preventDefault();
-    const line = event.currentTarget as HTMLElement;
+    const line = (event.target as Element).closest<HTMLElement>(".edge")!;
     const within = line.parentElement!;
     const pair = shares(within).slice(index - 1, index + 1);
     const from: [number, number] = [lengthOf(pair[0]!, row), lengthOf(pair[1]!, row)];
@@ -163,7 +164,7 @@ export const list: Realization = ([items = null, direction = null, sizes = null]
     const on = row ? "ArrowRight" : "ArrowDown";
     if (event.key !== back && event.key !== on) return;
     event.preventDefault();
-    const within = (event.currentTarget as Element).parentElement!;
+    const within = (event.target as Element).closest(".edge")!.parentElement!;
     const pair = shares(within).slice(index - 1, index + 1);
     const step = (event.shiftKey ? 80 : 8) * (event.key === on ? 1 : -1);
     const next = movedBy(index, row, step, [lengthOf(pair[0]!, row), lengthOf(pair[1]!, row)]);
