@@ -24,10 +24,10 @@
 .overlay {
   position: fixed;
   pointer-events: auto;
-  max-width: min(32rem, calc(100vw - 16px));
-  max-height: calc(100vh - 16px);
+  max-width: min(32rem, calc(100vw - 2 * var(--s6)));
+  max-height: calc(100dvh - 2 * var(--s6));
   overflow: auto;
-  padding: var(--s3);
+  padding: var(--s4);
   background: var(--raised);
   border-radius: var(--radius);
   box-shadow:
@@ -51,4 +51,9 @@
 }
 .layer > .outline[hidden] {
   display: none;
+}
+/* An overlay holding a reader is as wide as a reading wants. */
+.overlay:has(.answer) {
+  width: min(44rem, calc(100vw - 2 * var(--s6)));
+  max-width: none;
 }

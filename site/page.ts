@@ -119,7 +119,7 @@ try {
         act: async () => {
           const opened = await engine.read(applying(glass, "parse", text));
           if ("value" in opened && isRecord(opened.value))
-            layered.open(opened.value as unknown as Read, { x: Math.max(16, innerWidth / 2 - 256), y: 56 });
+            layered.open(opened.value as unknown as Read, { x: Math.max(32, innerWidth / 2 - 352), y: innerHeight / 10 });
         },
       })),
   );

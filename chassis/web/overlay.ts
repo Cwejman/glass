@@ -38,20 +38,22 @@ export type Overlays = {
 type Box = { left: number; top: number; right: number; bottom: number };
 type Size = { width: number; height: number };
 
-// How far an overlay stands from what it was opened from, and from the window's edge.
+// How far an overlay stands from what it was opened from; and from the window's edge, as
+// its look keeps it (chassis/web/look/chassis.css).
 const gap = 8;
+const margin = 32;
 
 // Where an overlay of a size stands, opened from a box, in a window of a size: below the
 // box, or above it where there is more room there; aligned to its left, or its right
 // where it would pass the edge; kept within the window, its top first where it is taller.
 export function placed(size: Size, from: Box, room: Size): { left: number; top: number } {
-  const below = room.height - from.bottom - gap;
-  const above = from.top - gap;
+  const below = room.height - from.bottom - margin;
+  const above = from.top - margin;
   const top = size.height <= below || below >= above ? from.bottom + gap / 2 : from.top - gap / 2 - size.height;
-  const left = from.left + size.width <= room.width - gap ? from.left : from.right - size.width;
+  const left = from.left + size.width <= room.width - margin ? from.left : from.right - size.width;
   return {
-    left: Math.max(gap, Math.min(left, room.width - gap - size.width)),
-    top: Math.max(gap, Math.min(top, room.height - gap - size.height)),
+    left: Math.max(margin, Math.min(left, room.width - margin - size.width)),
+    top: Math.max(margin, Math.min(top, room.height - margin - size.height)),
   };
 }
 
@@ -60,7 +62,9 @@ const boxOf = (from: From): Box =>
     ? from.getBoundingClientRect()
     : { left: from.x, top: from.y, right: from.x, bottom: from.y };
 
-// What can be focused within an overlay, the first taken as it opens.
+// What can be focused within an overlay, the first taken as it opens: what is typed into
+// before anything else.
+const typed = "input:not([type='checkbox']):not([readonly]), textarea:not([readonly])";
 const focusable = "input, textarea, select, button, [href], [tabindex]:not([tabindex='-1'])";
 
 // The overlays of a chassis, drawn by what it is given, in a layer laid over the document.
@@ -110,11 +114,12 @@ export function overlays(given: Drawer, within: Element = document.body): Overla
       );
       node.style.left = `${left}px`;
       node.style.top = `${top}px`;
-      // Once it shows anything, what can be focused first in it is.
-      if (!focused && node.offsetHeight > 0) {
-        focused = true;
-        node.querySelector<HTMLElement>(focusable)?.focus();
-      }
+      // Once it shows what can be focused, what is typed into first, else what comes first.
+      if (focused || node.offsetHeight === 0) return;
+      const first = node.querySelector<HTMLElement>(typed) ?? node.querySelector<HTMLElement>(focusable);
+      if (!first) return;
+      focused = true;
+      first.focus();
     };
     const sized = new ResizeObserver(place);
     sized.observe(node);
