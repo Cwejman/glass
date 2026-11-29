@@ -84,8 +84,10 @@ describe("the page's read over glass, the interface shipped", () => {
     };
     const into = document.createElement("main");
     document.body.replaceChildren(into);
-    const drawing = async (text: string) => draw(into, await parsed(text), { engine, glass, ...told });
-    return { engine, glass, own, told, find, into, drawing };
+    // The read drawn last, the page's root.
+    let root: Read = { gives: null };
+    const drawing = async (text: string) => draw(into, (root = await parsed(text)), { engine, glass, ...told });
+    return { engine, glass, own, told, find, into, drawing, rootOf: () => root };
   }
 
   test("Answer, given a text read into uses, draws the holon it names as its values, each reference a link", async () => {
@@ -301,7 +303,7 @@ describe("the page's read over glass, the interface shipped", () => {
 
   // The page: a query buffer, begun, holding the text given, and Reader drawn over it.
   async function reading(text: string) {
-    const { engine, glass, into, drawing, own, told } = await page();
+    const { engine, glass, into, drawing, own, told, rootOf } = await page();
     await engine.mount("query", buffer(), { write: true });
     const begin = await engine.commit(begun("query", glass));
     if (!("ids" in begin)) throw new Error(JSON.stringify(begin));
@@ -314,7 +316,7 @@ describe("the page's read over glass, the interface shipped", () => {
       return "value" in answer ? answer.value : answer.problem;
     };
     const pills = () => [...into.querySelectorAll(".pill .said")].map((said) => said.textContent);
-    return { engine, glass, own, told, holon, into, stop, held, pills };
+    return { engine, glass, own, told, holon, into, stop, held, pills, rootOf };
   }
 
   test("a blank text starts at the field's roots, each store a row leading to it", async () => {
@@ -442,10 +444,10 @@ describe("the page's read over glass, the interface shipped", () => {
   });
 
   test("pressed with the other button, the holon there is chosen, its name edited in place and committed", async () => {
-    const { engine, glass, told, into, stop } = await reading("@First");
+    const { engine, glass, told, into, stop, rootOf } = await reading("@First");
     await settled(() => into.querySelector("h1")?.textContent === "First");
     const layered = overlays({ engine, glass, ...told });
-    const stopEditing = placing(into, { drawer: { engine, glass, ...told }, overlays: layered });
+    const stopEditing = placing(into, { drawer: { engine, glass, ...told }, overlays: layered, root: rootOf() });
 
     const press = new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 });
     into.querySelector("h1")!.dispatchEvent(press);
@@ -472,10 +474,10 @@ describe("the page's read over glass, the interface shipped", () => {
   });
 
   test("pressed with the other button, a place opens as its levels from the root, each outlined as it is chosen", async () => {
-    const { engine, glass, told, into, stop } = await reading("@First");
+    const { engine, glass, told, into, stop, rootOf } = await reading("@First");
     await settled(() => into.querySelector(".holon .fields a[data-ref]")?.textContent === "Second");
     const layered = overlays({ engine, glass, ...told });
-    const stopPlacing = placing(into, { drawer: { engine, glass, ...told }, overlays: layered });
+    const stopPlacing = placing(into, { drawer: { engine, glass, ...told }, overlays: layered, root: rootOf() });
     const crumbs = () => [...document.querySelectorAll<HTMLButtonElement>(".layer .place .crumb")];
     const outline = () => document.querySelector<HTMLElement>(".layer > .outline")!;
     const press = (at: Element, shiftKey = false) =>
@@ -488,14 +490,14 @@ describe("the page's read over glass, the interface shipped", () => {
     // A link a drawing draws as an item: each drawing it stands within, then the holon it is.
     expect(press(into.querySelector(".holon .fields a[data-ref]")!)).toBe(false);
     await settled(() => crumbs().length);
-    expect(crumbs().map((crumb) => crumb.textContent)).toEqual(["List", "Answer", "Value", "Second"]);
+    expect(crumbs().map((crumb) => crumb.textContent)).toEqual(["Reader", "List", "Answer", "Value", "Second"]);
     expect(crumbs().at(-1)!.hasAttribute("aria-current")).toBe(true);
     expect(outline().hidden).toBe(false);
 
     // Choosing a drawing says what draws it and what it was given.
-    crumbs()[0]!.click();
+    crumbs()[1]!.click();
     await settled(() => document.querySelector(".layer .place .drawing .by strong")?.textContent === "List");
-    expect(crumbs()[0]!.hasAttribute("aria-current")).toBe(true);
+    expect(crumbs()[1]!.hasAttribute("aria-current")).toBe(true);
 
     // A press outside every drawing is a press on the root.
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
@@ -504,7 +506,7 @@ describe("the page's read over glass, the interface shipped", () => {
     into.append(outside);
     press(outside);
     await settled(() => crumbs().length);
-    expect(crumbs().map((crumb) => crumb.textContent)).toEqual(["List"]);
+    expect(crumbs().map((crumb) => crumb.textContent)).toEqual(["Reader", "List"]);
 
     stopPlacing();
     layered.dispose();

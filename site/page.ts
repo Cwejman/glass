@@ -88,7 +88,7 @@ try {
   // outlined with the command key held, and a place pressed with the other button opened
   // in one, its levels to the root, each to be edited.
   const drawer = { engine, glass, ...components };
-  placing(page, { drawer, overlays: overlays(drawer) });
+  placing(page, { drawer, overlays: overlays(drawer), root: read.value as unknown as Read });
   askingByKey(document);
 } catch (problem) {
   // The page could not be opened: said as a line, there being no chassis to draw it.

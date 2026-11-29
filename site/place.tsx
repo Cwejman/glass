@@ -21,32 +21,54 @@ import { drawingsAt, isDrawing, type Drawer } from "../chassis/web/chassis.ts";
 import { draw } from "../chassis/web/chassis.ts";
 import type { Overlays } from "../chassis/web/overlay.ts";
 
-type Placing = { drawer: Drawer; overlays: Overlays };
+// What draws, the overlays it opens in, and the read the page's root is, whose uses the
+// page's levels begin with.
+type Placing = { drawer: Drawer; overlays: Overlays; root: Read };
 
 // One level of a place: what draws it, or the holon it is, the element it stands as on
-// the page, the holon it shows, and what it was given, where it is a drawing.
-export type Level = { name: string; element: Element; holon?: string; given?: Value[] };
+// the page, the holon it shows, the use it is where it is one, and what it was given,
+// where it is a drawing.
+export type Level = { name: string; element: Element; holon?: string; use?: string; given?: Value[] };
 
 // The element a drawing stands as: its host draws nothing of its own, so what it holds.
 const shownBy = (host: Element) => host.firstElementChild ?? host;
 
-// The levels of the place at a node, outermost first: each drawing it stands within, and,
-// where it is within an item a drawing draws, the holon that item is. A node outside
-// every drawing is the root's place.
-export function levelsAt(node: Element, root: Element): Level[] {
+type Naming = (use: string) => Promise<string | undefined>;
+
+// The levels of the place at a node, outermost first: each use it was reached through,
+// from the page's root down, named by what it applies, a component made of data among
+// them, as Reader is, standing as the first drawing reached through it; each drawing a
+// component drew of a value it holds, which no use of its own applies; and, where it is
+// within an item a drawing draws, the holon that item is. A node outside every drawing is
+// the root's place.
+export async function levelsAt(node: Element, root: Element, naming: Naming): Promise<Level[]> {
   const within = drawingsAt(node);
   const drawings = within.length ? within : drawingsAt(root.querySelector(".drawn")).slice(0, 1);
-  const levels: Level[] = drawings.map(({ name, node: host, given }) => ({
-    name: name ?? "A drawing",
-    element: shownBy(host),
-    given,
-    ...(isRef(given[0] ?? null) && { holon: (given[0] as { $ref: string }).$ref }),
-  }));
+  const levels: Level[] = [];
+  const seen = new Set<string>();
+  drawings.forEach(({ name, node: host, given, at }) => {
+    const element = shownBy(host);
+    const fresh = at.filter((use) => !seen.has(use));
+    for (const use of fresh) seen.add(use);
+    for (const use of fresh) levels.push({ name: "", element, use });
+    const own = fresh.length > 0;
+    const holon = isRef(given[0] ?? null) ? (given[0] as { $ref: string }).$ref : undefined;
+    // A drawing its use applies is that use's level; one drawn of a value is a level anew.
+    const level: Level = own ? levels.at(-1)! : { name: name ?? "A drawing", element, use: "" };
+    Object.assign(level, { name: name ?? level.name, given, ...(holon && { holon }) });
+    if (!own) levels.push(level);
+  });
   const item = node.closest("[data-ref]");
   const innermost = drawings.at(-1)?.node;
   const id = item?.getAttribute("data-ref");
   if (item && id && innermost?.contains(item) && levels.at(-1)?.holon !== id)
     levels.push({ name: "", element: item, holon: id });
+  // A use of a component made of data is named by what it applies.
+  await Promise.all(
+    levels.map(async (level) => {
+      if (!level.name && level.use) level.name = (await naming(level.use)) ?? "A use";
+    }),
+  );
   return levels;
 }
 
@@ -61,25 +83,35 @@ export function editorOf(id: string, keys: readonly string[]): string {
 
 // The gestures, over what is drawn within the element, until the function returned is
 // called.
-export function placing(within: Element, { drawer, overlays }: Placing): () => void {
+export function placing(within: Element, { drawer, overlays, root }: Placing): () => void {
   const { engine, glass } = drawer;
   const read = (asked: Read) => engine.read(asked);
   let open: { close(): void } | undefined;
 
+  // What a use applies, by its name: a use the root's read carries is found there, any
+  // other read from the field.
+  const carried = new Map((root.holons ?? []).map((holon) => [holon.id, holon]));
+  const naming: Naming = async (use) => {
+    const fn = carried.get(use)?.body.fn ?? (await valueOf(read(applying(glass, "get", ref(use), "fn"))));
+    return isRef(fn ?? null) ? nameOf((fn as { $ref: string }).$ref, glass, read) : undefined;
+  };
+
   // The command key held: the innermost level under the pointer outlined.
-  const hovering = (event: PointerEvent) => {
+  let hovered = 0;
+  const hovering = async (event: PointerEvent) => {
     if (open) return;
     if (!event.metaKey) return overlays.outline(null);
-    const levels = levelsAt(event.target as Element, within);
-    overlays.outline(levels.at(-1)?.element ?? null);
+    const mine = ++hovered;
+    const levels = await levelsAt(event.target as Element, within, async () => undefined);
+    if (mine === hovered) overlays.outline(levels.at(-1)?.element ?? null);
   };
   const released = (event: KeyboardEvent) => event.key === "Meta" && !open && overlays.outline(null);
 
   async function opening(event: MouseEvent) {
     if (event.shiftKey) return;
-    const levels = levelsAt(event.target as Element, within);
-    if (!levels.length) return;
     event.preventDefault();
+    const levels = await levelsAt(event.target as Element, within, naming);
+    if (!levels.length) return;
     open?.close();
     await Promise.all(
       levels.map(async (level) => {
@@ -99,12 +131,12 @@ export function placing(within: Element, { drawer, overlays }: Placing): () => v
 
   const onContext = (event: Event) => void opening(event as MouseEvent);
   within.addEventListener("contextmenu", onContext);
-  within.addEventListener("pointermove", hovering as EventListener);
+  within.addEventListener("pointermove", hovering as unknown as EventListener);
   addEventListener("keyup", released);
   return () => {
     open?.close();
     within.removeEventListener("contextmenu", onContext);
-    within.removeEventListener("pointermove", hovering as EventListener);
+    within.removeEventListener("pointermove", hovering as unknown as EventListener);
     removeEventListener("keyup", released);
   };
 }
@@ -121,7 +153,7 @@ function placeMenu(levels: Level[], { drawer, overlays, glass, read }: Menu) {
     <li>
       <button
         type="button"
-        class={level.given ? "crumb drawing" : "crumb holon"}
+        class={level.given || level.use ? "crumb drawing" : "crumb holon"}
         onClick={() => choose(index)}
         onPointerEnter={() => overlays.outline(level.element)}
         onPointerLeave={() => overlays.outline(levels[chosen]!.element)}
@@ -157,7 +189,7 @@ function placeMenu(levels: Level[], { drawer, overlays, glass, read }: Menu) {
     overlays.outline(level.element);
     stopPanel?.();
     stopPanel = undefined;
-    panel.replaceChildren(...(level.given ? [drawn(level)] : []));
+    panel.replaceChildren(...(level.given ? [drawn(level)] : level.use ? [applied(level)] : []));
     if (!level.holon) return;
 
     const editing = await editorRead(level.holon, glass, read);
@@ -189,6 +221,17 @@ function drawn(level: Level): HTMLElement {
   );
 }
 
+// A use of a component made of data, as a level: what it applies, drawn by its body.
+function applied(level: Level): HTMLElement {
+  return (
+    <section class="drawing">
+      <p class="by">
+        <strong>{level.name}</strong>, a component made of data, drawn by what its body applies
+      </p>
+    </section>
+  );
+}
+
 // A value given, in a few words: text as it is, a number, a list by its length, a holon
 // by its id until named, a drawing by what draws it.
 function saidOf(value: Value): string {
@@ -200,6 +243,11 @@ function saidOf(value: Value): string {
   if (isDrawing(value)) return "a drawing";
   return `a record of ${Object.keys(value).join(", ")}`;
 }
+
+const valueOf = async (answer: ReturnType<Engine["read"]>): Promise<Value | undefined> => {
+  const said = await answer;
+  return "value" in said ? said.value : undefined;
+};
 
 async function nameOf(id: string, glass: Glass, read: Menu["read"]): Promise<string | undefined> {
   const answer = await read(applying(glass, "get", ref(id), "name"));
