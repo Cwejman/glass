@@ -22,6 +22,7 @@ import { working } from "./busy.ts";
 import { placing } from "./place.tsx";
 import { overlays } from "../chassis/web/overlay.ts";
 import { keyed } from "../chassis/web/keys.ts";
+import { binding } from "./binding.ts";
 import { buffer } from "../stores/buffer/buffer.ts";
 import { begun } from "../stores/buffer/string.ts";
 import { isRecord } from "../engine/read/values.ts";
@@ -37,6 +38,7 @@ const page = document.getElementById("glass")!;
 const engineCode = new URL("../engine/browser.ts", import.meta.url);
 const strataCode = new URL("../stores/strata/browser.ts", import.meta.url);
 const locationCode = new URL("../integrations/location/browser.ts", import.meta.url);
+const documentCode = new URL("../integrations/document/browser.ts", import.meta.url);
 
 // What the page draws: the site's root, as its own store holds it, with the theme it
 // offers (site/.glass).
@@ -68,6 +70,14 @@ try {
   const { port1, port2 } = new MessageChannel();
   serveObject(portChannel(port2), await sameThread().run<Store>(locationCode, { scope: "origin" }));
   await engine.mount("location", objectServedOn<Store>(portChannel(port1)), { write: true });
+
+  // The document, projected on the page's own thread, where it is, and served likewise.
+  const held = new MessageChannel();
+  serveObject(portChannel(held.port2), await sameThread().run<Store>(documentCode));
+  await engine.mount("document", objectServedOn<Store>(portChannel(held.port1)), { write: true });
+
+  // The site's bindings kept: the document's style given by the components' theme.
+  await binding(engine, glass, "@site:bindings");
 
   // The tab says what is asked. A marked debt: the page keeps it in code until what keeps
   // one value in step with another is designed.

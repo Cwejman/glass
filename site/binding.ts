@@ -1,0 +1,63 @@
+// Bindings: what keeps one holon given by an expression. A binding is a holon of the site's,
+// from, a use, and to, a holon: whatever from gives, to's body is made, again whenever it
+// changes. It knows nothing of what it binds; the site's bindings are data, held under
+// bindings in its store, as the document's style given by the components' theme.
+//
+// It is a program consuming the engine, started by whoever sets glass up; no integration
+// reads the field, so whatever must follow the field into one is bound here.
+
+import type { Answer, Engine, Read } from "../engine/engine.ts";
+import { isRecord, isRef, type Value } from "../engine/read/values.ts";
+import { applying, type Glass } from "../language/shipped.ts";
+import type { Holon } from "../stores/store.ts";
+
+type Binding = { from: string; to: string };
+
+// Every binding the holon named holds kept, until the function returned is called.
+export async function binding(
+  engine: Pick<Engine, "read" | "subscribe" | "commit">,
+  glass: Glass,
+  bindings: string,
+): Promise<() => void> {
+  const valued = (answer: Answer): Value => ("value" in answer ? (answer.value ?? null) : null);
+  const holonOf = async (id: string) =>
+    valued(await engine.read(applying(glass, "holon", { $ref: id }))) as Record<string, Value> | null;
+
+  const held = await engine.read(applying(glass, "parse", `get(${bindings}, "holds")`));
+  if (!("value" in held)) throw new Error(held.problem);
+  const each = valued(await engine.read(held.value as unknown as Read));
+
+  const stops: (() => void)[] = [];
+  for (const { $ref } of (Array.isArray(each) ? each : []).filter(isRef)) {
+    const one = await bindingOf(await holonOf($ref));
+    if (!one) continue;
+
+    // From is a use: read by itself, it gives what it applies.
+    stops.push(
+      await engine.subscribe({ gives: { $ref: one.from, $holds: true } } as Read, async (answer) => {
+        const given = valued(answer);
+        const target = await holonOf(one.to);
+        if (!isRecord(given) || !target) return;
+        if (JSON.stringify(target.body) === JSON.stringify(given)) return;
+
+        const { id, instance, name } = target as { id: string; instance: Value[]; name?: string };
+        const holon: Holon = {
+          id,
+          instance: instance.map(String),
+          ...(typeof name === "string" && { name }),
+          body: given as Holon["body"],
+        };
+        await engine.commit({ holons: [holon], says: `${name ?? id} given by its binding`, at: {} } as never);
+      }),
+    );
+  }
+  return () => stops.forEach((stop) => stop());
+}
+
+// A binding as its holon holds it: what it is from, and what it gives.
+async function bindingOf(holon: Record<string, Value> | null): Promise<Binding | undefined> {
+  const body = holon && isRecord(holon.body) ? (holon.body as Record<string, Value>) : {};
+  return isRef(body.from ?? null) && isRef(body.to ?? null)
+    ? { from: (body.from as { $ref: string }).$ref, to: (body.to as { $ref: string }).$ref }
+    : undefined;
+}

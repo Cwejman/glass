@@ -1,0 +1,6 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8MVFKHR8GK004"},{"$holds":true,"$ref":"1M8MVFKHR8GK002"}],"dependencies":[{"$holds":true,"$ref":"1M8MVFKHR8GK001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8MVFKHR8GK000","instance":["1M75HB35AC75002"],"name":"document"}
+{"body":{"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8MVFKHR8GK001","instance":["1M75HB35AC75001"],"name":"glass"}
+{"body":{"holds":[{"$holds":true,"$ref":"1M8MVFKHR8GK003"}]},"id":"1M8MVFKHR8GK002","instance":[],"name":"types"}
+{"body":{"says":"What is set on the document's root: each key a variable, each value as the web says it."},"id":"1M8MVFKHR8GK003","instance":[],"mould":{},"name":"style"}
+{"body":{},"id":"1M8MVFKHR8GK004","instance":["1M8MVFKHR8GK003"],"name":"style"}
