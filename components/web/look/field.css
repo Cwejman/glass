@@ -108,3 +108,7 @@ input.edit[type="checkbox"] {
   width: 6.5em;
   flex: none;
 }
+.edit-holder .number .unit {
+  color: var(--quiet);
+  font-size: var(--size-small);
+}

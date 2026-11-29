@@ -319,7 +319,7 @@ export async function shipInterface(
       await declared("Field", {
         ...onWeb("field"),
         says: says.Field,
-        input: [placeholder("value", kinds.value!)],
+        input: [placeholder("value", kinds.value!), placeholder("about", kinds.record!, true)],
       }),
       await declared("Search", { says: says.Search }),
       await declared("Reader", { says: says.Reader }),

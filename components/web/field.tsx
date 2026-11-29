@@ -32,7 +32,8 @@ const kindOf = (value: Value): Kind =>
             ? "list"
             : "record";
 
-export const field: Realization = ([value = null], io): Drawn => {
+export const field: Realization = ([value = null, about = null], io): Drawn => {
+  const told = aboutOf(about);
   let shown = value;
   let kind = kindOf(value);
   // How what is typed into takes a value coming back, where it is typed into.
@@ -104,7 +105,7 @@ export const field: Realization = ([value = null], io): Drawn => {
 
     // A number has a knob beside it, turned by dragging up or right, or by the wheel: the
     // number moves as it turns, and once let go it is proposed, as a number typed is.
-    const knobbed = knob(Number(shown), {
+    const knobbed = knob(Number(shown), told, {
       turning: (value) => (input.value = said(value)),
       turned: async (value) => {
         input.value = said(value);
@@ -113,9 +114,10 @@ export const field: Realization = ([value = null], io): Drawn => {
     });
     meter = knobbed.meter;
     return (
-      <span class="number">
+      <span class="number" title={told.says ?? ""}>
         {knobbed.node}
         {input}
+        {told.unit && <span class="unit">{told.unit}</span>}
       </span>
     ) as HTMLElement;
   }
@@ -151,15 +153,39 @@ function arc(share: number): string {
   return `M ${at(0)} A 15 15 0 ${t > 2 / 3 ? 1 : 0} 1 ${at(t)}`;
 }
 
-// How finely a number turns: whole steps for a number of eight or more, a hundredth below.
-const stepOf = (value: number) => (Math.abs(value) >= 8 ? 1 : 0.01);
+// How finely a number turns: whole steps across a range of sixteen or more, a hundredth
+// across less.
+const stepOf = (range: number) => (range >= 16 ? 1 : 0.01);
 
-// A knob for a number: its arc running from nothing to twice what it began at, turned a
-// whole range by 150 pixels of dragging, a tenth of it with shift held, or by the wheel,
-// and never below nothing unless it began there.
-export function knob(start: number, told: { turning(value: number): void; turned(value: number): void }) {
-  const range = Math.max(Math.abs(start), 1) * 2;
-  const step = stepOf(start);
+// What a value is told of itself, where its type's mould says: its least, its most, its
+// unit, and what it is.
+export type About = { least?: number; most?: number; unit?: string; says?: string };
+
+export function aboutOf(about: Value): About {
+  const each = about !== null && typeof about === "object" && !Array.isArray(about) ? (about as Record<string, Value>) : {};
+  const number = (key: string) => (typeof each[key] === "number" ? (each[key] as number) : undefined);
+  const words = (key: string) => (typeof each[key] === "string" && each[key] ? (each[key] as string) : undefined);
+  return {
+    ...(number("least") !== undefined && { least: number("least") }),
+    ...(number("most") !== undefined && { most: number("most") }),
+    ...(words("unit") && { unit: words("unit") }),
+    ...(words("says") && { says: words("says") }),
+  };
+}
+
+// A knob for a number: its arc running across its least to its most, where it is told
+// them, else from nothing to twice what it began at; turned that whole range by 150 pixels
+// of dragging, a tenth of it with shift held, or by the wheel; and never past its least or
+// its most, nor below nothing where it is told no least and did not begin there.
+export function knob(
+  start: number,
+  { least: lower, most: upper }: About,
+  told: { turning(value: number): void; turned(value: number): void },
+) {
+  const bottom = lower ?? Math.min(0, start);
+  const top = upper ?? bottom + Math.max(Math.abs(start), 1) * 2;
+  const range = top - bottom;
+  const step = stepOf(range);
   let value = start;
   const shown = document.createElementNS("http://www.w3.org/2000/svg", "path");
   shown.setAttribute("class", "value");
@@ -177,14 +203,13 @@ export function knob(start: number, told: { turning(value: number): void; turned
   const meter = (next: Value) => {
     if (typeof next !== "number") return;
     value = next;
-    shown.setAttribute("d", arc(value / range));
+    shown.setAttribute("d", arc((value - bottom) / range));
     node.setAttribute("aria-valuenow", String(value));
   };
   meter(start);
   const round = (n: number) => Math.round(n / step) * step;
-  // Never turned below nothing, unless it began there.
-  const least = Math.min(0, start);
-  const settle = (n: number) => Math.max(least, Number(round(n).toFixed(step < 1 ? 2 : 0)));
+  const settle = (n: number) =>
+    Math.min(upper ?? Infinity, Math.max(bottom, Number(round(n).toFixed(step < 1 ? 2 : 0))));
 
   node.addEventListener("pointerdown", (event) => {
     if (event.button !== 0) return;
