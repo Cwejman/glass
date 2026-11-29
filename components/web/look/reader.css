@@ -74,3 +74,14 @@ body.asking .answer > .trail-at {
       no-repeat,
     var(--fade-out) bottom / 100% var(--fade-bottom) no-repeat;
 }
+
+/* A reader in an overlay: its bar always open at its top, its trail in the flow beneath
+   it, nothing floating, and no gap kept for a bar above the title. */
+.overlay .answer > .trail-at {
+  position: static;
+  padding: var(--s2) 0 0;
+}
+.overlay .answer {
+  --title-gap: var(--s5);
+  --bar-height: 0px;
+}

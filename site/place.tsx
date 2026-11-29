@@ -11,7 +11,8 @@
 //     (Editor); a drawing, by what draws it and what it was given, which are edited once
 //     expressions are drawn as pieces. A press outside any drawing is a press on the root.
 //
-// With shift held, the press is the browser's own.
+// So in an overlay too, but for a place's own menu. With shift held, the press is the
+// browser's own.
 
 import { h } from "../components/web/jsx.ts";
 import type { Engine, Read } from "../engine/engine.ts";
@@ -96,10 +97,15 @@ export function placing(within: Element, { drawer, overlays, root }: Placing): (
     return isRef(fn ?? null) ? nameOf((fn as { $ref: string }).$ref, glass, read) : undefined;
   };
 
+  // A place is pressed on the page, or in an overlay other than a place's own menu.
+  const placed = (target: EventTarget | null) =>
+    target instanceof Element &&
+    (within.contains(target) || (target.closest(".layer > .overlay") !== null && !target.closest(".place")));
+
   // The command key held: the innermost level under the pointer outlined.
   let hovered = 0;
   const hovering = async (event: PointerEvent) => {
-    if (open) return;
+    if (open || !placed(event.target)) return;
     if (!event.metaKey) return overlays.outline(null);
     const mine = ++hovered;
     const levels = await levelsAt(event.target as Element, within, async () => undefined);
@@ -108,7 +114,7 @@ export function placing(within: Element, { drawer, overlays, root }: Placing): (
   const released = (event: KeyboardEvent) => event.key === "Meta" && !open && overlays.outline(null);
 
   async function opening(event: MouseEvent) {
-    if (event.shiftKey) return;
+    if (event.shiftKey || !placed(event.target)) return;
     event.preventDefault();
     const levels = await levelsAt(event.target as Element, within, naming);
     if (!levels.length) return;
@@ -130,13 +136,13 @@ export function placing(within: Element, { drawer, overlays, root }: Placing): (
   }
 
   const onContext = (event: Event) => void opening(event as MouseEvent);
-  within.addEventListener("contextmenu", onContext);
-  within.addEventListener("pointermove", hovering as unknown as EventListener);
+  document.addEventListener("contextmenu", onContext);
+  document.addEventListener("pointermove", hovering as unknown as EventListener);
   addEventListener("keyup", released);
   return () => {
     open?.close();
-    within.removeEventListener("contextmenu", onContext);
-    within.removeEventListener("pointermove", hovering as unknown as EventListener);
+    document.removeEventListener("contextmenu", onContext);
+    document.removeEventListener("pointermove", hovering as unknown as EventListener);
     removeEventListener("keyup", released);
   };
 }
