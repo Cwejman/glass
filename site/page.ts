@@ -15,8 +15,7 @@ import { askingByKey } from "../components/web/asking.ts";
 import { applying, found } from "../language/shipped.ts";
 import { draw } from "../chassis/web/chassis.ts";
 import { working } from "./busy.ts";
-import { inspecting } from "./inspector.tsx";
-import { editing } from "./editing.ts";
+import { placing } from "./place.tsx";
 import { overlays } from "../chassis/web/overlay.ts";
 import { realizedOn } from "../chassis/web/realized.ts";
 import { sameThread, workers } from "../runtime/runtime.ts";
@@ -84,12 +83,12 @@ try {
   // What the page shows waiting on reads shows the page working.
   let done = () => {};
   const reading = (busy: boolean) => (busy ? (done = working()) : done());
-  const drawer = { engine, glass, ...components, reading };
-  await draw(page, read.value as unknown as Read, drawer);
-  inspecting(page, { engine, glass, root: read.value as unknown as Read, names: components.names });
-  // Overlays drawn by the same components, above the page; a holon pressed with the other
-  // button opened in one to be edited.
-  editing(page, { engine, glass, overlays: overlays({ engine, glass, ...components }) });
+  await draw(page, read.value as unknown as Read, { engine, glass, ...components, reading });
+  // Overlays drawn by the same components, above the page; the place under the pointer
+  // outlined with the command key held, and a place pressed with the other button opened
+  // in one, its levels to the root, each to be edited.
+  const drawer = { engine, glass, ...components };
+  placing(page, { drawer, overlays: overlays(drawer) });
   askingByKey(document);
 } catch (problem) {
   // The page could not be opened: said as a line, there being no chassis to draw it.

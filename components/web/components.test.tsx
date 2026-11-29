@@ -14,8 +14,7 @@ import type { Scope } from "../../integrations/location/location.ts";
 import startLocation from "../../integrations/location/machine.ts";
 import { applying, found, type Glass } from "../../language/shipped.ts";
 import { draw, drawingsAt, type Drawer, type Realization } from "../../chassis/web/chassis.ts";
-import { inspecting } from "../../site/inspector.tsx";
-import { editing } from "../../site/editing.ts";
+import { placing } from "../../site/place.tsx";
 import { overlays } from "../../chassis/web/overlay.ts";
 import { finder } from "../../chassis/web/find.ts";
 import { realizedOn } from "../../chassis/web/realized.ts";
@@ -442,11 +441,11 @@ describe("the page's read over glass, the interface shipped", () => {
     stop();
   });
 
-  test("pressed with the other button, the holon there opens in an overlay, its name edited in place and committed", async () => {
+  test("pressed with the other button, the holon there is chosen, its name edited in place and committed", async () => {
     const { engine, glass, told, into, stop } = await reading("@First");
     await settled(() => into.querySelector("h1")?.textContent === "First");
     const layered = overlays({ engine, glass, ...told });
-    const stopEditing = editing(into, { engine, glass, overlays: layered });
+    const stopEditing = placing(into, { drawer: { engine, glass, ...told }, overlays: layered });
 
     const press = new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 });
     into.querySelector("h1")!.dispatchEvent(press);
@@ -472,63 +471,43 @@ describe("the page's read over glass, the interface shipped", () => {
     stop();
   });
 
-  test("pressed with the other button, a place shows what draws it, what it was given, the way to it, and what it shows", async () => {
-    const { engine, glass, own, told, into, stop } = await reading("@First");
-    const root = await engine.read(applying(glass, "parse", 'Reader(get(@query:text, "text"))'));
-    if (!("value" in root)) throw new Error(root.problem);
-    const stopInspecting = inspecting(into, {
-      engine,
-      glass,
-      root: root.value as unknown as Read,
-      names: told.names,
-    });
-    const see = () => into.querySelector(".holon .fields a[data-ref]");
-    await settled(() => see()?.textContent === "Second");
+  test("pressed with the other button, a place opens as its levels from the root, each outlined as it is chosen", async () => {
+    const { engine, glass, told, into, stop } = await reading("@First");
+    await settled(() => into.querySelector(".holon .fields a[data-ref]")?.textContent === "Second");
+    const layered = overlays({ engine, glass, ...told });
+    const stopPlacing = placing(into, { drawer: { engine, glass, ...told }, overlays: layered });
+    const crumbs = () => [...document.querySelectorAll<HTMLButtonElement>(".layer .place .crumb")];
+    const outline = () => document.querySelector<HTMLElement>(".layer > .outline")!;
+    const press = (at: Element, shiftKey = false) =>
+      at.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, shiftKey }));
 
-    const pressed = (shiftKey = false, altKey = true) =>
-      see()!.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, shiftKey, altKey }));
-    // With shift held, the browser's own menu; without alt, not the inspector's.
-    expect(pressed(true)).toBe(true);
-    expect(pressed(false, false)).toBe(true);
-    expect(document.querySelector(".inspector")).toBeNull();
+    // With shift held, the browser's own menu.
+    expect(press(into.querySelector("h1")!, true)).toBe(true);
+    expect(document.querySelector(".layer .place")).toBeNull();
 
-    expect(pressed()).toBe(false);
-    await settled(() => document.querySelector(".inspector .shows"));
-    const panel = document.querySelector(".inspector")!;
-    expect(panel.querySelector("h2")!.textContent).toBe("Value");
-    // The place is the link pressed: drawn by the Value around it, given what it leads to.
-    expect([...panel.querySelectorAll(".path a")].map((a) => a.textContent)).toEqual([
-      "Reader",
-      "List",
-      "Answer",
-      "Value · First",
-    ]);
-    expect(panel.querySelector(".given")!.textContent).toBe("Second");
-    expect([...into.querySelectorAll(".inspected")]).toEqual([see()!]);
-    expect(panel.querySelector(".shows .name")!.textContent).toBe("Second");
-    expect(panel.querySelector(".shows code")!.textContent).toBe("@Second");
-    expect(panel.textContent).toContain(notes.second);
-    expect(panel.querySelector("footer a")!.getAttribute("href")).toBe(`/?q=@${own.Reader}`);
+    // A link a drawing draws as an item: each drawing it stands within, then the holon it is.
+    expect(press(into.querySelector(".holon .fields a[data-ref]")!)).toBe(false);
+    await settled(() => crumbs().length);
+    expect(crumbs().map((crumb) => crumb.textContent)).toEqual(["List", "Answer", "Value", "Second"]);
+    expect(crumbs().at(-1)!.hasAttribute("aria-current")).toBe(true);
+    expect(outline().hidden).toBe(false);
 
-    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
-    expect(document.querySelector(".inspector")).toBeNull();
-    expect(into.querySelector(".inspected")).toBeNull();
+    // Choosing a drawing says what draws it and what it was given.
+    crumbs()[0]!.click();
+    await settled(() => document.querySelector(".layer .place .drawing .by strong")?.textContent === "List");
+    expect(crumbs()[0]!.hasAttribute("aria-current")).toBe(true);
 
-    // Pressed on the record itself, the place is the drawing, its parents the way to it.
-    into
-      .querySelector("h1")!
-      .dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, altKey: true }));
-    await settled(() => document.querySelector(".inspector .given"));
-    const drawing = document.querySelector(".inspector")!;
-    expect(drawing.querySelector(".given")!.textContent).toBe("First");
-    expect([...drawing.querySelectorAll(".path a")].map((a) => a.textContent)).toEqual([
-      "Reader",
-      "List",
-      "Answer",
-    ]);
-    expect(into.querySelector(".inspected")!.classList.contains("value")).toBe(true);
-    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
-    stopInspecting();
+    // A press outside every drawing is a press on the root.
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+    expect(outline().hidden).toBe(true);
+    const outside = document.createElement("p");
+    into.append(outside);
+    press(outside);
+    await settled(() => crumbs().length);
+    expect(crumbs().map((crumb) => crumb.textContent)).toEqual(["List"]);
+
+    stopPlacing();
+    layered.dispose();
     stop();
   });
 

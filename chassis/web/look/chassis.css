@@ -34,3 +34,21 @@
     0 1px 2px rgb(0 0 0 / 0.06),
     0 8px 24px rgb(0 0 0 / 0.1);
 }
+/* The outline laid over an element: a line in the link's colour, with a faint wash of it
+   within, drawn in the layer, so nothing on the page moves or changes. */
+.layer > .outline {
+  position: fixed;
+  box-sizing: border-box;
+  border: 1.5px solid var(--link);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--link) 7%, transparent);
+  pointer-events: none;
+  transition:
+    left 90ms,
+    top 90ms,
+    width 90ms,
+    height 90ms;
+}
+.layer > .outline[hidden] {
+  display: none;
+}

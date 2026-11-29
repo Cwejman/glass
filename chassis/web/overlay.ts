@@ -3,6 +3,12 @@
 // what is drawn in it proposes back through the read it was opened with, and belongs to
 // whoever opened it; the layer only paints it above.
 //
+// An overlay may also show what its opener made itself, as the root's own menus are, and
+// be closed with it, the onClose given told once it is.
+//
+// The layer also outlines an element, wherever it stands on the page, drawing nothing on
+// it: a line in the layer, kept over it as the page scrolls or the window changes.
+//
 // An overlay is placed by where it was opened from, a point pressed or an element: below
 // and to the right of it, above or to the left where there is no room, and never past the
 // edge of the window; placed again whenever what it draws changes its size, so nothing
@@ -18,6 +24,10 @@ export type From = { x: number; y: number } | Element;
 export type Overlays = {
   // An overlay drawing the read, opened from where given; the function returned closes it.
   open(read: Read, from: From): () => void;
+  // An overlay showing a node, opened from where given, told once it closes.
+  show(node: Node, from: From, onClose?: () => void): () => void;
+  // The element outlined, or none.
+  outline(element: Element | null): void;
   // Every overlay closed, and the layer let go.
   dispose(): void;
 };
@@ -79,7 +89,9 @@ export function overlays(given: Drawer, within: Element = document.body): Overla
   document.addEventListener("pointerdown", pressed, true);
   document.addEventListener("keydown", keyed, true);
 
-  function open(read: Read, from: From): () => void {
+  // An overlay opened from where given, filled by what is given, which says how to stop
+  // what it filled it with.
+  function framed(from: From, fill: (node: HTMLElement) => Promise<() => void>, onClose?: () => void) {
     const box = boxOf(from);
     const returning = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const node = document.createElement("div");
@@ -119,21 +131,57 @@ export function overlays(given: Drawer, within: Element = document.body): Overla
         node.remove();
         stack.splice(stack.indexOf(opened), 1);
         if (held && returning?.isConnected) returning.focus();
+        onClose?.();
       },
     };
     stack.push(opened);
     place();
-    void draw(node, read, given).then(
+    void fill(node).then(
       (stopping) => (closed ? stopping() : (stop = stopping)),
       () => opened.close(),
     );
     return opened.close;
   }
 
+  const open = (read: Read, from: From) => framed(from, (node) => draw(node, read, given));
+  const show = (shown: Node, from: From, onClose?: () => void) =>
+    framed(
+      from,
+      async (node) => {
+        node.append(shown);
+        return () => {};
+      },
+      onClose,
+    );
+
+  // The outline: one line in the layer, laid over the element outlined, again as the page
+  // scrolls or the window changes.
+  const line = document.createElement("div");
+  line.className = "outline";
+  line.hidden = true;
+  layer.prepend(line);
+  let outlined: Element | null = null;
+  const lay = () => {
+    if (!outlined?.isConnected) return void (line.hidden = true);
+    const { left, top, width, height } = outlined.getBoundingClientRect();
+    Object.assign(line.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px` });
+    line.hidden = false;
+  };
+  addEventListener("scroll", lay, true);
+  addEventListener("resize", lay);
+  function outline(element: Element | null) {
+    outlined = element;
+    lay();
+  }
+
   return {
     open,
+    show,
+    outline,
     dispose() {
       closeFrom(0);
+      removeEventListener("scroll", lay, true);
+      removeEventListener("resize", lay);
       document.removeEventListener("pointerdown", pressed, true);
       document.removeEventListener("keydown", keyed, true);
       layer.remove();

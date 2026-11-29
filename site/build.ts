@@ -2,7 +2,7 @@
 // its path within the repository, sharing what they share as chunks beside them, so a thread
 // running two of them runs each module they share once; the components' look and the
 // faces it names, from components/web/look/, the chassis's own from chassis/web/look/, and
-// the page's inspector's from site/; and
+// the page's own menus' from site/; and
 // each store this repository holds, as the page reads it in strata: its history and its
 // index, each head and every blob it reaches, gzipped, at strata/<name>/ and its index/
 // within, which the browser unpacks. The stores are read as they stand, with nothing
@@ -76,13 +76,13 @@ const built = await Bun.build({
 if (!built.success) throw new AggregateError(built.logs, "building the page");
 
 // The chassis's look, its tokens and what it makes itself, the components' look, shipped
-// with them, and the inspector's: a stylesheet each, and the faces the components name.
+// with them, and the page's own menus': a stylesheet each, and the faces the components name.
 const look = join(repo, "components/web/look");
 const styled = await Bun.build({
   entrypoints: [
     join(repo, "chassis/web/look/chassis.css"),
     join(look, "glass.css"),
-    join(import.meta.dir, "inspector.css"),
+    join(import.meta.dir, "place.css"),
   ],
   outdir: dist,
   naming: "[name].[ext]",

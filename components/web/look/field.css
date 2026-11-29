@@ -1,6 +1,6 @@
 /* A value edited where it is shown: an input in the body's voice on a faint wash, no line
-   around it, the wash deepening while it is edited; JSON in the code voice; a holon as
-   its name; one the way back cannot reach quiet, and JSON that does not read marked. */
+   around it, the wash deepening while it is edited; one the way back cannot reach quiet,
+   and a number that does not read marked. */
 .edit-holder {
   display: block;
 }
@@ -16,8 +16,6 @@ textarea.edit {
   font: inherit;
 }
 textarea.edit {
-  font-family: var(--mono);
-  font-size: var(--size-small);
   resize: vertical;
 }
 input.edit:focus,
@@ -34,6 +32,31 @@ input.edit[type="checkbox"] {
 .edit.unread {
   box-shadow: inset 0 0 0 1px #b4443a;
 }
-code.edit.holon {
+/* A value shown, not typed into: its items in a line, a holon by its name in the link's
+   colour, a record's keys in the quiet voice. */
+.edit.shown {
+  display: block;
+  padding: var(--s1) 0;
+}
+.edit.shown .items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+}
+.edit.shown .item {
+  padding: 0 var(--s2);
+  border-radius: 6px;
+  background: var(--wash);
+}
+.edit.shown .holon {
   color: var(--link);
+}
+.edit.shown .record {
+  display: grid;
+  gap: 2px;
+}
+.edit.shown .key,
+.edit.shown .none {
+  color: var(--quiet);
+  font-size: var(--size-small);
 }
