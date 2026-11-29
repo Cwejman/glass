@@ -1,0 +1,7 @@
+{"body":{"parts":[],"prose":[{"$holds":true,"$ref":"1M8MPGDQGK9Q005"}]},"id":"1M8MP1HCA1HW007","instance":["1M6YBY3G000000X"],"name":"Left to do"}
+{"body":{"text":["Whether Safari and Firefox offer shared mode, and what a move costs in a worker without it."]},"id":"1M8MPGDQGK9Q000","instance":["1M6YBY3G000000Z"]}
+{"body":{"text":["Strata's own work around each lookup, where SQLite still answers faster."]},"id":"1M8MPGDQGK9Q001","instance":["1M6YBY3G000000Z"]}
+{"body":{"text":["The same questions asked in a browser, where SQLite reads ten times slower than OPFS."]},"id":"1M8MPGDQGK9Q002","instance":["1M6YBY3G000000Z"]}
+{"body":{"text":["A head on the machine, still moved by a lock file and a rename in about 2 ms, as a log too."]},"id":"1M8MPGDQGK9Q003","instance":["1M6YBY3G000000Z"]}
+{"body":{"text":["Knowledge's brief of strata, not given what this session found, Knowledge being unkept for now (33/3)."]},"id":"1M8MPGDQGK9Q004","instance":["1M6YBY3G000000Z"]}
+{"body":{"items":[{"$holds":true,"$ref":"1M8MPGDQGK9Q000"},{"$holds":true,"$ref":"1M8MPGDQGK9Q001"},{"$holds":true,"$ref":"1M8MPGDQGK9Q002"},{"$holds":true,"$ref":"1M8MPGDQGK9Q003"},{"$holds":true,"$ref":"1M8MPGDQGK9Q004"}]},"id":"1M8MPGDQGK9Q005","instance":["1M6YBY3G000000Y"]}
