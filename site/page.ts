@@ -2,8 +2,8 @@
 // its own, mounts the stores, finds what glass ships for it, gives the chassis the
 // components the field realizes on the web, and draws its root read,
 // written in the language: Reader, given what the address asks, its param q, as the
-// location projects it (integrations/location/location.ts), drawn with the theme the
-// components ship (components/web/themed.tsx).
+// location projects it (integrations/location/location.ts), the page drawn with the
+// reader's own theme by the document (integrations/document/document.ts).
 //
 // The site's stores are listed here, in its code. Each published store is the reader's
 // clone of it: its blobs fetched from the site, the whole once it opens, and kept in OPFS,
@@ -21,6 +21,7 @@ import { working } from "./busy.ts";
 import { placing } from "./place.tsx";
 import { overlays } from "../chassis/web/overlay.ts";
 import { keyed } from "../chassis/web/keys.ts";
+import { documented } from "../integrations/document/document.ts";
 import { buffer } from "../stores/buffer/buffer.ts";
 import { begun } from "../stores/buffer/string.ts";
 import { isRecord } from "../engine/read/values.ts";
@@ -37,9 +38,8 @@ const engineCode = new URL("../engine/browser.ts", import.meta.url);
 const strataCode = new URL("../stores/strata/browser.ts", import.meta.url);
 const locationCode = new URL("../integrations/location/browser.ts", import.meta.url);
 
-// What the page draws: Reader, given what the address asks, with the reader's own theme,
-// which lies over the components' (homeTheme).
-const root = 'Themed(@home:theme, Reader(get(@location:params, "q")))';
+// What the page draws: Reader, given what the address asks.
+const root = 'Reader(get(@location:params, "q"))';
 
 // Each kept whole: once opened, what it holds is fetched in the background, its index first
 // and then its commits from the newest back, behind any read waiting, so moving within the
@@ -69,13 +69,20 @@ try {
   serveObject(portChannel(port2), await sameThread().run<Store>(locationCode, { scope: "origin" }));
   await engine.mount("location", objectServedOn<Store>(portChannel(port1)), { write: true });
 
-  // The tab says what is asked.
-  const asked = await engine.read(applying(glass, "parse", 'get(@location:params, "q")'));
-  if (!("value" in asked)) throw new Error(asked.problem);
-  await engine.subscribe(asked.value as unknown as Read, (answer) => {
-    const asking = "value" in answer && typeof answer.value === "string" ? answer.value : "";
-    document.title = asking ? `${asking} · Glass` : "Glass";
-  });
+  // The document, followed by a program of its own over a store on the page's thread: the
+  // page drawn with the reader's own theme, which lies over the components' (homeTheme),
+  // and the tab saying what is asked (integrations/document/document.ts).
+  const home = await engine.read(applying(glass, "parse", "@home:theme"));
+  const theme = "value" in home ? await engine.read(home.value as unknown as Read) : home;
+  if ("value" in theme && theme.value && typeof theme.value === "object" && "$ref" in theme.value) {
+    const held = new MessageChannel();
+    serveObject(portChannel(held.port2), buffer());
+    await documented(engine, glass, objectServedOn<Store>(portChannel(held.port1)), {
+      theme: theme.value as { $ref: string },
+      asks: 'get(@location:params, "q")',
+      name: "Glass",
+    });
+  }
 
   const read = await engine.read(applying(glass, "parse", root));
   if (!("value" in read)) throw new Error(`the page's read does not read: ${read.problem}`);

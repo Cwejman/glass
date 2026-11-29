@@ -3,12 +3,12 @@
    pills wrapping, or a narrow page never moves what is read. The answer alone scrolls,
    passing beneath them: under the bar it is gone, and below it fades in, eased, and so
    too at the bottom edge, so nothing is laid over what passes and no edge is felt. */
-:is(#glass, #glass > .drawn > .themed) > .drawn > .list:not(.row) {
+#glass > .drawn > .list:not(.row) {
   position: relative;
   gap: 0;
   height: 100dvh;
 }
-:is(#glass, #glass > .drawn > .themed) > .drawn > .list:not(.row) > .share > .drawn > .answer {
+#glass > .drawn > .list:not(.row) > .share > .drawn > .answer {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -18,7 +18,7 @@
 }
 
 /* The bar and the trail: over the page, only what they hold to be pressed. */
-:is(#glass, #glass > .drawn > .themed) > .drawn > .list > .share:first-child > .drawn > .list.row,
+#glass > .drawn > .list > .share:first-child > .drawn > .list.row,
 .answer > .trail-at {
   position: absolute;
   z-index: 2;
@@ -27,11 +27,11 @@
   padding: var(--bar-top) var(--gutter) var(--s2);
   pointer-events: none;
 }
-:is(#glass, #glass > .drawn > .themed) > .drawn > .list > .share:first-child > .drawn > .list.row > *,
+#glass > .drawn > .list > .share:first-child > .drawn > .list.row > *,
 .answer > .trail-at > * {
   pointer-events: auto;
 }
-:is(#glass, #glass > .drawn > .themed) > .drawn > .list > .share:first-child > .drawn > .list.row {
+#glass > .drawn > .list > .share:first-child > .drawn > .list.row {
   left: calc(-1 * var(--gutter));
   right: calc(-1 * var(--gutter));
   flex-wrap: wrap;
@@ -43,17 +43,17 @@
   right: 0;
 }
 /* The pills stand beside the input as one run, wrapping onto more lines where long. */
-:is(#glass, #glass > .drawn > .themed) > .drawn > .list > .share:first-child > .drawn > .list.row > .drawn:first-child > .list.row {
+#glass > .drawn > .list > .share:first-child > .drawn > .list.row > .drawn:first-child > .list.row {
   display: contents;
 }
 
 /* At rest the page shows where it stands, the trail; asking, the bar in its place. */
-body:not(.asking) :is(#glass, #glass > .drawn > .themed) > .drawn > .list > .share:first-child > .drawn > .list.row,
+body:not(.asking) #glass > .drawn > .list > .share:first-child > .drawn > .list.row,
 body.asking .answer > .trail-at {
   display: none;
 }
 /* What the search could not read is said once, in the answer. */
-:is(#glass, #glass > .drawn > .themed) > .drawn > .list > .share:first-child .note {
+#glass > .drawn > .list > .share:first-child .note {
   display: none;
 }
 
