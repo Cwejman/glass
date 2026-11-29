@@ -2,6 +2,9 @@
 // one under another, or side by side where it is given the direction row. Each item is
 // drawn at its index, so it may propose its own removal from the list.
 //
+// Offered a theme from above, it sets it on its own element (theming.ts), so all it draws
+// is drawn with it.
+//
 // Where it is given sizes, a record, they say how its items share its length, item by
 // item in order, under each: { fixed: 240 }, a length in pixels kept whatever the room;
 // { grow: 1, min, max }, a share of the room left, by weight, within a least and a most;
@@ -19,6 +22,7 @@ import { h } from "./jsx.ts";
 import { isRecord, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
 import type { IO, Realization } from "../../chassis/web/chassis.ts";
+import { themeStyle } from "./theming.ts";
 
 // How one item takes its share of the list's length.
 export type Size = { fixed: number } | { grow: number; min?: number; max?: number } | { fit: true };
@@ -73,14 +77,20 @@ export function moved(before: Size, after: Size, lengths: [number, number], by: 
   return [before, after];
 }
 
-export const list: Realization = ([items = null, direction = null, sizes = null], io) => {
+export const list: Realization = ([items = null, direction = null, sizes = null, theme = null], io) => {
   const row = direction !== null && io.read(q`${direction}.name`) === "row";
   const each = Array.isArray(items) ? items : [items];
   const sized = sizesOf(sizes, each.length);
-  if (!sized) return <div class={row ? "list row" : "list"}>{each.map((item, i) => io.draw(item, i))}</div>;
+  const style = themeStyle(io, theme);
+  if (!sized)
+    return (
+      <div class={row ? "list row" : "list"} style={style}>
+        {each.map((item, i) => io.draw(item, i))}
+      </div>
+    );
 
   const node = (
-    <div class={row ? "list row sized" : "list sized"}>
+    <div class={row ? "list row sized" : "list sized"} style={style}>
       {each.map((item, i) => [
         i > 0 && movable(sized[i - 1]!, sized[i]!) && edge(i, row),
         <div class="share" style={`flex: ${flexOf(sized[i]!)}`}>

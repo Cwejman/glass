@@ -1,7 +1,7 @@
 /* The web chassis's tokens: the values the components' look is made of, each opened as a
    variable to be tuned. Its numbers are not here: the theme in the field gives them, in
    theme.css, written from the components' Theme at every build (site/build.ts), and live
-   by the theme the document is given (integrations/document/document.ts). What stands here is the palette
+   by the theme the site offers, set on the page by the web realization (components/web/theming.ts). What stands here is the palette
    and what is worked out from the numbers. A palette in light and
    dark. One spacing scale, 4 8 12 16 24 32 48; one gutter at the page's edges, and
    nothing inset again within it; prose kept to a measure. One type scale: body text for

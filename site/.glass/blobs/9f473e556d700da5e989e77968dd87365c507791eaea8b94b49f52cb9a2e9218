@@ -1,0 +1,9 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8MTWWFJVCR004"},{"$holds":true,"$ref":"1M8MTWWFJVCR006"},{"$holds":true,"$ref":"1M8MTWWFJVCR007"}],"dependencies":[{"$holds":true,"$ref":"1M8MTWWFJVCR001"},{"$holds":true,"$ref":"1M8MTWWFJVCR002"},{"$holds":true,"$ref":"1M8MTWWFJVCR003"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8MTWWFJVCR000","instance":["1M75HB35AC75002"],"name":"site"}
+{"body":{"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8MTWWFJVCR001","instance":["1M75HB35AC75001"],"name":"glass"}
+{"body":{"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8MTWWFJVCR002","instance":["1M75HB35AC75001"],"name":"components"}
+{"body":{"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8MTWWFJVCR003","instance":["1M75HB35AC75001"],"name":"location"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MTWWFJVCR005"}],"fn":{"$ref":"1M6YD90YH1TJ00Y"},"offer":[{"$ref":"1M8MTWWFJVCR006"}]},"id":"1M8MTWWFJVCR004","instance":["1M7Z0CEYH385000"],"name":"root"}
+{"body":{"args":[{"$ref":"1M87J689KAAC006"},"q"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8MTWWFJVCR005","instance":["1M7Z0CEYH385000"]}
+{"body":{"over":{"$ref":"1M8MH8RV1NCX001"}},"id":"1M8MTWWFJVCR006","instance":["1M8MH8RV1NCX000"],"name":"theme"}
+{"body":{"mod+k":"Reader(get(@asking:text, \"text\"))","says":"The keys the page answers wherever they are pressed, each with the expression it opens in an overlay."},"id":"1M8MTWWFJVCR007","instance":[],"name":"Keys"}

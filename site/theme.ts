@@ -4,7 +4,7 @@
 // store as it stands, so it is never behind the field.
 
 import { holonsHere } from "../stores.ts";
-import { variablesOf } from "../integrations/document/document.ts";
+import { variablesOf } from "../components/web/theming.ts";
 
 export async function themeCss(): Promise<string> {
   const { components } = await holonsHere("components");
