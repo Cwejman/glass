@@ -1,0 +1,142 @@
+// Overlays: what stands above everything the chassis draws, in a layer of its own at the
+// chassis's root. An overlay draws a read, as the page's root is drawn (chassis.ts), so
+// what is drawn in it proposes back through the read it was opened with, and belongs to
+// whoever opened it; the layer only paints it above.
+//
+// An overlay is placed by where it was opened from, a point pressed or an element: below
+// and to the right of it, above or to the left where there is no room, and never past the
+// edge of the window; placed again whenever what it draws changes its size, so nothing
+// beneath it moves. It closes on Escape, on a press outside it, or when whoever opened it
+// asks. One opened from within another stands above it, and closes with it.
+
+import type { Read } from "../../engine/engine.ts";
+import { draw, type Drawer } from "./chassis.ts";
+
+// Where an overlay is opened from: a point in the window, or an element.
+export type From = { x: number; y: number } | Element;
+
+export type Overlays = {
+  // An overlay drawing the read, opened from where given; the function returned closes it.
+  open(read: Read, from: From): () => void;
+  // Every overlay closed, and the layer let go.
+  dispose(): void;
+};
+
+// A box in the window, and the room an overlay has there.
+type Box = { left: number; top: number; right: number; bottom: number };
+type Size = { width: number; height: number };
+
+// How far an overlay stands from what it was opened from, and from the window's edge.
+const gap = 8;
+
+// Where an overlay of a size stands, opened from a box, in a window of a size: below the
+// box, or above it where there is more room there; aligned to its left, or its right
+// where it would pass the edge; kept within the window, its top first where it is taller.
+export function placed(size: Size, from: Box, room: Size): { left: number; top: number } {
+  const below = room.height - from.bottom - gap;
+  const above = from.top - gap;
+  const top = size.height <= below || below >= above ? from.bottom + gap / 2 : from.top - gap / 2 - size.height;
+  const left = from.left + size.width <= room.width - gap ? from.left : from.right - size.width;
+  return {
+    left: Math.max(gap, Math.min(left, room.width - gap - size.width)),
+    top: Math.max(gap, Math.min(top, room.height - gap - size.height)),
+  };
+}
+
+const boxOf = (from: From): Box =>
+  from instanceof Element
+    ? from.getBoundingClientRect()
+    : { left: from.x, top: from.y, right: from.x, bottom: from.y };
+
+// What can be focused within an overlay, the first taken as it opens.
+const focusable = "input, textarea, select, button, [href], [tabindex]:not([tabindex='-1'])";
+
+// The overlays of a chassis, drawn by what it is given, in a layer laid over the document.
+export function overlays(given: Drawer, within: Element = document.body): Overlays {
+  const layer = document.createElement("div");
+  layer.className = "layer";
+  within.append(layer);
+
+  type Open = { node: HTMLElement; close(): void };
+  const stack: Open[] = [];
+
+  // Every overlay above the one at index, and it too where asked, closed, the topmost first.
+  const closeFrom = (index: number) => {
+    for (const open of stack.slice(index).reverse()) open.close();
+  };
+
+  // A press outside every overlay closes them all; within one, those above it.
+  const pressed = (event: PointerEvent) => {
+    const at = stack.findIndex(({ node }) => node.contains(event.target as Node));
+    closeFrom(at + 1);
+  };
+  const keyed = (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || !stack.length) return;
+    event.preventDefault();
+    event.stopPropagation();
+    stack.at(-1)!.close();
+  };
+  document.addEventListener("pointerdown", pressed, true);
+  document.addEventListener("keydown", keyed, true);
+
+  function open(read: Read, from: From): () => void {
+    const box = boxOf(from);
+    const returning = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const node = document.createElement("div");
+    node.className = "overlay";
+    node.setAttribute("role", "dialog");
+    layer.append(node);
+
+    let focused = false;
+    const place = () => {
+      const { left, top } = placed(
+        { width: node.offsetWidth, height: node.offsetHeight },
+        box,
+        { width: window.innerWidth, height: window.innerHeight },
+      );
+      node.style.left = `${left}px`;
+      node.style.top = `${top}px`;
+      // Once it shows anything, what can be focused first in it is.
+      if (!focused && node.offsetHeight > 0) {
+        focused = true;
+        node.querySelector<HTMLElement>(focusable)?.focus();
+      }
+    };
+    const sized = new ResizeObserver(place);
+    sized.observe(node);
+
+    let stop: (() => void) | undefined;
+    let closed = false;
+    const opened: Open = {
+      node,
+      close() {
+        if (closed) return;
+        closed = true;
+        // Focus held within it goes back to where it was before it opened.
+        const held = node.contains(document.activeElement);
+        sized.disconnect();
+        stop?.();
+        node.remove();
+        stack.splice(stack.indexOf(opened), 1);
+        if (held && returning?.isConnected) returning.focus();
+      },
+    };
+    stack.push(opened);
+    place();
+    void draw(node, read, given).then(
+      (stopping) => (closed ? stopping() : (stop = stopping)),
+      () => opened.close(),
+    );
+    return opened.close;
+  }
+
+  return {
+    open,
+    dispose() {
+      closeFrom(0);
+      document.removeEventListener("pointerdown", pressed, true);
+      document.removeEventListener("keydown", keyed, true);
+      layer.remove();
+    },
+  };
+}

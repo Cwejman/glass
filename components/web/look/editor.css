@@ -1,0 +1,27 @@
+/* The editor of a holon: what it is an instance of, small and quiet above, then each key
+   beside its field, the keys in the quiet voice, the fields filling what is left. */
+.editor {
+  display: grid;
+  gap: var(--s2);
+  min-width: 18rem;
+}
+.editor .types {
+  margin: 0;
+  font-size: var(--size-small);
+  color: var(--quiet);
+}
+.editor dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--s2) var(--s3);
+  align-items: baseline;
+  margin: 0;
+}
+.editor dt {
+  font-size: var(--size-small);
+  color: var(--quiet);
+}
+.editor dd {
+  margin: 0;
+  min-width: 0;
+}

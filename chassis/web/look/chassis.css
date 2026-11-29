@@ -12,3 +12,25 @@
   color: var(--quiet);
   font-style: italic;
 }
+
+/* The layer above everything drawn, and each overlay in it: placed by the chassis where it
+   was opened from, raised above the page, never moving what lies beneath. */
+.layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+.overlay {
+  position: fixed;
+  pointer-events: auto;
+  max-width: min(32rem, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  padding: var(--s3);
+  background: var(--raised);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 8px 24px rgb(0 0 0 / 0.1);
+}

@@ -7,8 +7,8 @@
 //     component made of data, its body; the type direction, and its two, row and column;
 //   the natives holon, whole, quote, back, each, and steps and chain, a pair;
 //   the components realized in code, each declaring what it takes and nothing more:
-//     Value, List, Answer, ExpressionInput, Pill, Choose, Problem, and Brief, given a
-//     brief;
+//     Value, List, Answer, ExpressionInput, Pill, Choose, Problem, Editor and Field, and
+//     Brief, given a brief;
 //   the components realized nowhere taken out, the uses applying them left to find one
 //     by type, and Reader's template with them; and
 //   Reader and Search, components of data, their bodies written below in the language;
@@ -70,6 +70,10 @@ const says = {
     "What failed, said in place of the drawing that failed: drawn by the chassis wherever what a drawing is given, a read it asked, or its making fails.",
   Brief:
     "A brief: its name, its flow, and its sections read through after it, each with the flow of its own.",
+  Editor:
+    "A holon, to be edited where it is shown: what it is an instance of, and each of its fields under its key, the name first, each drawn by what draws it.",
+  Field:
+    "One value, edited where it is shown, as what it is: words, a number, a truth, or JSON; proposed back as what it is given once it is done with.",
   wholes:
     "Where a holon stands: the wholes holding it, from the top of its store down, at each step the first whole that holds it, and the holon itself last; at most 24 steps up.",
   roots: "The stores by their roots: each store's one holon of the type store, which holds its top.",
@@ -302,6 +306,16 @@ export async function shipInterface(
         ...onWeb("brief"),
         says: says.Brief,
         input: [placeholder("brief", (await typeNamed("brief")).id)],
+      }),
+      await declared("Editor", {
+        ...onWeb("editor"),
+        says: says.Editor,
+        input: [placeholder("holon", kinds.holon!), placeholder("fields", kinds.list!)],
+      }),
+      await declared("Field", {
+        ...onWeb("field"),
+        says: says.Field,
+        input: [placeholder("value", kinds.value!)],
       }),
       await declared("Search", { says: says.Search }),
       await declared("Reader", { says: says.Reader }),

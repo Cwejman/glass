@@ -16,6 +16,8 @@ import { applying, found } from "../language/shipped.ts";
 import { draw } from "../chassis/web/chassis.ts";
 import { working } from "./busy.ts";
 import { inspecting } from "./inspector.tsx";
+import { editing } from "./editing.ts";
+import { overlays } from "../chassis/web/overlay.ts";
 import { realizedOn } from "../chassis/web/realized.ts";
 import { sameThread, workers } from "../runtime/runtime.ts";
 import { portChannel } from "../wire/port.ts";
@@ -82,8 +84,12 @@ try {
   // What the page shows waiting on reads shows the page working.
   let done = () => {};
   const reading = (busy: boolean) => (busy ? (done = working()) : done());
-  await draw(page, read.value as unknown as Read, { engine, glass, ...components, reading });
+  const drawer = { engine, glass, ...components, reading };
+  await draw(page, read.value as unknown as Read, drawer);
   inspecting(page, { engine, glass, root: read.value as unknown as Read, names: components.names });
+  // Overlays drawn by the same components, above the page; a holon pressed with the other
+  // button opened in one to be edited.
+  editing(page, { engine, glass, overlays: overlays({ engine, glass, ...components }) });
   askingByKey(document);
 } catch (problem) {
   // The page could not be opened: said as a line, there being no chassis to draw it.

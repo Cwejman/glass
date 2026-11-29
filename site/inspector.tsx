@@ -1,4 +1,5 @@
-// What a place in the page is, shown where it is pressed with the other button: the
+// What a place in the page is, shown where it is pressed with the other button, alt held
+// (a press without it opens the holon there to be edited, editing.ts): the
 // component drawing it, a link to its holon; what it was given; the components it was
 // reached through from the root, by the uses the chassis walked to it; the holon it
 // shows, by name, with its types, store, how the language says it, and its id to copy;
@@ -26,7 +27,7 @@ type Inspecting = {
   names: ReadonlyMap<string, string>;
 };
 
-// Shows the inspector for any place pressed with the other button within the element,
+// Shows the inspector for any place pressed with the other button, alt held, within the element,
 // until the function returned is called.
 export function inspecting(within: Element, { engine, glass, root, names }: Inspecting): () => void {
   const layout = layoutOf(root);
@@ -42,7 +43,7 @@ export function inspecting(within: Element, { engine, glass, root, names }: Insp
   }
 
   async function inspect(event: MouseEvent) {
-    if (event.shiftKey) return;
+    if (event.shiftKey || !event.altKey) return;
     const chain = drawingsAt(event.target as Node);
     const here = chain.at(-1);
     if (!here) return;

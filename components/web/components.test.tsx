@@ -15,6 +15,8 @@ import startLocation from "../../integrations/location/machine.ts";
 import { applying, found, type Glass } from "../../language/shipped.ts";
 import { draw, drawingsAt, type Drawer, type Realization } from "../../chassis/web/chassis.ts";
 import { inspecting } from "../../site/inspector.tsx";
+import { editing } from "../../site/editing.ts";
+import { overlays } from "../../chassis/web/overlay.ts";
 import { finder } from "../../chassis/web/find.ts";
 import { realizedOn } from "../../chassis/web/realized.ts";
 import { existsSync } from "node:fs";
@@ -413,6 +415,36 @@ describe("the page's read over glass, the interface shipped", () => {
     stop();
   });
 
+  test("pressed with the other button, the holon there opens in an overlay, its name edited in place and committed", async () => {
+    const { engine, glass, told, into, stop } = await reading("@First");
+    await settled(() => into.querySelector("h1")?.textContent === "First");
+    const layered = overlays({ engine, glass, ...told });
+    const stopEditing = editing(into, { engine, glass, overlays: layered });
+
+    const press = new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 });
+    into.querySelector("h1")!.dispatchEvent(press);
+    expect(press.defaultPrevented).toBe(true);
+    const name = () => document.querySelector<HTMLInputElement>(".layer .overlay .editor dd input.edit");
+    await settled(() => name()?.value === "First");
+    expect(document.querySelector(".layer .overlay .editor dt")!.textContent).toBe("name");
+
+    name()!.value = "Firstly";
+    name()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+    // The holon is renamed; the page asks for it by its old name, so it shows it no more.
+    const named = async () => {
+      const answer = await engine.read(applying(glass, "get", { $ref: notes.first }, "name"));
+      return "value" in answer ? answer.value : undefined;
+    };
+    await settled(async () => (await named()) === "Firstly");
+
+    // Escape closes it.
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+    expect(document.querySelector(".layer .overlay")).toBeNull();
+    stopEditing();
+    layered.dispose();
+    stop();
+  });
+
   test("pressed with the other button, a place shows what draws it, what it was given, the way to it, and what it shows", async () => {
     const { engine, glass, own, told, into, stop } = await reading("@First");
     const root = await engine.read(applying(glass, "parse", 'Reader(get(@query:text, "text"))'));
@@ -426,10 +458,11 @@ describe("the page's read over glass, the interface shipped", () => {
     const see = () => into.querySelector(".holon .fields a[data-ref]");
     await settled(() => see()?.textContent === "Second");
 
-    const pressed = (shiftKey = false) =>
-      see()!.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, shiftKey }));
-    // With shift held, the browser's own menu.
+    const pressed = (shiftKey = false, altKey = true) =>
+      see()!.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, shiftKey, altKey }));
+    // With shift held, the browser's own menu; without alt, not the inspector's.
     expect(pressed(true)).toBe(true);
+    expect(pressed(false, false)).toBe(true);
     expect(document.querySelector(".inspector")).toBeNull();
 
     expect(pressed()).toBe(false);
@@ -457,7 +490,7 @@ describe("the page's read over glass, the interface shipped", () => {
     // Pressed on the record itself, the place is the drawing, its parents the way to it.
     into
       .querySelector("h1")!
-      .dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
+      .dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, altKey: true }));
     await settled(() => document.querySelector(".inspector .given"));
     const drawing = document.querySelector(".inspector")!;
     expect(drawing.querySelector(".given")!.textContent).toBe("First");

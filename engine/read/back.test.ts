@@ -153,7 +153,7 @@ describe("the way back", () => {
     const view = component("~view", ["~shown"]);
     use("~written", view, "fixed");
     use("~added", view, use("~sum", fn("add"), 1, 2));
-    use("~kept", view, use("~own", fn("get"), { $ref: text }, "name"));
+    use("~kept", view, use("~own", fn("get"), { $ref: text }, "id"));
     use("~loose", view, { $ref: "~shown" });
 
     for (const at of [["~written"], ["~added"], ["~kept"], ["~loose"], [id(999)]]) {
@@ -183,6 +183,22 @@ describe("the way back", () => {
     const asked = proposed(["~input"], "x");
 
     expect((await read(asked.gives, [...holons, ...asked.holons])).value).toBeNull();
+  });
+
+  test("from a use of get of the name, the holon named so; never of its other own keys", async () => {
+    const read = await field();
+    const { holons, use, component } = carried();
+    const view = component("~view", ["~shown"]);
+    use("~named", view, use("~name", fn("get"), { $ref: text }, "name"));
+    use("~typed", view, use("~types", fn("get"), { $ref: text }, "instance"));
+
+    const named = proposed(["~named"], "words");
+    expect((await read(named.gives, [...holons, ...named.holons])).value).toMatchObject({
+      holons: [{ id: text, name: "words", body: { text: "[3]" } }],
+      says: "text named words",
+    });
+    for (const asked of [proposed(["~named"], ""), proposed(["~typed"], [])])
+      expect((await read(asked.gives, [...holons, ...asked.holons])).value).toBeNull();
   });
 
   test("to the one placeholder whose type the value fits, never by position", async () => {

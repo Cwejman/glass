@@ -7,7 +7,8 @@
 // that input whose type it fits, never by its position, since what a component takes is
 // a set matched by type, not a list in order (23/17). Where none fits, or more than one
 // does, there is no way back. From that argument the walk goes outward:
-//   - a use of get(holon, key) ends it: the change is that holon with key set to the value;
+//   - a use of get(holon, key) ends it: the change is that holon with key set to the value,
+//     or, of the key name, the holon named the value;
 //   - a use of each(list, fn) goes on into its list, given each item of the value taken
 //     back: a drawing of the component fn gives back what it was given first, any other
 //     item what the reverse fn names makes of it;
@@ -121,14 +122,20 @@ export function back({ field, apply }: Calling): Record<string, Native> {
     return expression(items, at, given as Value[]);
   }
 
-  // The change get(holon, key) is walked back to: the holon, its body's key the value.
+  // The change get(holon, key) is walked back to: the holon, its body's key the value; or,
+  // of its name, named so. What else a holon says of itself is no body's to change.
   async function set([holon, key]: unknown[], value: Value): Promise<Value> {
-    if (!isRef(holon) || typeof key !== "string" || own.includes(key)) return null;
+    if (!isRef(holon) || typeof key !== "string") return null;
+    if (key === "name" ? typeof value !== "string" || !value : own.includes(key)) return null;
 
     const found = await known(holon.$ref);
     if (!found || found.use) return null;
 
     const { id, instance, name, mould, body } = found.holon;
+    if (key === "name") {
+      const named: Holon = { ...found.holon, name: value as string };
+      return { holons: [named], says: `${name ?? id} named ${value}`, at: {} } as unknown as Value;
+    }
     const changed: Holon = {
       id,
       instance,
