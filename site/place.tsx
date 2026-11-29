@@ -89,12 +89,15 @@ export function placing(within: Element, { drawer, overlays, root }: Placing): (
   const read = (asked: Read) => engine.read(asked);
   let open: { close(): void } | undefined;
 
-  // What a use applies, by its name: a use the root's read carries is found there, any
-  // other read from the field.
-  const carried = new Map((root.holons ?? []).map((holon) => [holon.id, holon]));
-  const naming: Naming = async (use) => {
-    const fn = carried.get(use)?.body.fn ?? (await valueOf(read(applying(glass, "get", ref(use), "fn"))));
-    return isRef(fn ?? null) ? nameOf((fn as { $ref: string }).$ref, glass, read) : undefined;
+  // What a use applies, by its name: a use the read drawn there carries, the page's root
+  // or an overlay's, found in it, any other read from the field.
+  const naming = (at: Element): Naming => {
+    const drawn = overlays.readOf(at) ?? root;
+    const carried = new Map((drawn.holons ?? []).map((holon) => [holon.id, holon]));
+    return async (use) => {
+      const fn = carried.get(use)?.body.fn ?? (await valueOf(read(applying(glass, "get", ref(use), "fn"))));
+      return isRef(fn ?? null) ? nameOf((fn as { $ref: string }).$ref, glass, read) : undefined;
+    };
   };
 
   // A place is pressed on the page, or in an overlay other than a place's own menu.
@@ -116,7 +119,7 @@ export function placing(within: Element, { drawer, overlays, root }: Placing): (
   async function opening(event: MouseEvent) {
     if (event.shiftKey || !placed(event.target)) return;
     event.preventDefault();
-    const levels = await levelsAt(event.target as Element, within, naming);
+    const levels = await levelsAt(event.target as Element, within, naming(event.target as Element));
     if (!levels.length) return;
     open?.close();
     await Promise.all(

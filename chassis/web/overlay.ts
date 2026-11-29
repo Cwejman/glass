@@ -28,6 +28,8 @@ export type Overlays = {
   show(node: Node, from: From, onClose?: () => void): () => void;
   // The element outlined, or none.
   outline(element: Element | null): void;
+  // The read the overlay a node stands in draws, where it stands in one that draws a read.
+  readOf(node: Node): Read | undefined;
   // Every overlay closed, and the layer let go.
   dispose(): void;
 };
@@ -143,7 +145,14 @@ export function overlays(given: Drawer, within: Element = document.body): Overla
     return opened.close;
   }
 
-  const open = (read: Read, from: From) => framed(from, (node) => draw(node, read, given));
+  const drawing = new WeakMap<Element, Read>();
+  const open = (read: Read, from: From) =>
+    framed(from, (node) => (drawing.set(node, read), draw(node, read, given)));
+  const readOf = (node: Node) => {
+    const element = node instanceof Element ? node : node.parentElement;
+    const overlay = element?.closest(".layer > .overlay");
+    return overlay ? drawing.get(overlay) : undefined;
+  };
   const show = (shown: Node, from: From, onClose?: () => void) =>
     framed(
       from,
@@ -178,6 +187,7 @@ export function overlays(given: Drawer, within: Element = document.body): Overla
     open,
     show,
     outline,
+    readOf,
     dispose() {
       closeFrom(0);
       removeEventListener("scroll", lay, true);
