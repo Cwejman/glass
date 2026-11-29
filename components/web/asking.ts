@@ -19,12 +19,12 @@ const barOf = (within: Document) => within.querySelector(".expression-input")?.c
 // / opens the input from anywhere but a field; a press outside the bar closes it.
 export function askingByKey(within: Document) {
   within.addEventListener("pointerdown", (event) => {
-    const target = event.target as Element | null;
+    const target = event.target instanceof Element ? event.target : null;
     if (!isAsking() || !target || target.closest(".trail") || barOf(within)?.contains(target)) return;
     asking(false, false);
   });
   within.addEventListener("keydown", (event) => {
-    const target = event.target as HTMLElement | null;
+    const target = event.target instanceof Element ? event.target : null;
     if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
     if (target?.closest("input, textarea, [contenteditable]")) return;
     event.preventDefault();
