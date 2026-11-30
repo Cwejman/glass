@@ -1,113 +1,167 @@
-/* Estate: a holon as a tile filled with its fields, each field a tile laid to fit, and
-   each holon referred to drawn within as a tile of its own. Tiles share the space by
-   weight; a tile with little room is drawn at its least. */
+/* Estate: a space filled with what exists there. The roots are bands across the whole
+   width, down the page, each as tall as what it holds asks; within, every space is shared
+   by weight, split across then down at each level, and what is there is drawn in its
+   share, smaller where the share is small. Nothing scrolls within: what does not fit is
+   cut at the edge of its share. */
 
 .estate {
-  container-type: inline-size;
+  height: 100%;
   min-width: 0;
+  min-height: 0;
 }
 
-.estate .tile {
-  container-type: inline-size;
-  border: 1px solid var(--edge, rgb(127 127 127 / 0.25));
-  border-radius: var(--radius, 6px);
-  padding: var(--s3) var(--s4);
-  background: var(--card, transparent);
-  min-width: 0;
-}
-.estate .tile .tile {
-  padding: var(--s2) var(--s3);
-}
-
-.estate .tile > header {
+/* The roots: bands across the width, down the page. */
+.estate.bands {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--s1) var(--s3);
+  flex-direction: column;
+  gap: var(--s4);
+  height: auto;
+}
+.estate .band {
+  height: clamp(16rem, calc(var(--weight) * 4rem), 92vh);
+  flex: none;
+  overflow: hidden;
+}
+
+/* A drawing's host, the chassis's, fills the share it stands in. */
+.estate .drawn,
+.estate .band > .drawn,
+.estate .part > .drawn,
+.estate .region > .drawn {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+/* A holon filling its space: its name and what it says along the top, then its fields
+   sharing the rest. Its type in a corner, quietly. */
+.estate .tile {
+  container-type: size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--edge, rgb(127 127 127 / 0.22));
+  border-radius: var(--radius, 6px);
+  background: var(--card, rgb(127 127 127 / 0.04));
+  padding: clamp(2px, 2.2cqmin, var(--s4));
+  font-size: clamp(7px, 4.5cqmin, var(--size-body, 16px));
+  line-height: 1.3;
+}
+.estate .tile > header {
+  flex: none;
+  max-height: 40%;
+  overflow: hidden;
+  margin-bottom: clamp(1px, 1.5cqmin, var(--s2));
 }
 .estate .name {
   margin: 0;
-  font-size: var(--size-title, 1.1em);
+  font-size: 1.15em;
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.estate .tile .tile .name {
-  font-size: 1em;
-}
-.estate .kind,
-.estate .counts,
-.estate .key,
-.estate .meta,
-.estate .where {
+.estate .kind {
+  position: absolute;
+  right: clamp(2px, 2cqmin, var(--s3));
+  top: clamp(2px, 2cqmin, var(--s3));
   color: var(--quiet);
-  font-size: var(--size-small);
-  font-weight: normal;
+  font-size: 0.7em;
+  opacity: 0.8;
 }
 
-/* The fields, laid as tiles that fill the width, the heavier taking more of it. */
-.estate .fields-laid {
+/* Many, as a grid of cells near square, filling the space. */
+.estate .grid {
+  flex: 1 1 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
-  grid-auto-flow: row dense;
-  gap: var(--s3);
-  margin-top: var(--s3);
-}
-.estate .field-tile,
-.estate .items > * {
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  gap: clamp(1px, 1cqmin, var(--s2));
   min-width: 0;
+  min-height: 0;
+  height: 100%;
 }
-.estate .field-tile[data-weight="2"] {
-  grid-column: span 2;
-}
-.estate .field-tile[data-weight="3"] {
-  grid-column: 1 / -1;
-}
-.estate .key {
-  margin: 0 0 var(--s1);
+.estate .grid > .part {
+  min-height: 0;
 }
 
-/* A list's items, each a tile of its own, laid side by side as they fit. */
-.estate .items {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
-  gap: var(--s2);
+/* A space shared by weight, across or down. */
+.estate .space {
+  flex: 1 1 0;
+  display: flex;
+  gap: clamp(1px, 1.2cqmin, var(--s2));
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+.estate .space[data-axis="down"] {
+  flex-direction: column;
+}
+.estate .space[data-axis="across"] {
+  flex-direction: row;
+}
+.estate .region,
+.estate .part {
+  flex: var(--weight, 1) 1 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.estate .region > .key {
+  flex: none;
+  color: var(--quiet);
+  font-size: 0.72em;
+  letter-spacing: 0.02em;
+}
+.estate .region > .space,
+.estate .region > .grid,
+.estate .region > .drawn,
+.estate .region > .pointed,
+.estate .region > .text,
+.estate .region > .block {
+  flex: 1 1 0;
+  min-height: 0;
 }
 
 .estate .text {
   margin: 0;
-  max-width: var(--measure);
+  overflow: hidden;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
-.estate .clamped,
-.estate .tile .tile .text {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  overflow: hidden;
-}
 .estate .figure {
+  font-size: 1.6em;
   font-variant-numeric: tabular-nums;
 }
 
-/* At its least: its name and what it holds, on a line. */
-.estate .tile.least {
-  padding: var(--s1) var(--s2);
-}
-.estate .tile.least .text {
-  -webkit-line-clamp: 2;
+/* A holon with no room left: a block, sized by weight, holding its place. */
+.estate .block,
+.estate .rest {
+  height: 100%;
+  border-radius: 2px;
+  background: rgb(127 127 127 / 0.14);
 }
 
-/* A holon only pointed at: drawn the same, within a chrome saying where it lives. */
+/* A holon only pointed at: drawn the same, within an edge saying where it lives. */
 .estate .pointed {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
   border-left: 2px solid var(--link);
-  padding-left: var(--s2);
-  display: grid;
-  gap: var(--s1);
+  padding-left: 3px;
 }
-
-/* Narrow, fields stand one under another. */
-@container (max-width: 26rem) {
-  .estate .field-tile[data-weight] {
-    grid-column: 1 / -1;
-  }
+.estate .pointed > .where {
+  flex: none;
+  color: var(--link);
+  font-size: 0.7em;
+}
+.estate .pointed > .drawn {
+  flex: 1 1 0;
 }
