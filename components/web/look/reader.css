@@ -47,9 +47,8 @@
   display: contents;
 }
 
-/* At rest the page shows where it stands, the trail; asking, the bar in its place. */
-body:not(.asking) .ground > .drawn > .list > .share:first-child > .drawn > .list.row,
-body.asking .answer > .trail-at {
+/* At rest the page shows where it stands, the trail; the bar open, the bar in its place. */
+.ground > .drawn > .list > .share:first-child > .drawn > .list.row:has(.expression-input[data-closed]) {
   display: none;
 }
 /* What the search could not read is said once, in the answer. */

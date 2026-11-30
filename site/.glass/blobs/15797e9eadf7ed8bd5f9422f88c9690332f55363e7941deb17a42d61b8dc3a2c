@@ -1,0 +1,5 @@
+whole
+{"body":{"choose":{"$ref":"1M7Z0CF9HHJN00D"},"fallback":{"$ref":"1M760BANMFZJ000"},"lands":"@input:pressed","problem":{"$ref":"1M86ADH5NMQX000"},"reservations":[{"$holds":true,"$ref":"1M8P24GETCZF00D"},{"$holds":true,"$ref":"1M8P24GETCZF00E"},{"$holds":true,"$ref":"1M8P4B9RDVPS001"}],"root":{"$holds":true,"$ref":"1M8P24GETCZF000"}},"id":"1M8MZ7YCGQVH003","instance":["1M8MZ7YCGQVH000"],"name":"chassis"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24GETCZF009"},{"$holds":true,"$ref":"1M8P4B9RDVPS000"}],"fn":{"$ref":"1M6YD90YH1TJ00Y"}},"id":"1M8P24GETCZF008","instance":["1M7Z0CEYH385000"],"store":"site","types":["use"]}
+{"body":{"args":[{"$ref":"1M8P4B9GC4RQ004"},"open"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8P4B9RDVPS000","instance":["1M7Z0CEYH385000"]}
+{"body":{"input":"/","key":"open","sets":"@input:bar","to":true},"id":"1M8P4B9RDVPS001","instance":["1M8P24D03ZP2000"],"name":"the bar"}

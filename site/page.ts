@@ -13,7 +13,6 @@
 // too, the last kept only while the page is open.
 
 import type { Engine } from "../engine/engine.ts";
-import { askingByKey } from "../components/web/asking.ts";
 import { found } from "../language/shipped.ts";
 import { started } from "../chassis/web/start.ts";
 import { dom } from "../chassis/web/renderer.ts";
@@ -71,7 +70,6 @@ try {
     renderer: dom(document),
     reading,
   });
-  askingByKey(document);
 } catch (problem) {
   // The page could not be opened: said as a line, there being no chassis to draw it.
   const said = document.createElement("p");

@@ -14,12 +14,12 @@
 // them away. Enter takes an option only once the arrows have chosen one, so a text typed
 // whole is asked as it is.
 //
-// It is shown only while the reader is asking (asking.ts): Enter, or Escape in an empty
-// input, returns the page to where it stands, as a press anywhere outside the bar does.
+// Given whether the bar is open, it is shown only while it is, focused as it opens: Enter,
+// Escape in an empty input, or the focus leaving the bar proposes it closed, returning the
+// page to where it stands. Given nothing, as in an overlay's reader, it is always shown.
 
 import { h } from "./jsx.ts";
 import type { Value } from "../../engine/read/values.ts";
-import { asking } from "./asking.ts";
 import { themeOn } from "./theming.ts";
 import { q } from "../../language/shipped.ts";
 import { valueOf, type Drawn, type Realization } from "../../chassis/web/chassis.ts";
@@ -59,6 +59,22 @@ export const expressionInput: Realization = (given, io): Drawn => {
     </form>
   ) as HTMLFormElement;
 
+  // Whether the bar is open, as given; and the page returned to where it stands, the input
+  // let go and, where the bar is given, the bar proposed closed.
+  let open: Value = null;
+  const close = () => {
+    if (open === false) return;
+    const given = open === true;
+    if (given) open = false;
+    input.blur();
+    if (given) void io.propose(false);
+  };
+  // The focus leaving the bar, for anything but what stands in it, as a pill's ×.
+  input.addEventListener("focusout", (event) => {
+    const to = event.relatedTarget instanceof Node ? event.relatedTarget : null;
+    if (!to || !node.closest(".list.row")?.contains(to)) close();
+  });
+
   // What is asked so far, and the text proposed last, until it comes back.
   let asked = "";
   let echo: string | undefined;
@@ -90,10 +106,7 @@ export const expressionInput: Realization = (given, io): Drawn => {
     offer([]);
     if (!(await propose(text))) return;
     input.value = "";
-    if (text) {
-      input.blur();
-      asking(false, false);
-    }
+    if (text) close();
   }
 
   // The last step of what is asked, taken back into the input.
@@ -216,10 +229,7 @@ export const expressionInput: Realization = (given, io): Drawn => {
       }
     }
     if (event.key === "Escape") {
-      if (!input.value) {
-        input.blur();
-        return asking(false, false);
-      }
+      if (!input.value) return close();
       input.value = "";
     }
     if (event.key === "Backspace" && input.value === "" && asked) {
@@ -228,8 +238,11 @@ export const expressionInput: Realization = (given, io): Drawn => {
     }
   });
 
-  function update([text = null, theme = null]: Value[]) {
+  function update([text = null, opened = null, theme = null]: Value[]) {
     themeOn(node, io, theme);
+    node.toggleAttribute("data-closed", opened === false);
+    if (opened === true && open !== true) requestAnimationFrame(() => input.focus());
+    open = opened;
     const shown = typeof text === "string" ? text : "";
     if (shown === echo) {
       echo = undefined;

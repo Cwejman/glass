@@ -506,7 +506,6 @@ describe("the page's read over glass, the interface shipped", () => {
     expect(into.querySelector(".expression-input input")).toBe(input);
     // Asked, the page returns to where it stands: the input let go, the trail shown.
     expect(document.activeElement).not.toBe(input);
-    expect(document.body.classList.contains("asking")).toBe(false);
     expect(input.value).toBe("");
     expect(input.readOnly).toBe(false);
     stop();

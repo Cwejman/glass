@@ -13,31 +13,35 @@ import { q } from "../../language/shipped.ts";
 import type { IO, Realization } from "../../chassis/web/chassis.ts";
 import { homeTrail, saidTrail, trailTo } from "./trail.tsx";
 
-export const answer: Realization = ([read = null, theme = null], io) => {
+export const answer: Realization = ([read = null, open = null, theme = null], io) => {
+  // Its trail opens the bar, proposing it open; shown unless the bar is open.
+  const opening = () => void io.propose(true);
+  const closed = open !== true;
   if (read !== null && !(isRecord(read) && "gives" in read))
-    return laidOut(homeTrail(), <p class="note">What answer is given is no read to draw.</p>, "", themeStyle(io, theme));
+    return laidOut(homeTrail(opening), <p class="note">What answer is given is no read to draw.</p>, "", themeStyle(io, theme), closed);
 
   const start = read === null;
   const value = io.read(start ? q`roots()` : (read as unknown as Read));
   const trail = start
-    ? homeTrail()
+    ? homeTrail(opening)
     : value === undefined
       ? null
       : isRef(value)
-        ? trailTo(io, value.$ref)
-        : typed(io, read);
+        ? trailTo(io, value.$ref, opening)
+        : typed(io, read, opening);
   return laidOut(
     trail,
     [start && startOf(), value === undefined ? null : io.draw(value)],
     JSON.stringify(read),
     themeStyle(io, theme),
+    closed,
   );
 };
 
 // The answer keyed by what was asked, so another answer is read from its top.
-const laidOut = (trail: Child, content: Child, asked = "", style?: string) => (
+const laidOut = (trail: Child, content: Child, asked = "", style?: string, closed = false) => (
   <div class="answer" style={style}>
-    <div class="trail-at">{trail}</div>
+    {closed && <div class="trail-at">{trail}</div>}
     <div class="answered" data-key={asked}>
       {content}
     </div>
@@ -46,13 +50,13 @@ const laidOut = (trail: Child, content: Child, asked = "", style?: string) => (
 
 // A read as it is typed: each of its steps as the language says it, as the pills say
 // them, joined by pipes.
-function typed(io: IO, read: Value): Node | null {
+function typed(io: IO, read: Value, open: () => void): Node | null {
   const steps = io.read(q`steps(${read})`);
   if (steps === undefined) return null;
-  if (!Array.isArray(steps) || !steps.length) return saidTrail("…");
+  if (!Array.isArray(steps) || !steps.length) return saidTrail("…", open);
   const texts = steps.map((step) => io.read(q`print(${step})`));
   if (texts.some((text) => text === undefined)) return null;
-  return saidTrail(texts.every((text) => typeof text === "string") ? texts.join(" | ") : "…");
+  return saidTrail(texts.every((text) => typeof text === "string") ? texts.join(" | ") : "…", open);
 }
 
 // What the start says above the field's roots.
