@@ -1,0 +1,113 @@
+/* Estate: a holon as a tile filled with its fields, each field a tile laid to fit, and
+   each holon referred to drawn within as a tile of its own. Tiles share the space by
+   weight; a tile with little room is drawn at its least. */
+
+.estate {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.estate .tile {
+  container-type: inline-size;
+  border: 1px solid var(--edge, rgb(127 127 127 / 0.25));
+  border-radius: var(--radius, 6px);
+  padding: var(--s3) var(--s4);
+  background: var(--card, transparent);
+  min-width: 0;
+}
+.estate .tile .tile {
+  padding: var(--s2) var(--s3);
+}
+
+.estate .tile > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s3);
+}
+.estate .name {
+  margin: 0;
+  font-size: var(--size-title, 1.1em);
+  font-weight: 600;
+}
+.estate .tile .tile .name {
+  font-size: 1em;
+}
+.estate .kind,
+.estate .counts,
+.estate .key,
+.estate .meta,
+.estate .where {
+  color: var(--quiet);
+  font-size: var(--size-small);
+  font-weight: normal;
+}
+
+/* The fields, laid as tiles that fill the width, the heavier taking more of it. */
+.estate .fields-laid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
+  grid-auto-flow: row dense;
+  gap: var(--s3);
+  margin-top: var(--s3);
+}
+.estate .field-tile,
+.estate .items > * {
+  min-width: 0;
+}
+.estate .field-tile[data-weight="2"] {
+  grid-column: span 2;
+}
+.estate .field-tile[data-weight="3"] {
+  grid-column: 1 / -1;
+}
+.estate .key {
+  margin: 0 0 var(--s1);
+}
+
+/* A list's items, each a tile of its own, laid side by side as they fit. */
+.estate .items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+  gap: var(--s2);
+}
+
+.estate .text {
+  margin: 0;
+  max-width: var(--measure);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.estate .clamped,
+.estate .tile .tile .text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.estate .figure {
+  font-variant-numeric: tabular-nums;
+}
+
+/* At its least: its name and what it holds, on a line. */
+.estate .tile.least {
+  padding: var(--s1) var(--s2);
+}
+.estate .tile.least .text {
+  -webkit-line-clamp: 2;
+}
+
+/* A holon only pointed at: drawn the same, within a chrome saying where it lives. */
+.estate .pointed {
+  border-left: 2px solid var(--link);
+  padding-left: var(--s2);
+  display: grid;
+  gap: var(--s1);
+}
+
+/* Narrow, fields stand one under another. */
+@container (max-width: 26rem) {
+  .estate .field-tile[data-weight] {
+    grid-column: 1 / -1;
+  }
+}
