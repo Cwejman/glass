@@ -1,10 +1,11 @@
 // The chassis started, given its configuration as the field holds it: a holon of the type
 // chassis, the chassis's own archetype (chassis/.glass), named by its route. It draws the root use the configuration names, by the
 // renderer it is given, with the components it names for its own cases; and it reserves
-// the inputs the configuration names. What the renderer catches of them lands in the field
-// as a press, held by the whole the configuration says presses land in, where whatever
-// draws from there, as the site's overlay does, shows it; nothing is drawn by the chassis
-// itself, and nothing is handled: what is shown follows from the presses held.
+// the inputs the configuration names. What the renderer catches of them is changed in the
+// field as the chassis's own pressing, a function in its store, says: a press held by the
+// whole presses land in, where whatever draws from there, as the site's overlay does, shows
+// it, or a holon a reservation sets. This code only commits what pressing gives; nothing
+// is handled: what is shown follows from the field.
 //
 // The surface is the renderer's: the chassis tells it the title the configuration gives,
 // as it changes, and when what is shown waits on reads.
@@ -14,7 +15,7 @@
 
 import type { Engine, Read } from "../../engine/engine.ts";
 import { isRecord, isRef, type Value } from "../../engine/read/values.ts";
-import { applying, found, type Glass } from "../../language/shipped.ts";
+import { applying, found, offering, type Glass } from "../../language/shipped.ts";
 import { draw, type Drawer } from "./chassis.ts";
 import { realizedOn, type Load } from "./realized.ts";
 import type { Caught, Renderer } from "./renderer.ts";
@@ -25,18 +26,15 @@ export type Starting = {
   renderer: Renderer;
 };
 
-// An input reserved, and, where it sets a value, the holon, its key and the value.
-type Reserved = { input: string; sets?: string; key?: string; to?: Value };
-
-// A chassis's configuration, as read: the root it draws, the components for its own cases
-// by id, the inputs it reserves, the whole presses land in, and the type a press is of.
+// A chassis's configuration, as read: itself, the root it draws, the components for its own
+// cases by id, the inputs it reserves, and what a press changes, the chassis's own pressing.
 type Configuration = {
+  id: string;
   root: Read;
   title?: Read;
   own: Pick<Drawer, "choose" | "problem">;
-  reserves: Reserved[];
-  lands: string;
-  press: string;
+  reserves: string[];
+  pressing: string;
 };
 
 // The chassis drawing into the element, as its configuration says, until the function
@@ -48,7 +46,7 @@ export async function started(into: Element, configuration: string, given: Start
   const { engine, load, renderer } = given;
   const read = (asked: Read) => engine.read(asked);
   const glass = await found(read);
-  const { root, title, own, reserves, lands, press } = await configurationOf(read, glass, configuration);
+  const { id, root, title, own, reserves, pressing } = await configurationOf(read, glass, configuration);
   const drawer: Drawer = {
     engine,
     glass,
@@ -58,55 +56,14 @@ export async function started(into: Element, configuration: string, given: Start
     outline: (place) => void renderer.outline(place),
   };
 
-  // A press landed: the press itself, the level chosen the holon pressed, or else the use
-  // nearest it, held by the whole presses land in, after those held there now.
+  // A press: the change the chassis's pressing gives for what was caught, committed.
   async function land(caught: Caught) {
-    const reserved = reserves.find(({ input }) => input === caught.input);
-    if (reserved?.sets) return set(reserved);
-    const { input, at, holon, x, y } = caught;
-    const whole = await read(applying(glass, "holon", { $ref: lands }));
-    if (!("value" in whole) || !isRecord(whole.value)) return console.warn(`no press lands: ${JSON.stringify(whole)}`);
-    const { id, instance, name, body } = whole.value as { id: string; instance: string[]; name?: string; body: Record<string, Value> };
-    const chosen = holon ?? at.at(-1);
-    const done = await engine.commit({
-      holons: [
-        {
-          id: "~press",
-          instance: [press],
-          body: {
-            input,
-            at: at.map(($ref) => ({ $ref })),
-            ...(holon && { holon: { $ref: holon } }),
-            ...(chosen && { chosen: { $ref: chosen } }),
-            ...(x !== undefined && y !== undefined && { x, y }),
-          },
-        },
-        {
-          id,
-          instance,
-          ...(name !== undefined && { name }),
-          body: { ...body, holds: [...(Array.isArray(body.holds) ? body.holds : []), { $ref: "~press", $holds: true }] },
-        },
-      ],
-      says: `${input} pressed`,
-      at: {},
-    } as never);
+    const change = await read(offering(glass, pressing, [caught as unknown as Value, { $ref: id }], []));
+    if (!("value" in change) || !isRecord(change.value))
+      return console.warn(`${caught.input} changes nothing: ${JSON.stringify(change)}`);
+    const done = await engine.commit(change.value as never);
     // Nothing fails silently.
-    if (!("landed" in done)) console.warn(`a press did not land: ${JSON.stringify(done)}`);
-  }
-
-  // A value set, where a reservation says so: its holon's key, the rest of it kept.
-  async function set({ input, sets, key, to }: Reserved) {
-    const named = await read(applying(glass, "parse", `holon(${sets})`));
-    const holon = "value" in named ? await read(named.value as unknown as Read) : named;
-    if (!("value" in holon) || !isRecord(holon.value) || !key) return console.warn(`${input} sets nothing: ${JSON.stringify(holon)}`);
-    const { id, instance, name, body } = holon.value as { id: string; instance: string[]; name?: string; body: Record<string, Value> };
-    const done = await engine.commit({
-      holons: [{ id, instance, ...(name !== undefined && { name }), body: { ...body, [key]: to ?? null } }],
-      says: `${input} pressed, setting ${key} of ${name ?? id}`,
-      at: {},
-    } as never);
-    if (!("landed" in done)) console.warn(`${input} did not set ${key}: ${JSON.stringify(done)}`);
+    if (!("landed" in done)) console.warn(`${caught.input} did not land: ${JSON.stringify(done)}`);
   }
 
   const stop = await draw(into, root, drawer);
@@ -118,7 +75,7 @@ export async function started(into: Element, configuration: string, given: Start
           : console.warn(`the title does not read: ${"problem" in answer ? answer.problem : "no text"}`),
       )
     : () => {};
-  await renderer.reserve(reserves.map(({ input }) => input));
+  await renderer.reserve(reserves);
   const unsubscribe = await renderer.subscribe((caught) => void land(caught));
   return () => {
     unsubscribe();
@@ -130,37 +87,32 @@ export async function started(into: Element, configuration: string, given: Start
 
 // The configuration a route names, in one read.
 async function configurationOf(read: Engine["read"], glass: Glass, route: string): Promise<Configuration> {
-  const body = `holon(${route}).body`;
-  const text = `{body: ${body}, reserves: map(else(${body}.reservations, []), r => holon(r).body), press: @chassis:press}`;
+  const text = `{chassis: holon(${route}).id, body: holon(${route}).body, reserves: map(else(holon(${route}).body.reservations, []), r => r.input), pressing: @chassis:pressing}`;
   const asked = await read(applying(glass, "parse", text));
   if (!("value" in asked)) throw new Error(asked.problem);
   const answer = await read(asked.value as unknown as Read);
   if (!("value" in answer) || !isRecord(answer.value))
     throw new Error(`the chassis ${route} does not read: ${"problem" in answer ? answer.problem : "no record"}`);
-  const { body: said, reserves, press } = answer.value as { body: Record<string, Value>; reserves: Value; press: Value };
+  const { chassis, body: said, reserves, pressing } = answer.value as {
+    chassis: Value;
+    body: Record<string, Value>;
+    reserves: Value;
+    pressing: Value;
+  };
 
   const id = (key: string) => {
     const value = said[key] ?? null;
     if (!isRef(value)) throw new Error(`the chassis ${route} names no ${key}`);
     return value.$ref;
   };
-  if (!isRef(press)) throw new Error("the chassis's store ships no press");
-  // Where presses land is said by its route, since what is pressed is never kept beyond the
-  // page: a buffer's whole, its id given as it is begun.
-  if (typeof said.lands !== "string") throw new Error(`the chassis ${route} says nowhere presses land`);
-  const lands = await read(applying(glass, "parse", said.lands));
-  const landing = "value" in lands && isRecord(lands.value) ? (lands.value as { gives?: Value }).gives : null;
-  if (!isRef(landing ?? null)) throw new Error(`presses land nowhere: ${said.lands}`);
+  if (typeof chassis !== "string") throw new Error(`there is no chassis ${route}`);
+  if (!isRef(pressing)) throw new Error("the chassis's store ships no pressing");
   return {
+    id: chassis,
     root: { gives: { $ref: id("root") } },
     ...(isRef(said.title ?? null) && { title: { gives: { $ref: (said.title as { $ref: string }).$ref } } }),
     own: { choose: id("choose"), problem: id("problem") },
-    reserves: (Array.isArray(reserves) ? reserves : []).flatMap((each) => {
-      if (!isRecord(each) || typeof (each as Record<string, Value>).input !== "string") return [];
-      const { input, sets, key, to } = each as Record<string, Value>;
-      return [{ input: input as string, ...(typeof sets === "string" && { sets }), ...(typeof key === "string" && { key }), ...(to !== undefined && { to }) }];
-    }),
-    lands: (landing as { $ref: string }).$ref,
-    press: press.$ref,
+    reserves: (Array.isArray(reserves) ? reserves : []).filter((input): input is string => typeof input === "string"),
+    pressing: pressing.$ref,
   };
 }

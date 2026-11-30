@@ -76,6 +76,11 @@ export function holons(calling: Calling): Record<string, Native> {
     holon: async ([value]) =>
       isRef(value) ? ((await reading(field, value.$ref)) as unknown as Value) : null,
 
+    // A reference to the holon an id names, holding it where holds is true: what a change
+    // written in the language places in a body, which a record's own keys cannot say.
+    ref: ([id, holds]) =>
+      typeof id === "string" && id ? { $ref: id, ...(holds === true && { $holds: true }) } : null,
+
     // A whole: a holon and what it holds, down to a depth, entering nothing whose type is
     // named in stop, though reading it. Each layer is read at once.
     async whole([value, depth, stop]) {
