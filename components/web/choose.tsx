@@ -6,7 +6,7 @@ import { h } from "./jsx.ts";
 import { themeStyle } from "./theming.ts";
 import { isRef, ref } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
-import type { Realization } from "../../chassis/web/chassis.ts";
+import type { Realization } from "../../renderers/dom/draw.ts";
 
 export const choose: Realization = ([components = null, , theme = null], io) => (
   <div class="choose" style={themeStyle(io, theme)}>

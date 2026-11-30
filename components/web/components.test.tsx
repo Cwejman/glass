@@ -13,9 +13,9 @@ import { begun, typed } from "../../stores/buffer/string.ts";
 import type { Scope } from "../../integrations/location/location.ts";
 import startLocation from "../../integrations/location/machine.ts";
 import { applying, found, offering, type Glass } from "../../language/shipped.ts";
-import { draw, drawingsAt, type Drawer, type Realization } from "../../chassis/web/chassis.ts";
-import { dom, type Caught } from "../../chassis/web/renderer.ts";
-import { realizedOn } from "../../chassis/web/realized.ts";
+import { draw, drawingsAt, type Drawer, type Realization } from "../../renderers/dom/draw.ts";
+import { dom, type Caught } from "../../renderers/dom/surface.ts";
+import { realizedOn } from "../../renderers/dom/realized.ts";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 

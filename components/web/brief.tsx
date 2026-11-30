@@ -16,7 +16,7 @@ import { h, type Child } from "./jsx.ts";
 import { themeStyle } from "./theming.ts";
 import { isRecord, isRef, ref, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
-import type { IO, Realization } from "../../chassis/web/chassis.ts";
+import type { IO, Realization } from "../../renderers/dom/draw.ts";
 import { block, refsOf, type Holons, type Read } from "./prose.tsx";
 import { cardOf } from "./value.tsx";
 

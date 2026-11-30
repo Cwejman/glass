@@ -3,7 +3,7 @@
 // wherever it draws nothing.
 
 import { h } from "./jsx.ts";
-import type { Realization } from "../../chassis/web/chassis.ts";
+import type { Realization } from "../../renderers/dom/draw.ts";
 
 export const layers: Realization = ([held = null], io) => (
   <div class="layers">

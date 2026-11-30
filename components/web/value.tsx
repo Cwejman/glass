@@ -21,7 +21,7 @@ import { h, type Child } from "./jsx.ts";
 import { themeStyle } from "./theming.ts";
 import { isRecord, isRef, ref, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
-import { isDrawing, type IO, type Realization } from "../../chassis/web/chassis.ts";
+import { isDrawing, type IO, type Realization } from "../../renderers/dom/draw.ts";
 import { inline as inlineProse, type Holons } from "./prose.tsx";
 import { ledeOf, modeFor, saidOf, sharedKeys, summaryOf, titleOf, type Mode, type Said } from "./summary.ts";
 

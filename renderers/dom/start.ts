@@ -1,5 +1,5 @@
-// The chassis started, given its configuration as the field holds it: a holon of the type
-// chassis, the chassis's own archetype (chassis/.glass), named by its route. It draws the root use the configuration names, by the
+// The DOM renderer started for a chassis, the field's (chassis/.glass), given its
+// configuration as the field holds it: a holon of the type chassis, named by its route. It draws the root use the configuration names, by the
 // renderer it is given, with the components it names for its own cases; and it reserves
 // the inputs the configuration names. What the renderer catches of them is changed in the
 // field as the chassis's own pressing, a function in its store, says: a press held by the
@@ -16,9 +16,9 @@
 import type { Engine, Read } from "../../engine/engine.ts";
 import { isRecord, isRef, type Value } from "../../engine/read/values.ts";
 import { applying, found, offering, type Glass } from "../../language/shipped.ts";
-import { draw, type Drawer } from "./chassis.ts";
+import { draw, type Drawer } from "./draw.ts";
 import { realizedOn, type Load } from "./realized.ts";
-import type { Caught, Renderer } from "./renderer.ts";
+import type { Caught, Renderer } from "./surface.ts";
 
 export type Starting = {
   engine: Pick<Engine, "read" | "subscribe" | "commit">;

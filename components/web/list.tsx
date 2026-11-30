@@ -21,7 +21,7 @@
 import { h } from "./jsx.ts";
 import { isRecord, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
-import type { IO, Realization } from "../../chassis/web/chassis.ts";
+import type { IO, Realization } from "../../renderers/dom/draw.ts";
 import { themeStyle } from "./theming.ts";
 
 // How one item takes its share of the list's length.

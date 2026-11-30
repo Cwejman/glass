@@ -7,7 +7,7 @@
 // of truth, as `aria-` ones do. Children are nodes, text, numbers, lists of them, or
 // nothing, and text is only ever text.
 
-import { listen } from "../../chassis/web/morph.ts";
+import { listen } from "../../renderers/dom/morph.ts";
 
 export type Child = Node | string | number | boolean | null | undefined | Child[];
 

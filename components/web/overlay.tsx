@@ -7,7 +7,7 @@
 // press there closes what is opened rather than reaching the page.
 
 import { h } from "./jsx.ts";
-import type { Realization } from "../../chassis/web/chassis.ts";
+import type { Realization } from "../../renderers/dom/draw.ts";
 
 export const overlay: Realization = ([opened = null], io) => {
   const items = Array.isArray(opened) ? opened : [];

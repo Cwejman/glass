@@ -13,8 +13,8 @@
 // written to too, the last two kept only while the page is open.
 
 import type { Engine } from "../engine/engine.ts";
-import { started } from "../chassis/web/start.ts";
-import { dom } from "../chassis/web/renderer.ts";
+import { started } from "../renderers/dom/start.ts";
+import { dom } from "../renderers/dom/surface.ts";
 import { sameThread, workers } from "../runtime/runtime.ts";
 import { portChannel } from "../wire/port.ts";
 import { objectServedOn, serveObject } from "../wire/wire.ts";

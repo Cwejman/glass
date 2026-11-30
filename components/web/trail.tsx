@@ -11,7 +11,7 @@ import { href, hrefTo } from "./link.ts";
 import { h, type Child } from "./jsx.ts";
 import { isRef, ref } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
-import type { IO } from "../../chassis/web/chassis.ts";
+import type { IO } from "../../renderers/dom/draw.ts";
 import { saidOf, titleOf } from "./summary.ts";
 
 // The trail to a holon: the wholes holding it, its root first and the holon itself last

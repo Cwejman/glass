@@ -10,7 +10,7 @@
 import type { Engine } from "../../engine/engine.ts";
 import { isRef, type Value } from "../../engine/read/values.ts";
 import { applying, type Glass } from "../../language/shipped.ts";
-import type { Drawer, Realization } from "./chassis.ts";
+import type { Drawer, Realization } from "./draw.ts";
 
 // A component's code, by its path, loaded.
 export type Load = (path: string) => Promise<Realization>;

@@ -6,7 +6,7 @@
 // the theme's numbers stand there and on everything drawn within it, over the numbers the
 // look is built with (theme.css). A component given none sets nothing.
 
-import type { IO } from "../../chassis/web/chassis.ts";
+import type { IO } from "../../renderers/dom/draw.ts";
 import { isRecord, isRef, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
 

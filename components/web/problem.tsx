@@ -3,7 +3,7 @@
 
 import { h } from "./jsx.ts";
 import { themeStyle } from "./theming.ts";
-import type { Realization } from "../../chassis/web/chassis.ts";
+import type { Realization } from "../../renderers/dom/draw.ts";
 
 export const problem: Realization = ([said = null, theme = null], io) => (
   <p class="note problem" style={themeStyle(io, theme)}>

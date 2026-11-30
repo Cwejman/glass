@@ -6,7 +6,7 @@
 
 import { h } from "./jsx.ts";
 import { isRecord, type Value } from "../../engine/read/values.ts";
-import type { Realization } from "../../chassis/web/chassis.ts";
+import type { Realization } from "../../renderers/dom/draw.ts";
 import { themeStyle } from "./theming.ts";
 
 // How far a box stands from the window's edge, as its look keeps it (overlay.css).

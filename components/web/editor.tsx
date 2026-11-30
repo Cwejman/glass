@@ -9,7 +9,7 @@ import { h } from "./jsx.ts";
 import { themeStyle } from "./theming.ts";
 import { isRecord, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
-import type { Realization } from "../../chassis/web/chassis.ts";
+import type { Realization } from "../../renderers/dom/draw.ts";
 
 export const editor: Realization = ([holon = null, fields = null, theme = null], io) => {
   const types = io.read(q`map(get(${holon}, "instance"), type => get(type, "name"))`);

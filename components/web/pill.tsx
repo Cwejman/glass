@@ -5,7 +5,7 @@
 import { h } from "./jsx.ts";
 import { themeStyle } from "./theming.ts";
 import { q } from "../../language/shipped.ts";
-import type { Realization } from "../../chassis/web/chassis.ts";
+import type { Realization } from "../../renderers/dom/draw.ts";
 
 export const pill: Realization = ([step = null, theme = null], io) => (
   <span class="pill" style={themeStyle(io, theme)}>

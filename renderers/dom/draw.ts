@@ -1,9 +1,9 @@
-// The chassis on the web: what draws components on a page, given the field through the
-// engine. It subscribes to the page's root read and draws what it gives: each drawing by
-// the realization of the component it names, found by that component's id. Which
-// component draws a use naming none is the field's to say, by the function offered
-// around it, and the engine names it; where several could, the field draws the one that
-// chooses, and the person's pick is held for the page.
+// The DOM renderer's drawing: components drawn on a page, the field read through the
+// engine, as any program consuming it reads it. It subscribes to the page's root read and
+// draws what it gives: each drawing by the realization of the component it names, found by
+// that component's id. The chassis is the field's, in its store (chassis/.glass): which
+// component draws a use naming none is its draws's to say, offered around it, honouring
+// the person's pick, so the engine names it; this draws only what it is told.
 //
 // A component is a function of what it is given and of the field: it renders, reading
 // the field through io as it goes, and the chassis does the rest:

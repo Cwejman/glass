@@ -10,7 +10,7 @@
 
 import type { Read } from "../../engine/engine.ts";
 import { isRecord, isRef, ref, type Value } from "../../engine/read/values.ts";
-import { valueOf, type IO } from "../../chassis/web/chassis.ts";
+import { valueOf, type IO } from "../../renderers/dom/draw.ts";
 import { q, type Expression } from "../../language/shipped.ts";
 
 // What is being typed: its kind, where it begins, and what of it is typed so far.

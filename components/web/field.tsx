@@ -15,7 +15,7 @@
 import { h } from "./jsx.ts";
 import { isRef, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
-import type { Drawn, IO, Realization } from "../../chassis/web/chassis.ts";
+import type { Drawn, IO, Realization } from "../../renderers/dom/draw.ts";
 import { themeOn } from "./theming.ts";
 
 type Kind = "words" | "number" | "truth" | "holon" | "list" | "record";

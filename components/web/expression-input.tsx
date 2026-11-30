@@ -22,7 +22,7 @@ import { h } from "./jsx.ts";
 import type { Value } from "../../engine/read/values.ts";
 import { themeOn } from "./theming.ts";
 import { q } from "../../language/shipped.ts";
-import { valueOf, type Drawn, type Realization } from "../../chassis/web/chassis.ts";
+import { valueOf, type Drawn, type Realization } from "../../renderers/dom/draw.ts";
 import { completer, completing, taken, type Completing, type Option } from "./complete.ts";
 
 const continuing = "| add a step, or type to ask anew";

@@ -1,6 +1,6 @@
-// The renderer on the DOM, the part of it that stands apart so far: what it catches of
-// input, and what it outlines. Drawing, the morph and the hosts, still stand in chassis.ts,
-// to move behind this face next.
+// The DOM renderer's surface: what it catches of input, what it outlines, the document's
+// title and the line showing the page waits. Drawing, the morph and the hosts are
+// draw.ts's.
 //
 // It catches the inputs the chassis reserves before any component sees them, and tells the
 // chassis where each landed: the uses walked from the root to the drawing there, the holon
@@ -16,7 +16,7 @@
 // on reads, shows a thin line running along the top once a wait has lasted a moment, so a
 // quick one shows nothing.
 
-import { drawingsAt, type Outlined } from "./chassis.ts";
+import { drawingsAt, type Outlined } from "./draw.ts";
 import { isRef } from "../../engine/read/values.ts";
 
 // What was caught: the input, where it landed, and the point, where it was pressed.

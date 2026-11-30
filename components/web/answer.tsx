@@ -10,7 +10,7 @@ import { themeStyle } from "./theming.ts";
 import type { Read } from "../../engine/engine.ts";
 import { isRecord, isRef, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
-import type { IO, Realization } from "../../chassis/web/chassis.ts";
+import type { IO, Realization } from "../../renderers/dom/draw.ts";
 import { homeTrail, saidTrail, trailTo } from "./trail.tsx";
 
 export const answer: Realization = ([read = null, open = null, theme = null], io) => {

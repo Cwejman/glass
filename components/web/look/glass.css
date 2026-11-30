@@ -1,7 +1,7 @@
 /* How glass's components look on the web: the numbers of the theme they ship (theme.css,
    written from the field at every build), the page beneath them, then each component's
    own look, in a file beside the others, all drawn with the chassis's tokens
-   (chassis/web/look/). A site links this one file, built, after the chassis's. */
+   (renderers/dom/look/). A site links this one file, built, after the chassis's. */
 
 @import "./theme.css";
 @import "./faces.css";

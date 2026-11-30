@@ -1,7 +1,7 @@
 // Builds the site: the page, and each module it starts on a thread of its own, each at
 // its path within the repository, sharing what they share as chunks beside them, so a thread
 // running two of them runs each module they share once; the components' look and the
-// faces it names, from components/web/look/, and the chassis's own from chassis/web/look/; and
+// faces it names, from components/web/look/, and the chassis's own from renderers/dom/look/; and
 // each store this repository holds, as the page reads it in strata: its history and its
 // index, each head and every blob it reaches, gzipped, at strata/<name>/ and its index/
 // within, which the browser unpacks. The stores are read as they stand, with nothing
@@ -84,7 +84,7 @@ const look = join(repo, "components/web/look");
 writeFileSync(join(look, "theme.css"), await themeCss());
 const styled = await Bun.build({
   entrypoints: [
-    join(repo, "chassis/web/look/chassis.css"),
+    join(repo, "renderers/dom/look/dom.css"),
     join(look, "glass.css"),
   ],
   outdir: dist,

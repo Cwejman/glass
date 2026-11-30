@@ -9,7 +9,7 @@ import { h } from "../../components/web/jsx.ts";
 import type { Answer, Read } from "../../engine/engine.ts";
 import type { Value } from "../../engine/read/values.ts";
 import { q, type Glass } from "../../language/shipped.ts";
-import { draw, drawingsAt, type Drawer, type Realization } from "./chassis.ts";
+import { draw, drawingsAt, type Drawer, type Realization } from "./draw.ts";
 
 beforeAll(() => {
   if (!globalThis.document) GlobalRegistrator.register({ url: "https://glass.test/next/" });

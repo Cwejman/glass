@@ -17,7 +17,7 @@
 //
 // A component realized in code names its code on each surface, as the web's, under
 // realized, the path of its file from the repository's root; the chassis loads it by
-// that (chassis/web/realized.ts). What exists is found by name in the store, and kept.
+// that (renderers/dom/realized.ts). What exists is found by name in the store, and kept.
 
 import type { Holon, Store } from "../../stores/store.ts";
 import { namesUsed, syntax, toRead } from "../../language/text.ts";
