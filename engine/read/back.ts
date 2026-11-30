@@ -55,15 +55,37 @@ export function back({ field, apply }: Calling): Record<string, Native> {
     );
   }
 
-  // A use's function and arguments, where the holon is a use naming a function.
-  async function useOf(id: string) {
+  // A use's function and arguments, where the holon is a use naming a function; or, for a
+  // use naming none where a drawing stands at the uses of at, the component the nearest
+  // function offered there said draws what it gives, where that is written as values.
+  async function useOf(id: string, at?: readonly string[]) {
     const found = await known(id);
     if (!found?.use) return null;
 
     const { fn, args } = found.holon.body;
-    if (!isRef(fn)) return null;
-    const applying = await known(fn.$ref);
-    return applying ? { fn: applying.holon, args: Array.isArray(args) ? args : [] } : null;
+    const given = Array.isArray(args) ? args : [];
+    const named = isRef(fn) ? fn : at ? await drawnBy(given, at) : null;
+    if (!named) return null;
+    const applying = await known(named.$ref);
+    return applying ? { fn: applying.holon, args: given } : null;
+  }
+
+  // What the nearest function offered where the uses of at stand says draws what is given,
+  // where it names a component; none where what is given must be read, or it names a use,
+  // as a chooser, which no value walks back through.
+  async function drawnBy(args: unknown[], at: readonly string[]): Promise<{ $ref: string } | null> {
+    const given = await Promise.all(args.map(givenOf));
+    if (given.some((arg) => !arg)) return null;
+    for (const id of [...at].reverse()) {
+      const offers = (await known(id))?.holon.body.offer;
+      for (const offer of Array.isArray(offers) ? offers.filter(isRef) : []) {
+        const offered = await known(offer.$ref);
+        if (!offered?.applicable || offered.types.some(isComponentType)) continue;
+        const chosen = await apply({ $ref: offer.$ref }, [given.map((arg) => arg!.value() as Value)]);
+        return isRef(chosen) ? { $ref: chosen.$ref } : null;
+      }
+    }
+    return null;
   }
 
   // The argument of the last use of at that a function's input takes at a place. Where
@@ -73,7 +95,7 @@ export function back({ field, apply }: Calling): Record<string, Native> {
   // stops the walk. An optional placeholder left unfilled was given the nearest offer of
   // its type, and the walk ends at that holon.
   async function argument(at: readonly string[], place: number, value: Value, bound: Rec): Promise<Value> {
-    const use = at.length ? await useOf(at.at(-1)!) : null;
+    const use = at.length ? await useOf(at.at(-1)!, at) : null;
     if (!use) return null;
 
     const input = inputOf(use.fn);
@@ -129,7 +151,7 @@ export function back({ field, apply }: Calling): Record<string, Native> {
   // fits, a record is proposed to the one optional placeholder taking holons of a type,
   // as keys for the holon an offer gave it.
   async function fitting(at: readonly string[], value: Value): Promise<number | null> {
-    const use = at.length ? await useOf(at.at(-1)!) : null;
+    const use = at.length ? await useOf(at.at(-1)!, at) : null;
     const input = use && inputOf(use.fn);
     if (!input) return null;
 

@@ -101,7 +101,7 @@ export const glass: Holon[] = [
       ...(name === "print" && { reverse: { $ref: id(21) } }),
     },
   })),
-  ...["follow", "concat", "filter", "take", "reverse", "takes", "eq", "has", "and", "kind"].map(
+  ...["follow", "concat", "filter", "take", "reverse", "takes", "eq", "has", "and", "kind", "first", "if", "or"].map(
     (name, i) => ({
       id: id(46 + i),
       instance: [id(1)],
@@ -145,6 +145,9 @@ export const glass: Holon[] = [
         held(53),
         held(54),
         held(55),
+        held(56),
+        held(57),
+        held(58),
       ],
     },
   },

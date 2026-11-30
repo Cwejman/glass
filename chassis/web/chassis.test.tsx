@@ -25,7 +25,7 @@ const [valueId, listId, countId, readingId, problemId] = ["value", "list", "coun
 
 // Nothing here asks glass for what it ships, but the ids of what is applied by name.
 const glass = { use: "use", quote: "quote", print: "print", holon: "holon" } as unknown as Glass;
-const told = { names: new Map<string, string>(), choose: "", fallback: "", problem: problemId };
+const told = { names: new Map<string, string>(), choose: "", problem: problemId };
 
 // A number in bold that keeps its node, counting what it makes and lets go.
 function counting() {
@@ -57,18 +57,41 @@ const problem: Realization = ([said]) => <p class="problem">{String(said)}</p>;
 // An engine whose root subscription answers what the test gives it, and whose every
 // other read waits until the test answers it: each answered by what answer() gives. What
 // it parses is a lambda of the language, its body nothing more.
+// What draws a value drawn within a component, as the function the field offers would say;
+// each test that draws such values says it, else a list draws a list and anything else a
+// value.
+let drawnBy: (value: Value) => string = () => valueId;
+const byDefault = (found: Value) => (Array.isArray(found) ? listId : valueId);
+
+// A value to be drawn, as the chassis asks it: a use naming no function, given it.
+const drawnOf = (read: Read) => {
+  const use = read.holons?.find(({ id }) => id === "~drawn");
+  if (!use) return undefined;
+  const [quoted] = use.body.args as { $ref: string }[];
+  const value = (read.holons!.find(({ id }) => id === quoted!.$ref)!.body.args as Value[])[0] ?? null;
+  return { value, offer: (use.body.offer as Value[] | undefined) ?? [] };
+};
+
 function engineOf(answer: (read: Read) => Value | Error = () => null) {
+  drawnBy = byDefault;
   let root: ((answer: Answer) => void) | undefined;
   const asked: { read: Read; told: (answer: Answer) => void; stopped: boolean }[] = [];
   const engine: Drawer["engine"] = {
-    // The way back finds no change; anything else asked is a text to parse.
-    read: async (read) =>
-      read.holons?.some(({ id }) => id === "~proposed")
-        ? { at: {}, value: null }
-        : {
-            at: {},
-            value: { gives: { $ref: "~1", $holds: true }, holons: [{ id: "~1", instance: [], body: {} }] },
-          },
+    // The way back finds no change; a value is drawn by what drawnBy says; anything else
+    // asked is a text to parse.
+    read: async (read) => {
+      if (read.holons?.some(({ id }) => id === "~proposed")) return { at: {}, value: null };
+      const drawn = drawnOf(read);
+      if (drawn)
+        return {
+          at: {},
+          value: { $draw: { $ref: drawnBy(drawn.value) }, given: [drawn.value], at: ["~drawn"] } as Value,
+        };
+      return {
+        at: {},
+        value: { gives: { $ref: "~1", $holds: true }, holons: [{ id: "~1", instance: [], body: {} }] } as Value,
+      };
+    },
     subscribe: async (read, heard) => {
       if (read.gives === null) {
         root = heard;
@@ -101,11 +124,7 @@ describe("drawing what an engine gives", () => {
       [countId, count],
     ]);
     const page = document.createElement("main");
-    const find = ([found]: Value[]) => ({
-      component: Array.isArray(found) ? listId : valueId,
-      by: "fallback" as const,
-    });
-    const stop = await draw(page, { gives: null }, { engine, glass, realized, find, ...told });
+    const stop = await draw(page, { gives: null }, { engine, glass, realized, ...told });
 
     giving([counted(1, "a"), counted(2, "b")]);
     await settled(() => page.querySelectorAll(".count").length === 2);
@@ -140,11 +159,12 @@ describe("drawing what an engine gives", () => {
       [countId, count],
       [readingId, reading],
     ]);
+    drawnBy = () => countId;
     const page = document.createElement("main");
     await draw(
       page,
       { gives: null },
-      { engine, glass, realized, find: () => ({ component: countId, by: "fallback" }), ...told },
+      { engine, glass, realized, ...told },
     );
 
     giving(counted(1, "a"));
@@ -164,6 +184,7 @@ describe("drawing what an engine gives", () => {
 
   test("a drawing given something else renders again, laid over what it showed", async () => {
     const { engine, giving } = engineOf();
+    drawnBy = () => valueId;
     const page = document.createElement("main");
     await draw(
       page,
@@ -172,7 +193,6 @@ describe("drawing what an engine gives", () => {
         engine,
         glass,
         realized: new Map([[valueId, value]]),
-        find: () => ({ component: valueId, by: "fallback" }),
         ...told,
       },
     );
@@ -200,6 +220,7 @@ describe("drawing what an engine gives", () => {
           ? read.gives.map((_, i) => `said ${i}`)
           : "said alone",
     );
+    drawnBy = () => listId;
     const page = document.createElement("main");
     await draw(
       page,
@@ -212,7 +233,6 @@ describe("drawing what an engine gives", () => {
           [readingId, reading],
           [problemId, problem],
         ]),
-        find: () => ({ component: listId, by: "fallback" }),
         ...told,
       },
     );
@@ -247,6 +267,7 @@ describe("drawing what an engine gives", () => {
 
   test("a drawing let go stops what it read, and the page is told while it waits", async () => {
     const { engine, giving, asked, answerAll } = engineOf(() => "said");
+    drawnBy = () => readingId;
     const page = document.createElement("main");
     const busy: boolean[] = [];
     const stop = await draw(
@@ -256,7 +277,6 @@ describe("drawing what an engine gives", () => {
         engine,
         glass,
         realized: new Map([[readingId, reading]]),
-        find: () => ({ component: readingId, by: "fallback" }),
         reading: (now) => void busy.push(now),
         ...told,
       },
@@ -276,6 +296,7 @@ describe("drawing what an engine gives", () => {
 
   test("a drawing within another keeps following the field when the one around it draws again", async () => {
     const { engine, giving, asked, answerAll } = engineOf(() => "first");
+    drawnBy = () => listId;
     const page = document.createElement("main");
     await draw(
       page,
@@ -287,7 +308,6 @@ describe("drawing what an engine gives", () => {
           [listId, list],
           [readingId, reading],
         ]),
-        find: () => ({ component: listId, by: "fallback" }),
         ...told,
       },
     );
@@ -314,6 +334,7 @@ describe("drawing what an engine gives", () => {
     const breaking: Realization = () => {
       throw new Error("it cannot be drawn");
     };
+    drawnBy = () => listId;
     const page = document.createElement("main");
     await draw(
       page,
@@ -327,7 +348,6 @@ describe("drawing what an engine gives", () => {
           ["breaking", breaking],
           [problemId, problem],
         ]),
-        find: () => ({ component: listId, by: "fallback" }),
         ...told,
       },
     );
@@ -347,6 +367,7 @@ describe("drawing what an engine gives", () => {
 
   test("a drawing fails only itself: not the one replacing it, and not once it is let go", async () => {
     const { engine, giving, asked, answerAll } = engineOf(() => "second");
+    drawnBy = () => readingId;
     const page = document.createElement("main");
     await draw(
       page,
@@ -358,7 +379,6 @@ describe("drawing what an engine gives", () => {
           [readingId, reading],
           [problemId, problem],
         ]),
-        find: () => ({ component: readingId, by: "fallback" }),
         ...told,
       },
     );
@@ -387,6 +407,7 @@ describe("drawing what an engine gives", () => {
     const failing: Realization = () => {
       throw new Error("it fails at once");
     };
+    drawnBy = () => "failing";
     const page = document.createElement("main");
     await draw(
       page,
@@ -398,7 +419,6 @@ describe("drawing what an engine gives", () => {
           ["failing", failing],
           [problemId, problem],
         ]),
-        find: () => ({ component: "failing", by: "fallback" }),
         ...told,
       },
     );
@@ -419,6 +439,7 @@ describe("drawing what an engine gives", () => {
         <input type="text" />
       </form>
     );
+    drawnBy = () => "form";
     const page = document.createElement("main");
     document.body.replaceChildren(page);
     await draw(
@@ -428,7 +449,6 @@ describe("drawing what an engine gives", () => {
         engine,
         glass,
         realized: new Map([["form", form]]),
-        find: () => ({ component: "form", by: "fallback" }),
         ...told,
       },
     );
@@ -456,6 +476,7 @@ describe("drawing what an engine gives", () => {
         {String(word)}
       </button>
     );
+    drawnBy = () => "editing";
     const page = document.createElement("main");
     await draw(
       page,
@@ -464,7 +485,6 @@ describe("drawing what an engine gives", () => {
         engine,
         glass,
         realized: new Map([["editing", editing]]),
-        find: () => ({ component: "editing", by: "fallback" }),
         ...told,
       },
     );
@@ -480,20 +500,17 @@ describe("drawing what an engine gives", () => {
     expect(page.querySelector("[data-fixed] > button")).not.toBeNull();
   });
 
-  test("within a drawing made where offers stand, a component found for what it draws is applied within them", async () => {
+  test("a value drawn within a drawing where offers stand is asked of the engine within them, which draws it", async () => {
     const { engine, giving } = engineOf();
-    // The engine applying a component within offers: here, its optional placeholder takes
-    // the first offer, after what it was given.
-    const applied: Read[] = [];
+    // The engine drawing a value within offers: here, what draws it is offered, and its
+    // optional placeholder takes the first offer, after what it was given.
+    const asked: Read[] = [];
     engine.read = async (read) => {
-      const use = read.holons?.find(({ id }) => id === "~asked");
-      const offer = use?.body.offer as Value[] | undefined;
-      if (!offer) return { at: {}, value: null };
-      applied.push(read);
-      const given = (use!.body.args as { $ref: string }[]).map(
-        ({ $ref }) => read.holons!.find(({ id }) => id === $ref)!.body.args,
-      );
-      return { at: {}, value: { $draw: use!.body.fn, given: [...given.flat(), offer[0]!], at: [] } as Value };
+      const drawn = drawnOf(read);
+      if (!drawn) return { at: {}, value: null };
+      asked.push(read);
+      const given = drawn.offer.length ? [drawn.value, drawn.offer[0]!] : [drawn.value];
+      return { at: {}, value: { $draw: { $ref: "offered" }, given, at: ["~drawn"] } as Value };
     };
     const offered: Realization = ([holon, also]) => (
       <span class="offered">{`${(holon as { $ref: string }).$ref} with ${(also as { $ref?: string })?.$ref ?? "none"}`}</span>
@@ -509,49 +526,31 @@ describe("drawing what an engine gives", () => {
           [listId, list],
           ["offered", offered],
         ]),
-        find: () => ({ component: "offered", by: "type" }),
         ...told,
       },
     );
 
     giving({ $draw: { $ref: listId }, given: [[{ $ref: "a" }]], at: ["l"], offers: [{ $ref: "unfolded" }] });
     await settled(() => page.textContent === "a with unfolded");
-    expect(applied).toHaveLength(1);
+    expect(drawnOf(asked[0]!)!.offer).toEqual([{ $ref: "unfolded" }]);
 
-    // Where no offer stands, what is found is given what it was given, as it is.
+    // Where no offer stands, it is asked within none.
     giving({ $draw: { $ref: listId }, given: [[{ $ref: "b" }]], at: ["m"] });
     await settled(() => page.textContent === "b with none");
-    expect(applied).toHaveLength(1);
+    expect(drawnOf(asked[1]!)!.offer).toEqual([]);
   });
 
-  test("where applying a component within offers fails, the drawing fails, the problem said in its place, never drawn without them", async () => {
+  test("where the engine cannot draw a value, the drawing fails, the problem said in its place", async () => {
     const { engine, giving } = engineOf();
     engine.read = async (read) =>
-      read.holons?.some(({ id }) => id === "~asked")
-        ? { at: {}, problem: "the offer does not fit" }
-        : { at: {}, value: null };
-    const offered: Realization = () => <span class="offered">drawn without its offers</span>;
+      drawnOf(read) ? { at: {}, problem: "the offer does not fit" } : { at: {}, value: null };
     const page = document.createElement("main");
-    await draw(
-      page,
-      { gives: null },
-      {
-        engine,
-        glass,
-        realized: new Map([
-          [listId, list],
-          ["offered", offered],
-        ]),
-        find: () => ({ component: "offered", by: "type" }),
-        ...told,
-      },
-    );
+    await draw(page, { gives: null }, { engine, glass, realized: new Map([[listId, list]]), ...told });
     giving({ $draw: { $ref: listId }, given: [[{ $ref: "a" }]], at: ["l"], offers: [{ $ref: "unfolded" }] });
     await settled(() => page.textContent?.includes("the offer does not fit"));
-    expect(page.querySelector(".offered")).toBeNull();
   });
 
-  test("a component found and applied within offers proposes from the read that applied it, so what an offer filled walks back to the offered holon", async () => {
+  test("a value drawn within offers proposes from the read that drew it, so what an offer filled walks back to the offered holon", async () => {
     const { engine, giving } = engineOf();
     const proposed: Read[] = [];
     const committed: unknown[] = [];
@@ -560,13 +559,12 @@ describe("drawing what an engine gives", () => {
         proposed.push(read);
         return { at: {}, value: { holons: [], says: "unfolded set", at: {} } as unknown as Value };
       }
-      const use = read.holons?.find(({ id }) => id === "~asked");
-      if (!use?.body.offer) return { at: {}, value: null };
-      const given = (use.body.args as { $ref: string }[]).map(
-        ({ $ref }) => read.holons!.find(({ id }) => id === $ref)!.body.args,
-      );
-      const offer = (use.body.offer as Value[])[0]!;
-      return { at: {}, value: { $draw: use.body.fn, given: [...given.flat(), offer], at: [] } as Value };
+      const drawn = drawnOf(read);
+      if (!drawn) return { at: {}, value: null };
+      return {
+        at: {},
+        value: { $draw: { $ref: "unfolding" }, given: [drawn.value, drawn.offer[0]!], at: ["~drawn"] } as Value,
+      };
     };
     engine.commit = async (change) => (committed.push(change), { landed: {}, ids: {} }) as never;
     const unfolding: Realization = ([holon], io) => (
@@ -585,7 +583,6 @@ describe("drawing what an engine gives", () => {
           [listId, list],
           ["unfolding", unfolding],
         ]),
-        find: () => ({ component: "unfolding", by: "type" }),
         ...told,
       },
     );
@@ -595,38 +592,27 @@ describe("drawing what an engine gives", () => {
     page.querySelector("button")!.click();
     await settled(() => committed.length === 1);
 
-    // Walked back from the use that applied it, which carries the offers, at the place
-    // the offer filled; not from the root, which never saw it.
+    // Walked back from the use that drew it, which carries the offers; not from the root,
+    // which never saw it.
     const [read] = proposed;
     const back = read!.holons!.find(({ id }) => id === "~proposed")!;
     const quoted = (back.body.args as { $ref: string }[]).map(
       ({ $ref }) => (read!.holons!.find(({ id }) => id === $ref)!.body.args as Value[])[0],
     );
-    expect(quoted).toEqual([["~asked"], { holons: [{ $ref: "a" }] }]);
-    const applying = read!.holons!.find(({ id }) => id === "~asked")!;
-    expect(applying.body.offer).toEqual([{ $ref: "unfolded" }]);
+    expect(quoted).toEqual([["~drawn"], { holons: [{ $ref: "a" }] }]);
+    expect(drawnOf(read!)!.offer).toEqual([{ $ref: "unfolded" }]);
     expect(page.querySelector("[data-fixed]")).toBeNull();
   });
 
-  test("a use naming no component, or one not realized here, is drawn by the one found for it", async () => {
+  test("a drawing naming no component, where nothing offered says what draws it, or one not realized here, is a problem said in its place", async () => {
     const { engine, giving } = engineOf();
     const page = document.createElement("main");
-    await draw(
-      page,
-      { gives: null },
-      {
-        engine,
-        glass,
-        realized: new Map([[valueId, value]]),
-        find: () => ({ component: valueId, by: "fallback" }),
-        ...told,
-      },
-    );
+    await draw(page, { gives: null }, { engine, glass, realized: new Map([[valueId, value]]), ...told });
 
-    giving({ $draw: null, given: ["found by type"], at: ["a"] });
-    await settled(() => page.textContent === "found by type");
+    giving({ $draw: null, given: ["unfound"], at: ["a"] });
+    await settled(() => page.textContent?.includes("nothing offered here says what draws it"));
 
     giving({ $draw: { $ref: "elsewhere" }, given: [42], at: ["b"] });
-    await settled(() => page.textContent === "42");
+    await settled(() => page.textContent?.includes("elsewhere is not realized here"));
   });
 });

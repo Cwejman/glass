@@ -311,8 +311,7 @@ export function evaluator(field: Field) {
         : frame;
       const given = () => args.map((arg) => givenAt(arg, within));
 
-      if (!fn)
-        return drawn(null, [...frame.at, id], within.offers, within, () => all(given().map(({ value }) => value())));
+      if (!fn) return unnamed(id, frame, within, given());
 
       return after(argOf(fn, within), (applying) => {
         if (isClosure(applying)) return applied(applying, given(), within.offers, { around: frame.at });
@@ -326,6 +325,46 @@ export function evaluator(field: Field) {
         });
       });
     });
+  }
+
+  // A use naming no function: applied by what the nearest function offered around it
+  // says draws what it gives, as a use naming that would be, at its own place. The function
+  // gives a component, applied to what the use gives, or a use's fn and args, as a chooser
+  // given what could draw it. With no function offered, it is a drawing naming nothing.
+  function unnamed(id: string, frame: Frame, within: Frame, given: Given[]): Maybe<Value> {
+    const at = [...frame.at, id];
+    const values = () => all(given.map(({ value }) => value()));
+    const nothing = () => drawn(null, at, within.offers, within, values);
+    const failed = (problem: unknown) =>
+      drawing(null, [], at, within.offers, problem instanceof Error ? problem.message : String(problem), boundAll(within));
+
+    try {
+      const shown = after(offeredFunction(within.offers), (drawer) => {
+        if (!drawer) return nothing();
+        return after(values(), (values) =>
+          after(applied(drawer, [valueGiven(values)], [], { around: frame.at }), (chosen) => {
+            const fn = isRef(chosen) ? chosen : isRecord(chosen) && isRef(chosen.fn ?? null) ? (chosen.fn as Ref) : null;
+            if (!fn) throw new Error(`what draws ${JSON.stringify(values)} is not said`);
+            const args =
+              fn === chosen ? given : Array.isArray((chosen as Rec).args) ? ((chosen as Rec).args as Value[]).map(valueGiven) : [];
+            return applied(fn, args, within.offers, { around: frame.at, use: id, within });
+          }),
+        );
+      });
+      return waits(shown) ? shown.catch(failed) : shown;
+    } catch (problem) {
+      return failed(problem);
+    }
+  }
+
+  // The nearest function offered, one that is no component.
+  function offeredFunction(offers: readonly Ref[]): Maybe<Ref | null> {
+    return each(offers, null as Ref | null, (found, offer) =>
+      found ??
+      after(known(offer.$ref), (kept) =>
+        kept?.applicable ? after(functionOf(offer.$ref), ({ component }) => (component ? null : offer)) : null,
+      ),
+    );
   }
 
   function givenAt(arg: unknown, frame: Frame): Given {

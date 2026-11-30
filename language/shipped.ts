@@ -117,6 +117,23 @@ export function offering(glass: Glass, fn: string, args: Value[], offers: readon
   };
 }
 
+// A value to be drawn: a use naming no function, given it, within offers, nearest first,
+// so what is offered there says what draws it, as for any such use.
+export function drawingOf(glass: Glass, value: Value, offers: readonly Ref[]): Read {
+  const [, quoted] = uses(glass, "~drawn", glass.quote, [value]);
+  return {
+    gives: held("~drawn"),
+    holons: [
+      {
+        id: "~drawn",
+        instance: [glass.use],
+        body: { args: [held(quoted!.id)], offer: offers.map(({ $ref }) => ({ $ref })) },
+      },
+      quoted!,
+    ],
+  };
+}
+
 // A function applied to each list of values in turn, giving a list.
 export function applyingEach(glass: Glass, applied: Applied, each: Value[][]): Read {
   return {

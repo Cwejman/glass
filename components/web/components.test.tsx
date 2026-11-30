@@ -12,10 +12,9 @@ import { buffer } from "../../stores/buffer/buffer.ts";
 import { begun, typed } from "../../stores/buffer/string.ts";
 import type { Scope } from "../../integrations/location/location.ts";
 import startLocation from "../../integrations/location/machine.ts";
-import { applying, found, type Glass } from "../../language/shipped.ts";
+import { applying, found, offering, type Glass } from "../../language/shipped.ts";
 import { draw, drawingsAt, type Drawer, type Realization } from "../../chassis/web/chassis.ts";
 import { dom, type Caught } from "../../chassis/web/renderer.ts";
-import { finder } from "../../chassis/web/find.ts";
 import { realizedOn } from "../../chassis/web/realized.ts";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -57,6 +56,7 @@ const components = {
   Problem: "components/Problem",
   Reader: "components/Reader",
   row: "interface/row",
+  draws: "functions/draws",
 };
 
 // A component's code, loaded from its source, by its path from the repository's root.
@@ -73,21 +73,40 @@ describe("the page's read over glass, the interface shipped", () => {
     const told = {
       ...(await realizedOn((read) => engine.read(read), glass, "web", load)),
       choose: own.Choose,
-      fallback: own.Value,
       problem: own.Problem,
     };
-    const find = finder((read: Read) => engine.read(read), glass, [...told.realized.keys()], told.fallback);
-    const parsed = async (text: string) => {
+    // What draws a value given, as the field says it on the web.
+    const find = async (given: Value[]) => {
+      const answer = await engine.read(offering(glass, own.draws, [given], []));
+      if (!("value" in answer)) throw new Error(answer.problem);
+      return answer.value;
+    };
+    // A read whose root offers what draws on the web, as the site's root does; a root
+    // giving no use drawn by a use naming none that offers it.
+    const rooted = (read: Read): Read => {
+      const draws = { $ref: own.draws };
+      const gives = read.gives as { $ref?: string } | null;
+      const use = read.holons?.find(({ id, instance }) => id === gives?.$ref && instance.includes(glass.use));
+      if (use) {
+        use.body = { ...use.body, offer: [...((use.body.offer as Value[] | undefined) ?? []), draws] };
+        return read;
+      }
+      return {
+        gives: { $ref: "~root", $holds: true },
+        holons: [...(read.holons ?? []), { id: "~root", instance: [glass.use], body: { args: [gives], offer: [draws] } }],
+      };
+    };
+    const parsed = async (text: string): Promise<Read> => {
       const answer = await engine.read(applying(glass, "parse", text));
       if (!("value" in answer)) throw new Error(answer.problem);
-      return answer.value as unknown as Read;
+      return rooted(answer.value as unknown as Read);
     };
     const into = document.createElement("main");
     document.body.replaceChildren(into);
     // The read drawn last, the page's root.
     let root: Read = { gives: null };
     const drawing = async (text: string) => draw(into, (root = await parsed(text)), { engine, glass, ...told });
-    return { engine, glass, own, told, find, into, drawing, rootOf: () => root };
+    return { engine, glass, own, told, find, into, drawing, rooted, rootOf: () => root };
   }
 
   test("Answer, given a text read into uses, draws the holon it names as its values, each reference a link", async () => {
@@ -102,18 +121,15 @@ describe("the page's read over glass, the interface shipped", () => {
     stop();
   });
 
-  test("what a use gives is found the component that takes it by a type of the field; a kind alone finds none", async () => {
+  test("what a use gives is drawn by the component the field says takes it by a type of the field; a kind alone finds none", async () => {
     const { glass, find, own, told } = await page();
     for (const given of [3, "three", [1, 2], { gives: 1 }, { $ref: notes.first }])
-      expect(await find([given as Value])).toEqual({ component: own.Value, by: "fallback" });
-    expect(await find([{ $ref: notes.brief }])).toEqual({ component: own.Brief, by: "type" });
+      expect(await find([given as Value])).toEqual({ $ref: own.Value });
+    expect(await find([{ $ref: notes.brief }])).toEqual({ $ref: own.Brief });
     // All that is given is matched, as a use giving it would be bound: a list with the way
     // it runs finds List by the direction's type; one thing more than Brief takes, none.
-    expect(await find([[{ $ref: notes.first }], { $ref: own.row }])).toEqual({
-      component: own.List,
-      by: "type",
-    });
-    expect(await find([{ $ref: notes.brief }, 3])).toEqual({ component: own.Value, by: "fallback" });
+    expect(await find([[{ $ref: notes.first }], { $ref: own.row }])).toEqual({ $ref: own.List });
+    expect(await find([{ $ref: notes.brief }, 3])).toEqual({ $ref: own.Value });
   });
 
   test("every component without a body names its code on the web, which draws it by its default export", async () => {
@@ -168,7 +184,7 @@ describe("the page's read over glass, the interface shipped", () => {
   });
 
   test("moving from one brief to another keeps the first shown until the second and its sections are read", async () => {
-    const { engine, glass, into, own, told } = await page();
+    const { engine, glass, into, own, told, rooted } = await page();
     await engine.mount("query", buffer(), { write: true });
     const begin = await engine.commit(begun("query", glass));
     if (!("ids" in begin)) throw new Error(JSON.stringify(begin));
@@ -176,7 +192,7 @@ describe("the page's read over glass, the interface shipped", () => {
     await engine.commit(typed(holon, `@${notes.part}`));
     const read = await engine.read(applying(glass, "parse", 'Reader(get(@query:text, "text"))'));
     if (!("value" in read)) throw new Error(read.problem);
-    const stop = await draw(into, read.value as unknown as Read, { engine, glass, ...told });
+    const stop = await draw(into, rooted(read.value as unknown as Read), { engine, glass, ...told });
     await settled(() => into.querySelector(".brief h1")?.textContent === "Part");
 
     const seen: string[] = [];
@@ -215,8 +231,8 @@ describe("the page's read over glass, the interface shipped", () => {
     return "value" in answer ? ((answer.value as any).body.fn?.$ref as string | undefined) : answer.problem;
   }
 
-  test("a use that names no component is drawn by the one found for it by type, and nothing is written", async () => {
-    const { engine, glass, into, told } = await page();
+  test("a use that names no component is drawn by the one the field says takes it by type, and nothing is written", async () => {
+    const { engine, glass, into, told, rooted } = await page();
     let commits = 0;
     const counted = {
       ...engine,
@@ -224,7 +240,7 @@ describe("the page's read over glass, the interface shipped", () => {
     };
     const stop = await draw(
       into,
-      { gives: { $ref: notes.unnamed, $holds: true } },
+      rooted({ gives: { $ref: notes.unnamed, $holds: true } }),
       { engine: counted, glass, ...told },
     );
 
@@ -235,14 +251,18 @@ describe("the page's read over glass, the interface shipped", () => {
   });
 
   test("where several components could draw it, the person chooses, and the pick is held for the page", async () => {
-    const { engine, glass, into, own, told } = await page();
+    const { engine, glass, into, own, told, rooted } = await page();
     const made = await engine.commit({
       holons: [
         {
           id: "~1",
           instance: [id(3)],
           name: "Outline",
-          body: { says: "A brief's headings.", input: [{ $ref: "~2", $holds: true }] },
+          body: {
+            says: "A brief's headings.",
+            input: [{ $ref: "~2", $holds: true }],
+            realized: { web: "components/web/outline.tsx" },
+          },
         },
         { id: "~2", instance: [id(6)], name: "brief", body: {} },
       ],
@@ -256,7 +276,7 @@ describe("the page's read over glass, the interface shipped", () => {
     const realized = new Map([...told.realized, [outline, counting().count]]);
     const stop = await draw(
       into,
-      { gives: { $ref: notes.unnamed, $holds: true } },
+      rooted({ gives: { $ref: notes.unnamed, $holds: true } }),
       { engine, glass, ...told, realized },
     );
 
@@ -275,8 +295,8 @@ describe("the page's read over glass, the interface shipped", () => {
     stop();
   });
 
-  test("a use the read carries is found its component each time, and nothing is written", async () => {
-    const { engine, glass, into, own, told } = await page();
+  test("a use the read carries is drawn by what the field says each time, and nothing is written", async () => {
+    const { engine, glass, into, own, told, rooted } = await page();
     const read: Read = {
       gives: { $ref: "~unnamed", $holds: true },
       holons: [{ id: "~unnamed", instance: [glass.use], body: { args: [{ $ref: notes.brief }] } }],
@@ -286,7 +306,7 @@ describe("the page's read over glass, the interface shipped", () => {
       ...engine,
       commit: (change: Parameters<Engine["commit"]>[0]) => (commits++, engine.commit(change)),
     };
-    const stop = await draw(into, read, { engine: counted, glass, ...told });
+    const stop = await draw(into, rooted(read), { engine: counted, glass, ...told });
 
     await settled(() => into.querySelector(".brief h1")?.textContent === "Notes");
     expect(commits).toBe(0);

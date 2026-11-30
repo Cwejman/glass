@@ -1,0 +1,25 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8MZ7YCGQVH003"},{"$holds":true,"$ref":"1M8MTWWFJVCR006"},{"$holds":true,"$ref":"1M8P24GC6BNF00G"},{"$holds":true,"$ref":"1M8Q37E85KVF000"}],"dependencies":[{"$holds":true,"$ref":"1M8MTWWFJVCR001"},{"$holds":true,"$ref":"1M8MTWWFJVCR002"},{"$holds":true,"$ref":"1M8MTWWFJVCR003"},{"$holds":true,"$ref":"1M8P745W9FW3004"},{"$holds":true,"$ref":"1M8P745W9FW3005"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8MTWWFJVCR000","instance":["1M75HB35AC75002"],"name":"site"}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8P24GETCZF008"},{"$holds":true,"$ref":"1M8P24GETCZF00A"}]],"fn":{"$ref":"1M8P24D03ZP2006"},"offer":[{"$ref":"1M8MTWWFJVCR006"},{"$ref":"1M8Q37E85KVF000"}]},"id":"1M8P24GETCZF007","instance":["1M7Z0CEYH385000"],"name":"root","store":"site","types":["use"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8Q37E85KVF002"},"input":[{"$holds":true,"$ref":"1M8Q37E85KVF001"}],"says":"What draws a value on the web, given what a use naming no function gives: the component realized on the web, in code or as data, that takes it by a type of the field; where several do, Choose, given them and the value; where none does, Value."},"id":"1M8Q37E85KVF000","instance":["1M6YD90YH1TJ000"],"name":"draws on web"}
+{"body":{},"id":"1M8Q37E85KVF001","instance":["1M7Z0CEYH385001"],"name":"given"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Q37E85KVF003"},{"$holds":true,"$ref":"1M8Q37E85KVF00D"}],"fn":{"$ref":"1M735G0RNVQR001"}},"id":"1M8Q37E85KVF002","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8Q37E85KVF005"},"input":[{"$holds":true,"$ref":"1M8Q37E85KVF004"}]},"id":"1M8Q37E85KVF003","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8Q37E85KVF004","instance":["1M7Z0CEYH385001"],"name":"found"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Q37E85KVF006"},{"$holds":true,"$ref":"1M8Q37E85KVF008"},{"$holds":true,"$ref":"1M8Q37E85KVF009"}],"fn":{"$ref":"1M734SKYDXQ200Z"}},"id":"1M8Q37E85KVF005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Q37E85KVF007"},1],"fn":{"$ref":"1M734SKYDXQ200R"}},"id":"1M8Q37E85KVF006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Q37E85KVF004"}],"fn":{"$ref":"1M734SKYDXQ200H"}},"id":"1M8Q37E85KVF007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Q37E85KVF004"}],"fn":{"$ref":"1M734SKYDXQ200F"}},"id":"1M8Q37E85KVF008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Q37E85KVF00A"},{"$ref":"1M760BANMFZJ000"},{"args":[{"$ref":"1M8Q37E85KVF004"},{"$holds":true,"$ref":"1M8Q37E85KVF00C"}],"fn":{"$ref":"1M7Z0CF9HHJN00D"}}],"fn":{"$ref":"1M734SKYDXQ200Z"}},"id":"1M8Q37E85KVF009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Q37E85KVF00B"},0],"fn":{"$ref":"1M734SKYDXQ200R"}},"id":"1M8Q37E85KVF00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Q37E85KVF004"}],"fn":{"$ref":"1M734SKYDXQ200H"}},"id":"1M8Q37E85KVF00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Q37E85KVF001"}],"fn":{"$ref":"1M734SKYDXQ200F"}},"id":"1M8Q37E85KVF00C","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Q37E85KVF001"},{"$holds":true,"$ref":"1M8Q37E85KVF00E"}],"fn":{"$ref":"1M84D3T07B0B000"}},"id":"1M8Q37E85KVF00D","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Q37E85KVF00F"},{"$holds":true,"$ref":"1M8Q37E85KVF00G"}],"fn":{"$ref":"1M734SKYDXQ2009"}},"id":"1M8Q37E85KVF00E","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"?":"c"},[{"?":"c"},"instance",{"$ref":"1M6YD90YH1TJ003"}]],"fn":{"$ref":"1M7382A692CE000"}},"id":"1M8Q37E85KVF00F","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8Q37E85KVF00J"},"input":[{"$holds":true,"$ref":"1M8Q37E85KVF00H"}]},"id":"1M8Q37E85KVF00G","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8Q37E85KVF00H","instance":["1M7Z0CEYH385001"],"name":"c"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Q37E85KVF00K"},{"$holds":true,"$ref":"1M8Q37E85KVF00N"}],"fn":{"$ref":"1M6YD90YH1TJ00H"}},"id":"1M8Q37E85KVF00J","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Q37E85KVF00M"},"web"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Q37E85KVF00K","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Q37E85KVF00H"},"realized"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Q37E85KVF00M","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Q37E85KVF00H"},"body"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Q37E85KVF00N","instance":["1M7Z0CEYH385000"]}

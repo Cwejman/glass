@@ -33,7 +33,7 @@ type Reserved = { input: string; sets?: string; key?: string; to?: Value };
 type Configuration = {
   root: Read;
   title?: Read;
-  own: Pick<Drawer, "choose" | "fallback" | "problem">;
+  own: Pick<Drawer, "choose" | "problem">;
   reserves: Reserved[];
   lands: string;
   press: string;
@@ -154,7 +154,7 @@ async function configurationOf(read: Engine["read"], glass: Glass, route: string
   return {
     root: { gives: { $ref: id("root") } },
     ...(isRef(said.title ?? null) && { title: { gives: { $ref: (said.title as { $ref: string }).$ref } } }),
-    own: { choose: id("choose"), fallback: id("fallback"), problem: id("problem") },
+    own: { choose: id("choose"), problem: id("problem") },
     reserves: (Array.isArray(reserves) ? reserves : []).flatMap((each) => {
       if (!isRecord(each) || typeof (each as Record<string, Value>).input !== "string") return [];
       const { input, sets, key, to } = each as Record<string, Value>;

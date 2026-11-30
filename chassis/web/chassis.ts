@@ -1,8 +1,9 @@
 // The chassis on the web: what draws components on a page, given the field through the
 // engine. It subscribes to the page's root read and draws what it gives: each drawing by
-// the realization of the component it names, found by that component's id; one naming
-// none, or a component not realized here, by the component found for it by type
-// (find.ts), or, where several fit, by the one that chooses, the pick held for the page.
+// the realization of the component it names, found by that component's id. Which
+// component draws a use naming none is the field's to say, by the function offered
+// around it, and the engine names it; where several could, the field draws the one that
+// chooses, and the person's pick is held for the page.
 //
 // A component is a function of what it is given and of the field: it renders, reading
 // the field through io as it goes, and the chassis does the rest:
@@ -43,6 +44,7 @@ import {
   applying,
   filled,
   isExpression,
+  drawingOf,
   offering,
   proposing,
   textOf,
@@ -50,7 +52,6 @@ import {
   type Expression,
   type Glass,
 } from "../../language/shipped.ts";
-import { finder, type Find } from "./find.ts";
 import { morph, type Hosts } from "./morph.ts";
 
 // What a read asks: an expression written in code, q`print(${step})`, or a read whole.
@@ -108,17 +109,11 @@ export type Drawer = {
   // The components realized here, and what each is called, by id.
   realized: ReadonlyMap<string, Realization>;
   names: ReadonlyMap<string, string>;
-  // The components made of data, drawn by what their bodies give, by id.
-  composed?: readonly string[];
-  // The component drawn where several could draw a value, given them and the value; the
-  // one drawing what no component takes by a type of the field; and the one drawn in
-  // place of a drawing that failed, given the problem.
+  // The component the field draws where several could draw a value, given them and the
+  // value, whose pick is the person's; and the one drawn in place of a drawing that
+  // failed, given the problem.
   choose: string;
-  fallback: string;
   problem: string;
-  // How a component is found for what a use naming none gives: by type among those
-  // realized here (find.ts); given otherwise only by tests.
-  find?: Find;
   // Told when the page begins to wait on reads for what it shows, and when it is done.
   reading?(busy: boolean): void;
   // What outlines a place on the surface drawn on, where one does.
@@ -170,19 +165,10 @@ const patience = 2000;
 // Draws what the root read gives into the element, again whenever it changes, until the
 // function returned is called.
 export async function draw(into: Element, root: Read, given: Drawer): Promise<() => void> {
-  const find =
-    given.find ??
-    finder(
-      (read) => given.engine.read(read),
-      given.glass,
-      [...given.realized.keys(), ...(given.composed ?? [])],
-      given.fallback,
-    );
   const standIns = new WeakMap<Node, Node>();
   const hostNodes = new WeakSet<Node>();
   const drawer: Rooted = {
     ...given,
-    find,
     root,
     picked: new Map(),
     reads: readsOf(given),
@@ -220,7 +206,6 @@ export async function draw(into: Element, root: Read, given: Drawer): Promise<()
 // anew waiting to be shown, and those whose reads answered anew, to render again; and
 // the hosts a render names by stand-ins.
 type Rooted = Drawer & {
-  find: Find;
   root: Read;
   picked: Map<string, string>;
   reads: Reads;
@@ -742,33 +727,48 @@ function checker(drawer: Rooted) {
   };
 }
 
-// The component that draws a value, what it is given, and where it stands: the one a
-// drawing names, where it is realized here; else the one picked for it; else the one
-// found for what it was given; or, where several are found, the one that chooses, given
-// them and the value.
+// The component that draws a value, what it is given, and where it stands: the one picked
+// for it, by the person where several could draw it; else the one its drawing names. What
+// draws a use naming no function is the field's to say, by the function offered around it
+// (draws on web, in the site's store), so the engine names it; a value drawn within a
+// component, no drawing, is asked of the engine the same way, within the offers standing
+// there, and stands where the component drawing it stands.
 function componentOf(value: Value, place: Place, drawer: Rooted, chosen?: string): Maybe<Shown> {
   const drawing = isDrawing(value) ? value : undefined;
-  if (drawing?.problem !== undefined) throw new Error(drawing.problem);
-  const given = drawing ? drawing.given : [value];
-  const at = drawing ? drawing.at : place.at;
-  const offers = drawing?.offers ?? place.offers ?? [];
-  const bound = drawing?.bound ?? place.bound;
+  // Walked back from the read that drew it, which alone knows what an offer filled.
+  if (!drawing)
+    return after(unnamed(value, place, drawer), ({ drawn, asked }) =>
+      after(componentOf(drawn, place, drawer, chosen), (shown) => ({ ...shown, applied: shown.applied ?? asked })),
+    );
+  if (drawing.problem !== undefined) throw new Error(drawing.problem);
+  const { given, at } = drawing;
+  const offers = drawing.offers ?? place.offers ?? [];
+  const bound = drawing.bound ?? place.bound;
   const read = place.read;
-  const named = drawing?.$draw?.$ref;
-  if (named && drawer.realized.has(named)) return { component: named, given, at, offers, bound, read };
 
-  const use = useOf(value);
-  const picked = chosen ?? (use && drawer.picked.get(use));
-  const drawnBy = (component: string) =>
-    drawer.realized.has(component)
-      ? after(within(component, given, at, offers, drawer), (found) => ({ ...found, bound, read }))
-      : composed(component, given, offers, place, drawer);
-  if (picked) return drawnBy(picked);
+  const choosing = drawing.$draw?.$ref === drawer.choose;
+  const picked = chosen ?? (choosing ? drawer.picked.get(at.at(-1) ?? "") : undefined);
+  if (picked) return applied(picked, pickedGiven(drawing, drawer), at, offers, place, drawer);
 
-  return after(drawer.find(given), (found) => {
-    if ("among" in found)
-      return { component: drawer.choose, given: [found.among.map(ref), given[0] ?? null], at, offers, bound, read };
-    return drawnBy(found.component);
+  const named = drawing.$draw?.$ref;
+  if (!named) throw new Error("nothing offered here says what draws it");
+  if (!drawer.realized.has(named)) throw new Error(`${drawer.names.get(named) ?? named} is not realized here`);
+  return { component: named, given, at, offers, bound, read };
+}
+
+// What a component picked is given: what the chooser was given to choose for, else what
+// the drawing was given.
+const pickedGiven = (drawing: Drawing, drawer: Rooted) =>
+  drawing.$draw?.$ref === drawer.choose ? [drawing.given[1] ?? null] : drawing.given;
+
+// A value drawn within a component: a use naming no function, given it, within the offers
+// standing where it is drawn, as the engine draws any such use.
+function unnamed(value: Value, place: Place, drawer: Rooted): Promise<{ drawn: Drawing; asked: Read }> {
+  const asked = drawingOf(drawer.glass, value, place.offers ?? []);
+  return drawer.engine.read(asked).then((answer) => {
+    if (!("value" in answer)) throw new Error(answer.problem);
+    if (!isDrawing(answer.value)) throw new Error("nothing draws it");
+    return { drawn: { ...answer.value, at: [...place.at] }, asked };
   });
 }
 
@@ -785,47 +785,33 @@ type Shown = {
   read?: Read;
 };
 
-// A component made of data, found for what it was given: applied by the engine, within the
-// offers standing there, and what its body gives drawn in its place, by what draws that,
-// standing in the read that applied it, so what is drawn within it walks back from there.
-function composed(component: string, given: Value[], offers: readonly Ref[], place: Place, drawer: Rooted) {
-  const asked = offering(drawer.glass, component, given, offers);
-  return drawer.engine.read(asked).then((answer) => {
-    if (!("value" in answer)) throw new Error(answer.problem);
-    if (!isDrawing(answer.value)) throw new Error(`${component}, made of data, draws nothing`);
-    return componentOf(answer.value, { ...place, read: asked }, drawer);
-  });
-}
-
-// A component the chassis found or was given to pick, applied to what it was given within
-// the offers standing around it: where any stand, applied by the engine, so an optional
-// placeholder it leaves unfilled takes the nearest offer of its type, as it would within a
-// read; where none stand, given what it was given as it is.
-function within(
+// A component the person picked, applied to what it is given within the offers standing
+// around it, by the engine, so an optional placeholder it leaves unfilled takes the nearest
+// offer of its type, and one made of data gives what its body draws; walked back from that
+// read, which alone knows what an offer filled.
+function applied(
   component: string,
   given: Value[],
-  at: string[] | readonly string[],
+  at: readonly string[],
   offers: readonly Ref[],
+  place: Place,
   drawer: Rooted,
-) {
-  const plain: { component: string; given: Value[]; at: readonly string[]; offers: readonly Ref[]; applied?: Read } =
-    { component, given, at, offers };
-  if (!offers.length) return plain;
+): Maybe<Shown> {
   const asked = offering(drawer.glass, component, given, offers);
-  // A read that fails here fails the drawing, as any read does: drawn without its offers,
-  // it would show what the field does not say.
   return drawer.engine.read(asked).then((answer) => {
     if (!("value" in answer)) throw new Error(answer.problem);
     const drawing = answer.value;
-    if (!isDrawing(drawing)) throw new Error(`${component} applied within its offers draws nothing`);
+    if (!isDrawing(drawing)) throw new Error(`${drawer.names.get(component) ?? component} draws nothing`);
     if (drawing.problem !== undefined) throw new Error(drawing.problem);
-    return { ...plain, given: drawing.given, applied: asked };
+    if (drawing.$draw?.$ref === component && drawer.realized.has(component))
+      return { component, given: drawing.given, at, offers, bound: place.bound, applied: asked, read: place.read };
+    return componentOf(drawing, { ...place, read: asked }, drawer);
   });
 }
 
-// The use a drawing that names no component stands for.
+// The use a drawing stands for, where it is drawn by what the field offers there.
 function useOf(value: Value): string | undefined {
-  return isDrawing(value) && value.$draw === null ? value.at.at(-1) : undefined;
+  return isDrawing(value) ? value.at.at(-1) : undefined;
 }
 
 const saidOf = (answer: Answer): Said =>
