@@ -1,0 +1,3 @@
+whole
+{"body":{"input":[{"$holds":true,"$ref":"1M8Q6HAEJ44W001"},{"$holds":true,"$optional":true,"$ref":"1M8Q6HAEJ44W002"},{"$holds":true,"$optional":true,"$ref":"1M8Q6HAEJ44W003"}],"realized":{"web":"components/web/estate.tsx"},"says":"A holon's place filled with what exists there: each aspect a slot, what is at it drawn there by what the field finds for it, a holon nothing else takes as an estate again; space given down and asked up, less said where there is less room, in three degrees: whole, within, named."},"id":"1M8Q6HAEJ44W000","instance":["1M6YD90YH1TJ003"],"name":"Estate"}
+{"body":{},"id":"1M8Q6HAEJ44W002","instance":["1M7Z0CEYH385002"],"name":"degree"}
