@@ -1,0 +1,4 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8P24CW9Y6D002"},{"$holds":true,"$ref":"1M8P745W9FW3002"},{"$holds":true,"$ref":"1M8P745W9FW3001"},{"$holds":true,"$ref":"1M8P745W9FW3000"},{"$holds":true,"$ref":"1M8PD003JQG7000"}],"dependencies":[{"$holds":true,"$ref":"1M8P24CW9Y6D001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8P24CW9Y6D000","instance":["1M75HB35AC75002"],"name":"chassis"}
+{"body":{"holds":[]},"id":"1M8P24CW9Y6D002","instance":["1M8PD003JQG7000"],"name":"pressed"}
+{"body":{"says":"What is pressed: a whole holding each press a chassis lands, in the order landed, until what it opened is closed."},"id":"1M8PD003JQG7000","instance":[],"mould":{"holds":{"holds":true,"says":"Each press, as the chassis caught it.","shape":{"list":"ref"}}},"name":"presses"}

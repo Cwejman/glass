@@ -1,0 +1,270 @@
+{
+ "name": "A thirty-fifth session: the chassis drawn apart from its renderer and from layers, the page only starting what runs, reserved input landed in the field as presses and drawn by an overlay, the bar's state in the field, and the chassis's archetypes a store of its own",
+ "on": "2026-11-30",
+ "kept": "The author's words whole; the session's answers in substance, in its plain voice. Its work stands on the branch site/chassis-configured, not on main and not yet reviewed whole.",
+ "voice": "A session of 2026-11-30, on the chassis, its renderer and what a press opens",
+ "said": [
+  {
+   "order": 1,
+   "as": "spoken",
+   "text": "Welcome, you're to take over after session 32. Suggest you read the knowledge overload. And I don't know if you need to read all the utterances from session 32, so do say how many tokens it is so we can make a decision."
+  },
+  {
+   "order": 2,
+   "as": "answered by the session",
+   "text": "It read Knowledge whole, some 105,000 tokens, the rule and every session's brief among it, and measured the thirty-second session's record: 121 utterances, some 19,000 tokens. It recommended reading the record whole if the work went on with the page's assembly, so as to take his words as said rather than the brief's summary of them."
+  },
+  {
+   "order": 3,
+   "as": "typed",
+   "text": "Yes, read it"
+  },
+  {
+   "order": 4,
+   "as": "answered by the session",
+   "text": "It read the record whole and told what it added to the brief: the turn from synthesis and layout to WYSIWYG; that the thirty-second session lost him over the theme, where his shape had been clear all along, and the lesson to hold his shape and say little; that the page's assembly was his foundational debt from 32/53, not only an afterthought at 32/120; and that the check of a browser's copies was begun and stopped. It proposed drawing the move of the page's assembly into the site's store with him before any code."
+  },
+  {
+   "order": 5,
+   "as": "spoken",
+   "text": "Yes, we start off by applying purity, applying good taste, applying our principles, because obviously the page TypeScript file is not. So it's applying that into doing good work. Yeah, because I see all kinds of convolution there that needs to go."
+  },
+  {
+   "order": 6,
+   "as": "answered by the session",
+   "text": "It read `site/page.ts` and everything it wired, and named nine pieces of glue: the stores listed in code, three stores mounted by hand on the page's thread, the tab's title kept in step by a subscription, keys read by picking apart a holon's body, the chassis's own components named in code, overlays and the place menu built by the page, the busy bar through a variable, a listener on the whole document keeping state as a class on the body, and a binding program comparing JSON. It proposed the page only start programs and mount them, the site's root saying what is drawn and how, and asked whether the list of stores moves into the field, against 18/17."
+  },
+  {
+   "order": 7,
+   "as": "spoken",
+   "text": "We still mount the stores by the TypeScript file. The difference is that the chassis requires configuration. It requires its layers, and these be defined. That work is to be done. The integration for the document is not to be patched by code either. So let's keep the balance now. Mounting the stores and integration is in the code, but no convoluted glue is in the code. Yeah, the busy bar, I guess, is just... I don't know that one. I don't know how we'll do it, but just use common sense."
+  },
+  {
+   "order": 8,
+   "as": "answered by the session",
+   "text": "On the branch `site/chassis-configured` it started the chassis from a configuration in the field, `@site:chassis`, holding its layers, the components it draws for its own cases, and its keys, the types chassis, layer and key in glass; the document integration came to hold its title as it holds its style, and the title became a second binding through it; the busy bar was simplified. The place menu stayed the site's, handed to the chassis as a gesture, since Knowledge keeps UI out of the chassis (21/33). The tests passed and the page was checked in the browser."
+  },
+  {
+   "order": 9,
+   "as": "spoken",
+   "text": "Well, the whole gestures and placing thing is highly convoluted. The asking by key thing is also strange. The binding thing is also really strange. I don't know exactly how these things work, but they give me a bad feeling."
+  },
+  {
+   "order": 10,
+   "as": "answered by the session",
+   "text": "It named each against a principle held. The binding keeps one value in step with another, the antipattern of 22/11, which he had doubted at 32/96 though the thirty-second session built it anyway. The place menu is a second interface in code beside the components, reaching into the chassis, the problem of 23/33, where right-click is the root's and the menu pure matching (23/29). The bar's open state, a class on the body set by document-wide listeners, is state outside the field (27/37). It proposed the document drawn by the root, right-click a reservation opening a component, and the bar's state in the field."
+  },
+  {
+   "order": 11,
+   "as": "spoken",
+   "text": "All right. So your idea is that the chassis actually just, you don't need the document integration. Well, maybe not. Regardless, the whole binding thing doesn't make any sense at all. So I think even without making document a part of the chassis, which could make sense, the whole binding thing ought to be readable regardless. Now we can take a step back and look at what we consider chassis to be. And so what I drew was that there is a difference between chassis and renderer, and that whenever you need to switch renderer, that can be done, right, in a nested manner, but that the chassis is abstracted from its renderer. Is that really the case? If we consider what the chassis is. Then secondly, it is the idea that the chassis takes the configuration of, well, I don't recall, so you're welcome to check what OpenLight's chassis did take, but the layers is a primary thing. And so each layer is essentially a paradigm, right? Such as overlay, or such as, I don't know, tree. And those are contractful things, right? So the overlay is kind of like an integration. You define the types for overlay, and then it's responsible for rendering that, right? So let's consider that a bit first. Asking by key, don't know what that is. I haven't quite understood. It says whether the bar is open. What bar is open? And regardless, maybe the expression bar or the reader bar then? Yeah, of course. I think you understand what's needed to be done there. And gestures, yeah, that's the other thing of the chassis, right? Handling gestures. And so that's a contractful thing as well, defining the field."
+  },
+  {
+   "order": 12,
+   "as": "answered by the session",
+   "text": "It read OpenLight's chassis and components specs: a chassis there is a platform binding, knowing neither overlays nor components, its one required key layers, root mounts in order; overlay is a component whose items derive by expression over a place where reserved inputs land as records, dismissal the record leaving, no handlers. It proposed that glass's chassis.ts is really the renderer and the page most of the chassis, layers as paradigms filled by components, and gestures as reservations."
+  },
+  {
+   "order": 13,
+   "as": "spoken",
+   "text": "No, the page. No, don't say that. The page does most of the chassis. Starting threads, mounting stores, and so on. That's things that you can do through the engine. Never the chassis. Right? What the chassis does maybe start the engine, fine. Or not. You know, you start the engine yourself and then you start the chassis. It's not even necessary. So no, the values for page still remains. For now, we're gonna start the threads and the stores ourselves in code, but then starting the chassis is a simple thing, and there's nothing else but that. Sure, the chassis has its renderer included today. That is true. So then the question still remains, because I feel that your answer here was just a completely wrong offshoot from what I raised. Let's again consider what is what. Do we have a chassis? Do we have renderer? And what is a layer then? Is a layer such as overlay or a tree just a component? What is a renderer? Come on."
+  },
+  {
+   "order": 14,
+   "as": "answered by the session",
+   "text": "It conceded the offshoot and drew four things: the chassis, given the engine, a surface and its configuration, doing what holds for any way of making UI, reads, finding by type, the way back, problems, reserved input and layers; the renderer, turning a component's code into what the surface shows, DOM with the morph today, nesting under one chassis; a layer, a root place on the surface, which it held the chassis's; and the paradigm, overlay or tree, the component filling a layer with its own types. It was unsure whether layers are only layout."
+  },
+  {
+   "order": 15,
+   "as": "spoken",
+   "text": "There's already, this is, when you say it's given the engine, I mean, these are things that have already been covered when we wrote the primitives for the knowledge holder. No, if I recall correctly, that was where the wire was properly born as well. So please recall that, because there's an obvious relationship. There's the obvious standard for how an integration speaks to the engine. And then it is how a runtime would speak to the engine, how a program run by the engine gets the engine, and similarly then how the chassis. So please put that into the appropriate context that already has been laid out. No, I don't see you making a clear distinction between what the render and the chassis is, because finds its component for what use is given by the type. I need to understand how the renderer and the chassis come together. That is ambiguous. And the layers, I'm still skeptical of the layers. Why is it something the chassis should own? Why is it not just a layer component at the root that then holds the component tree of the content and then has a component called overlay? Why is it why does it need to be part of the chassis?"
+  },
+  {
+   "order": 16,
+   "as": "answered by the session",
+   "text": "It placed the chassis among programs: it consumes the engine, handed it as every program is, near or over the wire (16/31, 15/21). It drew the seam at the realization: the chassis the field's side, working out the drawing holarchy, which component draws what, given what, where; the renderer the surface's side, calling each realization and placing what comes back; io.draw where they hand over. And it conceded layers: nothing it could find makes them the chassis's, so they are a component at the root, Layers holding the content and Overlay; the chassis takes one root use, its own components and its reservations."
+  },
+  {
+   "order": 17,
+   "as": "spoken",
+   "text": "Does that mean that the chassis is more like an SDK that is just implemented in TypeScript, but then it has nothing to do with the DOM? And so then if you're using TypeScript, then you use the TypeScript chassis. Okay. But then it's quite a simple program, is it not? And then what is a chassis really? It's quite a small thing. And how does the chassis catch the inputs when it is the renderer then that is the one that understands the platform which the interface goes through? So either the chassis is bound to DOM or it isn't."
+  },
+  {
+   "order": 18,
+   "as": "answered by the session",
+   "text": "It split three parts: the field's side as an SDK, written in one language and knowing no platform; the chassis bound to the platform and small, holding the window, catching input first, hosting renderers; and renderers, ways of making UI on that platform. Input reached the chassis first, the renderer saying which drawing was pressed."
+  },
+  {
+   "order": 19,
+   "as": "spoken",
+   "text": "I find it incredibly contradicting if the chassis has nothing to do with the DOM and it's just an SDK, then why are you saying that the chassis is the one that catches inputs? I wonder if you're sabotaging this session. These last exchanges between us have been, please take your fucking responsibility."
+  },
+  {
+   "order": 20,
+   "as": "answered by the session",
+   "text": "It owned that its opening line had read as the chassis having nothing to do with the DOM, the opposite of what it meant, and restated in a few lines: the chassis bound to the DOM, the SDK with none, the renderer inside the chassis."
+  },
+  {
+   "order": 21,
+   "as": "spoken",
+   "text": "What is this SDK then? Where does that live? What's its purpose? What's that? How is it agnostic? Or is it only something that the chassis uses? Or is it that if I have a chassis that is in TypeScript but doesn't have to do with DOM, then because there's lots of abstractions here, we're definitely cutting things up into separate things. And all of this needs to be properly justified and reasoned for before we proceed. And such a short message that you gave me now is not taking responsibility and progressing this discussion further."
+  },
+  {
+   "order": 22,
+   "as": "answered by the session",
+   "text": "It reasoned the cut: what it had called the SDK is most of chassis.ts, touching no node; it would earn a name of its own only if something beside the web chassis used it, and nothing does, so by his principle that an abstraction earns its place by the understanding it gives now (10/6), as reference did not (16/44), it took the SDK back. One chassis, bound to its platform, with three concerns each a file to land on: what it draws from the field, how it renders, the renderer his own reasoning set apart (22/9), and what it catches."
+  },
+  {
+   "order": 23,
+   "as": "spoken",
+   "text": "Well, I don't know. My other question is, does the chassis need to deal with the DOM? Or is it something that a renderer does? So catching events and so on is there. I don't know. This dialogue is not justified for me yet."
+  },
+  {
+   "order": 24,
+   "as": "answered by the session",
+   "text": "It answered no, by where each fact has one home: what depends on the platform, nodes, the morph, events, which drawing stands under the pointer, the document, must be written again for every platform; what does not, reads, finding by type, the way back, problems, where a drawing stands, what is reserved, input passed up the holarchy, is the same everywhere. A chassis holding the DOM would repeat the second list on every platform; so the renderer owns the platform, events included, and the chassis is agnostic, as he held at 22/9. A component is then realized for each renderer, realized.web meaning DOM."
+  },
+  {
+   "order": 25,
+   "as": "spoken",
+   "text": "Well, then if a chassis and a renderer are programs, the renderer speaks only to a chassis, right? So there's a clear relationship. But how do you assemble this? Can a chassis in TypeScript mount any renderer? Is it free to do that? Or a root renderer you have to mount yourself, because a nested renderer needs to have its resolution for how to render in that parent renderer if it's a different type, right? So that's a resolution thing. But the root renderer, is that a program that I run myself and then pass to the chassis? I don't know. These things are unclear to me."
+  },
+  {
+   "order": 26,
+   "as": "answered by the session",
+   "text": "It drew the assembly on the pattern of the engine and its stores: a renderer speaks only to its chassis, both ways, one calling and the other telling; whoever sets glass up starts the root renderer beside the surface and hands it to the chassis, as stores are handed to the engine and not started by it (13/43 to 13/45); a nested renderer is resolved between the parent's kind and the child's, the parent saying what kinds it can host, the chassis given renderers by type as an engine is given runtimes (13/55). Whether a nested renderer is handed in or started on demand it left open."
+  },
+  {
+   "order": 27,
+   "as": "spoken",
+   "text": "Okay, then what is the contract between a renderer and a chassis? What is it that is the renderer's face? What does a renderer give you? It's an object of functions, right? So it can be worked over the wire, but what is it? Because we're now introducing a new type of relationship."
+  },
+  {
+   "order": 28,
+   "as": "answered by the session",
+   "text": "It drew the face with a store's shape, one way in and one way out: show(changed, gone), each drawing with its key, its component's code for this renderer, what it is given, and the answers to the reads it asked, so that io.read stays immediate over the wire; and subscribe(listener), a drawing asking a read, proposing, removing, drawing a value within itself, or input landing on it. io stays the components' face, thin in the renderer. host(kind) would come for nesting. It leaned to answers shared across drawings asking the same read."
+  },
+  {
+   "order": 29,
+   "as": "spoken",
+   "text": "Interesting. Well, I am a bit hesitant here. We are making abstractions for the future that aren't needed now, but at the same time, if they have very clear boundaries as primitives, it can be helpful to keep them apart so that they are well maintained and well written because it's in their nature. But we are making a new type of phase here. And so is this phase good for nested renderers as well then? Or is the implementation for a nested renderer something else?"
+  },
+  {
+   "order": 30,
+   "as": "answered by the session",
+   "text": "It held the same face for nested renderers, only where a renderer's root stands differing, the root given the surface, a nested one a place by its parent; and that a node cannot cross the wire. On his hesitation it proposed building the line only, which is in the nature of what it separates: the face as a type and the DOM renderer behind it; and not the wire between them, nor host, kinds or nesting, until a second renderer exists."
+  },
+  {
+   "order": 31,
+   "as": "typed",
+   "text": "Yes it sounds reasonable, lets do it. There is some specing needed for there are various holon contracts here and some missing compoennts like layering or overlay etc... But i trust you know to take responsbility and do the work, anything you need before starting?"
+  },
+  {
+   "order": 32,
+   "as": "answered by the session",
+   "text": "It asked one thing, whether the document integration goes once the root draws the title, and said what it would decide itself: presses landing in a buffer, so a refresh clears them; the bar's state in the field with / a reservation; the place menu a component; the types chassis, reservation, record and Overlay's item; Layers a component."
+  },
+  {
+   "order": 33,
+   "as": "spoken",
+   "text": "So the DOM renderer, of course, should be able to take title and setting things on the document and so on. Though the nested renderers, there is a difference in the renderer being at the router nodes, and there's some differences there that, what is it to have a nested DOM renderer that catches input, or even can you? Maybe the only point of doing that is if it's an iframe, and if not, you can't nest it. I don't know. Those whole nesting things are a bit complicated to me. Well, the idea is that records are kept, and so that it is pure compute that says what is shown or not, right? And then you're able to, and that's what we do in the site. We make some pre-made bindings, right? So pressing Command K would render that in the overlay, and so this just speaks purely to that. But if we store records in a buffer, it means simply if you refresh, it's no longer shown, right? And that might be acceptable now. The bar, I don't understand why you're talking about the bar and asking and reservation. Let's see. Slash. Okay, slash is for it. It becomes a reservation. Yeah, of course. Yeah, I think you understand everything. So work as autonomously as you can. I'm gonna go away and do some other things, and I come back when you've gotten so far that you require a review. We don't need to remove the document integration. It's still a cool thing. It can be there. We don't need to delete it. We're just not using it on the site. But is the location integration then still an integration, or should it be? Or is that also part of the renderer then?"
+  },
+  {
+   "order": 34,
+   "as": "answered by the session",
+   "text": "It answered that the location stays an integration, the address and history being data the field holds and expressions read. Then it built, committed on the branch: the chassis reserves inputs and lands each press the DOM renderer catches as a holon of the type press; the site's root became data, Page over Layers, the reader on the ground and Overlay above it given each press as Opened, a component of data in the site, draws it, a right-click opening Place, the levels of where it landed, with Editing below, mod+k the reader; closing goes back through each, removing the press. The place menu, the overlay layer and the keys in code went, and the bindings with them. Buffers came to begin from a store they ship, so stored expressions naming their holons find them; and a drawing's levels were gathered across components made of data; components were given io.outline, so Place can outline the level a crumb stands for. Then it stopped for review before the bar."
+  },
+  {
+   "order": 35,
+   "as": "spoken",
+   "text": "I'm not sure why you've stopped here. Not sure I understand. An outline? You mean that's what holding command and hovering does? Because we can accept it for now temporarily, but it's not at all the right solution for the future, of course. But that's part of the Chrome and wrapper discussion."
+  },
+  {
+   "order": 36,
+   "as": "answered by the session",
+   "text": "It said the outline is the line laid over a place, for the command key held over the page, and for Place's crumbs through a new io.outline, temporary, chrome. Then it carried on: the bar's state became a holon in the field, given down from the page's Reader to Search, Answer and the input; / a reservation setting it open, the trail proposing it open, Escape, Enter and focus leaving proposing it closed; asking.ts and its class on the body went. The way back could not pass a placeholder through an optional input, matching such inputs by what an argument gives, so open became required, the overlay's reader given true. The browser's copies of the stores broke again after local commits, with no history rewritten. It proposed leaving drawing behind the renderer's face for a fresh session."
+  },
+  {
+   "order": 37,
+   "as": "spoken",
+   "text": "Yeah, sure. A fresh session can do that, but we're gonna finish a bit of reviewing here of what's been done. It starts off by looking at the page file, and there's a few questions. What is the input? Why is it based off glass? No, I don't get that. And I mean, the record keeping and everything, that ought to be something that chassis projects, right? But then also how the chassis started is, I'm very skeptical of it. You pass in the engine, which is acceptable, but then you pass in glass, and glass is awaiting found engine read. I really don't understand that. Loading as a component, as a function, makes perfect sense. Passing the render is fine, but then reading is passed. And that's still some kind of class list for busy. So that's still anti-pattern to me. What else do you think I should review at this point in time?"
+  },
+  {
+   "order": 38,
+   "as": "answered by the session",
+   "text": "It agreed the chassis should project what it catches, serving its own store as the location does; that the chassis should take only the engine; and that the busy callback keeping a class on the body is the same antipattern. It listed what else to review, by weight: the chassis's start, its reads built by joining strings and its presses written by hand, and the reservation that sets a value, a design call of its own; Page setting the document's title as it renders; the renderer walking the chassis's record of drawings; open made required as a way around the way back; io.outline; Floating focusing by watching its element; and what is unfinished, Overlay and Place untested, the copies breaking, the field written by scripts."
+  },
+  {
+   "order": 39,
+   "as": "spoken",
+   "text": "Yeah, I don't get it. To me, I mean, it's all dependency. So if the chassis needs to know the use, function, parse, and hold on and so on, then it should just depend upon the store class and just reference them. I don't get it. Good that you agree about the reading. I don't get why page TSX is in components. But that you seem to already understand."
+  },
+  {
+   "order": 40,
+   "as": "answered by the session",
+   "text": "It agreed: the chassis depends on glass and names what it needs there by address, as code is to (2026-11-11), so nothing is passed in; and Page was wrong, setting the title being no part of the holarchy but the surface, the renderer's, so the configuration names the title as a use and the chassis hands its value to the renderer."
+  },
+  {
+   "order": 41,
+   "as": "spoken",
+   "text": "54% context. So, I mean, for you to tidy up your own work is not bad. It's good that sessions end and another session start at clean points. Well, I guess if you think it's a lot of work to do the chassis, that fine if you want to postpone that. But perhaps, the work that you've been doing should be as tidy as possible in this session."
+  },
+  {
+   "order": 42,
+   "as": "answered by the session",
+   "text": "It tidied its work and committed it: the chassis finds what glass ships itself, given only the engine, how code is loaded and the renderer; the renderer says the title the configuration names and shows the page waiting, told by the chassis; Page and busy.ts went, the root Layers offering the theme. Busy was kept out of the field, since every kept read runs again when any store moves, so committing a wait would set off the reads it reports. What the chassis catches became its own store, run beside it as the location is. The split of drawing behind the renderer it left to a fresh session, proposed as a card."
+  },
+  {
+   "order": 43,
+   "as": "spoken",
+   "text": "It holds the presses the bar's state. I don't get it. A class directory in the chassis would hold the archetypes, but the chassis would project the field, right? And if it uses a buffer to do so, then fine, you know. Do tell me how this actually works."
+  },
+  {
+   "order": 44,
+   "as": "answered by the session",
+   "text": "It told how it stood: the chassis's .glass shipped instances, not archetypes, the types in glass; the browser ran it as a buffer begun from them, the page mounting it; the chassis committed its presses through the engine like anyone; nothing projected. It agreed his shape, the location's: the chassis's store holds its archetypes, the running chassis projects the field, a buffer the means, changes offered to it; and the bar and asking, the reader's state, are not the chassis's."
+  },
+  {
+   "order": 45,
+   "as": "spoken",
+   "text": "Yeah, but since chassis, the web chassis is just an implementation, then that class would have to sit in chassis, not in chassis web, just like with the components. Yeah, of course, bar and asking are completely to do with that. But they're gonna be, I mean, you still have to resolve that, even though the bar and asking is gonna go away when we have the drilling and the automagical component composition in place. But it sounds like you know what to do, so proceed to tidy up."
+  },
+  {
+   "order": 46,
+   "as": "answered by the session",
+   "text": "It moved the chassis's store to `chassis/.glass`, no surface's, holding the archetypes press, reservation and chassis, written anew there since the engine cannot move a holon between stores, every instance made of them and glass's copies let go; the bar and what an overlay's reader asks went to a store of the site's own, `site/reading/.glass`; and the site's configuration was named web, `@site:web`, the name chassis being the store it stands on. Both stores run as buffers begun as they ship. It replaced the fresh session's card with one whose brief names them."
+  },
+  {
+   "order": 47,
+   "as": "spoken",
+   "text": "Okay, a few ideas or thoughts. So what is mount really when it comes to the engine? Why do we pass the store to the engine instead of passing the engine to the store that is run? Because the idea of mounting on demand through the field, that's one thing, we don't have that yet. That is very understandable, the relationship of things, but when we're composing here, I don't quite understand that, because the question to me then is the chassis. I understand that the chassis has a different phase because it consumes the engine, and otherwise it's the other way around. But yeah, the action of a mount is an action, if I remember correctly, it actually goes through the workers and mounts it properly. So yeah, maybe that makes sense then. All right. Then looking at the chassis, I can see that it contains 3 types. I'm looking through the interface here, looking at the chassis store. But pressed is a bit strange. Pressed holds none, isn't anything, and so I don't know why it's there. The site looks proper. It has web, which I can open. Now we know still that we don't have the appropriate automagical UI yet, so I have to, when I look at root and title, I have to read expressions as strings of the language, but fair enough for now. Theme still has all of the knobs, even though, so I guess that's a det still. But then there's opened right there. And that's not clear to me. Also, no, you're quite a lot of context use. We'll probably do the next thing for the next session."
+  },
+  {
+   "order": 48,
+   "as": "answered by the session",
+   "text": "It said a store serves the engine and never calls it, so the engine is given the running store and mounting takes it into the field, a connection for each worker and its head followed; a program that consumes, as the chassis does, is given the engine. pressed is the whole presses land in, empty at rest, shipped so its address holds, though it said nothing of itself. Opened is the site's component of data saying what a press opens, loose at the site's root. The theme's knobs are the debt of 32/76. It proposed keeping the session before it ends."
+  },
+  {
+   "order": 49,
+   "as": "spoken",
+   "text": "The pressed is a bit strange. That's a new pattern. I've not seen that before. That you have a specific colon, so you're not working with archetypes anymore. But it's the same as with location, right? I might use the path name or query in my work. I may use pressed in my work. But when we use location, we use the archetype, don't we? Okay, so opened is... I'll look at it right here. Let's see. So open is a component that has a body, and then it says that it has an input. So components now have no input is its argument. Okay. All right. So it takes a press. And I've not seen case before. So, but I guess if input is the string mod k. But this is where we're using the address again, and it's, I don't know if this is quite right. And then the fact that we define it as a component, but when I look at web, yeah, we're referencing that component there, right? Because, of course, it can't just be it can't be hosted in the expression itself. That makes sense. Everything is holons, and it has to be stored somewhere. But the chassis only has its root and its title, so it's not your own place to place things. All right."
+  },
+  {
+   "order": 50,
+   "as": "answered by the session",
+   "text": "It said pressed is the location's pattern, as the root reads `@location:params`, but untyped, where the location types its address and history. It doubted Opened's case over the input's text, a match by name, and drew the purer shape: each reservation saying what it opens, a press pointing at its reservation, Overlay drawing each by what its reservation opens, Opened and its case gone. And it agreed Opened stood loose, web holding only its root and its title."
+  },
+  {
+   "order": 51,
+   "as": "spoken",
+   "text": "Yeah, of course it should be typed. But offers work through types. So here we could consider that the chassis naturally provides it as an offer, right? Then you just work with the type and you just get it. The alternative is indeed, but it's still the same. It's still the same discussion as location, which is what if you have multiple of it? What happens then? And you're still referencing. So it's a debt in terms of a question to be explored. So let's leave it as it is. But of course, type it. That makes perfect sense to do that. And it just uses strings now. Maybe that's the right thing to do. I don't know. Good, go ahead and do your persistence and be as thorough as you should, Make sure that, it's not just one inference pass. You need to check until your confidence is fully settled. And the session's brief, of course, also needs to hold the clear plan, the kind of way we paved and the steps left and the debt and so on. So the next session can pick up properly. Well done. Good luck."
+  },
+  {
+   "order": 52,
+   "as": "answered by the session",
+   "text": "It typed pressed, a type presses shipped in the chassis's store, a whole holding each press in the order landed; and kept the session: its record in the author's store and its brief in Knowledge under Sessions, holding the way paved, the plan, the steps left and the debts, read back until settled."
+  }
+ ],
+ "paths": [],
+ "letGo": []
+}
