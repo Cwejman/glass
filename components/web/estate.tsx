@@ -74,8 +74,9 @@ function tiling(io: IO): Tiles {
   };
 }
 
-// A holon's widgets, laid flat: who it is, then a widget for each key; then the widgets
-// of each holon grown from it, after them, each in its square's hue.
+// A holon's widgets, laid flat and held together as one holon: who it is, then a widget
+// for each key; then each holon grown from it, after it and beside it, never inside it,
+// each in its square's hue.
 function holonTiles(id: string, hue: number, io: IO, tiles: Tiles): Child {
   const said = saidAt(io, id);
   if (said === undefined) return null;
@@ -88,12 +89,14 @@ function holonTiles(id: string, hue: number, io: IO, tiles: Tiles): Child {
   const widgets = keys.map(([key, inner]) => widgetOf(id, key, inner, hue, io, tiles, grownFrom));
 
   return [
-    <section class="tile who" style={toned(hue)} data-holon={id}>
-      <h2 class="name">{nameOf(said, id)}</h2>
-      <span class="kind">{said.types.join(" · ") || "holon"}</span>
-      {says && <p class="says">{says}</p>}
-    </section>,
-    ...widgets,
+    <div class="holon" style={toned(hue)} data-holon={id}>
+      <section class="tile who">
+        <h2 class="name">{nameOf(said, id)}</h2>
+        <span class="kind">{said.types.join(" · ") || "holon"}</span>
+        {says && <p class="says">{says}</p>}
+      </section>
+      {widgets}
+    </div>,
     ...grownFrom.map((each) => (
       <div class="grown" style={toned(each.hue)}>
         {tiles.holon(each.id, each.hue)}

@@ -1,14 +1,37 @@
-/* Estate: a place as one flat tiling of widgets. Tiles never nest: a holon grown from
-   another lays its own tiles into the same tiling, after its owner's, so what is drawn
-   within another estate flows into the tiling around it. Each tile is toned by the hue of
-   the holon it belongs to, so a holon's widgets, and the squares standing for what it
-   holds, are known as its own. Text keeps its size everywhere. */
+/* Estate: a place as one flat tiling of holons, nothing nested. Each holon holds its
+   widgets together; a holon grown from another stands after it and beside it, never in it.
+
+   Colour is laid in OKLCH, where lightness is what the eye sees as lightness: every hue is
+   drawn at the same lightness and the same chroma, so no branch shouts and none goes dull,
+   and only the hue says whose a thing is. The steps differ by theme. On a light ground a
+   tint sits just under the ground and ink is deep and only a little coloured; on a dark
+   ground colour glows, so tints sit just over the ground, marks are lighter and chroma
+   lower, and ink is light. Each step is one lightness and one chroma, for every hue. */
+
+.estate {
+  --e-fill: 0.965 0.018;
+  --e-mark: 0.80 0.075;
+  --e-mark-strong: 0.64 0.12;
+  --e-edge: 0.84 0.05;
+  --e-ink: 0.40 0.07;
+  --e-quiet-ink: 0.52 0.04;
+}
+@media (prefers-color-scheme: dark) {
+  .estate {
+    --e-fill: 0.235 0.02;
+    --e-mark: 0.52 0.07;
+    --e-mark-strong: 0.70 0.10;
+    --e-edge: 0.38 0.045;
+    --e-ink: 0.84 0.06;
+    --e-quiet-ink: 0.72 0.035;
+  }
+}
 
 .estate {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--s3);
+  gap: var(--s4);
   min-width: 0;
 }
 /* What is drawn within an estate flows into its tiling. */
@@ -17,7 +40,6 @@
 .estate .grown {
   display: contents;
 }
-/* The roots: each a row of the tiling, down the page. */
 .estate.places {
   display: grid;
   gap: var(--s6, 2rem);
@@ -26,21 +48,35 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--s3);
+  gap: var(--s4);
 }
 
-/* A tile: a widget of one holon, on a faint ground of its hue, its key or name at its top. */
+/* A holon: one rounded surface drawn by its outline alone, in its hue; within it, its
+   widgets divided by lines and nothing else. The lines are each widget's own edge at its
+   left and its top, clipped where they meet the outline, so they fall only between. */
+.estate .holon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid oklch(var(--e-edge) var(--hue));
+  border-radius: 12px;
+}
+.estate .holon > .tile {
+  box-shadow:
+    -1px 0 0 0 var(--line),
+    0 -1px 0 0 var(--line);
+}
+
 .estate .tile {
   box-sizing: border-box;
   min-width: 0;
-  padding: var(--s3) var(--s3) var(--s3);
-  border-radius: 8px;
-  background: hsl(var(--hue, 30) 50% 55% / 0.09);
+  padding: var(--s3) var(--s4);
 }
 .estate .tile.who {
   width: 12rem;
-  min-height: 7rem;
-  background: hsl(var(--hue, 30) 50% 55% / 0.16);
 }
 .estate .tile.bar.narrow {
   width: 15rem;
@@ -67,7 +103,7 @@
   font-weight: 600;
   line-height: 1.25;
   overflow-wrap: anywhere;
-  color: hsl(var(--hue, 30) 45% 30%);
+  color: oklch(var(--e-ink) var(--hue));
 }
 .estate .who > .kind {
   display: block;
@@ -87,7 +123,7 @@
   justify-content: space-between;
   gap: var(--s2);
   margin: 0 0 var(--s2);
-  color: hsl(var(--hue, 30) 35% 35%);
+  color: oklch(var(--e-quiet-ink) var(--hue));
   font-size: var(--size-small);
   font-weight: normal;
 }
@@ -95,8 +131,8 @@
   color: var(--quiet);
 }
 
-/* What a key holds: squares filling the bar, each in its own slice of the holon's hue, its
-   name on pointing; a few as chips saying their names. Pressed, a square grows its holon. */
+/* What a key holds: squares filling a bar, each in its own hue at one lightness and
+   chroma; a few as chips saying their names. Pressed, a square grows its holon. */
 .estate .squares {
   display: flex;
   flex-wrap: wrap;
@@ -108,16 +144,13 @@
   height: 1.05rem;
   border-radius: 3px;
   font-size: 0;
-  background: hsl(var(--hue) 50% 55% / 0.55);
+  background: oklch(var(--e-mark) var(--hue));
 }
 .estate .squares .square .grow:hover,
-.estate .squares .square .grow:focus-visible {
-  background: hsl(var(--hue) 55% 45% / 0.9);
-  text-decoration: none;
-}
+.estate .squares .square .grow:focus-visible,
 .estate .squares .square[data-grown="yes"] .grow {
-  background: hsl(var(--hue) 55% 40%);
-  box-shadow: 0 0 0 2px hsl(var(--hue) 55% 40% / 0.3);
+  background: oklch(var(--e-mark-strong) var(--hue));
+  text-decoration: none;
 }
 
 .estate .chips {
@@ -131,14 +164,14 @@
   gap: var(--s1);
   padding: 2px 8px;
   border-radius: 5px;
-  background: hsl(var(--hue) 50% 55% / 0.16);
+  background: oklch(var(--e-fill) var(--hue));
 }
 .estate .chips .square .grow {
   font-weight: 600;
-  color: hsl(var(--hue) 45% 30%);
+  color: oklch(var(--e-ink) var(--hue));
 }
 .estate .chips .square[data-grown="yes"] {
-  background: hsl(var(--hue) 50% 55% / 0.34);
+  box-shadow: inset 0 0 0 1px oklch(var(--e-mark-strong) var(--hue));
 }
 .estate .square-kind {
   color: var(--quiet);
@@ -178,6 +211,21 @@
 .estate .meta {
   color: var(--quiet);
   font-size: var(--size-small);
+}
+
+/* The earlier way, to weigh beside it: each widget its own tile on a faint ground of its
+   holon's hue, no outline. Set by data-estate="tiles" on the page's root. */
+[data-estate="tiles"] .estate .holon {
+  display: contents;
+}
+[data-estate="tiles"] .estate .holon > .tile {
+  box-shadow: none;
+  border-radius: 8px;
+  background: oklch(var(--e-fill) var(--hue));
+}
+[data-estate="tiles"] .estate .estate-row,
+[data-estate="tiles"] .estate:not(.places) {
+  gap: var(--s3);
 }
 
 /* What grows a square or a chip: pressed in place. */
