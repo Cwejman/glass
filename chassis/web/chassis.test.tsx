@@ -25,7 +25,7 @@ const [valueId, listId, countId, readingId, problemId] = ["value", "list", "coun
 
 // Nothing here asks glass for what it ships, but the ids of what is applied by name.
 const glass = { use: "use", quote: "quote", print: "print", holon: "holon" } as unknown as Glass;
-const told = { names: new Map<string, string>(), choose: "", problem: problemId };
+const told = { names: new Map<string, string>(), picking: "", problem: problemId };
 
 // A number in bold that keeps its node, counting what it makes and lets go.
 function counting() {

@@ -56,7 +56,11 @@ const functions = {
   },
   draws: {
     takes: "list",
-    text: `given => [taking(given, find(?c, [?c, "instance", @glass:interface/component]) | filter(c => or(c.realized.web, c.body)))] | map(found => if(eq(size(found), 1), first(found), if(eq(size(found), 0), @Value, {fn: @Choose, args: [found, first(given)]}))) | first`,
+    text: `(given, use) => [get(else(@picks.chosen, {}), use.id)] | map(picked => if(picked, picked, [taking(given, find(?c, [?c, "instance", @glass:interface/component]) | filter(c => or(c.realized.web, c.body)))] | map(found => if(eq(size(found), 1), first(found), if(eq(size(found), 0), @Value, {fn: @Choose, args: [found, first(given)]}))) | first)) | first`,
+  },
+  picking: {
+    takes: "string",
+    text: `(use, component) => [holon(@picks)] | map(p => {holons: [{id: p.id, instance: p.instance, name: p.name, body: put(p.body, "chosen", put(else(p.body.chosen, {}), use, ref(component)))}], says: join(["picked to draw", use], " "), at: {}}) | first`,
   },
 };
 
@@ -84,6 +88,7 @@ const says = {
   is: "Whether a holon is an instance of the type given; anything else is not.",
   taking:
     "Of the functions or components among those given, those that take what is given, as a use giving it would be judged, and by a type of the field: some placeholder takes something given of a type it takes. One taking only kinds of value is never found so.",
+  picking: "What a pick changes: given the use and the component the person picked to draw it, by their ids, picks holding it.",
   draws:
     "What draws a value on the web, given what a use naming no function gives: the component realized on the web, in code or as data, that takes it by a type of the field; where several do, Choose, given them and the value; where none does, Value.",
   sections:

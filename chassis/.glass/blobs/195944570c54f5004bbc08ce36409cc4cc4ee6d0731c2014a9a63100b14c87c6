@@ -1,0 +1,4 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8P24CW9Y6D002"},{"$holds":true,"$ref":"1M8P745W9FW3002"},{"$holds":true,"$ref":"1M8P745W9FW3001"},{"$holds":true,"$ref":"1M8P745W9FW3000"},{"$holds":true,"$ref":"1M8PD003JQG7000"},{"$holds":true,"$ref":"1M8Q5B3TF404000"},{"$holds":true,"$ref":"1M8Q5NAFNNED000"},{"$holds":true,"$ref":"1M8Q5SR37JH2000"},{"$holds":true,"$ref":"1M8Q5SR828KM000"},{"$holds":true,"$ref":"1M8Q5YCP2HYA000"}],"dependencies":[{"$holds":true,"$ref":"1M8P24CW9Y6D001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8P24CW9Y6D000","instance":["1M75HB35AC75002"],"name":"chassis"}
+{"body":{"chosen":{}},"id":"1M8Q5SR37JH2000","instance":["1M8Q5YCP2HYA000"],"name":"picks"}
+{"body":{"says":"The component the person picked to draw each use, by the use."},"id":"1M8Q5YCP2HYA000","instance":[],"mould":{"chosen":{"says":"Each use's id, the component picked for it.","shape":"json"}},"name":"chosen"}

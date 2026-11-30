@@ -109,10 +109,9 @@ export type Drawer = {
   // The components realized here, and what each is called, by id.
   realized: ReadonlyMap<string, Realization>;
   names: ReadonlyMap<string, string>;
-  // The component the field draws where several could draw a value, given them and the
-  // value, whose pick is the person's; and the one drawn in place of a drawing that
-  // failed, given the problem.
-  choose: string;
+  // What a pick changes, the chassis's picking, by its id; and the component drawn in
+  // place of a drawing that failed, given the problem.
+  picking: string;
   problem: string;
   // Told when the page begins to wait on reads for what it shows, and when it is done.
   reading?(busy: boolean): void;
@@ -170,7 +169,6 @@ export async function draw(into: Element, root: Read, given: Drawer): Promise<()
   const drawer: Rooted = {
     ...given,
     root,
-    picked: new Map(),
     reads: readsOf(given),
     waiting: new Set(),
     stale: new Set(),
@@ -207,7 +205,6 @@ export async function draw(into: Element, root: Read, given: Drawer): Promise<()
 // the hosts a render names by stand-ins.
 type Rooted = Drawer & {
   root: Read;
-  picked: Map<string, string>;
   reads: Reads;
   waiting: Set<Host>;
   stale: Set<Made>;
@@ -470,11 +467,20 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
       ...(place.index !== undefined && { index: place.index }),
     });
 
+  // A pick for a use is the field's, committed as the chassis's picking gives it, and the
+  // use drawn again as draws says; one for a value drawn within a component, which stands
+  // for no use, is held here, for this drawing.
   function pick(component: string) {
     const use = useOf(shownNow);
-    if (use) drawer.picked.set(use, component);
-    else chosen = { component, for: JSON.stringify(shownNow) };
-    show(shownNow);
+    if (!use) {
+      chosen = { component, for: JSON.stringify(shownNow) };
+      return show(shownNow);
+    }
+    void drawer.engine.read(offering(drawer.glass, drawer.picking, [use, component], [])).then(async (change) => {
+      if (!("value" in change) || !isRecord(change.value)) return fail(`the pick changes nothing: ${JSON.stringify(change)}`);
+      const done = await drawer.engine.commit(change.value as unknown as Change);
+      if (!("landed" in done)) fail(`the pick did not land: ${JSON.stringify(done)}`);
+    });
   }
 
   function found() {
@@ -727,18 +733,19 @@ function checker(drawer: Rooted) {
   };
 }
 
-// The component that draws a value, what it is given, and where it stands: the one picked
-// for it, by the person where several could draw it; else the one its drawing names. What
-// draws a use naming no function is the field's to say, by the function offered around it
-// (draws on web, in the site's store), so the engine names it; a value drawn within a
-// component, no drawing, is asked of the engine the same way, within the offers standing
-// there, and stands where the component drawing it stands.
+// The component that draws a value, what it is given, and where it stands: the one its
+// drawing names. What draws a use naming no function is the field's to say, by the
+// function offered around it (the chassis's draws), honouring the person's pick for it,
+// so the engine names it; a value drawn within a component, no drawing, is asked of the
+// engine the same way, within the offers standing there, and stands where the component
+// drawing it stands, unless the person picked what draws it here.
 function componentOf(value: Value, place: Place, drawer: Rooted, chosen?: string): Maybe<Shown> {
   const drawing = isDrawing(value) ? value : undefined;
+  if (!drawing && chosen) return applied(chosen, [value], place.at, place.offers ?? [], place, drawer);
   // Walked back from the read that drew it, which alone knows what an offer filled.
   if (!drawing)
     return after(unnamed(value, place, drawer), ({ drawn, asked }) =>
-      after(componentOf(drawn, place, drawer, chosen), (shown) => ({ ...shown, applied: shown.applied ?? asked })),
+      after(componentOf(drawn, place, drawer), (shown) => ({ ...shown, applied: shown.applied ?? asked })),
     );
   if (drawing.problem !== undefined) throw new Error(drawing.problem);
   const { given, at } = drawing;
@@ -746,20 +753,11 @@ function componentOf(value: Value, place: Place, drawer: Rooted, chosen?: string
   const bound = drawing.bound ?? place.bound;
   const read = place.read;
 
-  const choosing = drawing.$draw?.$ref === drawer.choose;
-  const picked = chosen ?? (choosing ? drawer.picked.get(at.at(-1) ?? "") : undefined);
-  if (picked) return applied(picked, pickedGiven(drawing, drawer), at, offers, place, drawer);
-
   const named = drawing.$draw?.$ref;
   if (!named) throw new Error("nothing offered here says what draws it");
   if (!drawer.realized.has(named)) throw new Error(`${drawer.names.get(named) ?? named} is not realized here`);
   return { component: named, given, at, offers, bound, read };
 }
-
-// What a component picked is given: what the chooser was given to choose for, else what
-// the drawing was given.
-const pickedGiven = (drawing: Drawing, drawer: Rooted) =>
-  drawing.$draw?.$ref === drawer.choose ? [drawing.given[1] ?? null] : drawing.given;
 
 // A value drawn within a component: a use naming no function, given it, within the offers
 // standing where it is drawn, as the engine draws any such use.

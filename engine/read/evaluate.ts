@@ -328,8 +328,8 @@ export function evaluator(field: Field) {
   }
 
   // A use naming no function: applied by what the nearest function offered around it
-  // says draws what it gives, that function given the offers there too, as a use naming
-  // it would be, at its own place. The function
+  // says draws what it gives, that function given what it gives and the use, and the
+  // offers there too, as a use naming it would be, at its own place. The function
   // gives a component, applied to what the use gives, or a use's fn and args, as a chooser
   // given what could draw it. With no function offered, it is a drawing naming nothing.
   function unnamed(id: string, frame: Frame, within: Frame, given: Given[]): Maybe<Value> {
@@ -343,7 +343,7 @@ export function evaluator(field: Field) {
       const shown = after(offeredFunction(within.offers), (drawer) => {
         if (!drawer) return nothing();
         return after(values(), (values) =>
-          after(applied(drawer, [valueGiven(values)], within.offers, { around: frame.at }), (chosen) => {
+          after(applied(drawer, [valueGiven(values), valueGiven(ref(id))], within.offers, { around: frame.at }), (chosen) => {
             const fn = isRef(chosen) ? chosen : isRecord(chosen) && isRef(chosen.fn ?? null) ? (chosen.fn as Ref) : null;
             if (!fn) throw new Error(`what draws ${JSON.stringify(values)} is not said`);
             const args =

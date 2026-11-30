@@ -101,7 +101,7 @@ export const glass: Holon[] = [
       ...(name === "print" && { reverse: { $ref: id(21) } }),
     },
   })),
-  ...["follow", "concat", "filter", "take", "reverse", "takes", "eq", "has", "and", "kind", "first", "if", "or"].map(
+  ...["follow", "concat", "filter", "take", "reverse", "takes", "eq", "has", "and", "kind", "first", "if", "or", "put", "else", "join", "ref"].map(
     (name, i) => ({
       id: id(46 + i),
       instance: [id(1)],
@@ -127,7 +127,16 @@ export const glass: Holon[] = [
     body: { holds: [glassIds.store, glassIds.shape].map(($ref) => ({ $ref, $holds: true })) },
   },
   { id: id(44), instance: [], name: "prose", body: { holds: [6, 7, 8].map(held) } },
-  { id: id(45), instance: [], name: "interface", body: { holds: [held(3)] } },
+  { id: id(45), instance: [], name: "interface", body: { holds: [held(3), held(900), held(901)] } },
+  // The component the person picked to draw each use, by the use.
+  {
+    id: id(901),
+    instance: [],
+    name: "chosen",
+    body: { says: "The component the person picked to draw each use, by the use." },
+    mould: { chosen: { says: "Each use's id, the component picked for it.", shape: "json" } },
+  },
+  { id: id(900), instance: [id(901)], name: "picks", body: { chosen: {} } },
   {
     id: id(41),
     instance: [],
@@ -148,6 +157,10 @@ export const glass: Holon[] = [
         held(56),
         held(57),
         held(58),
+        held(59),
+        held(60),
+        held(61),
+        held(62),
       ],
     },
   },

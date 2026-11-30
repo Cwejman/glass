@@ -57,6 +57,7 @@ const components = {
   Reader: "components/Reader",
   row: "interface/row",
   draws: "functions/draws",
+  picking: "functions/picking",
 };
 
 // A component's code, loaded from its source, by its path from the repository's root.
@@ -72,7 +73,7 @@ describe("the page's read over glass, the interface shipped", () => {
     const own = await found((read) => engine.read(read), components);
     const told = {
       ...(await realizedOn((read) => engine.read(read), glass, "web", load)),
-      choose: own.Choose,
+      picking: own.picking,
       problem: own.Problem,
     };
     // What draws a value given, as the field says it on the web.

@@ -32,7 +32,7 @@ type Configuration = {
   id: string;
   root: Read;
   title?: Read;
-  own: Pick<Drawer, "choose" | "problem">;
+  own: Pick<Drawer, "picking" | "problem">;
   reserves: string[];
   pressing: string;
 };
@@ -87,17 +87,18 @@ export async function started(into: Element, configuration: string, given: Start
 
 // The configuration a route names, in one read.
 async function configurationOf(read: Engine["read"], glass: Glass, route: string): Promise<Configuration> {
-  const text = `{chassis: holon(${route}).id, body: holon(${route}).body, reserves: map(else(holon(${route}).body.reservations, []), r => r.input), pressing: @chassis:pressing}`;
+  const text = `{chassis: holon(${route}).id, body: holon(${route}).body, reserves: map(else(holon(${route}).body.reservations, []), r => r.input), pressing: @chassis:pressing, picking: @chassis:picking}`;
   const asked = await read(applying(glass, "parse", text));
   if (!("value" in asked)) throw new Error(asked.problem);
   const answer = await read(asked.value as unknown as Read);
   if (!("value" in answer) || !isRecord(answer.value))
     throw new Error(`the chassis ${route} does not read: ${"problem" in answer ? answer.problem : "no record"}`);
-  const { chassis, body: said, reserves, pressing } = answer.value as {
+  const { chassis, body: said, reserves, pressing, picking } = answer.value as {
     chassis: Value;
     body: Record<string, Value>;
     reserves: Value;
     pressing: Value;
+    picking: Value;
   };
 
   const id = (key: string) => {
@@ -106,12 +107,12 @@ async function configurationOf(read: Engine["read"], glass: Glass, route: string
     return value.$ref;
   };
   if (typeof chassis !== "string") throw new Error(`there is no chassis ${route}`);
-  if (!isRef(pressing)) throw new Error("the chassis's store ships no pressing");
+  if (!isRef(pressing) || !isRef(picking)) throw new Error("the chassis's store ships no pressing or picking");
   return {
     id: chassis,
     root: { gives: { $ref: id("root") } },
     ...(isRef(said.title ?? null) && { title: { gives: { $ref: (said.title as { $ref: string }).$ref } } }),
-    own: { choose: id("choose"), problem: id("problem") },
+    own: { picking: (picking as { $ref: string }).$ref, problem: id("problem") },
     reserves: (Array.isArray(reserves) ? reserves : []).filter((input): input is string => typeof input === "string"),
     pressing: pressing.$ref,
   };
