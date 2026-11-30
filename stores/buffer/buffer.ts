@@ -111,15 +111,18 @@ export function buffer(begun: readonly Holon[] = []): Store {
   return { read, offer, subscribe };
 }
 
-// Every holon a store of a few named holons keeps, as it stands: what an integration or a
-// buffer ships in its own store, begun from.
+// Every holon a small store keeps, as it stands: what an integration or a buffer ships in
+// its own store, begun from. Each is found by its name or its types, so the uses and
+// placeholders a function holds, named by neither alone, come with it.
 export async function shipped(store: Store): Promise<Holon[]> {
   let head: Head | null = null;
   const stop = await store.subscribe((now) => void (head = now));
   stop();
   if (!head) throw new Error("a store shipped empty");
-  const named = linesOf(await store.read(head, { facts: { a: "name" } })) as { e: string }[];
-  return linesOf(await store.read(head, { holons: [...new Set(named.map(({ e }) => e))] })) as Holon[];
+  const found = await Promise.all(
+    ["name", "instance"].map(async (a) => linesOf(await store.read(head!, { facts: { a } })) as { e: string }[]),
+  );
+  return linesOf(await store.read(head, { holons: [...new Set(found.flat().map(({ e }) => e))] })) as Holon[];
 }
 
 const decoder = new TextDecoder();
