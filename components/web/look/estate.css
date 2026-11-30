@@ -255,9 +255,10 @@
    what it holds, counted. */
 .estate .rows {
   display: grid;
-  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   align-items: baseline;
   gap: 2px var(--s4);
+  min-width: 0;
   margin-top: var(--s2);
 }
 .estate .row {
@@ -270,7 +271,7 @@
 .estate .row > .row-holds {
   color: var(--quiet);
   font-size: var(--size-small);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 /* A few drawn whole, the heavier wider; those holding nothing after them by name. */
@@ -329,4 +330,76 @@
 }
 .estate .made .births {
   height: 0.7rem;
+}
+
+/* Whose each part is. Colour is laid as the rule's surface lays it: the place is the whole
+   wheel, each part holds a slice of what holds it, shared equally among its siblings, so
+   siblings stand in neighbouring hues of one family and a part's hue narrows toward one as
+   it nests. A part's rule runs across the top of all it holds, in its hue, so what it owns
+   stands beneath its own line, and its siblings beside it under their parent's. */
+.estate:not(.estate .estate) {
+  --hue: 30;
+  --span: 360;
+}
+.estate .place-at,
+.estate .slot,
+.estate .whole-at,
+.estate .row {
+  /* Siblings share what holds them, but never so thinly they cannot be told apart. */
+  --w: max(var(--span), 54);
+  --h: calc(var(--hue) + var(--span) / 2 - var(--w) / 2 + var(--w) * var(--i, 0) / var(--n, 1));
+  --s: calc(var(--w) / var(--n, 1));
+}
+.estate .place-at > *,
+.estate .slot > *,
+.estate .whole-at > *,
+.estate .row > * {
+  --hue: var(--h);
+  --span: var(--s);
+}
+.estate {
+  --mid: calc(var(--hue) + var(--span) / 2);
+  --tone: hsl(var(--mid) 48% 46%);
+  --tone-faint: hsl(var(--mid) 40% 50% / 0.35);
+}
+
+/* A place: its rule spans everything it holds. */
+.estate .place > header {
+  padding-top: var(--s3);
+  border-top: 3px solid var(--tone);
+}
+.estate .place > header > .name {
+  color: var(--tone);
+}
+
+/* A key: its rule spans its column, over what it holds, in its own slice. */
+.estate .slot {
+  padding-top: var(--s2);
+  border-top: 2px solid hsl(calc(var(--h) + var(--s) / 2) 45% 50% / 0.75);
+}
+.estate .slot > .key {
+  color: hsl(calc(var(--h) + var(--s) / 2) 40% 42%);
+}
+
+
+/* A holon within: its rule spans what it holds, in its slice of the key above it. */
+.estate .whole > header {
+  padding-top: var(--s2);
+  border-top: 1px solid var(--tone);
+}
+.estate .whole > header > .name {
+  color: var(--tone);
+}
+.estate .whole .slot {
+  border-top-width: 1px;
+  border-top-style: dotted;
+}
+
+/* A member a row: its name in its sibling hue. */
+.estate .row > .grow {
+  color: hsl(calc(var(--h) + var(--s) / 2) 45% 38%);
+}
+.estate .row-whole {
+  padding-left: var(--s3);
+  border-left: 2px solid hsl(calc(var(--h) + var(--s) / 2) 45% 50% / 0.6);
 }

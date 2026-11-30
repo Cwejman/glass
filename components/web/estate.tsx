@@ -30,7 +30,11 @@ export const estate: Realization = ([given = null, degree = null, theme = null],
   if (Array.isArray(given) && given.length > 0 && given.every(isRef))
     return (
       <div class="estate places" style={style}>
-        {given.map(({ $ref }) => nest($ref, 0))}
+        {given.map(({ $ref }, at) => (
+          <div class="place-at" style={sliced(at, given.length)}>
+            {nest($ref, 0)}
+          </div>
+        ))}
       </div>
     );
   return (
@@ -92,7 +96,7 @@ function holonAt(id: string, degree: Degree, io: IO, nest: Nest & { grow: Growin
         <span class="kind">{said.types.join(" · ")}</span>
         {says && <p class="says">{says}</p>}
       </header>
-      {slots.length > 0 && <div class="slots">{slots}</div>}
+      {slots.length > 0 && <div class="slots">{slots.map((each, at) => sliceOf(each, at, slots.length))}</div>}
     </article>
   );
 }
@@ -135,6 +139,19 @@ function slotOf(
   const text = textOf(value);
   if (text !== undefined) return slot(key, "key", text.length > 400 ? 4 : text.length > 120 ? 2 : 1, <p class="text">{text}</p>);
   return slot(key, "key", 1, plain(value));
+}
+
+// A part's slice of what holds it, as the rule's surface lays colour: each holds a slice
+// of the wheel, shared equally among what it holds, so siblings stand in neighbouring hues
+// of one family and a part's hue says whose it is. The look reads it as --i of --n.
+const sliced = (at: number, of: number) => `--i: ${at}; --n: ${Math.max(1, of)}`;
+
+function sliceOf(node: Node, at: number, of: number): Node {
+  if (node instanceof HTMLElement) {
+    node.style.setProperty("--i", String(at));
+    node.style.setProperty("--n", String(Math.max(1, of)));
+  }
+  return node;
 }
 
 const slot = (key: string, kind: string, need: number, content: Child): Node => (
@@ -186,8 +203,12 @@ function wholesOf(members: { id: string; said?: Said }[], io: IO, nest: Nest): N
   return (
     <div class="wholes-and">
       <div class="wholes">
-        {full.map(({ id, said }) => (
-          <div class="whole-at" data-wide={said && sizeOf(said.body as Value) > 24 ? "yes" : "no"}>
+        {full.map(({ id, said }, at) => (
+          <div
+            class="whole-at"
+            style={sliced(at, full.length)}
+            data-wide={said && sizeOf(said.body as Value) > 24 ? "yes" : "no"}
+          >
             {nest(id, 1)}
           </div>
         ))}
@@ -211,12 +232,12 @@ const rowsShown = 60;
 function rowsOf(members: { id: string; said?: Said }[], io: IO, nest: Nest & { grow: Growing }, place: string): Node {
   return (
     <div class="rows">
-      {members.slice(0, rowsShown).map(({ id, said }) => {
+      {members.slice(0, rowsShown).map(({ id, said }, at) => {
         const called = said ? (said.name ?? valuesSaid(said) ?? titleOf(said, id)) : "…";
         const { grown, drawn } = nest.grow(`${place}/${id}`, called);
         const says = said ? saysOf(said, io) : undefined;
         return (
-          <div class="row" data-grown={grown ? "yes" : "no"} title={says ?? ""}>
+          <div class="row" style={sliced(at, Math.min(members.length, rowsShown))} data-grown={grown ? "yes" : "no"} title={says ?? ""}>
             {drawn}
             <span class="row-holds">{said ? holdsOf(said) : ""}</span>
             {grown && <div class="row-whole">{nest(id, 1)}</div>}
