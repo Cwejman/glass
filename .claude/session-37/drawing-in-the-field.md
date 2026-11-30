@@ -1,6 +1,8 @@
 # Drawing in the field
 
-*Proposed, by the thirty-seventh session, in talk with the author; read by three free readers and written again whole; nothing here is built. The author called the chassis in the field "bonkers", in the sense of opening potential, and took the proposal at the place pressed as interesting, open to it (37).*
+*Since built otherwise in part, as Session 37's brief says: the engine asks an offered function, the chassis's `draws`, which component draws a value, rather than matching offered components itself, and a person's pick is held in the field.*
+
+*Proposed, by the thirty-seventh session, in talk with the author; read by three free readers and written again whole. The author called the chassis in the field "bonkers", in the sense of opening potential, and took the proposal at the place pressed as interesting, open to it (37).*
 
 Which component draws a value can be the field's own: an offer matched by type, worked out by the engine in the read that gives the value. That takes the chassis's one real decision out of code and makes it readable in the field. Input stays a press, now read as what it is: a proposal to the field from where it was pressed. What is left in code is smaller than the chassis was, and is not the same for every surface, since a DOM and a canvas meet the field differently.
 
