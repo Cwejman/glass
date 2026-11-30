@@ -1,0 +1,2 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8P24CW9Y6D002"},{"$holds":true,"$ref":"1M8P24CW9Y6D003"},{"$holds":true,"$ref":"1M8P4B9GC4RQ004"}],"dependencies":[{"$holds":true,"$ref":"1M8P24CW9Y6D001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8P24CW9Y6D000","instance":["1M75HB35AC75002"],"name":"chassis"}

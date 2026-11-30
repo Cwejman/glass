@@ -1,6 +1,6 @@
 // The page's entry, on the engine. It starts the engine and each store in a Worker of its
-// own, and the location on the page's own thread, where the address is, and mounts them;
-// then it starts the chassis as the site's own store holds it (site/.glass), drawing by
+// own, and the location and the chassis's own store on the page's own thread, and mounts
+// them; then it starts the chassis as the site's own store holds it (site/.glass), drawing by
 // the renderer on this document. Nothing else: what the page shows, and what a press
 // opens, are the field's.
 //
@@ -9,15 +9,12 @@
 // and written to here, its head then the clone's own; where the site takes writes, as the
 // host on this machine does, each move is sent to it too, so an edit lands in the store on
 // disk (stores/strata/storage/browser.ts). The home is the reader's own, kept only in this
-// browser. The location, and what is pressed and an overlay's reader asks, are written to
-// too, the last kept only while the page is open.
+// browser. The location and the chassis's own store, what it catches, are written to too,
+// the last kept only while the page is open.
 
 import type { Engine } from "../engine/engine.ts";
-import { found } from "../language/shipped.ts";
 import { started } from "../chassis/web/start.ts";
 import { dom } from "../chassis/web/renderer.ts";
-import { reading } from "./busy.ts";
-import { buffer, shipped } from "../stores/buffer/buffer.ts";
 import { sameThread, workers } from "../runtime/runtime.ts";
 import { portChannel } from "../wire/port.ts";
 import { objectServedOn, serveObject } from "../wire/wire.ts";
@@ -29,6 +26,7 @@ const page = document.getElementById("glass")!;
 const engineCode = new URL("../engine/browser.ts", import.meta.url);
 const strataCode = new URL("../stores/strata/browser.ts", import.meta.url);
 const locationCode = new URL("../integrations/location/browser.ts", import.meta.url);
+const chassisCode = new URL("../chassis/web/store.ts", import.meta.url);
 
 // Each kept whole: once opened, what it holds is fetched in the background, its index first
 // and then its commits from the newest back, behind any read waiting, so moving within the
@@ -57,18 +55,14 @@ try {
   // The location takes every path of the origin, as a single-page app: the site serves
   // this page at each.
   await mount("location", served(await sameThread().run<Store>(locationCode, { scope: "origin" })));
-  // What is pressed, and what an overlay's reader asks, kept apart from the address: a
-  // buffer begun as the site ships it (site/input/.glass), so what names its holons finds them.
-  await mount("input", served(buffer(await shipped(await runtime.run<Store>(strataCode, published("input"))))));
-  const glass = await found((read) => engine.read(read));
+  // What the chassis catches, its own store, on the page's thread beside it.
+  await mount("chassis", served(await sameThread().run<Store>(chassisCode)));
 
   await started(page, "@site:chassis", {
     engine,
-    glass,
     // Each component's code as built at its path (build.ts).
     load: (path) => import(`/${path.replace(/\.tsx?$/, ".js")}`).then((module) => module.default),
     renderer: dom(document),
-    reading,
   });
 } catch (problem) {
   // The page could not be opened: said as a line, there being no chassis to draw it.

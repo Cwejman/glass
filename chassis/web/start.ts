@@ -6,22 +6,23 @@
 // draws from there, as the site's overlay does, shows it; nothing is drawn by the chassis
 // itself, and nothing is handled: what is shown follows from the presses held.
 //
-// Whoever starts it gives the field, how a component's code is loaded, and the renderer;
-// and is told when the page waits on reads.
+// The surface is the renderer's: the chassis tells it the title the configuration gives,
+// as it changes, and when what is shown waits on reads.
+//
+// Whoever starts it gives the engine, how a component's code is loaded, and the renderer;
+// what glass ships, the chassis depends on and finds itself.
 
 import type { Engine, Read } from "../../engine/engine.ts";
 import { isRecord, isRef, type Value } from "../../engine/read/values.ts";
-import { applying, type Glass } from "../../language/shipped.ts";
+import { applying, found, type Glass } from "../../language/shipped.ts";
 import { draw, type Drawer } from "./chassis.ts";
 import { realizedOn, type Load } from "./realized.ts";
 import type { Caught, Renderer } from "./renderer.ts";
 
 export type Starting = {
   engine: Pick<Engine, "read" | "subscribe" | "commit">;
-  glass: Glass;
   load: Load;
   renderer: Renderer;
-  reading?(busy: boolean): void;
 };
 
 // An input reserved, and, where it sets a value, the holon, its key and the value.
@@ -31,6 +32,7 @@ type Reserved = { input: string; sets?: string; key?: string; to?: Value };
 // by id, the inputs it reserves, the whole presses land in, and the type a press is of.
 type Configuration = {
   root: Read;
+  title?: Read;
   own: Pick<Drawer, "choose" | "fallback" | "problem">;
   reserves: Reserved[];
   lands: string;
@@ -43,15 +45,16 @@ type Configuration = {
 // A reservation may instead say it sets a value: the holon it names, by its route, its key
 // set to what it says, as / opens the reader's bar.
 export async function started(into: Element, configuration: string, given: Starting): Promise<() => void> {
-  const { engine, glass, load, renderer, reading } = given;
+  const { engine, load, renderer } = given;
   const read = (asked: Read) => engine.read(asked);
-  const { root, own, reserves, lands, press } = await configurationOf(read, glass, configuration);
+  const glass = await found(read);
+  const { root, title, own, reserves, lands, press } = await configurationOf(read, glass, configuration);
   const drawer: Drawer = {
     engine,
     glass,
     ...(await realizedOn(read, glass, "web", load)),
     ...own,
-    reading,
+    reading: (busy) => void renderer.busy(busy),
     outline: (place) => void renderer.outline(place),
   };
 
@@ -107,10 +110,19 @@ export async function started(into: Element, configuration: string, given: Start
   }
 
   const stop = await draw(into, root, drawer);
+  // The title, kept as it changes; a title that does not read is said, and none is set.
+  const untitled = title
+    ? await engine.subscribe(title, (answer) =>
+        "value" in answer && typeof answer.value === "string"
+          ? void renderer.title(answer.value)
+          : console.warn(`the title does not read: ${"problem" in answer ? answer.problem : "no text"}`),
+      )
+    : () => {};
   await renderer.reserve(reserves.map(({ input }) => input));
   const unsubscribe = await renderer.subscribe((caught) => void land(caught));
   return () => {
     unsubscribe();
+    untitled();
     void renderer.reserve([]);
     stop();
   };
@@ -141,6 +153,7 @@ async function configurationOf(read: Engine["read"], glass: Glass, route: string
   if (!isRef(landing ?? null)) throw new Error(`presses land nowhere: ${said.lands}`);
   return {
     root: { gives: { $ref: id("root") } },
+    ...(isRef(said.title ?? null) && { title: { gives: { $ref: (said.title as { $ref: string }).$ref } } }),
     own: { choose: id("choose"), fallback: id("fallback"), problem: id("problem") },
     reserves: (Array.isArray(reserves) ? reserves : []).flatMap((each) => {
       if (!isRecord(each) || typeof (each as Record<string, Value>).input !== "string") return [];

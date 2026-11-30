@@ -11,6 +11,10 @@
 //
 // It outlines a place it is asked to, a line over the drawing there, kept over it as the
 // page scrolls; and, of its own, with the command key held, the drawing under the pointer.
+//
+// The surface is its own: it says the document's title it is told, and, told the page waits
+// on reads, shows a thin line running along the top once a wait has lasted a moment, so a
+// quick one shows nothing.
 
 import { drawingsAt, type Outlined } from "./chassis.ts";
 import { isRef } from "../../engine/read/values.ts";
@@ -25,7 +29,14 @@ export type Renderer = {
   subscribe(listener: (caught: Caught) => void): Promise<() => void>;
   // A place outlined, or none.
   outline(place: Outlined | null): Promise<void>;
+  // The surface's title.
+  title(text: string): Promise<void>;
+  // Whether what is shown waits on reads.
+  busy(waiting: boolean): Promise<void>;
 };
+
+// So long a wait lasts before it is shown.
+const patience = 150;
 
 // Whether a key pressed is the one an input names.
 export function matches(keys: string, event: KeyboardEvent, mac = /Mac|iPhone|iPad/.test(navigator.platform)) {
@@ -100,6 +111,13 @@ export function dom(within: Document = document): Renderer & { dispose(): void }
     line.hidden = false;
   };
 
+  // The line showing the page waits.
+  const waiting = within.createElement("div");
+  waiting.className = "busy";
+  waiting.hidden = true;
+  within.body.append(waiting);
+  let lasting: ReturnType<typeof setTimeout> | undefined;
+
   const secondary = (event: MouseEvent) => {
     if (event.shiftKey || !reserved.includes("secondary")) return;
     event.preventDefault();
@@ -142,6 +160,14 @@ export function dom(within: Document = document): Renderer & { dispose(): void }
       asked = place && elementOf(place, within);
       lay();
     },
+    async title(text) {
+      within.title = text;
+    },
+    async busy(busy) {
+      clearTimeout(lasting);
+      if (busy) lasting = setTimeout(() => (waiting.hidden = false), patience);
+      else waiting.hidden = true;
+    },
     dispose() {
       within.removeEventListener("contextmenu", secondary);
       within.removeEventListener("keydown", keyed);
@@ -150,6 +176,8 @@ export function dom(within: Document = document): Renderer & { dispose(): void }
       removeEventListener("scroll", lay, true);
       removeEventListener("resize", lay);
       line.remove();
+      clearTimeout(lasting);
+      waiting.remove();
     },
   };
 }

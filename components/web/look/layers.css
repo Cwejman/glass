@@ -1,8 +1,7 @@
 /* Layers: the ground in the page's flow, as if nothing held it; each layer above it standing
    over the whole window, letting a press through wherever it draws nothing. */
 .layers,
-.layer.ground,
-.page {
+.layer.ground {
   display: contents;
 }
 .layer:not(.ground) {

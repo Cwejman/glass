@@ -1,0 +1,3 @@
+whole
+{"body":{"choose":{"$ref":"1M7Z0CF9HHJN00D"},"fallback":{"$ref":"1M760BANMFZJ000"},"lands":"@input:pressed","problem":{"$ref":"1M86ADH5NMQX000"},"reservations":[{"$holds":true,"$ref":"1M8P24GETCZF00D"},{"$holds":true,"$ref":"1M8P24GETCZF00E"},{"$holds":true,"$ref":"1M8P4B9RDVPS001"}],"root":{"$holds":true,"$ref":"1M8P24GETCZF007"},"title":{"$holds":true,"$ref":"1M8P24GETCZF001"}},"id":"1M8MZ7YCGQVH003","instance":["1M8MZ7YCGQVH000"],"name":"chassis"}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8P24GETCZF008"},{"$holds":true,"$ref":"1M8P24GETCZF00A"}]],"fn":{"$ref":"1M8P24D03ZP2006"},"offer":[{"$ref":"1M8MTWWFJVCR006"}]},"id":"1M8P24GETCZF007","instance":["1M7Z0CEYH385000"],"name":"root","store":"site","types":["use"]}
