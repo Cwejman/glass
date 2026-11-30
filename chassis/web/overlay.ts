@@ -18,8 +18,9 @@
 import type { Read } from "../../engine/engine.ts";
 import { draw, type Drawer } from "./chassis.ts";
 
-// Where an overlay is opened from: a point in the window, or an element.
-export type From = { x: number; y: number } | Element;
+// Where an overlay is opened from: a point in the window, an element, or the top of the
+// window, where what is opened by a key stands, centred, a tenth of the way down.
+export type From = { x: number; y: number } | Element | "top";
 
 export type Overlays = {
   // An overlay drawing the read, opened from where given; the function returned closes it.
@@ -57,10 +58,13 @@ export function placed(size: Size, from: Box, room: Size): { left: number; top: 
   };
 }
 
-const boxOf = (from: From): Box =>
-  from instanceof Element
-    ? from.getBoundingClientRect()
-    : { left: from.x, top: from.y, right: from.x, bottom: from.y };
+const boxOf = (from: From, size: Size): Box => {
+  if (from instanceof Element) return from.getBoundingClientRect();
+  if (from !== "top") return { left: from.x, top: from.y, right: from.x, bottom: from.y };
+  const left = (window.innerWidth - size.width) / 2;
+  const top = window.innerHeight / 10 - gap / 2;
+  return { left, top, right: left + size.width, bottom: top };
+};
 
 // What can be focused within an overlay, the first taken as it opens: what is typed into
 // before anything else.
@@ -98,7 +102,6 @@ export function overlays(given: Drawer, within: Element = document.body): Overla
   // An overlay opened from where given, filled by what is given, which says how to stop
   // what it filled it with.
   function framed(from: From, fill: (node: HTMLElement) => Promise<() => void>, onClose?: () => void) {
-    const box = boxOf(from);
     const returning = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const node = document.createElement("div");
     node.className = "overlay";
@@ -119,15 +122,16 @@ export function overlays(given: Drawer, within: Element = document.body): Overla
     };
     const drawn = new MutationObserver(focusing);
     drawn.observe(node, { childList: true, subtree: true });
+    // A box is fixed as it opens; the top of the window is found again by the size.
+    const opening = from instanceof Element ? boxOf(from, { width: 0, height: 0 }) : undefined;
     const place = () => {
-      const { left, top } = placed(
-        { width: node.offsetWidth, height: node.offsetHeight },
-        box,
-        { width: window.innerWidth, height: window.innerHeight },
-      );
+      const size = { width: node.offsetWidth, height: node.offsetHeight };
+      const { left, top } = placed(size, opening ?? boxOf(from, size), {
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
       node.style.left = `${left}px`;
       node.style.top = `${top}px`;
-
     };
     const sized = new ResizeObserver(place);
     sized.observe(node);

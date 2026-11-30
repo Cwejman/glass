@@ -1,0 +1,14 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8MZ7YCGQVH003"},{"$holds":true,"$ref":"1M8MTWWFJVCR006"},{"$holds":true,"$ref":"1M8MVH4JP8GJ000"}],"dependencies":[{"$holds":true,"$ref":"1M8MTWWFJVCR001"},{"$holds":true,"$ref":"1M8MTWWFJVCR002"},{"$holds":true,"$ref":"1M8MTWWFJVCR003"},{"$holds":true,"$ref":"1M8MVH4JP8GJ003"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8MTWWFJVCR000","instance":["1M75HB35AC75002"],"name":"site"}
+{"body":{"holds":[{"$holds":true,"$ref":"1M8MVH4JP8GJ001"},{"$holds":true,"$ref":"1M8MZ7YCGQVH00D"}]},"id":"1M8MVH4JP8GJ000","instance":[],"name":"bindings"}
+{"body":{"choose":{"$ref":"1M7Z0CF9HHJN00D"},"fallback":{"$ref":"1M760BANMFZJ000"},"keys":[{"$holds":true,"$ref":"1M8MZ7YCGQVH006"}],"layers":[{"$holds":true,"$ref":"1M8MZ7YCGQVH004"},{"$holds":true,"$ref":"1M8MZ7YCGQVH005"}],"problem":{"$ref":"1M86ADH5NMQX000"}},"id":"1M8MZ7YCGQVH003","instance":["1M8MZ7YCGQVH000"],"name":"chassis"}
+{"body":{"draws":{"$holds":true,"$ref":"1M8MTWWFJVCR004"}},"id":"1M8MZ7YCGQVH004","instance":["1M8MZ7YCGQVH001"],"name":"page"}
+{"body":{},"id":"1M8MZ7YCGQVH005","instance":["1M8MZ7YCGQVH001"],"name":"overlays"}
+{"body":{"keys":"mod+k","opens":"Reader(get(@asking:text, \"text\"))"},"id":"1M8MZ7YCGQVH006","instance":["1M8MZ7YCGQVH002"],"name":"the reader"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MZ7YCGQVH008"},"Glass",{"$holds":true,"$ref":"1M8MZ7YCGQVH00B"}],"fn":{"$ref":"1M734SKYDXQ200Z"}},"id":"1M8MZ7YCGQVH007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MZ7YCGQVH009"},""],"fn":{"$ref":"1M734SKYDXQ200R"}},"id":"1M8MZ7YCGQVH008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8MZ7YCGQVH00A"},""],"fn":{"$ref":"1M734SKYDXQ200Q"}},"id":"1M8MZ7YCGQVH009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M87J689KAAC006"},"q"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8MZ7YCGQVH00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8MZ7YCGQVH00C"},"Glass"]," · "],"fn":{"$ref":"1M734SKYDXQ200W"}},"id":"1M8MZ7YCGQVH00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M87J689KAAC006"},"q"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8MZ7YCGQVH00C","instance":["1M7Z0CEYH385000"]}
+{"body":{"from":{"$holds":true,"$ref":"1M8MZ7YCGQVH007"},"key":"text","to":{"$ref":"1M8MZ7YCGQVH00F"}},"id":"1M8MZ7YCGQVH00D","instance":[],"name":"title of the tab"}

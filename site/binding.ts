@@ -37,8 +37,11 @@ export async function binding(
       await engine.subscribe({ gives: { $ref: one.from, $holds: true } } as Read, async (answer) => {
         const given = valued(answer);
         const target = await holonOf(one.to);
-        if (!isRecord(given) || !target)
-          return console.warn(`a binding read nothing to give: ${"problem" in answer ? answer.problem : "no holon to give it to"}`);
+        // Whole, a body is given as a record; at a key, any value.
+        if ("problem" in answer || !target || (one.key === undefined && !isRecord(given)))
+          return console.warn(
+            `a binding read nothing to give: ${"problem" in answer ? answer.problem : target ? "no record to give it" : "no holon to give it to"}`,
+          );
         const now = (isRecord(target.body) ? target.body : {}) as Record<string, Value>;
         const body = one.key === undefined ? (given as Record<string, Value>) : { ...now, [one.key]: given };
         if (JSON.stringify(now) === JSON.stringify(body)) return;

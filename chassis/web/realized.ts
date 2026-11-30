@@ -2,31 +2,25 @@
 // names its code there, under realized, is drawn by that code's default export; and those
 // made of data, holding a body and no code, drawn by what their bodies give. Whoever
 // starts the chassis says how code is loaded, the page from what was built, a test from
-// the source, and which components the chassis draws for its own cases, by route.
+// the source.
 //
 // The code is named by its path from the repository's root, for now, until code is read
 // through git.
 
 import type { Engine } from "../../engine/engine.ts";
 import { isRef, type Value } from "../../engine/read/values.ts";
-import { applying, found, type Glass } from "../../language/shipped.ts";
+import { applying, type Glass } from "../../language/shipped.ts";
 import type { Drawer, Realization } from "./chassis.ts";
 
 // A component's code, by its path, loaded.
 export type Load = (path: string) => Promise<Realization>;
-
-// The components the chassis draws for its own cases: the one that chooses where several
-// could draw a value, the one drawing what no component takes by a type of the field, and
-// the one saying a problem in place of a drawing that failed.
-export type Own = { choose: string; fallback: string; problem: string };
 
 export async function realizedOn(
   read: Engine["read"],
   glass: Glass,
   surface: string,
   load: Load,
-  own: Own,
-): Promise<Pick<Drawer, "realized" | "names" | "composed" | keyof Own>> {
+): Promise<Pick<Drawer, "realized" | "names" | "composed">> {
   const asked = await read(
     applying(
       glass,
@@ -50,6 +44,5 @@ export async function realizedOn(
     realized: new Map(coded.map(({ id }, i) => [id, loaded[i]!])),
     names: new Map(each.map(({ id, name }) => [id, name])),
     composed: each.filter(({ code, made }) => !code && made !== null && made !== undefined).map(({ id }) => id),
-    ...(await found(read, own)),
   };
 }

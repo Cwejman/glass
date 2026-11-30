@@ -1,32 +1,27 @@
-// The page's entry, on the engine. It starts the engine and each store in a Worker of
-// its own, mounts the stores, finds what glass ships for it, gives the chassis the
-// components the field realizes on the web, and draws its root read,
-// written in the language: Reader, given what the address asks, its param q, as the
-// location projects it (integrations/location/location.ts): the site's root, as the
-// site's own store holds it (site/.glass), offering the site's theme beneath it, which the
-// components take.
+// The page's entry, on the engine. It starts the engine and each store in a Worker of its
+// own, and the location and the document on the page's own thread, where they are, mounts
+// them, keeps the site's bindings, and starts the chassis as the site's own store holds it
+// (site/.glass): its layers, the components for its own cases, and its keys. What the page
+// adds is its own: the place menu, the gesture the root reserves, and the bar showing it
+// busy.
 //
 // The site's stores are listed here, in its code. Each published store is the reader's
 // clone of it: its blobs fetched from the site, the whole once it opens, and kept in OPFS,
 // and written to here, its head then the clone's own; where the site takes writes, as the
 // host on this machine does, each move is sent to it too, so an edit lands in the store on
 // disk (stores/strata/storage/browser.ts). The home is the reader's own, kept only in this
-// browser; it and the location are written to too.
+// browser; it, the location, the document and what an overlay's reader asks are written to
+// too.
 
-import type { Engine, Read } from "../engine/engine.ts";
-
+import type { Engine } from "../engine/engine.ts";
 import { askingByKey } from "../components/web/asking.ts";
-import { applying, found, type Glass } from "../language/shipped.ts";
-import { draw } from "../chassis/web/chassis.ts";
-import { working } from "./busy.ts";
+import { found } from "../language/shipped.ts";
+import { started } from "../chassis/web/start.ts";
+import { reading } from "./busy.ts";
 import { placing } from "./place.tsx";
-import { overlays } from "../chassis/web/overlay.ts";
-import { keyed } from "../chassis/web/keys.ts";
 import { binding } from "./binding.ts";
 import { buffer } from "../stores/buffer/buffer.ts";
 import { begun } from "../stores/buffer/string.ts";
-import { isRecord } from "../engine/read/values.ts";
-import { realizedOn } from "../chassis/web/realized.ts";
 import { sameThread, workers } from "../runtime/runtime.ts";
 import { portChannel } from "../wire/port.ts";
 import { objectServedOn, serveObject } from "../wire/wire.ts";
@@ -40,10 +35,6 @@ const strataCode = new URL("../stores/strata/browser.ts", import.meta.url);
 const locationCode = new URL("../integrations/location/browser.ts", import.meta.url);
 const documentCode = new URL("../integrations/document/browser.ts", import.meta.url);
 
-// What the page draws: the site's root, as its own store holds it, with the theme it
-// offers (site/.glass).
-const root = "@site:root";
-
 // Each kept whole: once opened, what it holds is fetched in the background, its index first
 // and then its commits from the newest back, behind any read waiting, so moving within the
 // field soon waits on nothing fetched.
@@ -53,89 +44,39 @@ const published = (name: string) => ({
   whole: true,
 });
 
+// A store on the page's own thread, served to the engine over the wire.
+const served = (store: Store) => {
+  const { port1, port2 } = new MessageChannel();
+  serveObject(portChannel(port2), store);
+  return objectServedOn<Store>(portChannel(port1));
+};
+
 try {
   const runtime = workers();
   const engine = await runtime.run<Engine>(engineCode);
+  const mount = (name: string, store: Store) => engine.mount(name, store, { write: true });
 
   for (const name of ["glass", "components", "site", "wiki", "author", "paper", "paper-readings"])
-    await engine.mount(name, await runtime.run<Store>(strataCode, published(name)), { write: true });
-
-  await engine.mount("home", await runtime.run<Store>(strataCode, { folder: "home" }), { write: true });
-
+    await mount(name, await runtime.run<Store>(strataCode, published(name)));
+  await mount("home", await runtime.run<Store>(strataCode, { folder: "home" }));
+  // The location takes every path of the origin, as a single-page app: the site serves
+  // this page at each.
+  await mount("location", served(await sameThread().run<Store>(locationCode, { scope: "origin" })));
+  await mount("document", served(await sameThread().run<Store>(documentCode)));
+  // What an overlay's reader asks, kept apart from the address.
   const glass = await found((read) => engine.read(read));
-
-  // The browser's address and history, projected by the location on the page's own
-  // thread, where they are, and served to the engine over the wire. It takes every path
-  // of the origin, as a single-page app: the site serves this page at each.
-  const { port1, port2 } = new MessageChannel();
-  serveObject(portChannel(port2), await sameThread().run<Store>(locationCode, { scope: "origin" }));
-  await engine.mount("location", objectServedOn<Store>(portChannel(port1)), { write: true });
-
-  // The document, projected on the page's own thread, where it is, and served likewise.
-  const held = new MessageChannel();
-  serveObject(portChannel(held.port2), await sameThread().run<Store>(documentCode));
-  await engine.mount("document", objectServedOn<Store>(portChannel(held.port1)), { write: true });
-
-  // The site's bindings kept: the document's style given by the components' theme.
-  await binding(engine, glass, "@site:bindings");
-
-  // The tab says what is asked. A marked debt: the page keeps it in code until what keeps
-  // one value in step with another is designed.
-  const asked = await engine.read(applying(glass, "parse", 'get(@location:params, "q")'));
-  if (!("value" in asked)) throw new Error(asked.problem);
-  await engine.subscribe(asked.value as unknown as Read, (answer) => {
-    const asking = "value" in answer && typeof answer.value === "string" ? answer.value : "";
-    document.title = asking ? `${asking} · Glass` : "Glass";
-  });
-
-  const read = await engine.read(applying(glass, "parse", root));
-  if (!("value" in read)) throw new Error(`the page's read does not read: ${read.problem}`);
-
-  // The chassis, given the components the field realizes on the web, each loaded as built
-  // at its path (build.ts), and those it draws for its own cases.
-  const components = await realizedOn(
-    (read) => engine.read(read),
-    glass,
-    "web",
-    (path) => import(`/${path.replace(/\.tsx?$/, ".js")}`).then((module) => module.default),
-    { choose: "components:Choose", fallback: "components:Value", problem: "components:Problem" },
-  );
-  // What the page shows waiting on reads shows the page working.
-  let done = () => {};
-  const reading = (busy: boolean) => (busy ? (done = working()) : done());
-  await draw(page, read.value as unknown as Read, { engine, glass, ...components, reading });
-  // Overlays drawn by the same components, above the page; the place under the pointer
-  // outlined with the command key held, and a place pressed with the other button opened
-  // in one, its levels to the root, each to be edited.
-  const drawer = { engine, glass, ...components };
-  const layered = overlays(drawer);
-  placing(page, { drawer, overlays: layered, root: read.value as unknown as Read });
-
-  // What an overlay's reader asks, kept apart from the address: a string buffer of its
-  // own, on the page's thread, served to the engine over the wire as the location is.
-  const asking = new MessageChannel();
-  serveObject(portChannel(asking.port2), buffer());
-  await engine.mount("asking", objectServedOn<Store>(portChannel(asking.port1)), { write: true });
+  await mount("asking", served(buffer()));
   await engine.commit(begun("asking", glass));
 
-  // The keys the page answers, as the site holds them (site:Keys): each opens the
-  // expression it is given in an overlay, near the top of the window.
-  const bound = await engine.read(applying(glass, "parse", "holon(@site:Keys)"));
-  const said = "value" in bound ? await engine.read(bound.value as unknown as Read) : bound;
-  const body = "value" in said && isRecord(said.value) ? (said.value as Record<string, unknown>).body : null;
-  const bindings = isRecord(body as never) ? Object.entries(body as Record<string, unknown>) : [];
-  keyed(
-    bindings
-      .filter((binding): binding is [string, string] => typeof binding[1] === "string" && binding[0] !== "says")
-      .map(([keys, text]) => ({
-        keys,
-        act: async () => {
-          const opened = await engine.read(applying(glass, "parse", text));
-          if ("value" in opened && isRecord(opened.value))
-            layered.open(opened.value as unknown as Read, { x: Math.max(32, innerWidth / 2 - 352), y: innerHeight / 10 });
-        },
-      })),
-  );
+  await binding(engine, glass, "@site:bindings");
+  await started(page, "@site:chassis", {
+    engine,
+    glass,
+    // Each component's code as built at its path (build.ts).
+    load: (path) => import(`/${path.replace(/\.tsx?$/, ".js")}`).then((module) => module.default),
+    gestures: [placing],
+    reading,
+  });
   askingByKey(document);
 } catch (problem) {
   // The page could not be opened: said as a line, there being no chassis to draw it.
@@ -146,4 +87,3 @@ try {
 } finally {
   document.body.classList.remove("opening");
 }
-

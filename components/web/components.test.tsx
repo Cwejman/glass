@@ -71,11 +71,12 @@ describe("the page's read over glass, the interface shipped", () => {
     const { engine } = await shipped();
     const glass = await found((read) => engine.read(read));
     const own = await found((read) => engine.read(read), components);
-    const told = await realizedOn((read) => engine.read(read), glass, "web", load, {
-      choose: components.Choose,
-      fallback: components.Value,
-      problem: components.Problem,
-    });
+    const told = {
+      ...(await realizedOn((read) => engine.read(read), glass, "web", load)),
+      choose: own.Choose,
+      fallback: own.Value,
+      problem: own.Problem,
+    };
     const find = finder((read: Read) => engine.read(read), glass, [...told.realized.keys()], told.fallback);
     const parsed = async (text: string) => {
       const answer = await engine.read(applying(glass, "parse", text));

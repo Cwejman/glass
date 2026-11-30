@@ -1,0 +1,5 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8MVFKHR8GK004"},{"$holds":true,"$ref":"1M8MVFKHR8GK002"},{"$holds":true,"$ref":"1M8MZ7YCGQVH00F"}],"dependencies":[{"$holds":true,"$ref":"1M8MVFKHR8GK001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8MVFKHR8GK000","instance":["1M75HB35AC75002"],"name":"document"}
+{"body":{"holds":[{"$holds":true,"$ref":"1M8MVFKHR8GK003"},{"$holds":true,"$ref":"1M8MZ7YCGQVH00E"}]},"id":"1M8MVFKHR8GK002","instance":[],"name":"types"}
+{"body":{"says":"The document's title, as its tab says it."},"id":"1M8MZ7YCGQVH00E","instance":[],"mould":{"text":{"says":"What the tab says.","shape":"string"}},"name":"title"}
+{"body":{"text":""},"id":"1M8MZ7YCGQVH00F","instance":["1M8MZ7YCGQVH00E"],"name":"title"}
