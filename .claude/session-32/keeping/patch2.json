@@ -1,0 +1,72 @@
+[
+ {
+  "new": "Left to do",
+  "under": "1M8MWR3WDGFB001",
+  "flow": [
+   {
+    "list": [
+     "The page is still assembled in TypeScript, in `site/page.ts`: workers, mounts, overlays, keys, bindings and the tab's title. The big debt, and next: move it into the site's store, as intended (32/120).",
+     "A copy of a store in the browser does not see that its source's history was rewritten, so copies from before the relist break with \"Invalid typed array length\". To build: a copy checks that its history still lies in the site's, else lets it go and fetches again, warning of edits not sent (32/117). Until then, the browser pane's localhost:4330 and 4331 need their site data cleared.",
+     "The language has no syntax for an offer, a marked debt; the expression experience is to replace it (32/104).",
+     "The tab's title, to become a second binding.",
+     "The site's theme shows every number, not only what was changed, and an override cannot yet be dropped (32/76).",
+     "The theme's ranges were made before its units were agnostic; to look into.",
+     "Field shows the theme's unit name, length, not the web's.",
+     "The expression editor as pieces fitting together, not started (32/27).",
+     "Padding and rhythm, perhaps after the author's OpenLight rhythm design language, whose place the session could not find; a question for him (32/39).",
+     "Drag and drop, last; its spec stands at 32/36.",
+     "Overlay navigation, opening anything in an overlay, and collations, postponed (32/57).",
+     "Grid and canvas, not built.",
+     "The fixture `engine/uses/interface.ts` lacks the theme inputs the store now has.",
+     "Knowledge's design says none of this; only this brief does.",
+     "The branch, not reviewed and not on main.",
+     "The local server on port 4330 needs a restart to find the site and document stores."
+    ]
+   }
+  ]
+ },
+ {
+  "new": "Carried over the relist",
+  "under": "1M8MWR3WDGFB001",
+  "flow": [
+   "By the author's choice the thirty-fourth session's relist went first, and this branch was carried over it and rebased onto main (32/83). So `stores/strata/relist.ts` may go."
+  ]
+ },
+ {
+  "new": "Synthesis and layout, on record",
+  "under": "1M8MWR3WDGFB001",
+  "flow": [
+   "The author's take on synthesis: phase-based transport in place of gates and resets, which he holds an antipattern. A phase is a ramp, one per cycle, from which everything else is derived. A radial draws new phases on a phase; chains of functions shape a phase by ratio, offset and shape; a sampler is a buffer played by a phase; and every signal may be many at once (32/3). The session held that feedback needs a delay, where a function ends and a program in time begins (32/6).",
+   "Of layout, the session proposed list, grid and canvas as the primitives, layers likely the chassis's, and fidelity, as in the estate, as how a drawing answers the space it is given (32/20). The author corrected that a slot is no new holon: layout as data is just uses (32/25). A child may be fixed or grow, as its parent allows (32/21). None of it is settled."
+  ]
+ },
+ {
+  "new": "The site's own store, and the document as a store",
+  "under": "1M8MWR3WDGFB001",
+  "flow": [
+   "The site has a store of its own, `site/.glass`, holding its root, its theme, its keys and a binding. A binding is a holon saying: keep this holon given by that expression.",
+   "The document integration holds the browser's document, the page itself. It is made as the location is: a store shipping its own types and holons, never calling the engine. The session's first one took an engine and made its holons in script; the author called that an antipattern (32/92).",
+   "At his asking, the components' Theme also reaches the document through the field, as practice (32/114). A function in the language, `styles(theme)`, turns a theme into the web's styles, and a binding keeps the document's style given by it. It is mostly redundant, since the built `theme.css` gives the same (32/112)."
+  ]
+ },
+ {
+  "new": "The theme in the field",
+  "under": "1M8MWR3WDGFB001",
+  "flow": [
+   "The theme is a holon in the components' store. It holds the numbers the look's tokens held, and the stylesheet keeps none of its own. Its type gives each number a range and a unit no surface owns: a length, a size, a duration. The author held that the theme must not be CSS variables, since components and their types are the same on every surface; only the web's helper turns it into them (32/100).",
+   "Its view, Tuning, is made of data, with a knob beside each number. For a knob to commit, the way back had to reach through the view's lambda; a drawing now keeps what the lambda's names stood for. Offers came in from `recreate/reading-at-depth` for this, against 31/23, where nothing of that branch was to come.",
+   "A holon may lie over another: a key it does not hold is read from the one beneath. So the site has an empty theme at its root, lying over the components', holding only what is changed, and offered to everything beneath. Tuning is then WYSIWYG, and nothing reaches the repository (32/74, 32/106). Every component takes the offered theme and sets it on its own root node, by one helper. The session first wrapped the root in a component of its own, Themed; the author would have the theme go through the system, and Themed went (32/68, 32/74)."
+  ]
+ },
+ {
+  "new": "Editing where it is seen",
+  "under": "1M8MWR3WDGFB001",
+  "flow": [
+   "Right-click shows every use that drew the place pressed, from the page's root down to it, each a level. Each level is outlined on the page as you move to it, and the one chosen opens in an editor in an overlay, each value edited by Field, the component for one value. Cmd and hover outline what is under the pointer. It came from the author's feedback that right-click reached only the innermost holon, and that the session had taken drag and drop before expressions, the wrong order (32/39, 32/41). The old inspector is gone.",
+   "Beneath it, a component now proposes a value alone, and the way back finds the placeholder it fits by type, as owed since 23/17. The chassis has a layer of overlays, each placed where it was opened. List takes sizes, fixed, growing or fitting, with edges to drag. At the author's asking, the copies of the stores the page fetches can be written in the browser, and when served locally a change reaches the disk (32/47). Key commands live in the field."
+  ]
+ },
+ {
+  "says": "The matters of Session 32 beneath it, by weight, and what it left to do"
+ }
+]
