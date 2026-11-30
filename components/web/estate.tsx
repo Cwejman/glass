@@ -73,7 +73,10 @@ function holonAt(id: string, degree: Degree, io: IO, nest: Nest): Child {
   );
   const held = io.read(q`find(?p, [${ref(id)}, "$holds", ?p])`);
   const holds = new Set(Array.isArray(held) ? held.filter(isRef).map(({ $ref }) => $ref) : []);
-  const slots = keys.map(([key, inner]) => slotOf(key, inner, degree, holds, io, nest));
+  // A holon within a slot with one key says nothing by naming it.
+  const slots = keys.map(([key, inner]) =>
+    slotOf(degree === 1 && keys.length === 1 ? "" : key, inner, degree, holds, io, nest),
+  );
   if (degree === 0) slots.push(...bearingsOf(id, io, nest));
 
   return (
@@ -110,7 +113,10 @@ function slotOf(key: string, value: Value, degree: Degree, holds: Set<string>, i
   }
   if (Array.isArray(value) && value.length > 0 && value.every(isRef)) {
     const ids = value.map(({ $ref }) => $ref);
-    return slot(key, "key", ids.length > 24 ? 4 : ids.length > 6 ? 3 : 2, runOf(ids, degree, io, nest));
+    // A key its count already says, 38 sessions under sessions, is said once.
+    const counted = countedOf(ids.map((id) => saidAt(io, id) ?? undefined)) ?? "";
+    const label = key && counted.toLowerCase().includes(key.toLowerCase()) ? "" : key;
+    return slot(label, "key", ids.length > 24 ? 4 : ids.length > 6 ? 3 : 2, runOf(ids, degree, io, nest));
   }
   const text = textOf(value);
   if (text !== undefined) return slot(key, "key", text.length > 400 ? 4 : text.length > 120 ? 2 : 1, <p class="text">{text}</p>);
@@ -119,7 +125,7 @@ function slotOf(key: string, value: Value, degree: Degree, holds: Set<string>, i
 
 const slot = (key: string, kind: string, need: number, content: Child): Node => (
   <section class={`slot ${kind}`} data-need={need}>
-    <h3 class="key">{key}</h3>
+    {key && <h3 class="key">{key}</h3>}
     {content}
   </section>
 );
@@ -134,22 +140,62 @@ function runOf(ids: string[], degree: Degree, io: IO, nest: Nest, way = false): 
   return (
     <div class="run" data-whole={whole ? "yes" : "no"}>
       {counted && <p class="counted">{counted}</p>}
-      {!way && figureOf(members)}
+      {!way && figureOf(members, !rowed(members))}
       {!way && spreadOf(members)}
-      {whole ? (
-        <div class="wholes">{ids.map((id) => nest(id, 1))}</div>
-      ) : (
-        namesOf(members, io, way)
-      )}
+      {whole ? wholesOf(members, io, nest) : namesOf(members, io, way)}
     </div>
   );
 }
+
+// A few drawn whole, each as wide as what it holds asks; those that hold nothing gathered
+// in a line after them, by name, so none stands as an empty room.
+function wholesOf(members: { id: string; said?: Said }[], io: IO, nest: Nest): Node {
+  const holding = (said?: Said) =>
+    Object.entries(said?.body ?? {}).filter(([key, inner]) => key !== "says" && !isEmpty(inner)).length > 0;
+  const full = members.filter(({ said }) => holding(said));
+  const bare = members.filter(({ said }) => !holding(said));
+  return (
+    <div class="wholes-and">
+      <div class="wholes">
+        {full.map(({ id, said }) => (
+          <div class="whole-at" data-wide={said && sizeOf(said.body as Value) > 24 ? "yes" : "no"}>
+            {nest(id, 1)}
+          </div>
+        ))}
+      </div>
+      {bare.length > 0 && namesOf(bare, io, false)}
+    </div>
+  );
+}
+
+// Whether members are drawn a row each, each with what it holds beside its name.
+const rowed = (members: { said?: Said }[]) => {
+  const named = members.filter(({ said }) => said?.name);
+  return named.length > 0 && named.length <= 60;
+};
 
 // The members by name, those that have one: a name not given says nothing, and those
 // without one are already counted. The way to a place, every step, whatever it is called.
 function namesOf(members: { id: string; said?: Said }[], io: IO, way: boolean): Node | null {
   const shown = way ? members : members.filter(({ said }) => !said || said.name);
   if (!shown.length) return null;
+  // A row each, where few enough: its name, a bar of how much it holds on the run's one
+  // scale, and what it holds, counted by key.
+  if (!way && rowed(members)) {
+    const sizes = shown.map(({ said }) => (said ? sizeOf(said.body as Value) : 0));
+    const most = Math.max(1, ...sizes);
+    return (
+      <div class="rows">
+        {shown.map(({ id, said }, at) => (
+          <div class="row">
+            {memberOf(id, said, io)}
+            <i class="bar" style={`width: ${Math.max(2, Math.sqrt(sizes[at]! / most) * 100).toFixed(1)}%`} />
+            <span class="row-holds">{said ? holdsOf(said) : ""}</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
     <p class={way ? "members way" : "members"}>
       {shown.slice(0, named).map(({ id, said }) => memberOf(id, said, io))}
@@ -213,7 +259,7 @@ const plural = (word: string) =>
 // how much each holds, as a bar for each in order.
 // Each part is drawn only where it says something: when they were made, where many were
 // made across more than a day; how much each holds, where many hold unlike amounts.
-function figureOf(members: { id: string; said?: Said }[]): Node | null {
+function figureOf(members: { id: string; said?: Said }[], withHolds = true): Node | null {
   if (members.length < 8) return null;
   const births = members.map(({ id }) => bornOf(id));
   const first = Math.min(...births);
@@ -223,7 +269,7 @@ function figureOf(members: { id: string; said?: Said }[]): Node | null {
   const most = Math.max(...sizes);
   const least = Math.min(...sizes);
   const dated = span > 86_400_000;
-  const weighed = most > 0 && least < most * 0.6;
+  const weighed = withHolds && most > 0 && least < most * 0.6;
   if (!dated && !weighed) return null;
   return (
     <div class="figure" aria-hidden="true">
@@ -254,19 +300,25 @@ function figureOf(members: { id: string; said?: Said }[]): Node | null {
 function memberOf(id: string, said: Said | undefined, io: IO): Node {
   if (!said) return <span class="member">…</span>;
   const says = saysOf(said, io);
-  const holds = Object.entries(said.body)
-    .filter(([, inner]) => Array.isArray(inner) && inner.length > 0 && inner.every(isRef))
-    .map(([key, inner]) => `${(inner as Value[]).length} ${key}`);
+  const holds = holdsOf(said);
   return (
     <span class="member" tabindex="0" data-holon={id}>
       {nameOf(said, id)}
       <span class="tell" role="tooltip">
         <span class="tell-kind">{said.types.join(" · ")}</span>
         {says && <span class="tell-says">{says}</span>}
-        {holds.length > 0 && <span class="tell-holds">{holds.join(" · ")}</span>}
+        {holds && <span class="tell-holds">{holds}</span>}
       </span>
     </span>
   );
+}
+
+// What a holon holds, counted by key: 4 said · 1 sent.
+function holdsOf(said: Said): string {
+  return Object.entries(said.body)
+    .filter(([, inner]) => Array.isArray(inner) && inner.length > 0 && inner.every(isRef))
+    .map(([key, inner]) => `${(inner as Value[]).length} ${key}`)
+    .join(" · ");
 }
 
 // A value no key gives more form to: a number, a truth, a record's fields, or words.

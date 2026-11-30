@@ -310,3 +310,48 @@
 .estate .figure {
   grid-template-columns: 3.2rem minmax(0, 1fr);
 }
+
+/* Members a row each: the name, a bar of how much it holds on the run's one scale, and
+   what it holds, counted. */
+.estate .rows {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(3rem, 1fr) auto;
+  align-items: center;
+  gap: 2px var(--s3);
+  margin-top: var(--s1);
+}
+.estate .row {
+  display: contents;
+}
+.estate .row > .bar {
+  height: 0.35rem;
+  justify-self: start;
+  border-radius: 2px;
+  background: var(--link);
+  opacity: 0.4;
+}
+.estate .row > .row-holds {
+  color: var(--quiet);
+  font-size: var(--size-small);
+  white-space: nowrap;
+}
+.estate .row:hover > .bar {
+  opacity: 0.8;
+}
+
+/* A few drawn whole, the heavier wider; those holding nothing after them by name. */
+.estate .whole-at {
+  min-width: 0;
+}
+.estate .whole-at[data-wide="yes"] {
+  grid-column: span 2;
+}
+.estate .wholes-and > .members {
+  margin-top: var(--s3);
+}
+
+/* What a member tells, beside it rather than over the rows beneath. */
+.estate .tell {
+  top: -0.3rem;
+  left: calc(100% + 0.6rem);
+}
