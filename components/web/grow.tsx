@@ -12,6 +12,7 @@ export const grow: Realization = ([grown = null, said = null, theme = null], io)
     class="grow"
     style={themeStyle(io, theme)}
     aria-expanded={grown === true ? "true" : "false"}
+    title={typeof said === "string" ? said : ""}
     onClick={() => void io.propose(grown !== true)}
   >
     {typeof said === "string" ? said : ""}

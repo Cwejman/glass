@@ -32,3 +32,7 @@ A place always shows where it is held and what refers to it, counted and named l
 ## 6. Flat
 
 At rest, only rhythm and type: no borders and no surfaces, as OpenLight's design asks. Type sizes never shrink with nesting.
+
+## 7. A flat tiling of widgets
+
+*At the author's word, after lines and nested grounds were refused: cards do not nest, and a place is an estate shared, not drawn within drawings.* A place is one flat tiling of widgets. Every holon is the same widgets in the same order, so holons alike read alike and siblings are seen as siblings: who it is, its name and type, a square at its head; and a widget for each key, holons as squares filling a bar, a few as chips saying their names, words as a tile. Each holon's widgets are toned by its hue, a slice of its owner's, so what belongs together is seen together. Pressing a square or chip lays that holon's widgets into the same tiling, after its owner's, in its hue, never inside it; pressed again it goes. This supersedes the rows and wholes of §2 and §4. *Built.*

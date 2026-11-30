@@ -1,215 +1,157 @@
-/* Estate: a place filled with what exists there. Flat, as OpenLight's design asks: at
-   rest only rhythm and type, no borders and no surfaces; one edge marks what is only
-   pointed at, and a member pointed at tells more of itself. Type keeps its sizes under
-   nesting. Each slot says as much as its room allows: counted always, the figure and the
-   members where its width gives them room. */
+/* Estate: a place as one flat tiling of widgets. Tiles never nest: a holon grown from
+   another lays its own tiles into the same tiling, after its owner's, so what is drawn
+   within another estate flows into the tiling around it. Each tile is toned by the hue of
+   the holon it belongs to, so a holon's widgets, and the squares standing for what it
+   holds, are known as its own. Text keeps its size everywhere. */
 
 .estate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s3);
   min-width: 0;
 }
-
-/* The roots: each a place across the width, down the page. */
+/* What is drawn within an estate flows into its tiling. */
+.estate .estate,
+.estate .drawn,
+.estate .grown {
+  display: contents;
+}
+/* The roots: each a row of the tiling, down the page. */
 .estate.places {
   display: grid;
-  gap: var(--s7, 3.5rem);
+  gap: var(--s6, 2rem);
 }
-
-/* A place: its name, what it is, and what it says; then its keys as slots. */
-.estate .place > header,
-.estate .whole > header {
+.estate .estate-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--s1) var(--s3);
+  align-items: flex-start;
+  gap: var(--s3);
 }
-.estate .name {
+
+/* A tile: a widget of one holon, on a faint ground of its hue, its key or name at its top. */
+.estate .tile {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--s3) var(--s3) var(--s3);
+  border-radius: 8px;
+  background: hsl(var(--hue, 30) 50% 55% / 0.09);
+}
+.estate .tile.who {
+  width: 12rem;
+  min-height: 7rem;
+  background: hsl(var(--hue, 30) 50% 55% / 0.16);
+}
+.estate .tile.bar.narrow {
+  width: 15rem;
+}
+.estate .tile.bar.mid {
+  width: 24rem;
+}
+.estate .tile.bar.wide {
+  width: 36rem;
+}
+.estate .tile.words {
+  width: 18rem;
+}
+.estate .tile.words.long {
+  width: 32rem;
+}
+.estate .tile.figure {
+  width: 8rem;
+}
+
+.estate .who > .name {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.25;
-}
-.estate .estate .name {
-  font-size: 1rem;
-}
-.estate .kind {
-  color: var(--quiet);
-  font-size: var(--size-small);
-}
-.estate header > .says {
-  flex-basis: 100%;
-  margin: var(--s1) 0 0;
-  max-width: var(--measure);
-}
-.estate .whole > header > .says {
-  color: var(--quiet);
-}
-
-/* The slots fill the width, each as wide as what it holds asks, growing down as it needs. */
-.estate .slots {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
-  grid-auto-flow: row dense;
-  gap: var(--s5) var(--s6, 2rem);
-  margin-top: var(--s4);
-}
-.estate .estate .slots {
-  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
-  gap: var(--s3) var(--s4);
-  margin-top: var(--s2);
-}
-.estate .slot {
-  container: slot / inline-size;
-  min-width: 0;
-}
-.estate .wholes > *,
-.estate .whole {
-  min-width: 0;
-}
-.estate .slot[data-need="2"] {
-  grid-column: span 2;
-}
-.estate .slot[data-need="3"] {
-  grid-column: span 3;
-}
-.estate .slot[data-need="4"] {
-  grid-column: 1 / -1;
-}
-.estate .key {
-  margin: 0 0 var(--s1);
-  color: var(--quiet);
-  font-size: var(--size-small);
-  font-weight: normal;
-  letter-spacing: 0.03em;
-}
-.estate .bearing > .key {
-  font-style: italic;
-}
-
-/* A holon only pointed at, not held: one edge says it lives elsewhere. */
-.estate .slot.pointed > :not(.key) {
-  padding-left: var(--s3);
-  border-left: 1px solid var(--link);
-}
-
-/* A run: counted, its figure, its members. */
-.estate .counted {
-  margin: 0;
-  font-weight: 600;
-}
-.estate .figure {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: end;
-  column-gap: var(--s2);
-  row-gap: 3px;
-  margin: var(--s2) 0;
-  max-width: 34rem;
-}
-.estate .births {
-  position: relative;
-  height: 1.6rem;
-  border-bottom: 1px solid var(--hairline, rgb(127 127 127 / 0.3));
-}
-.estate .births > i {
-  position: absolute;
-  bottom: 0;
-  width: 1px;
-  height: 0.7rem;
-  background: var(--ink, currentColor);
-  opacity: 0.55;
-}
-.estate .births > .from,
-.estate .births > .to {
-  position: absolute;
-  top: 0;
-  color: var(--quiet);
-  font-size: 0.7rem;
-  line-height: 1;
-}
-.estate .births > .to {
-  right: 0;
-}
-
-.estate .members {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s1) var(--s3);
-  margin: var(--s1) 0 0;
-}
-.estate .members.way {
-  gap: var(--s1) var(--s2);
-}
-.estate .members.way > .member + .member::before {
-  content: "›";
-  margin-right: var(--s2);
-  color: var(--quiet);
-}
-.estate .wholes {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
-  gap: var(--s5) var(--s6, 2rem);
-  margin-top: var(--s2);
-}
-.estate .slot:has(> .run[data-whole="yes"]) {
-  grid-column: 1 / -1;
-}
-
-/* Less room, less said: narrow, what it holds counted alone; a little more, with its
-   figure; wider, with its members. */
-@container slot (max-width: 13rem) {
-  .estate .run > .figure {
-    display: none;
-  }
-}
-@container slot (max-width: 9rem) {
-  .estate .run > .members {
-    display: none;
-  }
-}
-
-/* A member pointed at tells more of itself, beside it, over what is beneath. */
-.estate .member {
-  position: relative;
-  cursor: default;
-  min-width: 0;
-  max-width: 100%;
   overflow-wrap: anywhere;
+  color: hsl(var(--hue, 30) 45% 30%);
 }
-.estate .member:hover,
-.estate .member:focus-visible {
-  color: var(--link);
-  outline: none;
+.estate .who > .kind {
+  display: block;
+  margin-top: 2px;
+  color: var(--quiet);
+  font-size: var(--size-small);
 }
-.estate .tell {
-  display: none;
-  position: absolute;
-  z-index: 5;
-  top: calc(100% + 0.3rem);
-  left: 0;
-  width: max-content;
-  max-width: 22rem;
-  padding: var(--s2) var(--s3);
-  background: var(--ground, Canvas);
-  color: var(--ink, CanvasText);
-  border: 1px solid var(--hairline, rgb(127 127 127 / 0.3));
-  border-radius: 6px;
-  white-space: normal;
+.estate .who > .says {
+  margin: var(--s2) 0 0;
   font-size: var(--size-small);
   line-height: 1.4;
-}
-.estate .member:hover > .tell,
-.estate .member:focus-visible > .tell {
-  display: grid;
-  gap: var(--s1);
-}
-.estate .tell-kind,
-.estate .tell-holds {
   color: var(--quiet);
 }
 
+.estate .key {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  margin: 0 0 var(--s2);
+  color: hsl(var(--hue, 30) 35% 35%);
+  font-size: var(--size-small);
+  font-weight: normal;
+}
+.estate .key > .counted {
+  color: var(--quiet);
+}
+
+/* What a key holds: squares filling the bar, each in its own slice of the holon's hue, its
+   name on pointing; a few as chips saying their names. Pressed, a square grows its holon. */
+.estate .squares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.estate .squares .square .grow {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 3px;
+  font-size: 0;
+  background: hsl(var(--hue) 50% 55% / 0.55);
+}
+.estate .squares .square .grow:hover,
+.estate .squares .square .grow:focus-visible {
+  background: hsl(var(--hue) 55% 45% / 0.9);
+  text-decoration: none;
+}
+.estate .squares .square[data-grown="yes"] .grow {
+  background: hsl(var(--hue) 55% 40%);
+  box-shadow: 0 0 0 2px hsl(var(--hue) 55% 40% / 0.3);
+}
+
+.estate .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.estate .chips .square {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s1);
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: hsl(var(--hue) 50% 55% / 0.16);
+}
+.estate .chips .square .grow {
+  font-weight: 600;
+  color: hsl(var(--hue) 45% 30%);
+}
+.estate .chips .square[data-grown="yes"] {
+  background: hsl(var(--hue) 50% 55% / 0.34);
+}
+.estate .square-kind {
+  color: var(--quiet);
+  font-size: 0.75rem;
+}
+
+.estate .made {
+  margin: var(--s2) 0 0;
+  color: var(--quiet);
+  font-size: var(--size-small);
+}
 .estate .text {
   margin: 0;
-  max-width: var(--measure);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
@@ -232,193 +174,20 @@
 }
 .estate .pairs dd {
   margin: 0;
-  font-variant-numeric: tabular-nums;
 }
 .estate .meta {
   color: var(--quiet);
   font-size: var(--size-small);
 }
 
-/* How a shared number spreads across alike holons. */
-
-.estate .strip-key {
-  font-weight: normal;
-  color: var(--quiet);
-  font-size: var(--size-small);
-  line-height: 1;
-}
-.estate .figure {
-  grid-template-columns: 3.2rem minmax(0, 1fr);
-}
-
-/* Members a row each: the name, a bar of how much it holds on the run's one scale, and
-   what it holds, counted. */
-.estate .rows {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  align-items: baseline;
-  gap: 2px var(--s4);
-  min-width: 0;
-  margin-top: var(--s2);
-}
-.estate .row {
-  display: contents;
-}
-.estate .row-whole {
-  grid-column: 1 / -1;
-  margin: var(--s2) 0 var(--s4);
-}
-.estate .row > .row-holds {
-  color: var(--quiet);
-  font-size: var(--size-small);
-  overflow-wrap: anywhere;
-}
-
-/* A few drawn whole, the heavier wider; those holding nothing after them by name. */
-.estate .whole-at {
-  min-width: 0;
-}
-.estate .whole-at[data-wide="yes"] {
-  grid-column: span 2;
-}
-.estate .wholes-and > .members {
-  margin-top: var(--s3);
-}
-
-/* What a member tells, beside it rather than over the rows beneath. */
-.estate .tell {
-  top: -0.3rem;
-  left: calc(100% + 0.6rem);
-}
-
-/* What grows a slot: what it says of itself, pressed in place. */
+/* What grows a square or a chip: pressed in place. */
 .grow {
   all: unset;
   cursor: pointer;
-  font-weight: 600;
-  color: var(--ink, inherit);
   overflow-wrap: anywhere;
 }
 .grow:hover,
 .grow:focus-visible {
-  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 0.2em;
-}
-.grow[aria-expanded="true"] {
-  color: var(--link);
-}
-.estate .rows .grow {
-  font-weight: normal;
-}
-
-/* When the members were made, in words, and a mark for each across that time. */
-.estate .made {
-  display: grid;
-  gap: 2px;
-  max-width: 34rem;
-  margin-top: var(--s2);
-}
-.estate .made-said,
-.estate .spread {
-  color: var(--quiet);
-  font-size: var(--size-small);
-  margin: 0;
-}
-.estate .spread {
-  margin-top: var(--s1);
-}
-.estate .made .births {
-  height: 0.7rem;
-}
-
-/* Whose each part is. Colour is laid as the rule's surface lays it: the place is the whole
-   wheel, each part holds a slice of what holds it, shared equally among its siblings, so
-   siblings stand in neighbouring hues of one family and a part's hue narrows toward one as
-   it nests. A part's rule runs across the top of all it holds, in its hue, so what it owns
-   stands beneath its own line, and its siblings beside it under their parent's. */
-.estate:not(.estate .estate) {
-  --hue: 30;
-  --span: 360;
-}
-.estate .place-at,
-.estate .slot,
-.estate .whole-at,
-.estate .row {
-  /* Siblings share what holds them, but never so thinly they cannot be told apart. */
-  --w: max(var(--span), 54);
-  --h: calc(var(--hue) + var(--span) / 2 - var(--w) / 2 + var(--w) * var(--i, 0) / var(--n, 1));
-  --s: calc(var(--w) / var(--n, 1));
-}
-.estate .place-at > *,
-.estate .slot > *,
-.estate .whole-at > *,
-.estate .row > * {
-  --hue: var(--h);
-  --span: var(--s);
-}
-.estate {
-  --mid: calc(var(--hue) + var(--span) / 2);
-  --tone: hsl(var(--mid) 48% 46%);
-  --tone-faint: hsl(var(--mid) 40% 50% / 0.35);
-}
-
-/* How a part shows it owns what it holds, three ways, chosen by data-own on the page's
-   root for now, to be weighed by the author: grounds, side-heads, or both. */
-
-/* Grounds: each holon lies on a ground of its own faint hue, and what it holds lies on
-   it, so a part is seen within what owns it. */
-:root:not([data-own]) .estate .place,
-[data-own="ground"] .estate .place,
-[data-own="both"] .estate .place,
-:root:not([data-own]) .estate .whole,
-[data-own="ground"] .estate .whole,
-[data-own="both"] .estate .whole {
-  padding: var(--s4);
-  border-radius: 10px;
-  background: hsl(var(--mid) 55% 55% / 0.07);
-}
-:root:not([data-own]) .estate .whole,
-[data-own="ground"] .estate .whole,
-[data-own="both"] .estate .whole {
-  padding: var(--s3);
-  background: hsl(var(--mid) 55% 55% / 0.09);
-}
-:root:not([data-own]) .estate .name,
-[data-own="ground"] .estate .name,
-[data-own="both"] .estate .name {
-  color: hsl(var(--mid) 45% 32%);
-}
-
-/* Side-heads: a key's name stands beside what it holds, not above it, so it owns its rows
-   by standing level with them. */
-[data-own="side"] .estate .slots,
-[data-own="both"] .estate .slots {
-  grid-template-columns: 1fr;
-}
-[data-own="side"] .estate .slot,
-[data-own="both"] .estate .slot {
-  display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr);
-  column-gap: var(--s4);
-  grid-column: 1 / -1;
-}
-[data-own="side"] .estate .slot > .key,
-[data-own="both"] .estate .slot > .key {
-  grid-column: 1;
-  grid-row: 1 / span 10;
-  text-align: right;
-  color: hsl(var(--mid) 40% 38%);
-}
-[data-own="side"] .estate .slot > :not(.key),
-[data-own="both"] .estate .slot > :not(.key) {
-  grid-column: 2;
-}
-[data-own="side"] .estate .wholes,
-[data-own="both"] .estate .wholes {
-  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
-}
-[data-own="side"] .estate .whole .slot,
-[data-own="both"] .estate .whole .slot {
-  grid-template-columns: 5.5rem minmax(0, 1fr);
 }
