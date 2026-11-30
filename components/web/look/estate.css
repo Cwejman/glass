@@ -65,6 +65,10 @@
   border-radius: 12px;
 }
 .estate .holon > .tile {
+  /* Each line of widgets fills the holon from outline to outline, so a divider always
+     runs the whole way: a widget's width is where it starts, and it grows into what its
+     line leaves. */
+  flex: 1 1 auto;
   box-shadow:
     -1px 0 0 0 var(--line),
     0 -1px 0 0 var(--line);
@@ -77,6 +81,7 @@
 }
 .estate .tile.who {
   width: 12rem;
+  flex-grow: 0;
 }
 .estate .tile.bar.narrow {
   width: 15rem;
@@ -219,6 +224,7 @@
   display: contents;
 }
 [data-estate="tiles"] .estate .holon > .tile {
+  flex: none;
   box-shadow: none;
   border-radius: 8px;
   background: oklch(var(--e-fill) var(--hue));
