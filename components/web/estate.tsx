@@ -20,13 +20,13 @@ import { q } from "../../language/shipped.ts";
 import { isDrawing, type IO, type Realization } from "../../renderers/dom/draw.ts";
 import { saidOf, titleOf, type Said } from "./summary.ts";
 
-// How far in a holon is read: whole, within one, and within that, said only.
-type Degree = 0 | 1 | 2;
-// So many of what an aspect holds are given a share; the rest are named in one.
-const shared = 6;
+// How far in a holon is read: whole, within one, within that, and said only.
+type Degree = 0 | 1 | 2 | 3;
+// So many of what an aspect holds are given a cell; the rest are named after them.
+const shared = 48;
 
 export const estate: Realization = ([given = null, degree = null, theme = null], io) => {
-  const at = (typeof degree === "number" ? Math.min(Math.max(degree, 0), 2) : 0) as Degree;
+  const at = (typeof degree === "number" ? Math.min(Math.max(degree, 0), 3) : 0) as Degree;
   const nest = nested(io);
   const root = at === 0 ? "estate room" : "estate";
   // Places given side by side, as the field's roots are: across the width, each as wide
@@ -110,8 +110,21 @@ function holonAt(id: string, degree: Degree, io: IO, nest: Nest): Child {
   if (read === undefined) return null;
   const said = saidOf(read);
   if (!said) return <p class="note">No store mounted here keeps this holon.</p>;
-  const says = saysOf(said, io);
-  const fields = Object.entries(said.body).filter(([key]) => !(key === "says" || (key === "text" && says)));
+  const says = saysOf(said, io) ?? (said.name ? undefined : valuesSaid(said));
+  const fields = Object.entries(said.body).filter(
+    ([key, inner]) => !(key === "says" || (key === "text" && says)) && !isEmpty(inner),
+  );
+  // Its bearings, where it is the place: what holds it, and what refers to it.
+  const bearings: [string, Value][] = [];
+  if (degree === 0) {
+    const wholes = io.read(q`wholes(${ref(id)})`);
+    const above = (Array.isArray(wholes) ? wholes.filter(isRef) : []).filter(({ $ref }) => $ref !== id);
+    if (above.length) bearings.push(["held in", above]);
+    const referring = io.read(q`${ref(id)} | in | map(e => e.from)`);
+    const from = Array.isArray(referring) ? [...new Set(referring.filter(isRef).map(({ $ref }) => $ref))] : [];
+    if (from.length) bearings.push(["referred to by", from.map((each) => ({ $ref: each }))]);
+  }
+  const aspects = [...fields, ...bearings];
 
   return (
     <article class="tile" data-holon={id} data-degree={degree}>
@@ -120,10 +133,10 @@ function holonAt(id: string, degree: Degree, io: IO, nest: Nest): Child {
         <span class="kind">{said.types.join(" · ")}</span>
       </header>
       {says && <p class="says">{says}</p>}
-      {fields.length > 0 && degree < 2 && (
+      {aspects.length > 0 && degree < 3 && (
         <div class="aspects">
           {tiled(
-            fields.map(([key, inner]) => ({
+            aspects.map(([key, inner]) => ({
               key,
               weight: aspectWeight(io, inner),
               drawn: () => valueAt(inner, degree, 0, io, nest),
@@ -151,20 +164,24 @@ function valueAt(value: Value, degree: Degree, level: number, io: IO, nest: Nest
     if (value.length === 0) return <span class="meta">none</span>;
     if (value.every((run) => typeof run === "string")) return <p class="text">{value.join("")}</p>;
     const holons = value.filter(isRef).map(({ $ref }) => $ref);
-    // Within a holon already within another, what it holds is said by name.
-    if (holons.length === value.length && degree >= 1)
+    // What it holds, each in a cell of its own, near square, saying as much as its cell
+    // has room for; furthest in, by name.
+    if (holons.length === value.length && degree >= 2)
       return <p class="names">{holons.map((id) => nameOf(io, id))}</p>;
     if (holons.length === value.length) {
-      const given = holons.slice(0, shared).map((id) => ({
-        weight: weightOf(io, id),
-        drawn: () => nest(id, (degree + 1) as Degree),
-      }));
       const rest = holons.slice(shared);
-      return tiled(
-        rest.length
-          ? [...given, { weight: Math.max(1, rest.length / 4), drawn: () => <p class="names">{rest.map((id) => nameOf(io, id))}</p> }]
-          : given,
-        level + 1,
+      const shown = holons.slice(0, shared);
+      const weights = shown.map((id) => weightOf(io, id));
+      const mean = weights.reduce((sum, weight) => sum + weight, 0) / weights.length;
+      return (
+        <div class={`cells degree-${degree + 1}`}>
+          {shown.map((id, at) => (
+            <div class="cell" style={weights[at]! > mean * 1.6 ? "grid-column: span 2; grid-row: span 2" : ""}>
+              {nest(id, (degree + 1) as Degree)}
+            </div>
+          ))}
+          {rest.length > 0 && <p class="names cell">{rest.map((id) => nameOf(io, id))}</p>}
+        </div>
       );
     }
     return (
@@ -216,6 +233,18 @@ function saysOf(said: Said, io: IO): string | undefined {
   const text = io.read(q`text(${first})`);
   return typeof text === "string" ? text.replace(/[*_`]/g, "") : undefined;
 }
+
+// What an unnamed holon that says nothing is: its short values, in a line.
+function valuesSaid(said: Said): string | undefined {
+  const values = Object.entries(said.body)
+    .filter(([, inner]) => typeof inner === "number" || (typeof inner === "string" && inner.length < 40))
+    .slice(0, 4)
+    .map(([key, inner]) => `${key} ${typeof inner === "number" ? inner.toLocaleString("en") : inner}`);
+  return values.length ? values.join(" · ") : undefined;
+}
+
+const isEmpty = (value: Value) =>
+  value === null || (Array.isArray(value) && value.length === 0) || (isRecord(value) && !isRef(value) && Object.keys(value).length === 0);
 
 function textOf(value: Value | undefined): string | undefined {
   if (typeof value === "string") return value || undefined;
