@@ -1,0 +1,130 @@
+{
+ "name": "A thirty-sixth session: Airlock, the main titles of Blade Runner 2099 rebuilt in TouchDesigner from an ontology of their frames and iterated by readers, and drawn again as a patch in glass on a phase",
+ "on": "2026-11-30",
+ "kept": "The author's words whole, as typed; the session's answers in substance, in its plain voice. It ran outside this repository, in the author's td folder, where Airlock stands; its briefs are copied to .claude/session-36/airlock.",
+ "voice": "A session of 2026-11-30, on Airlock and a patch on a phase",
+ "said": [
+  {
+   "order": 1,
+   "as": "typed",
+   "text": "Den är sjuk. Set up the MCP to work with touch designer. When you're ready for me to speak, for what's made, I'll speak."
+  },
+  {
+   "order": 2,
+   "as": "answered by the session",
+   "text": "It set up a bridge to TouchDesigner: the touchdesigner-mcp server registered with Claude Code, its component unpacked into the author's td folder, TouchDesigner opened; and it asked him to drag the component into the project."
+  },
+  {
+   "order": 3,
+   "as": "typed",
+   "text": "I won't make any pause. I want to be able to speak and you make. My instructions have been clear."
+  },
+  {
+   "order": 4,
+   "as": "answered by the session",
+   "text": "It asked for control of TouchDesigner's window, to place the component itself; the request was cut off."
+  },
+  {
+   "order": 5,
+   "as": "typed",
+   "text": "You know have screen access because you asked for it."
+  },
+  {
+   "order": 6,
+   "as": "answered by the session",
+   "text": "It placed the component itself, opening it in TouchDesigner as a document, found the bridge answering, and saved the project as main.toe in the td folder, so the bridge loads with it."
+  },
+  {
+   "order": 7,
+   "as": "typed",
+   "text": "I want you now to utilize my glass repository. I want you to read the README and you'll use the engine and you'll read the knowledge. And with the secrets and the values in there, I ask you to look upon graphics such as the ones in the Blade Runner intro. It has a tremendous quality. Now, my description of looks won't be sufficient for you to make something look that way. Rather, you are to ontologically think in terms of how you systemize what you make. What's your brief but best take on what the content of the Blade Runner series intro is? Are you aware of that?"
+  },
+  {
+   "order": 8,
+   "as": "answered by the session",
+   "text": "It read the README and asked the engine for Knowledge, reading the design, How we work with the rule, and the words, and skimming the rest. It gave its take on the openings of the 1982 film and of 2049: a world as light passing through atmosphere, witnessed by an eye whose humanity is the question; one unit of light repeated without end, the medium giving depth, rare events in a steady field, and the eye. It proposed building that as types and pure functions."
+  },
+  {
+   "order": 9,
+   "as": "typed",
+   "text": "I did really quite strictly communicate that it's 2099, the series. I need to know if you're able to conceive what that intro actually do have. Because if not, we're going to have to choose a different route."
+  },
+  {
+   "order": 10,
+   "as": "answered by the session",
+   "text": "It said it could not: Blade Runner 2099 came out on 2026-11-25, after what it knows, and it cannot watch video; anything it said of the series' intro would be made up. It proposed stills."
+  },
+  {
+   "order": 11,
+   "as": "typed",
+   "text": "When streming that is not possible"
+  },
+  {
+   "order": 12,
+   "as": "answered by the session",
+   "text": "It found the main titles published by their makers, Antibody, outside the stream, and read their account and five official stills. It read them as no world but matter as an instrument reads it, through worn video and a soft lens, and named what they are made of: matter, lanes, a fold, a spectrum, a signal, a readout, a title."
+  },
+  {
+   "order": 13,
+   "as": "typed",
+   "text": "So given this, and the idea about reading the knowledge hold on and its values, you're to build up on that by doing extensive work to collect and make sure that you work along the best practices and therefore the anti-practices and the anti-patterns. You have to have a strong systemic understanding of what is pure and harmonizes with the way the system works and what doesn't. Because you are to ontologically understand, systematically understand the elements, the components of which the composition is built on. Those components can be on a certain detail, or they can be on a higher level, where it matters in its most important characteristics, and so on. This type of understanding is something that the knowledge holder already holds and could bounce off together and compound with your own research of what is best practices and anti-patterns. Then you're to create something like it. Naturally, it's something moving, not something static. Naturally, something with parameters as to its expression. And those parameters then are part in what I said, the most higher order wins, the higher level of the ontology of what is systemized and visible."
+  },
+  {
+   "order": 14,
+   "as": "answered by the session",
+   "text": "It gathered TouchDesigner's practices and anti-patterns, and wrote an ontology of the frames: their elements in the order they stand on each other, and macros above them laid by how much of the image each carries. It sent the ontology to free critics."
+  },
+  {
+   "order": 15,
+   "as": "typed",
+   "text": "We trust that from here you take your responsibility under the process philosophy of the knowledge that you hold, and that's only when it's been severely iterated upon, because one inference pass is never enough. There must be reasoning, there must be ontological reasoning, systemized reasoning, subagents, rubber ducks, quality tests. And then once that's there, I will give it a review."
+  },
+  {
+   "order": 16,
+   "as": "answered by the session",
+   "text": "In four rounds it built Airlock in TouchDesigner: eight elements in a chain, each one law, a shader on disk, the network built from nothing by one script, a path through five looks, and tests. Each round set the five looks beside the five stills and was read by agents who had not built it: two free critics and a fresh head on the ontology, three critiques of the renders, and a review of the code against glass's values. Where a law was wrong it was rewritten, not tuned: black became a shape made by a fold's void and the cells; the fold became a law of the domain, so only shape folds; colour became dye, running in a direction; softness moved into the matter, the cut kept sharp; the tape's smear was made visible. It ran at 4.8 ms a frame. What stayed open: real footage, the wordmark, motion never seen, and two looks still more regular than their stills."
+  },
+  {
+   "order": 17,
+   "as": "typed",
+   "text": "Give some ability to see results as you progress"
+  },
+  {
+   "order": 18,
+   "as": "answered by the session",
+   "text": "It sent the stills beside their renders and the path in motion, and opened a viewer of the output in TouchDesigner."
+  },
+  {
+   "order": 19,
+   "as": "typed",
+   "text": "Ok, now, give a visualisation, structurally graphically of the holons that this patch is made of, at the right level of fidelity, the right assencion in the gradient of the holarchy"
+  },
+  {
+   "order": 20,
+   "as": "answered by the session",
+   "text": "It drew Airlock's holarchy at two levels: the whole; the look, the path and the clock that steer, above a chain of eight elements through which the field flows, seven pure and the screen alone holding the past; each element's finer parameters one level below."
+  },
+  {
+   "order": 21,
+   "as": "typed",
+   "text": "Could you come up with this same result but implemented thourght the reacteative field system of glass? Then under those principles and values, as something liek a clock doesnt resonate with me, read the full utterances of the session from a few days ago where i explain how i see synth patches being built in this system"
+  },
+  {
+   "order": 22,
+   "as": "answered by the session",
+   "text": "It read 32/3 to 32/8 and 31/15 to 31/17 whole and drew Airlock again as a patch in glass. A master phase stands where the clock stood, all time derived from it by ratio, offset and shape, nothing kept in step. The path becomes a radial of looks drawn on the phase; the macros knobs, number holons each with its identity; the elements pure functions, field to field, realized per chassis; lanes many at once by a spread; the screen's afterglow the one program in time. It named what glass lacks: live values at the rate of frames, values offered down to a chassis of another kind, a knob, a node view; and a first proof, five knobs, one phase and one function drawn on a canvas."
+  },
+  {
+   "order": 23,
+   "as": "typed",
+   "text": "Ok, but then you needs a webgl renderer to plug into in a field based expression. Another sessoin should of made the renderer decouplked from the chassis now. Even better you persist yourself as a session in the system jus tlike the others have and i can recreate you in the directory of that project"
+  },
+  {
+   "order": 24,
+   "as": "answered by the session",
+   "text": "It kept the session: its record in the author's store, Airlock's briefs beside it in .claude/session-36, and its brief in Knowledge under Sessions, read back by a fresh head and a reader holding the session until settled."
+  }
+ ],
+ "paths": [],
+ "letGo": []
+}
