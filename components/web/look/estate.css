@@ -34,11 +34,11 @@
   gap: var(--s4);
   min-width: 0;
 }
-/* What is drawn within an estate flows into its tiling. */
+/* An estate drawn within another is a region of the cell it is drawn in. */
 .estate .estate,
-.estate .drawn,
-.estate .grown {
-  display: contents;
+.estate .drawn {
+  display: block;
+  min-width: 0;
 }
 .estate.places {
   display: grid;
@@ -126,6 +126,82 @@
 }
 .estate .tile.figure {
   width: 8rem;
+}
+.estate .tile.bar.open {
+  flex-basis: 100%;
+}
+
+/* What a key holds, as regions of its cell divided by lines: each its name and what it
+   holds; grown, the holon drawn whole within it, across the cell. The lines are each
+   region's own edge at its left and top, clipped at the edge of the regions. */
+.estate .regions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
+  overflow: hidden;
+  margin: 0 calc(-1 * var(--s4)) calc(-1 * var(--s3));
+  border-top: 1px solid var(--line);
+}
+.estate .region {
+  min-width: 0;
+  padding: var(--s2) var(--s4);
+  box-shadow:
+    -1px 0 0 0 var(--line),
+    0 -1px 0 0 var(--line);
+}
+.estate .region[data-grown="yes"] {
+  grid-column: 1 / -1;
+  padding-bottom: var(--s3);
+}
+.estate .region-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  margin: 0;
+}
+.estate .region-head .grow {
+  font-weight: 600;
+  color: oklch(var(--e-ink) var(--hue));
+}
+.estate .region[data-grown="yes"] > .region-head .grow {
+  color: oklch(var(--e-mark-strong) var(--hue));
+}
+.estate .region-kind {
+  color: var(--quiet);
+  font-size: 0.75rem;
+}
+.estate .region-holds {
+  margin: 2px 0 0;
+  color: var(--quiet);
+  font-size: var(--size-small);
+}
+.estate .region.grown {
+  margin: var(--s3) calc(-1 * var(--s4)) calc(-1 * var(--s3));
+  padding: var(--s2) var(--s4) var(--s3);
+  border-top: 1px solid var(--line);
+  box-shadow: none;
+}
+
+/* A holon within another: no outline, no edge to be named on; its name heads its region
+   and its keys divide it, as the place's divide the place. */
+.estate .estate .estate-holon {
+  margin: var(--s2) 0 0;
+  border: none;
+  border-radius: 0;
+}
+/* Its region already says its name, so within another it is not said again. */
+.estate .estate .estate-holon > .who {
+  display: none;
+}
+.estate .estate .estate-holon > .says {
+  margin: var(--s1) 0 var(--s2);
+}
+.estate .estate .estate-holon > .widgets {
+  margin: 0 calc(-1 * var(--s4));
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.estate .estate .tile {
+  padding: var(--s2) var(--s4);
 }
 
 .estate .who > .name {

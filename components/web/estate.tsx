@@ -6,9 +6,10 @@
 //   for each key, a widget shaped by what it holds: holons as squares filling a bar, each
 //   in its slice of the holon's hue; words as a tile of words; a number as a figure.
 //
-// Pressing a square grows that holon: its widgets are laid into the same tiling, after its
-// owner's, in the square's hue, never inside it. Pressed again it goes. What is grown is
-// held in the field, in the site's reading, so a press is a change like any other.
+// What a key holds is drawn within its cell, as regions of it divided by lines, never as
+// cards on it: pressing a region grows its holon whole within it, its own keys dividing it
+// further, and so on as deep as one presses. Pressed again it goes. What is grown is held
+// in the field, in the site's reading, so a press is a change like any other.
 //
 // It draws a holon no component more particular takes, so it stands where the fallback
 // does; given the field's roots, each is a row of the tiling, in its slice of the wheel.
@@ -74,10 +75,10 @@ function tiling(io: IO): Tiles {
   };
 }
 
-// A holon's widgets, laid flat and held together as one holon, named on its edge: who it
-// is heads the whole of it, never a cell among its widgets; what it says runs across its
-// top; then a widget for each key, divided from each other; then each holon grown from it, after it and beside it, never inside it,
-// each in its square's hue.
+// A holon, named on its edge where it is the place, its name heading it where it lies
+// within another: what it says across its top, then a widget for each key, divided from
+// each other by lines. Within another holon it is a region of its owner's cell, never a
+// card on it, its keys dividing it further.
 function holonTiles(id: string, hue: number, io: IO, tiles: Tiles): Child {
   const said = saidAt(io, id);
   if (said === undefined) return null;
@@ -86,10 +87,9 @@ function holonTiles(id: string, hue: number, io: IO, tiles: Tiles): Child {
   const keys = Object.entries(said.body).filter(
     ([key, inner]) => !(key === "says" || (key === "text" && says)) && !isEmpty(inner),
   );
-  const grownFrom: { id: string; hue: number }[] = [];
-  const widgets = keys.map(([key, inner]) => widgetOf(id, key, inner, hue, io, tiles, grownFrom));
+  const widgets = keys.map(([key, inner]) => widgetOf(id, key, inner, hue, io, tiles));
 
-  return [
+  return (
     <div class="estate-holon" style={toned(hue)} data-holon={id}>
       <header class="who">
         <h2 class="name">{nameOf(said, id)}</h2>
@@ -97,55 +97,75 @@ function holonTiles(id: string, hue: number, io: IO, tiles: Tiles): Child {
       </header>
       {says && <p class="says">{says}</p>}
       {widgets.length > 0 && <div class="widgets">{widgets}</div>}
-    </div>,
-    ...grownFrom.map((each) => (
-      <div class="grown" style={toned(each.hue)}>
-        {tiles.holon(each.id, each.hue)}
-      </div>
-    )),
-  ];
+    </div>
+  );
 }
 
-// A key's widget, shaped by what it holds: holons as squares filling a bar, one holon as
-// who it is, words as a tile, a number as a figure, a record as its pairs.
-function widgetOf(
-  owner: string,
-  key: string,
-  value: Value,
-  hue: number,
-  io: IO,
-  tiles: Tiles,
-  grownFrom: { id: string; hue: number }[],
-): Node {
+// So many members a key shows as regions of its cell; past that, as squares filling a bar.
+const regions = 40;
+
+// A key's widget, shaped by what it holds. Holons are regions of its cell, divided by
+// lines, each its name and what it holds; pressed, a region grows: the holon is drawn
+// whole within it, in place, its own keys dividing it further, and the cell takes the
+// whole width of its owner to hold it. Many holons are squares filling a bar, a square
+// pressed growing its holon within the cell beneath the bar. Words are a tile, a number a
+// figure, a record its pairs.
+function widgetOf(owner: string, key: string, value: Value, hue: number, io: IO, tiles: Tiles): Node {
   const ids = Array.isArray(value) && value.every(isRef) ? value.map(({ $ref }) => $ref) : isRef(value) ? [value.$ref] : [];
   if (ids.length) {
     const members = ids.map((id) => ({ id, said: saidAt(io, id) ?? undefined }));
     const counted = countedOf(members.map(({ said }) => said));
-    const wide = ids.length > 24 ? "wide" : ids.length > 6 ? "mid" : "narrow";
-    // A chip says its kind only where its siblings are of other kinds.
     const alike = new Set(members.map(({ said }) => said?.types[0])).size === 1;
+    const many = ids.length > regions;
+    let open = false;
+    const drawn = members.slice(0, squares).map(({ id, said }, at) => {
+      const its = hue - spread / 2 + (spread * (at + 0.5)) / Math.min(ids.length, squares);
+      const called = said ? (said.name ?? valuesSaid(said) ?? titleOf(said, id)) : "…";
+      const grow = tiles.grow(`${owner}/${key}/${id}`, called);
+      if (grow.grown) open = true;
+      return { id, said, its, ...grow };
+    });
+    const width = open ? "open" : ids.length > 24 ? "wide" : ids.length > 6 ? "mid" : "narrow";
     return (
-      <section class={`tile bar ${wide}`} style={toned(hue)}>
+      <section class={`tile bar ${width}`}>
         <h3 class="key">
           {key}
           {counted && <span class="counted">{counted}</span>}
         </h3>
-        <div class={ids.length <= 8 ? "chips" : "squares"}>
-          {members.slice(0, squares).map(({ id, said }, at) => {
-            const its = hue - spread / 2 + (spread * (at + 0.5)) / Math.min(ids.length, squares);
-            const called = said ? (said.name ?? valuesSaid(said) ?? titleOf(said, id)) : "…";
-            const { grown, drawn } = tiles.grow(`${owner}/${key}/${id}`, called);
-            if (grown) grownFrom.push({ id, hue: its });
-            return (
-              <span class="square" style={toned(its)} data-grown={grown ? "yes" : "no"}>
-                {drawn}
-                {ids.length <= 8 && !alike && said && <span class="square-kind">{said.types[0] ?? ""}</span>}
-              </span>
-            );
-          })}
-          {ids.length > squares && <span class="meta">{`and ${(ids.length - squares).toLocaleString("en")} more`}</span>}
-        </div>
-        {madeOf(members)}
+        {many ? (
+          [
+            <div class="squares">
+              {drawn.map(({ its, grown, drawn }) => (
+                <span class="square" style={toned(its)} data-grown={grown ? "yes" : "no"}>
+                  {drawn}
+                </span>
+              ))}
+              {ids.length > squares && (
+                <span class="meta">{`and ${(ids.length - squares).toLocaleString("en")} more`}</span>
+              )}
+            </div>,
+            madeOf(members),
+            ...drawn
+              .filter(({ grown }) => grown)
+              .map(({ id, its }) => <div class="region grown">{tiles.holon(id, its)}</div>),
+          ]
+        ) : (
+          <div class="regions">
+            {drawn.map(({ id, said, its, grown, drawn }) => (
+              <div class="region" style={toned(its)} data-grown={grown ? "yes" : "no"}>
+                <p class="region-head">
+                  {drawn}
+                  {!alike && said && <span class="region-kind">{said.types[0] ?? ""}</span>}
+                </p>
+                {grown ? (
+                  tiles.holon(id, its)
+                ) : (
+                  said && holdsOf(said) && <p class="region-holds">{holdsOf(said)}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </section>
     );
   }
@@ -170,6 +190,14 @@ function widgetOf(
       {plain(value)}
     </section>
   );
+}
+
+// What a holon holds, counted by key: 4 said · 1 sent.
+function holdsOf(said: Said): string {
+  return Object.entries(said.body)
+    .filter(([, inner]) => Array.isArray(inner) && inner.length > 0 && inner.every(isRef))
+    .map(([key, inner]) => `${(inner as Value[]).length} ${key}`)
+    .join(" · ");
 }
 
 // A holon's hue, for the look to tone its widgets by.
