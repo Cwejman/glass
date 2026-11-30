@@ -2,7 +2,7 @@
 // is drawn as the same widgets, in the same order, so holons alike read alike and siblings
 // are seen as siblings:
 //
-//   who it is, its name and type, a square at the head of its widgets;
+//   who it is, its name and type, set on the edge of the holon, heading all of it;
 //   for each key, a widget shaped by what it holds: holons as squares filling a bar, each
 //   in its slice of the holon's hue; words as a tile of words; a number as a figure.
 //
@@ -74,8 +74,9 @@ function tiling(io: IO): Tiles {
   };
 }
 
-// A holon's widgets, laid flat and held together as one holon: who it is, then a widget
-// for each key; then each holon grown from it, after it and beside it, never inside it,
+// A holon's widgets, laid flat and held together as one holon, named on its edge: who it
+// is heads the whole of it, never a cell among its widgets; what it says runs across its
+// top; then a widget for each key, divided from each other; then each holon grown from it, after it and beside it, never inside it,
 // each in its square's hue.
 function holonTiles(id: string, hue: number, io: IO, tiles: Tiles): Child {
   const said = saidAt(io, id);
@@ -89,13 +90,13 @@ function holonTiles(id: string, hue: number, io: IO, tiles: Tiles): Child {
   const widgets = keys.map(([key, inner]) => widgetOf(id, key, inner, hue, io, tiles, grownFrom));
 
   return [
-    <div class="holon" style={toned(hue)} data-holon={id}>
-      <section class="tile who">
+    <div class="estate-holon" style={toned(hue)} data-holon={id}>
+      <header class="who">
         <h2 class="name">{nameOf(said, id)}</h2>
         <span class="kind">{said.types.join(" · ") || "holon"}</span>
-        {says && <p class="says">{says}</p>}
-      </section>
-      {widgets}
+      </header>
+      {says && <p class="says">{says}</p>}
+      {widgets.length > 0 && <div class="widgets">{widgets}</div>}
     </div>,
     ...grownFrom.map((each) => (
       <div class="grown" style={toned(each.hue)}>
