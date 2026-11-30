@@ -13,7 +13,7 @@ A key is a relation, so the key decides how what it holds is drawn, never each h
 A slot takes the richest of these its room allows. Nothing is drawn smaller, and no text is cut short to fit.
 
 - **Counted.** What the key holds, said as what it is: 60 sessions, 80 functions.
-- **A figure.** Where the data gives one, computed from the field and never invented: when each was made, as a strip across time, since every id carries its birth; how much each holds, as bars.
+- **When and how.** Where it says something, in words: when they were made, from the first day to the last, every id carrying its birth; and how a number alike holons share spreads, 11 at 1 · 56 at 2 · 51 at 3. Bars that could not be read were taken out, at the author's word.
 - **The members,** by name.
 - **Whole.** What a single reference reaches, drawn where it is referred to.
 
@@ -21,9 +21,9 @@ A slot takes the richest of these its room allows. Nothing is drawn smaller, and
 
 The place gives its width down, and each slot asks for room by what it holds; its height grows with what it shows. A slot with more room takes a richer form.
 
-## 4. Seeing more without growing
+## 4. Growing and contracting
 
-Pointing at a member tells what it is, its words and what it holds, in place, as the surface's tooltip is to grow into an overlay. Growing and contracting, held in the field, comes after: it needs the chassis's store, so it is built with the session rebuilding the chassis.
+A run is contracted at first: it says what it holds, counted, and when and how, where that says something. Pressed, it grows: a row for each member, its name and what it holds, counted by key. A member pressed grows whole in place beneath its row, its own keys again contracted, and pressed again it goes. What is grown is held in the field, a holon of the site's reading, by the place and key, so a press is a change like any other; the component Grow draws what a slot says of itself as the press. A member pointed at says its words. *Built. The chassis had to learn to walk a drawing back from the read that gave it, a few lines in its renderer, to be weighed with the session rebuilding the chassis.*
 
 ## 5. Bearings
 

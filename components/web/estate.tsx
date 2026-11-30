@@ -1,18 +1,17 @@
 // An estate: a place filled with what exists there. Each key of a holon is a slot, and the
 // key decides how what it holds is drawn: what it refers to is drawn where it is referred
-// to, never a link to follow. A slot says as much of what it holds as its room allows,
-// each form saying what is there and none drawn smaller:
+// to, never a link to follow. Each form says what is there, in words, never drawn smaller:
 //
-//   counted, what it holds said as what it is, 60 sessions;
-//   a figure, where the data gives one: when each was made, as a strip across time, every
-//   id carrying its birth, and how much each holds, as bars;
-//   the members, by name, each telling more of itself when pointed at;
-//   whole, what a single reference reaches, drawn in place.
+//   at the place itself, a few held are each drawn whole, saying their own keys;
+//   else a run is contracted: counted, 38 sessions, and, where it says something, when
+//   they were made and how a number they share spreads;
+//   pressed, it grows: a row for each member, its name and what it holds, counted by key;
+//   a member pressed grows whole in place beneath its row, and is pressed again to go.
 //
-// The place gives its width down and each slot asks for room by what it holds, its height
-// growing with what it shows; the look picks the form by the room a slot is given. Beside
-// its keys a place shows its bearings: where it is held, and what refers to it. It draws a
-// holon no component more particular takes, so it stands where the fallback does.
+// What is grown is held in the field, in the site's reading, by the place and key, so a
+// press is a change like any other; Grow draws what a slot says of itself as the press.
+// Beside its keys a place shows its bearings: where it is held, and what refers to it. It
+// draws a holon no component more particular takes, so it stands where the fallback does.
 
 import { h, type Child } from "./jsx.ts";
 import { themeStyle } from "./theming.ts";
@@ -23,8 +22,6 @@ import { saidOf, titleOf, type Said } from "./summary.ts";
 
 // How far in a place is drawn: the place itself, a holon whole within a slot, a name.
 type Degree = 0 | 1 | 2;
-// So many members are named, and the rest counted after them.
-const named = 120;
 
 export const estate: Realization = ([given = null, degree = null, theme = null], io) => {
   const at = (typeof degree === "number" ? Math.min(Math.max(degree, 0), 2) : 0) as Degree;
@@ -44,12 +41,15 @@ export const estate: Realization = ([given = null, degree = null, theme = null],
 };
 
 // What a reference reaches, drawn where it is referred to: by the component the field
-// finds for it, where one takes it and it is a place of its own, else as an estate.
+// finds for it, where one takes it and it is a place of its own, else as an estate. And
+// what grows a slot: what it says of itself drawn by Grow, given whether it is grown, as
+// held at the place in the field, so a press lands there.
 type Nest = (id: string, degree: Degree) => Child;
+type Growing = (key: string, said: string) => { grown: boolean; drawn: Child };
 
-function nested(io: IO): Nest {
+function nested(io: IO): Nest & { grow: Growing } {
   let index = 0;
-  return (id, degree) => {
+  const nest = (id: string, degree: Degree): Child => {
     const taken = io.read(
       q`taking([${ref(id)}], find(?c, [?c, "instance", @glass:interface/component]) | filter(c => get(c.realized, "web")))`,
     );
@@ -58,10 +58,16 @@ function nested(io: IO): Nest {
     const drawing = io.read(q`Estate(${ref(id)}, ${degree})`);
     return drawing === undefined ? null : io.draw(drawing, index++);
   };
+  const grow: Growing = (key, said) => {
+    const grown = io.read(q`get(@reading:grown, ${key})`) === true;
+    const drawing = io.read(q`Grow(get(@reading:grown, ${key}), ${said})`);
+    return { grown, drawn: drawing === undefined ? <span class="grow">{said}</span> : io.draw(drawing, index++) };
+  };
+  return Object.assign(nest, { grow });
 }
 
 // A holon at a degree: a place, a holon whole within a slot, or its name.
-function holonAt(id: string, degree: Degree, io: IO, nest: Nest): Child {
+function holonAt(id: string, degree: Degree, io: IO, nest: Nest & { grow: Growing }): Child {
   const said = saidAt(io, id);
   if (said === undefined) return null;
   if (said === null) return <p class="meta">No store mounted here keeps this holon.</p>;
@@ -75,7 +81,7 @@ function holonAt(id: string, degree: Degree, io: IO, nest: Nest): Child {
   const holds = new Set(Array.isArray(held) ? held.filter(isRef).map(({ $ref }) => $ref) : []);
   // A holon within a slot with one key says nothing by naming it.
   const slots = keys.map(([key, inner]) =>
-    slotOf(degree === 1 && keys.length === 1 ? "" : key, inner, degree, holds, io, nest),
+    slotOf(degree === 1 && keys.length === 1 ? "" : key, inner, degree, holds, io, nest, `${id}/${key}`),
   );
   if (degree === 0) slots.push(...bearingsOf(id, io, nest));
 
@@ -92,7 +98,7 @@ function holonAt(id: string, degree: Degree, io: IO, nest: Nest): Child {
 }
 
 // A place's bearings: where it is held, and what refers to it, each a slot.
-function bearingsOf(id: string, io: IO, nest: Nest): Node[] {
+function bearingsOf(id: string, io: IO, nest: Nest & { grow: Growing }): Node[] {
   const wholes = io.read(q`wholes(${ref(id)})`);
   const above = (Array.isArray(wholes) ? wholes.filter(isRef).map(({ $ref }) => $ref) : []).filter(
     (each) => each !== id,
@@ -100,13 +106,21 @@ function bearingsOf(id: string, io: IO, nest: Nest): Node[] {
   const referring = io.read(q`${ref(id)} | in | map(e => e.from)`);
   const from = Array.isArray(referring) ? [...new Set(referring.filter(isRef).map(({ $ref }) => $ref))] : [];
   return [
-    ...(above.length ? [slot("held in", "bearing", 1, runOf(above, 0, io, nest, true))] : []),
-    ...(from.length ? [slot("referred to by", "bearing", from.length > 8 ? 2 : 1, runOf(from, 0, io, nest))] : []),
+    ...(above.length ? [slot("held in", "bearing", 1, wayOf(above, io))] : []),
+    ...(from.length ? [slot("referred to by", "bearing", from.length > 8 ? 2 : 1, runOf(from, 1, io, nest, `${id}/referred`))] : []),
   ];
 }
 
 // A key's slot: what it holds, by the forms its room allows.
-function slotOf(key: string, value: Value, degree: Degree, holds: Set<string>, io: IO, nest: Nest): Node {
+function slotOf(
+  key: string,
+  value: Value,
+  degree: Degree,
+  holds: Set<string>,
+  io: IO,
+  nest: Nest & { grow: Growing },
+  place: string,
+): Node {
   if (isRef(value)) {
     const pointed = !holds.has(value.$ref);
     return slot(key, pointed ? "key pointed" : "key", 2, nest(value.$ref, (degree + 1) as Degree));
@@ -116,7 +130,7 @@ function slotOf(key: string, value: Value, degree: Degree, holds: Set<string>, i
     // A key its count already says, 38 sessions under sessions, is said once.
     const counted = countedOf(ids.map((id) => saidAt(io, id) ?? undefined)) ?? "";
     const label = key && counted.toLowerCase().includes(key.toLowerCase()) ? "" : key;
-    return slot(label, "key", ids.length > 24 ? 4 : ids.length > 6 ? 3 : 2, runOf(ids, degree, io, nest));
+    return slot(label, "key", ids.length > 24 ? 4 : ids.length > 6 ? 3 : 2, runOf(ids, degree, io, nest, place));
   }
   const text = textOf(value);
   if (text !== undefined) return slot(key, "key", text.length > 400 ? 4 : text.length > 120 ? 2 : 1, <p class="text">{text}</p>);
@@ -130,20 +144,35 @@ const slot = (key: string, kind: string, need: number, content: Child): Node => 
   </section>
 );
 
-// A run of holons a key holds: counted, a figure of when each was made and how much each
-// holds, the members by name, and, where few and at the place itself, each whole.
-function runOf(ids: string[], degree: Degree, io: IO, nest: Nest, way = false): Node {
+// A run of holons a key holds. At the place itself, a few are each drawn whole, each
+// saying its own runs. Else it is a slot to grow: contracted, it says what it holds,
+// counted, and when it was made and how a shared number spreads, where those say
+// something; grown, each member a row, its name and what it holds, and a member grown
+// drawn whole in place beneath its row.
+function runOf(ids: string[], degree: Degree, io: IO, nest: Nest & { grow: Growing }, place: string): Node {
   const members = ids.map((id) => ({ id, said: saidAt(io, id) ?? undefined }));
-  // At the place itself, a few are each drawn whole, each saying its own runs.
-  const whole = degree === 0 && !way && ids.length <= 8;
-  const counted = way ? undefined : countedOf(members.map(({ said }) => said));
+  if (degree === 0 && ids.length <= 8) return <div class="run" data-whole="yes">{wholesOf(members, io, nest)}</div>;
+  const said = countedOf(members.map(({ said }) => said)) ?? `${ids.length} ${ids.length === 1 ? "holon" : "holons"}`;
+  const { grown, drawn } = nest.grow(place, said);
   return (
-    <div class="run" data-whole={whole ? "yes" : "no"}>
-      {counted && <p class="counted">{counted}</p>}
-      {!way && figureOf(members, !rowed(members))}
-      {!way && spreadOf(members)}
-      {whole ? wholesOf(members, io, nest) : namesOf(members, io, way)}
+    <div class="run" data-grown={grown ? "yes" : "no"}>
+      {drawn}
+      {!grown && figureOf(members)}
+      {!grown && spreadOf(members)}
+      {grown && rowsOf(members, io, nest, place)}
     </div>
+  );
+}
+
+// The way to a place: every step above it, by name.
+function wayOf(ids: string[], io: IO): Node {
+  return (
+    <p class="members way">
+      {ids.map((id) => {
+        const said = saidAt(io, id);
+        return <span class="member">{said ? nameOf(said, id) : "…"}</span>;
+      })}
+    </p>
   );
 }
 
@@ -163,49 +192,46 @@ function wholesOf(members: { id: string; said?: Said }[], io: IO, nest: Nest): N
           </div>
         ))}
       </div>
-      {bare.length > 0 && namesOf(bare, io, false)}
+      {bare.length > 0 && (
+        <p class="members">
+          {bare.map(({ id, said }) => (
+            <span class="member">{said ? nameOf(said, id) : "…"}</span>
+          ))}
+        </p>
+      )}
     </div>
   );
 }
 
-// Whether members are drawn a row each, each with what it holds beside its name.
-const rowed = (members: { said?: Said }[]) => {
-  const named = members.filter(({ said }) => said?.name);
-  return named.length > 0 && named.length <= 60;
-};
+// So many members a grown run shows a row each, the rest counted after them.
+const rowsShown = 60;
 
-// The members by name, those that have one: a name not given says nothing, and those
-// without one are already counted. The way to a place, every step, whatever it is called.
-function namesOf(members: { id: string; said?: Said }[], io: IO, way: boolean): Node | null {
-  const shown = way ? members : members.filter(({ said }) => !said || said.name);
-  if (!shown.length) return null;
-  // A row each, where few enough: its name, a bar of how much it holds on the run's one
-  // scale, and what it holds, counted by key.
-  if (!way && rowed(members)) {
-    const sizes = shown.map(({ said }) => (said ? sizeOf(said.body as Value) : 0));
-    const most = Math.max(1, ...sizes);
-    return (
-      <div class="rows">
-        {shown.map(({ id, said }, at) => (
-          <div class="row">
-            {memberOf(id, said, io)}
-            <i class="bar" style={`width: ${Math.max(2, Math.sqrt(sizes[at]! / most) * 100).toFixed(1)}%`} />
-            <span class="row-holds">{said ? holdsOf(said) : ""}</span>
-          </div>
-        ))}
-      </div>
-    );
-  }
+// A grown run, a row each: what the member is called, and what it holds, counted by key;
+// pointed at, its words. A member grown is drawn whole beneath its row.
+function rowsOf(members: { id: string; said?: Said }[], io: IO, nest: Nest & { grow: Growing }, place: string): Node {
   return (
-    <p class={way ? "members way" : "members"}>
-      {shown.slice(0, named).map(({ id, said }) => memberOf(id, said, io))}
-      {shown.length > named && <span class="meta">{`and ${(shown.length - named).toLocaleString("en")} more`}</span>}
-    </p>
+    <div class="rows">
+      {members.slice(0, rowsShown).map(({ id, said }) => {
+        const called = said ? (said.name ?? valuesSaid(said) ?? titleOf(said, id)) : "…";
+        const { grown, drawn } = nest.grow(`${place}/${id}`, called);
+        const says = said ? saysOf(said, io) : undefined;
+        return (
+          <div class="row" data-grown={grown ? "yes" : "no"} title={says ?? ""}>
+            {drawn}
+            <span class="row-holds">{said ? holdsOf(said) : ""}</span>
+            {grown && <div class="row-whole">{nest(id, 1)}</div>}
+          </div>
+        );
+      })}
+      {members.length > rowsShown && (
+        <p class="meta">{`and ${(members.length - rowsShown).toLocaleString("en")} more`}</p>
+      )}
+    </div>
   );
 }
 
-// Where alike holons share a number, how it spreads across them: one bar for each value,
-// as tall as how many hold it, the least and the most beneath.
+// Where alike holons share a number, how it spreads across them, said in words: each
+// value and how many hold it, where there are few; else from the least to the most.
 function spreadOf(members: { id: string; said?: Said }[]): Node | null {
   if (members.length < 8) return null;
   const keys = new Map<string, number[]>();
@@ -214,25 +240,16 @@ function spreadOf(members: { id: string; said?: Said }[]): Node | null {
       if (typeof inner === "number") keys.set(key, [...(keys.get(key) ?? []), inner]);
   const [key, values] = [...keys].sort((a, b) => b[1].length - a[1].length)[0] ?? [];
   if (!key || !values || values.length < members.length * 0.7) return null;
-  const least = Math.min(...values);
-  const most = Math.max(...values);
-  if (least === most) return <p class="spread-same">{`${key} ${least.toLocaleString("en")} for each`}</p>;
-  const bins = Math.min(24, new Set(values).size);
-  const counts = new Array<number>(bins).fill(0);
-  for (const value of values) counts[Math.min(bins - 1, Math.floor(((value - least) / (most - least)) * bins))]! += 1;
-  const tallest = Math.max(...counts);
-  return (
-    <div class="spread" title={`${key}: ${values.length} values from ${least} to ${most}`}>
-      <span class="spread-key">{key}</span>
-      <div class="spread-bars">
-        {counts.map((count) => (
-          <i style={`height: ${count ? Math.max(8, (count / tallest) * 100).toFixed(1) : 0}%`} />
-        ))}
-      </div>
-      <span class="spread-from">{least.toLocaleString("en")}</span>
-      <span class="spread-to">{most.toLocaleString("en")}</span>
-    </div>
-  );
+  const counts = new Map<number, number>();
+  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+  const said =
+    counts.size <= 6
+      ? [...counts]
+          .sort((a, b) => a[0] - b[0])
+          .map(([value, count]) => `${count.toLocaleString("en")} at ${value.toLocaleString("en")}`)
+          .join(" · ")
+      : `from ${Math.min(...values).toLocaleString("en")} to ${Math.max(...values).toLocaleString("en")}`;
+  return <p class="spread">{`${key}: ${said}`}</p>;
 }
 
 // What a run holds, said as what it is, 60 sessions, where that says something: where
@@ -255,61 +272,24 @@ function countedOf(saids: (Said | undefined)[]): string | undefined {
 const plural = (word: string) =>
   /s$/.test(word) ? word : /(x|ch|sh)$/.test(word) ? `${word}es` : /[^aeiou]y$/.test(word) ? `${word.slice(0, -1)}ies` : `${word}s`;
 
-// A run's figure: when each was made, a mark for each across the run's span of time, and
-// how much each holds, as a bar for each in order.
-// Each part is drawn only where it says something: when they were made, where many were
-// made across more than a day; how much each holds, where many hold unlike amounts.
-function figureOf(members: { id: string; said?: Said }[], withHolds = true): Node | null {
+// When the members were made, where that says something, many made across more than a
+// day: in words, from the first day to the last, and a mark for each across that time.
+function figureOf(members: { id: string; said?: Said }[]): Node | null {
   if (members.length < 8) return null;
   const births = members.map(({ id }) => bornOf(id));
   const first = Math.min(...births);
   const last = Math.max(...births);
   const span = last - first;
-  const sizes = members.map(({ said }) => (said ? sizeOf(said.body as Value) : 0));
-  const most = Math.max(...sizes);
-  const least = Math.min(...sizes);
-  const dated = span > 86_400_000;
-  const weighed = withHolds && most > 0 && least < most * 0.6;
-  if (!dated && !weighed) return null;
+  if (span <= 86_400_000) return null;
   return (
-    <div class="figure" aria-hidden="true">
-      {dated && <span class="strip-key">made</span>}
-      {dated && (
-        <div class="births" title={`made ${dayOf(first)} to ${dayOf(last)}`}>
-          {births.map((born) => (
-            <i style={`left: ${(((born - first) / span) * 100).toFixed(2)}%`} />
-          ))}
-          <span class="from">{dayOf(first)}</span>
-          <span class="to">{dayOf(last)}</span>
-        </div>
-      )}
-      {weighed && <span class="strip-key">holds</span>}
-      {weighed && (
-        <div class="sizes" title={`each holds ${least.toFixed(0)} to ${most.toFixed(0)}`}>
-          {sizes.map((size) => (
-            <i style={`height: ${Math.max(6, Math.sqrt(size / most) * 100).toFixed(1)}%`} />
-          ))}
-        </div>
-      )}
+    <div class="made">
+      <span class="made-said">{`made ${dayOf(first)} to ${dayOf(last)}`}</span>
+      <div class="births" aria-hidden="true">
+        {births.map((born) => (
+          <i style={`left: ${(((born - first) / span) * 100).toFixed(2)}%`} />
+        ))}
+      </div>
     </div>
-  );
-}
-
-// A member by name, telling more of itself when pointed at: what it is, its words, and
-// what it holds, counted by key.
-function memberOf(id: string, said: Said | undefined, io: IO): Node {
-  if (!said) return <span class="member">…</span>;
-  const says = saysOf(said, io);
-  const holds = holdsOf(said);
-  return (
-    <span class="member" tabindex="0" data-holon={id}>
-      {nameOf(said, id)}
-      <span class="tell" role="tooltip">
-        <span class="tell-kind">{said.types.join(" · ")}</span>
-        {says && <span class="tell-says">{says}</span>}
-        {holds && <span class="tell-holds">{holds}</span>}
-      </span>
-    </span>
   );
 }
 
@@ -360,6 +340,15 @@ function saysOf(said: Said, io: IO): string | undefined {
   if (!first) return undefined;
   const text = io.read(q`text(${first})`);
   return typeof text === "string" ? text.replace(/[*_`#]/g, "").trim() || undefined : undefined;
+}
+
+// What an unnamed holon that says nothing is: its short values, in a line.
+function valuesSaid(said: Said): string | undefined {
+  const values = Object.entries(said.body)
+    .filter(([, inner]) => typeof inner === "number" || (typeof inner === "string" && inner.length < 40))
+    .slice(0, 3)
+    .map(([key, inner]) => `${key} ${typeof inner === "number" ? inner.toLocaleString("en") : inner}`);
+  return values.length ? values.join(" · ") : undefined;
 }
 
 function textOf(value: Value | undefined): string | undefined {

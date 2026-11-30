@@ -78,6 +78,9 @@ export type Place = {
   // The read its uses stand in, where it is not the root's: one the chassis applied a
   // component made of data by.
   read?: Read;
+  // The read a component asked that gave the drawing it drew, walked back from in place of
+  // the read the component stands in, since its uses stand in that one.
+  given?: Asked;
 };
 
 // The chassis's actions, where a drawing stands:
@@ -268,6 +271,8 @@ function ioAt(
   let outlining = false;
   let drawn = new Set<string>();
   let asked = new Set<string>();
+  // Each drawing a read gave, by the read that gave it, so drawing it knows where it stands.
+  const givenBy = new WeakMap<object, Asked>();
 
   function read(wanted: Asked): Value | undefined {
     const key = keyOf(wanted);
@@ -284,7 +289,9 @@ function ioAt(
         rendering();
       }).stop;
     }
-    return reading.said && "value" in reading.said ? reading.said.value : undefined;
+    const value = reading.said && "value" in reading.said ? reading.said.value : undefined;
+    if (isDrawing(value)) givenBy.set(value, wanted);
+    return value;
   }
 
   function draw(value: Value, index = 0): Node {
@@ -302,20 +309,33 @@ function ioAt(
       );
     const host = hosts.get(key)!;
     host.place.index = index;
+    const given = isDrawing(value) ? givenBy.get(value) : undefined;
+    if (given) host.place.given = given;
     host.show(value);
     const standIn = document.createComment("");
     drawer.standIns.set(standIn, host.node);
     return standIn;
   }
 
+  // The read that gave a drawing, asked alone, and where the drawing stands in it: the
+  // reads of a turn are asked as one, which names their uses apart.
+  async function givenAlone(given: Asked): Promise<[Read, readonly string[], Readonly<Record<string, Value>>?]> {
+    const alone = await drawer.reads.resolved(given);
+    const answer = await drawer.engine.read(alone);
+    if (!("value" in answer) || !isDrawing(answer.value)) throw new Error("what gave this drawing gives it no more");
+    return [alone, answer.value.at, answer.value.bound];
+  }
+
   // The change a value proposed would make, or null where the way back finds none.
   async function changeOf(value: Value) {
     // Applied by the chassis within offers, it is walked back from that read, which alone
     // knows what an offer filled; else from the page's root, by the uses it stands at.
-    const [from, at] = place.applied
-      ? [place.applied, [(place.applied.gives as Ref).$ref]]
-      : [place.read ?? drawer.root, place.at];
-    const answer = await drawer.engine.read(proposing(drawer.glass, from, at, value, place.bound));
+    const [from, at, bound] = place.applied
+      ? [place.applied, [(place.applied.gives as Ref).$ref], place.bound]
+      : place.given
+        ? await givenAlone(place.given)
+        : [place.read ?? drawer.root, place.at, place.bound];
+    const answer = await drawer.engine.read(proposing(drawer.glass, from, at, value, bound));
     if (!("value" in answer)) throw new Error(answer.problem);
     return answer.value;
   }
@@ -546,6 +566,9 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
       ...(offers.length > 0 && { offers }),
       ...(bound && { bound }),
       ...(read && { read }),
+      get given() {
+        return place.given;
+      },
       get applied() {
         return making.applied;
       },

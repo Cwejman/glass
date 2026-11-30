@@ -1,0 +1,3 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8P73NZJKJ1002"},{"$holds":true,"$ref":"1M8P73NZJKJ1003"},{"$holds":true,"$ref":"1M8QBST76HTE004"}],"dependencies":[{"$holds":true,"$ref":"1M8P73NZJKJ1001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8P73NZJKJ1000","instance":["1M75HB35AC75002"],"name":"reading"}
+{"body":{},"id":"1M8QBST76HTE004","instance":[],"name":"grown"}
