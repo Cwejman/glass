@@ -1,129 +1,222 @@
-/* Estate: a holon's place filled with what exists there. No surface of its own and no
-   borders: what stands apart is told by space, a hairline and type. Text is always read
-   at its size; where there is less room, less is said. */
+/* Estate: the room on the screen filled with what exists at a place. The room is the
+   screen's, shared by weight, split across then down; no share scrolls and nothing is
+   drawn smaller to fit. Each holon measures its own share and says as much as fits:
+   all of it, then what it holds by name, then what it says, then its name. Text is
+   always at its size; shares are told apart by space and a hairline, no surfaces. */
 
 .estate {
+  height: 100%;
   min-width: 0;
+  min-height: 0;
+}
+/* The place itself: the screen's room below what stands above it. */
+.estate.room {
+  height: calc(100dvh - var(--estate-top, 9rem));
+}
+/* Below the start's words, at home, the room is what is left of the screen. */
+
+/* Within another estate, a place is its share, never the screen. */
+.estate .estate.room {
+  height: 100%;
 }
 
-/* The roots, each an estate across the whole width, down the page. */
-.estate.roots {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s7, 3rem);
-}
-
-/* A holon whole: its name and what it says, then its aspects as slots. */
-.estate .whole > header {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: baseline;
-  column-gap: var(--s4);
-  padding-bottom: var(--s3);
-  border-bottom: 1px solid var(--hairline, rgb(127 127 127 / 0.22));
-}
-.estate .whole > header .name {
-  margin: 0;
-  font-size: var(--size-h2, 1.6rem);
-  font-weight: 600;
-}
-.estate .whole > header .says {
-  grid-column: 1 / -1;
-  margin: var(--s2) 0 0;
-  max-width: var(--measure);
-}
-
-/* The slots: laid to fill the width, each as wide as what it holds asks, growing down as
-   it needs; the narrow taken in where they fit. */
-.estate .slots {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
-  grid-auto-flow: row dense;
-  gap: var(--s5) var(--s6, 2rem);
-  padding-top: var(--s4);
-}
-.estate .slot {
-  min-width: 0;
-}
-.estate .slot[data-need="2"] {
-  grid-column: span 2;
-}
-.estate .slot[data-need="3"] {
-  grid-column: 1 / -1;
-}
-.estate .key {
-  margin: 0 0 var(--s2);
-  color: var(--quiet);
-  font-size: var(--size-small);
-  font-weight: normal;
-  letter-spacing: 0.02em;
-}
-.estate .bearing .key {
-  font-style: italic;
-}
-
-/* What a slot holds: holons within, side by side as they fit, each told from the next by
-   space and a hairline at its left. */
-.estate .held {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
-  gap: var(--s4) var(--s5);
-}
-.estate .within {
-  min-width: 0;
-  padding-left: var(--s3);
-  border-left: 1px solid var(--hairline, rgb(127 127 127 / 0.22));
-}
-.estate .within .head {
+/* Places side by side across the width, each as wide and as tall as its weight asks,
+   wrapping down the page. */
+.estate.places {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--s6, 2rem) var(--s5);
+  height: auto;
+}
+.estate .place {
+  flex: var(--weight) 1 calc(var(--weight) * 5rem);
+  height: clamp(9rem, calc(var(--weight) * 2.4rem), 42rem);
+  min-width: min(16rem, 100%);
+}
+.estate .place > .drawn {
+  display: block;
+  height: 100%;
+}
+
+/* A room split in two by weight, across or down. */
+.estate .split {
+  display: flex;
+  gap: var(--s4);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.estate .split[data-axis="down"] {
+  flex-direction: column;
+}
+.estate .part,
+.estate .share {
+  flex: var(--weight, 1) 1 0;
+  min-block-size: 2.4rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.estate .share > .key {
+  flex: none;
+  color: var(--quiet);
+  font-size: var(--size-small);
+  letter-spacing: 0.02em;
+  margin-bottom: var(--s1);
+}
+/* What a share holds fills it: a drawing's host, a split, a holon. */
+.estate .share > :not(.key),
+.estate .drawn {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+}
+.estate .share > .text,
+.estate .share > .figure,
+.estate .share > .meta,
+.estate .share > .lines,
+.estate .share > .items {
+  flex: none;
+  height: auto;
+}
+
+/* A holon in its share, measuring it. */
+.estate .tile {
+  container: tile / size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.estate .estate .tile {
+  border-top: 1px solid var(--hairline, rgb(127 127 127 / 0.25));
+  padding-top: var(--s1);
+}
+.estate .tile > header {
+  flex: none;
+  display: flex;
   align-items: baseline;
-  gap: 0 var(--s3);
+  gap: var(--s3);
+  min-width: 0;
+}
+.estate .name {
   margin: 0;
-}
-.estate .within .name {
+  line-height: 1.25;
+  font-size: 1.05rem;
   font-weight: 600;
-  color: var(--ink, inherit);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.estate .within > .says {
+.estate.room > .tile > header .name {
+  font-size: 1.6rem;
+}
+.estate .estate.room > .tile > header .name {
+  font-size: 1.3rem;
+}
+.estate .kind {
+  flex: none;
+  color: var(--quiet);
+  font-size: var(--size-small);
+}
+.estate .tile > .says {
+  flex: none;
   margin: var(--s1) 0 0;
+  max-width: var(--measure);
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   overflow: hidden;
 }
-
-/* A holon held, as wide as what it holds asks. */
-.estate .holding {
-  min-width: 0;
+.estate .tile > .aspects {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: var(--s3);
 }
-.estate .holding[data-need="2"] {
-  grid-column: span 2;
-}
-
-/* Holons a line each: the name, and what it says after it, as far as the line goes. */
-.estate .lines-of {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
-  gap: var(--s1) var(--s5);
-}
-.estate .said-line {
-  margin: 0;
-  white-space: nowrap;
+.estate .tile > .held-names {
+  display: none;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: var(--s2) 0 0;
   overflow: hidden;
-  text-overflow: ellipsis;
-}
-.estate .said-line .says {
-  margin-left: var(--s2);
-  color: var(--quiet);
+  align-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
 }
 
-/* Aspects in a line each, further in. */
+/* Less room, less said: what it holds by name, in place of their shares. */
+@container tile (max-height: 8rem) or (max-width: 12rem) {
+  .estate .tile > .aspects {
+    display: none;
+  }
+  .estate .tile > .held-names {
+    display: flex;
+  }
+  .estate .tile > .says {
+    -webkit-line-clamp: 2;
+  }
+}
+/* Less again: what it says, in a line. */
+@container tile (max-height: 4.5rem) {
+  .estate .tile > .held-names {
+    display: none;
+  }
+  .estate .tile > .says {
+    -webkit-line-clamp: 1;
+  }
+}
+/* Least: its name. */
+@container tile (max-height: 3.2rem) {
+  .estate .tile > .says {
+    display: none;
+  }
+}
+@container tile (max-width: 9rem) {
+  .estate .tile > header .kind {
+    display: none;
+  }
+}
+
+.estate .named {
+  color: var(--ink, inherit);
+  white-space: nowrap;
+}
+.estate .names {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--s1) var(--s3);
+  margin: 0;
+  overflow: hidden;
+}
+.estate .meta {
+  color: var(--quiet);
+  font-size: var(--size-small);
+}
+.estate .text {
+  margin: 0;
+  max-width: var(--measure);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.estate .figure {
+  font-size: 1.4em;
+  font-variant-numeric: tabular-nums;
+}
 .estate .lines {
   display: grid;
   grid-template-columns: fit-content(8rem) minmax(0, 1fr);
   gap: var(--s1) var(--s3);
-  margin: var(--s2) 0 0;
+  margin: 0;
   font-size: var(--size-small);
 }
 .estate .lines > div {
@@ -136,40 +229,6 @@
   margin: 0;
   min-width: 0;
   overflow-wrap: anywhere;
-}
-
-/* Names in a line that wraps. */
-.estate .line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s1) var(--s3);
-  margin: 0;
-}
-.estate .named {
-  color: var(--link);
-  text-decoration: none;
-}
-
-.estate .kind,
-.estate .meta {
-  color: var(--quiet);
-  font-size: var(--size-small);
-}
-.estate .text {
-  margin: 0;
-  max-width: var(--measure);
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-.estate .text.short {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  overflow: hidden;
-}
-.estate .figure {
-  font-size: 1.4em;
-  font-variant-numeric: tabular-nums;
 }
 .estate .items {
   margin: 0;
