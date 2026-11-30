@@ -363,43 +363,62 @@
   --tone-faint: hsl(var(--mid) 40% 50% / 0.35);
 }
 
-/* A place: its rule spans everything it holds. */
-.estate .place > header {
-  padding-top: var(--s3);
-  border-top: 3px solid var(--tone);
+/* How a part shows it owns what it holds, three ways, chosen by data-own on the page's
+   root for now, to be weighed by the author: grounds, side-heads, or both. */
+
+/* Grounds: each holon lies on a ground of its own faint hue, and what it holds lies on
+   it, so a part is seen within what owns it. */
+:root:not([data-own]) .estate .place,
+[data-own="ground"] .estate .place,
+[data-own="both"] .estate .place,
+:root:not([data-own]) .estate .whole,
+[data-own="ground"] .estate .whole,
+[data-own="both"] .estate .whole {
+  padding: var(--s4);
+  border-radius: 10px;
+  background: hsl(var(--mid) 55% 55% / 0.07);
 }
-.estate .place > header > .name {
-  color: var(--tone);
+:root:not([data-own]) .estate .whole,
+[data-own="ground"] .estate .whole,
+[data-own="both"] .estate .whole {
+  padding: var(--s3);
+  background: hsl(var(--mid) 55% 55% / 0.09);
+}
+:root:not([data-own]) .estate .name,
+[data-own="ground"] .estate .name,
+[data-own="both"] .estate .name {
+  color: hsl(var(--mid) 45% 32%);
 }
 
-/* A key: its rule spans its column, over what it holds, in its own slice. */
-.estate .slot {
-  padding-top: var(--s2);
-  border-top: 2px solid hsl(calc(var(--h) + var(--s) / 2) 45% 50% / 0.75);
+/* Side-heads: a key's name stands beside what it holds, not above it, so it owns its rows
+   by standing level with them. */
+[data-own="side"] .estate .slots,
+[data-own="both"] .estate .slots {
+  grid-template-columns: 1fr;
 }
-.estate .slot > .key {
-  color: hsl(calc(var(--h) + var(--s) / 2) 40% 42%);
+[data-own="side"] .estate .slot,
+[data-own="both"] .estate .slot {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  column-gap: var(--s4);
+  grid-column: 1 / -1;
 }
-
-
-/* A holon within: its rule spans what it holds, in its slice of the key above it. */
-.estate .whole > header {
-  padding-top: var(--s2);
-  border-top: 1px solid var(--tone);
+[data-own="side"] .estate .slot > .key,
+[data-own="both"] .estate .slot > .key {
+  grid-column: 1;
+  grid-row: 1 / span 10;
+  text-align: right;
+  color: hsl(var(--mid) 40% 38%);
 }
-.estate .whole > header > .name {
-  color: var(--tone);
+[data-own="side"] .estate .slot > :not(.key),
+[data-own="both"] .estate .slot > :not(.key) {
+  grid-column: 2;
 }
-.estate .whole .slot {
-  border-top-width: 1px;
-  border-top-style: dotted;
+[data-own="side"] .estate .wholes,
+[data-own="both"] .estate .wholes {
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
 }
-
-/* A member a row: its name in its sibling hue. */
-.estate .row > .grow {
-  color: hsl(calc(var(--h) + var(--s) / 2) 45% 38%);
-}
-.estate .row-whole {
-  padding-left: var(--s3);
-  border-left: 2px solid hsl(calc(var(--h) + var(--s) / 2) 45% 50% / 0.6);
+[data-own="side"] .estate .whole .slot,
+[data-own="both"] .estate .whole .slot {
+  grid-template-columns: 5.5rem minmax(0, 1fr);
 }
