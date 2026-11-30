@@ -1,0 +1,5 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8P73NZJKJ1002"},{"$holds":true,"$ref":"1M8P73NZJKJ1003"}],"dependencies":[{"$holds":true,"$ref":"1M8P73NZJKJ1001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8P73NZJKJ1000","instance":["1M75HB35AC75002"],"name":"reading"}
+{"body":{"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8P73NZJKJ1001","instance":["1M75HB35AC75001"],"name":"glass"}
+{"body":{"open":false},"id":"1M8P73NZJKJ1002","instance":[],"name":"bar"}
+{"body":{"text":""},"id":"1M8P73NZJKJ1003","instance":[],"name":"asking"}

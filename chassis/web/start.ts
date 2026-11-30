@@ -1,5 +1,5 @@
-// The chassis started, given its configuration as the field holds it: a holon of glass's
-// type chassis, named by its route. It draws the root use the configuration names, by the
+// The chassis started, given its configuration as the field holds it: a holon of the type
+// chassis, the chassis's own archetype (chassis/.glass), named by its route. It draws the root use the configuration names, by the
 // renderer it is given, with the components it names for its own cases; and it reserves
 // the inputs the configuration names. What the renderer catches of them lands in the field
 // as a press, held by the whole the configuration says presses land in, where whatever
@@ -131,7 +131,7 @@ export async function started(into: Element, configuration: string, given: Start
 // The configuration a route names, in one read.
 async function configurationOf(read: Engine["read"], glass: Glass, route: string): Promise<Configuration> {
   const body = `holon(${route}).body`;
-  const text = `{body: ${body}, reserves: map(else(${body}.reservations, []), r => holon(r).body), press: @glass:interface/press}`;
+  const text = `{body: ${body}, reserves: map(else(${body}.reservations, []), r => holon(r).body), press: @chassis:press}`;
   const asked = await read(applying(glass, "parse", text));
   if (!("value" in asked)) throw new Error(asked.problem);
   const answer = await read(asked.value as unknown as Read);
@@ -144,7 +144,7 @@ async function configurationOf(read: Engine["read"], glass: Glass, route: string
     if (!isRef(value)) throw new Error(`the chassis ${route} names no ${key}`);
     return value.$ref;
   };
-  if (!isRef(press)) throw new Error("glass ships no press");
+  if (!isRef(press)) throw new Error("the chassis's store ships no press");
   // Where presses land is said by its route, since what is pressed is never kept beyond the
   // page: a buffer's whole, its id given as it is begun.
   if (typeof said.lands !== "string") throw new Error(`the chassis ${route} says nowhere presses land`);

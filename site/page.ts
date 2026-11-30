@@ -1,7 +1,7 @@
 // The page's entry, on the engine. It starts the engine and each store in a Worker of its
-// own, and the location and the chassis's own store on the page's own thread, and mounts
-// them; then it starts the chassis as the site's own store holds it (site/.glass), drawing by
-// the renderer on this document. Nothing else: what the page shows, and what a press
+// own, and the location, the chassis's own store and the site's reading on the page's own
+// thread, and mounts them; then it starts the chassis as the site's own store configures it
+// for the web (site/.glass), drawing by the renderer on this document. Nothing else: what the page shows, and what a press
 // opens, are the field's.
 //
 // The site's stores are listed here, in its code. Each published store is the reader's
@@ -9,8 +9,8 @@
 // and written to here, its head then the clone's own; where the site takes writes, as the
 // host on this machine does, each move is sent to it too, so an edit lands in the store on
 // disk (stores/strata/storage/browser.ts). The home is the reader's own, kept only in this
-// browser. The location and the chassis's own store, what it catches, are written to too,
-// the last kept only while the page is open.
+// browser. The location, the chassis's own store, what it catches, and the site's reading are
+// written to too, the last two kept only while the page is open.
 
 import type { Engine } from "../engine/engine.ts";
 import { started } from "../chassis/web/start.ts";
@@ -26,7 +26,7 @@ const page = document.getElementById("glass")!;
 const engineCode = new URL("../engine/browser.ts", import.meta.url);
 const strataCode = new URL("../stores/strata/browser.ts", import.meta.url);
 const locationCode = new URL("../integrations/location/browser.ts", import.meta.url);
-const chassisCode = new URL("../chassis/web/store.ts", import.meta.url);
+const bufferCode = new URL("../stores/buffer/browser.ts", import.meta.url);
 
 // Each kept whole: once opened, what it holds is fetched in the background, its index first
 // and then its commits from the newest back, behind any read waiting, so moving within the
@@ -55,10 +55,11 @@ try {
   // The location takes every path of the origin, as a single-page app: the site serves
   // this page at each.
   await mount("location", served(await sameThread().run<Store>(locationCode, { scope: "origin" })));
-  // What the chassis catches, its own store, on the page's thread beside it.
-  await mount("chassis", served(await sameThread().run<Store>(chassisCode)));
+  // What the chassis catches, its own store, and the site's reading, the reader's bar and what
+  // an overlay's reader asks: each a buffer begun as it ships, on the page's thread.
+  for (const name of ["chassis", "reading"]) await mount(name, served(await sameThread().run<Store>(bufferCode, { name })));
 
-  await started(page, "@site:chassis", {
+  await started(page, "@site:web", {
     engine,
     // Each component's code as built at its path (build.ts).
     load: (path) => import(`/${path.replace(/\.tsx?$/, ".js")}`).then((module) => module.default),
