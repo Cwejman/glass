@@ -1,0 +1,41 @@
+/* Overlay: what is opened, above the page; beside it, while anything is opened, a cover
+   that shows nothing and takes a press, so a press there closes what is opened. */
+.overlay,
+.overlay > .opened {
+  display: contents;
+}
+.overlay > .beside {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+}
+
+/* Floating: a box raised above the page, placed where it was opened from, never moving
+   what lies beneath. */
+.floating {
+  position: fixed;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  max-width: min(32rem, calc(100vw - 2 * var(--s6)));
+  overflow: auto;
+  padding: var(--s4);
+  background: var(--raised);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 8px 24px rgb(0 0 0 / 0.1);
+}
+/* What it draws is given its length, so a list down it bounds its shares. */
+.floating > .drawn > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+/* Holding a reader, it is as wide as a reading wants, and as tall as the window allows,
+   so the answer has a length to grow into. */
+.floating:has(.answer) {
+  width: min(44rem, calc(100vw - 2 * var(--s6)));
+  max-width: none;
+  height: min(80dvh, calc(100dvh - 2 * var(--s6)));
+}

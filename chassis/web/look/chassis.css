@@ -13,34 +13,11 @@
   font-style: italic;
 }
 
-/* The layer above everything drawn, and each overlay in it: placed by the chassis where it
-   was opened from, raised above the page, never moving what lies beneath. */
-.layer {
+/* The outline the renderer lays over a place: a line in the link's colour, with a faint
+   wash of it within, standing above everything, so nothing on the page moves or changes. */
+.outline {
   position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 100;
-}
-.overlay {
-  position: fixed;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  pointer-events: auto;
-  max-width: min(32rem, calc(100vw - 2 * var(--s6)));
-  max-height: calc(100dvh - 2 * var(--s6));
-  overflow: auto;
-  padding: var(--s4);
-  background: var(--raised);
-  border-radius: var(--radius);
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.06),
-    0 8px 24px rgb(0 0 0 / 0.1);
-}
-/* The outline laid over an element: a line in the link's colour, with a faint wash of it
-   within, drawn in the layer, so nothing on the page moves or changes. */
-.layer > .outline {
-  position: fixed;
+  z-index: 200;
   box-sizing: border-box;
   border: 1.5px solid var(--link);
   border-radius: 6px;
@@ -52,18 +29,6 @@
     width 90ms,
     height 90ms;
 }
-.layer > .outline[hidden] {
+.outline[hidden] {
   display: none;
-}
-/* What an overlay draws is given its length, so a list down it bounds its shares. */
-.overlay > .drawn > * {
-  flex: 1 1 auto;
-  min-height: 0;
-}
-/* An overlay holding a reader is as wide as a reading wants, and as tall as the window
-   allows, so the answer has a length to grow into. */
-.overlay:has(.answer) {
-  width: min(44rem, calc(100vw - 2 * var(--s6)));
-  max-width: none;
-  height: min(80dvh, calc(100dvh - 2 * var(--s6)));
 }

@@ -86,7 +86,9 @@ export type Place = {
 //   propose  a value in place of what it was given where the value fits its type, never
 //            by position, committed where the way back finds a change; true once it lands;
 //   remove   proposes it taken out of the list it is drawn in;
-//   pick     the component drawing it, where it is to be chosen.
+//   pick     the component drawing it, where it is to be chosen;
+//   outline  a place on the page, the drawing standing at the uses given and, within it,
+//            the holon given, or none; let go when the drawing asking it is.
 export type IO = {
   read(asked: Asked): Value | undefined;
   ask(asked: Asked): Promise<Said>;
@@ -94,7 +96,11 @@ export type IO = {
   propose(value: Value): Promise<boolean>;
   remove(): Promise<boolean>;
   pick(component: string): void;
+  outline(place: Outlined | null): void;
 };
+
+// A place outlined: the uses walked to the drawing there, and a holon within it.
+export type Outlined = { at: readonly string[]; holon?: string };
 
 export type Drawer = {
   engine: Pick<Engine, "read" | "subscribe" | "commit">;
@@ -115,6 +121,8 @@ export type Drawer = {
   find?: Find;
   // Told when the page begins to wait on reads for what it shows, and when it is done.
   reading?(busy: boolean): void;
+  // What outlines a place on the surface drawn on, where one does.
+  outline?(place: Outlined | null): void;
 };
 
 // A drawing as it leaves the engine: the component it names, or none, what it was given,
@@ -275,6 +283,7 @@ function ioAt(
 ): Kept {
   const hosts = new Map<string, Host>();
   const reads = new Map<string, Reading>();
+  let outlining = false;
   let drawn = new Set<string>();
   let asked = new Set<string>();
 
@@ -358,6 +367,10 @@ function ioAt(
       return around.propose(items.toSpliced(index, 1));
     },
     pick: hosting.pick,
+    outline(place) {
+      outlining = place !== null;
+      drawer.outline?.(place);
+    },
     begin() {
       drawn = new Set();
       asked = new Set();
@@ -381,6 +394,7 @@ function ioAt(
       [...reads.values()].every((reading) => reading.said !== undefined) &&
       [...hosts].every(([key, host]) => !drawn.has(key) || host.ready()),
     dispose() {
+      if (outlining) drawer.outline?.(null);
       for (const reading of reads.values()) reading.stop();
       reads.clear();
       for (const host of hosts.values()) host.dispose();

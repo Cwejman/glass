@@ -1,0 +1,2 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8MZ7YCGQVH003"},{"$holds":true,"$ref":"1M8MTWWFJVCR006"},{"$holds":true,"$ref":"1M8P24GC6BNF00G"}],"dependencies":[{"$holds":true,"$ref":"1M8MTWWFJVCR001"},{"$holds":true,"$ref":"1M8MTWWFJVCR002"},{"$holds":true,"$ref":"1M8MTWWFJVCR003"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8MTWWFJVCR000","instance":["1M75HB35AC75002"],"name":"site"}

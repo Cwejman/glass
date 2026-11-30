@@ -1,0 +1,30 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M6YD90YH1TJ00T"},{"$holds":true,"$ref":"1M760BANMFZJ000"},{"$holds":true,"$ref":"1M6YD90YH1TJ00V"},{"$holds":true,"$ref":"1M6YD90YH1TJ00W"},{"$holds":true,"$ref":"1M6YD90YH1TJ00Y"},{"$holds":true,"$ref":"1M7Z0CF9HHJN00A"},{"$holds":true,"$ref":"1M7Z0CF9HHJN00B"},{"$holds":true,"$ref":"1M7Z0CF9HHJN00C"},{"$holds":true,"$ref":"1M7Z0CF9HHJN00D"},{"$holds":true,"$ref":"1M86ADH5NMQX000"},{"$holds":true,"$ref":"1M8M68KX5TRX002"},{"$holds":true,"$ref":"1M8M68KX5TRX004"},{"$holds":true,"$ref":"1M8MH8RV1NCX000"},{"$holds":true,"$ref":"1M8MH8RV1NCX001"},{"$holds":true,"$ref":"1M8MM9TT4ZNT00D"},{"$holds":true,"$ref":"1M8MVF99B4VG00S"},{"$holds":true,"$ref":"1M8P24D03ZP2002"},{"$holds":true,"$ref":"1M8P24D03ZP2006"},{"$holds":true,"$ref":"1M8P24D03ZP2008"},{"$holds":true,"$ref":"1M8P24D03ZP200A"},{"$holds":true,"$ref":"1M8P24D03ZP200E"},{"$holds":true,"$ref":"1M8P24D03ZP200X"}],"dependencies":[{"$holds":true,"$ref":"1M87KXYJ5000001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M87KXYJ5000000","instance":["1M75HB35AC75002"],"name":"components"}
+{"body":{"input":[{"$holds":true,"$ref":"1M8P24D03ZP2003"},{"$holds":true,"$ref":"1M8P24D03ZP2004"},{"$holds":true,"$optional":true,"$ref":"1M8P24D03ZP2005"}],"realized":{"web":"components/web/page.tsx"},"says":"The root of what is drawn on a surface: what it holds, drawn as the page, and the title it gives the page."},"id":"1M8P24D03ZP2002","instance":["1M6YD90YH1TJ003"],"name":"Page"}
+{"body":{},"id":"1M8P24D03ZP2003","instance":["1M7Z0CEYH385003"],"name":"title"}
+{"body":{},"id":"1M8P24D03ZP2004","instance":["1M7Z0CEYH385001"],"name":"held"}
+{"body":{},"id":"1M8P24D03ZP2005","instance":["1M8MH8RV1NCX000"],"name":"theme"}
+{"body":{"input":[{"$holds":true,"$ref":"1M8P24D03ZP2007"}],"realized":{"web":"components/web/layers.tsx"},"says":"What it holds stacked, each above the one before: the first the ground, each after it over the whole surface, letting a press through wherever it draws nothing."},"id":"1M8P24D03ZP2006","instance":["1M6YD90YH1TJ003"],"name":"Layers"}
+{"body":{},"id":"1M8P24D03ZP2007","instance":["1M7Z0CEYH385005"],"name":"layers"}
+{"body":{"input":[{"$holds":true,"$ref":"1M8P24D03ZP2009"}],"realized":{"web":"components/web/overlay.tsx"},"says":"What is opened above the page, each drawn by what draws it, the last above the others; one closed by proposing what is opened without it."},"id":"1M8P24D03ZP2008","instance":["1M6YD90YH1TJ003"],"name":"Overlay"}
+{"body":{},"id":"1M8P24D03ZP2009","instance":["1M7Z0CEYH385005"],"name":"opened"}
+{"body":{"input":[{"$holds":true,"$ref":"1M8P24D03ZP200B"},{"$holds":true,"$ref":"1M8P24D03ZP200C"},{"$holds":true,"$optional":true,"$ref":"1M8P24D03ZP200D"}],"realized":{"web":"components/web/floating.tsx"},"says":"What it is given drawn in a box above the page, placed by its anchor: a point, or the top."},"id":"1M8P24D03ZP200A","instance":["1M6YD90YH1TJ003"],"name":"Floating"}
+{"body":{},"id":"1M8P24D03ZP200B","instance":["1M7Z0CEYH385001"],"name":"anchor"}
+{"body":{},"id":"1M8P24D03ZP200C","instance":["1M7Z0CEYH385001"],"name":"content"}
+{"body":{},"id":"1M8P24D03ZP200D","instance":["1M8MH8RV1NCX000"],"name":"theme"}
+{"body":{"input":[{"$holds":true,"$ref":"1M8P24D03ZP200F"},{"$holds":true,"$ref":"1M8P24D03ZP200G"},{"$holds":true,"$optional":true,"$ref":"1M8P24D03ZP200H"}],"realized":{"web":"components/web/place.tsx"},"says":"A place pressed: its levels as crumbs, from the root down, each use it was reached through, then the holon pressed; a crumb pressed chooses its level."},"id":"1M8P24D03ZP200E","instance":["1M6YD90YH1TJ003"],"name":"Place"}
+{"body":{},"id":"1M8P24D03ZP200F","instance":["1M8P24D03ZP2001"],"name":"press"}
+{"body":{},"id":"1M8P24D03ZP200G","instance":["1M7Z0CEYH385007"],"name":"chosen"}
+{"body":{},"id":"1M8P24D03ZP200H","instance":["1M8MH8RV1NCX000"],"name":"theme"}
+{"body":{},"id":"1M8P24D03ZP200J","instance":["1M7Z0CEYH385007"],"name":"holon"}
+{"body":{"args":[{"$ref":"1M8P24D03ZP200J"},{"$holds":true,"$ref":"1M8P24D03ZP200M"}],"fn":{"$ref":"1M8M68KX5TRX002"}},"id":"1M8P24D03ZP200K","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24D03ZP200N"},{"$holds":true,"$ref":"1M8P24D03ZP200S"}],"fn":{"$ref":"1M734SKYDXQ2008"}},"id":"1M8P24D03ZP200M","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[["name"],{"$holds":true,"$ref":"1M8P24D03ZP200P"}],"fn":{"$ref":"1M734SKYDXQ200M"}},"id":"1M8P24D03ZP200N","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24D03ZP200Q"}],"fn":{"$ref":"1M734SKYDXQ2005"}},"id":"1M8P24D03ZP200P","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24D03ZP200R"},"body"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8P24D03ZP200Q","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8P24D03ZP200J"}],"fn":{"$ref":"1M7Z0CF9HHJN003"}},"id":"1M8P24D03ZP200R","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"key":{"$ref":"1M8P24D03ZP200T"},"value":{"$holds":true,"$ref":"1M8P24D03ZP200V"}},"input":[{"$holds":true,"$ref":"1M8P24D03ZP200T"}]},"id":"1M8P24D03ZP200S","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8P24D03ZP200T","instance":["1M7Z0CEYH385001"],"name":"k"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24D03ZP200W"}],"fn":{"$ref":"1M8M68KX5TRX004"}},"id":"1M8P24D03ZP200V","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8P24D03ZP200J"},{"$ref":"1M8P24D03ZP200T"}],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8P24D03ZP200W","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8P24D03ZP200K"},"input":[{"$holds":true,"$ref":"1M8P24D03ZP200J"}],"says":"A holon to be edited where it is shown: Editor given it and, for its name and each key of its body, Field given what the holon holds there."},"id":"1M8P24D03ZP200X","instance":["1M6YD90YH1TJ003"],"name":"Editing"}

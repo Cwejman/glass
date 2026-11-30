@@ -1,0 +1,17 @@
+whole
+{"body":{"choose":{"$ref":"1M7Z0CF9HHJN00D"},"fallback":{"$ref":"1M760BANMFZJ000"},"lands":"@input:pressed","problem":{"$ref":"1M86ADH5NMQX000"},"reservations":[{"$holds":true,"$ref":"1M8P24GETCZF00D"},{"$holds":true,"$ref":"1M8P24GETCZF00E"}],"root":{"$holds":true,"$ref":"1M8P24GETCZF000"}},"id":"1M8MZ7YCGQVH003","instance":["1M8MZ7YCGQVH000"],"name":"chassis"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24GETCZF001"},{"$holds":true,"$ref":"1M8P24GETCZF007"}],"fn":{"$ref":"1M8P24D03ZP2002"},"offer":[{"$ref":"1M8MTWWFJVCR006"}]},"id":"1M8P24GETCZF000","instance":["1M7Z0CEYH385000"],"name":"root"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24GETCZF002"},"Glass",{"$holds":true,"$ref":"1M8P24GETCZF005"}],"fn":{"$ref":"1M734SKYDXQ200Z"}},"id":"1M8P24GETCZF001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24GETCZF003"},""],"fn":{"$ref":"1M734SKYDXQ200R"}},"id":"1M8P24GETCZF002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24GETCZF004"},""],"fn":{"$ref":"1M734SKYDXQ200Q"}},"id":"1M8P24GETCZF003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M87J689KAAC006"},"q"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8P24GETCZF004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8P24GETCZF006"},"Glass"]," · "],"fn":{"$ref":"1M734SKYDXQ200W"}},"id":"1M8P24GETCZF005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M87J689KAAC006"},"q"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8P24GETCZF006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8P24GETCZF008"},{"$holds":true,"$ref":"1M8P24GETCZF00A"}]],"fn":{"$ref":"1M8P24D03ZP2006"}},"id":"1M8P24GETCZF007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24GETCZF009"}],"fn":{"$ref":"1M6YD90YH1TJ00Y"}},"id":"1M8P24GETCZF008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M87J689KAAC006"},"q"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8P24GETCZF009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24GETCZF00B"}],"fn":{"$ref":"1M8P24D03ZP2008"}},"id":"1M8P24GETCZF00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24GETCZF00C"},{"$ref":"1M8P24GC6BNF00G"}],"fn":{"$ref":"1M7Z0CF9HHJN007"}},"id":"1M8P24GETCZF00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8P24CW9Y6D002"},"holds"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8P24GETCZF00C","instance":["1M7Z0CEYH385000"]}
+{"body":{"input":"secondary"},"id":"1M8P24GETCZF00D","instance":["1M8P24D03ZP2000"],"name":"secondary"}
+{"body":{"input":"mod+k"},"id":"1M8P24GETCZF00E","instance":["1M8P24D03ZP2000"],"name":"the reader"}

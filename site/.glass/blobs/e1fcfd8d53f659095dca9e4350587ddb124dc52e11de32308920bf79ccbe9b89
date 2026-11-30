@@ -1,0 +1,19 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8MZ7YCGQVH003"},{"$holds":true,"$ref":"1M8MTWWFJVCR006"},{"$holds":true,"$ref":"1M8MVH4JP8GJ000"},{"$holds":true,"$ref":"1M8P24GC6BNF00G"}],"dependencies":[{"$holds":true,"$ref":"1M8MTWWFJVCR001"},{"$holds":true,"$ref":"1M8MTWWFJVCR002"},{"$holds":true,"$ref":"1M8MTWWFJVCR003"},{"$holds":true,"$ref":"1M8MVH4JP8GJ003"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8MTWWFJVCR000","instance":["1M75HB35AC75002"],"name":"site"}
+{"body":{},"id":"1M8P24GC6BNF000","instance":["1M8P24D03ZP2001"],"name":"press"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24GC6BNF002"},{"mod+k":{"$holds":true,"$ref":"1M8P24GC6BNF00B"},"secondary":{"$holds":true,"$ref":"1M8P24GC6BNF003"}},{"$holds":true,"$ref":"1M8P24GC6BNF00E"}],"fn":{"$ref":"1M734SKYDXQ2010"}},"id":"1M8P24GC6BNF001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8P24GC6BNF000"},"input"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8P24GC6BNF002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"x":{"$holds":true,"$ref":"1M8P24GC6BNF004"},"y":{"$holds":true,"$ref":"1M8P24GC6BNF005"}},{"$holds":true,"$ref":"1M8P24GC6BNF006"}],"fn":{"$ref":"1M8P24D03ZP200A"}},"id":"1M8P24GC6BNF003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8P24GC6BNF000"},"x"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8P24GC6BNF004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8P24GC6BNF000"},"y"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8P24GC6BNF005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8P24GC6BNF007"},{"$holds":true,"$ref":"1M8P24GC6BNF009"}]],"fn":{"$ref":"1M6YD90YH1TJ00V"}},"id":"1M8P24GC6BNF006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8P24GC6BNF000"},{"$holds":true,"$ref":"1M8P24GC6BNF008"}],"fn":{"$ref":"1M8P24D03ZP200E"}},"id":"1M8P24GC6BNF007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8P24GC6BNF000"},"chosen"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8P24GC6BNF008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24GC6BNF00A"}],"fn":{"$ref":"1M8P24D03ZP200X"}},"id":"1M8P24GC6BNF009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8P24GC6BNF000"},"chosen"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8P24GC6BNF00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":["top",{"$holds":true,"$ref":"1M8P24GC6BNF00C"}],"fn":{"$ref":"1M8P24D03ZP200A"}},"id":"1M8P24GC6BNF00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8P24GC6BNF00D"}],"fn":{"$ref":"1M6YD90YH1TJ00Y"}},"id":"1M8P24GC6BNF00C","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8P24CW9Y6D003"},"text"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8P24GC6BNF00D","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":["top",{"$holds":true,"$ref":"1M8P24GC6BNF00F"}],"fn":{"$ref":"1M8P24D03ZP200A"}},"id":"1M8P24GC6BNF00E","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8P24GC6BNF000"}],"fn":{"$ref":"1M760BANMFZJ000"}},"id":"1M8P24GC6BNF00F","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8P24GC6BNF001"},"input":[{"$holds":true,"$ref":"1M8P24GC6BNF000"}],"says":"What a press opens, as the site has it: a place pressed, its levels and the level chosen edited; mod+k, the reader over what the input asks."},"id":"1M8P24GC6BNF00G","instance":["1M6YD90YH1TJ003"],"name":"Opened"}

@@ -28,16 +28,28 @@ const encoder = new TextEncoder();
 
 type Whole = { id: string; depth?: number; stop?: string[] };
 
-export function buffer(): Store {
+//
+// A buffer may begin holding what a store it ships keeps, as an integration does (shipped):
+// so its holons keep their ids, and whatever names them, by id or address, finds them.
+export function buffer(begun: readonly Holon[] = []): Store {
   // The present: every holon by id, the head, the latest act as acts lists it, and the
   // name of every head the buffer has had, by its act's content hash.
-  const holons = new Map<string, Holon>();
+  const holons = new Map<string, Holon>(begun.map((holon) => [holon.id, holon]));
   let head: Head | null = null;
   let latest: Record<string, unknown> | null = null;
   const had = new Map<string, Head>();
   const listeners = new Set<(head: Head | null) => void>();
 
+  // Begun holding something, its first head is named for what it holds.
+  const starting = begun.length
+    ? hashOf(canonical(begun)).then(async (act) => {
+        head = { act, commit: await hashOf(canonical({ act, before: null })) };
+        had.set(act, head);
+      })
+    : Promise.resolve();
+
   async function read(asked: Head, question: Question) {
+    await starting;
     if (had.get(asked.act)?.commit !== asked.commit)
       throw new Error(`a head this buffer never had: ${asked.commit}`);
 
@@ -66,6 +78,7 @@ export function buffer(): Store {
   }
 
   async function take(act: Act): Promise<Reply> {
+    await starting;
     const refused = await refusals(act);
     if (refused.length) return { refused };
 
@@ -89,6 +102,7 @@ export function buffer(): Store {
   }
 
   async function subscribe(listener: (head: Head | null) => void) {
+    await starting;
     listeners.add(listener);
     listener(head);
     return () => void listeners.delete(listener);
@@ -96,6 +110,25 @@ export function buffer(): Store {
 
   return { read, offer, subscribe };
 }
+
+// Every holon a store of a few named holons keeps, as it stands: what an integration or a
+// buffer ships in its own store, begun from.
+export async function shipped(store: Store): Promise<Holon[]> {
+  let head: Head | null = null;
+  const stop = await store.subscribe((now) => void (head = now));
+  stop();
+  if (!head) throw new Error("a store shipped empty");
+  const named = linesOf(await store.read(head, { facts: { a: "name" } })) as { e: string }[];
+  return linesOf(await store.read(head, { holons: [...new Set(named.map(({ e }) => e))] })) as Holon[];
+}
+
+const decoder = new TextDecoder();
+const linesOf = (bytes: Uint8Array) =>
+  decoder
+    .decode(bytes)
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => JSON.parse(line));
 
 // ---- The present, asked
 

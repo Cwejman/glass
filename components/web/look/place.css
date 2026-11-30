@@ -1,6 +1,5 @@
-/* The menu of a place: its levels as a line of crumbs, small, from the root down, the one
-   chosen in ink and the rest quiet; below, the level chosen, a drawing said in a few
-   quiet lines, a holon to be edited. */
+/* A place pressed: its levels as a line of crumbs, small, from the root down, the one
+   chosen in ink and the rest quiet. */
 .place {
   display: grid;
   gap: var(--s3);
@@ -42,22 +41,4 @@
 .place .crumb[aria-current] {
   color: var(--ink);
   background: var(--wash);
-}
-.place .level {
-  display: grid;
-  gap: var(--s3);
-}
-.place .drawing .by {
-  margin: 0;
-  color: var(--quiet);
-  font-size: var(--size-small);
-}
-.place .drawing .by strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-.place .drawing .given {
-  margin: var(--s1) 0 0;
-  padding-left: var(--s4);
-  font-size: var(--size-small);
 }

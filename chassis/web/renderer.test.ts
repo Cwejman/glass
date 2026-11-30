@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { matches } from "./keys.ts";
+import { matches } from "./renderer.ts";
 
 const pressed = (key: string, held: Partial<KeyboardEvent> = {}) =>
   ({ key, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, ...held }) as KeyboardEvent;

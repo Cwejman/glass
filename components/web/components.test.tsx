@@ -14,8 +14,7 @@ import type { Scope } from "../../integrations/location/location.ts";
 import startLocation from "../../integrations/location/machine.ts";
 import { applying, found, type Glass } from "../../language/shipped.ts";
 import { draw, drawingsAt, type Drawer, type Realization } from "../../chassis/web/chassis.ts";
-import { placing } from "../../site/place.tsx";
-import { overlays } from "../../chassis/web/overlay.ts";
+import { dom, type Caught } from "../../chassis/web/renderer.ts";
 import { finder } from "../../chassis/web/find.ts";
 import { realizedOn } from "../../chassis/web/realized.ts";
 import { existsSync } from "node:fs";
@@ -444,73 +443,37 @@ describe("the page's read over glass, the interface shipped", () => {
     stop();
   });
 
-  test("pressed with the other button, the holon there is chosen, its name edited in place and committed", async () => {
-    const { engine, glass, told, into, stop, rootOf } = await reading("@First");
-    await settled(() => into.querySelector("h1")?.textContent === "First");
-    const layered = overlays({ engine, glass, ...told });
-    const stopEditing = placing(into, { drawer: { engine, glass, ...told }, overlays: layered, root: rootOf() });
-
-    const press = new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 });
-    into.querySelector("h1")!.dispatchEvent(press);
-    expect(press.defaultPrevented).toBe(true);
-    const name = () => document.querySelector<HTMLInputElement>(".layer .overlay .editor dd input.edit");
-    await settled(() => name()?.value === "First");
-    expect(document.querySelector(".layer .overlay .editor dt")!.textContent).toBe("name");
-
-    name()!.value = "Firstly";
-    name()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
-    // The holon is renamed; the page asks for it by its old name, so it shows it no more.
-    const named = async () => {
-      const answer = await engine.read(applying(glass, "get", { $ref: notes.first }, "name"));
-      return "value" in answer ? answer.value : undefined;
-    };
-    await settled(async () => (await named()) === "Firstly");
-
-    // Escape closes it.
-    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
-    expect(document.querySelector(".layer .overlay")).toBeNull();
-    stopEditing();
-    layered.dispose();
-    stop();
-  });
-
-  test("pressed with the other button, a place opens as its levels from the root, each outlined as it is chosen", async () => {
-    const { engine, glass, told, into, stop, rootOf } = await reading("@First");
+  test("pressed with the other button, the renderer tells where: each use from the root, and the holon there", async () => {
+    const { into, stop } = await reading("@First");
     await settled(() => into.querySelector(".holon .fields a[data-ref]")?.textContent === "Second");
-    const layered = overlays({ engine, glass, ...told });
-    const stopPlacing = placing(into, { drawer: { engine, glass, ...told }, overlays: layered, root: rootOf() });
-    const crumbs = () => [...document.querySelectorAll<HTMLButtonElement>(".layer .place .crumb")];
-    const outline = () => document.querySelector<HTMLElement>(".layer > .outline")!;
+    const renderer = dom(document);
+    const caught: Caught[] = [];
+    await renderer.reserve(["secondary"]);
+    const unsubscribe = await renderer.subscribe((said) => void caught.push(said));
     const press = (at: Element, shiftKey = false) =>
-      at.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, shiftKey }));
+      at.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, shiftKey, clientX: 40, clientY: 50 }));
 
     // With shift held, the browser's own menu.
     expect(press(into.querySelector("h1")!, true)).toBe(true);
-    expect(document.querySelector(".layer .place")).toBeNull();
+    expect(caught).toEqual([]);
 
-    // A link a drawing draws as an item: each drawing it stands within, then the holon it is.
+    // A link a drawing draws as an item: each use walked to the drawing it is in, then the
+    // holon the link is, and the point pressed.
     expect(press(into.querySelector(".holon .fields a[data-ref]")!)).toBe(false);
-    await settled(() => crumbs().length);
-    expect(crumbs().map((crumb) => crumb.textContent)).toEqual(["Reader", "List", "Answer", "Value", "Second"]);
-    expect(crumbs().at(-1)!.hasAttribute("aria-current")).toBe(true);
-    expect(outline().hidden).toBe(false);
+    const [said] = caught;
+    expect(said!.input).toBe("secondary");
+    expect(said!.holon).toBe(notes.second);
+    expect(said!.at.length).toBeGreaterThan(1);
+    expect([said!.x, said!.y]).toEqual([40, 50]);
 
-    // Choosing a drawing says what draws it and what it was given.
-    crumbs()[1]!.click();
-    await settled(() => document.querySelector(".layer .place .drawing .by strong")?.textContent === "List");
-    expect(crumbs()[1]!.hasAttribute("aria-current")).toBe(true);
+    // The place outlined, as a component asks: the holon's own drawing, or the item there.
+    await renderer.outline({ at: said!.at, holon: said!.holon! });
+    expect(document.querySelector<HTMLElement>(".outline")!.hidden).toBe(false);
+    await renderer.outline(null);
+    expect(document.querySelector<HTMLElement>(".outline")!.hidden).toBe(true);
 
-    // A press outside every drawing is a press on the root.
-    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
-    expect(outline().hidden).toBe(true);
-    const outside = document.createElement("p");
-    into.append(outside);
-    press(outside);
-    await settled(() => crumbs().length);
-    expect(crumbs().map((crumb) => crumb.textContent)).toEqual(["Reader", "List"]);
-
-    stopPlacing();
-    layered.dispose();
+    unsubscribe();
+    renderer.dispose();
     stop();
   });
 
