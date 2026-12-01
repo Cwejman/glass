@@ -440,3 +440,9 @@
 .estate .names-line .grow {
   color: oklch(var(--e-ink) var(--hue));
 }
+.estate .estate-holon > .who > .go {
+  margin-left: 0;
+}
+.estate .estate-holon:hover > .who > .go {
+  opacity: 1;
+}

@@ -57,7 +57,7 @@ export const estate: Realization = ([given = null, hue = null, theme = null], io
 type Tiles = {
   holon(id: string, hue: number): Child;
   grow(key: string, said: string): { grown: boolean; drawn: Child };
-  fidelity(key: string, said: string): { degree: number; drawn: Child };
+  fidelity(key: string, said: string, otherwise?: number): { degree: number; drawn: Child };
 };
 
 function tiling(io: IO): Tiles {
@@ -77,10 +77,10 @@ function tiling(io: IO): Tiles {
       const drawing = io.read(q`Grow(get(@reading:grown, ${key}), ${said})`);
       return { grown, drawn: drawing === undefined ? <span class="grow">{said}</span> : io.draw(drawing, index++) };
     },
-    fidelity(key, said) {
+    fidelity(key, said, otherwise = unpressed) {
       const held = io.read(q`get(@reading:grown, ${key})`);
-      const degree = typeof held === "number" ? held : unpressed;
-      const drawing = io.read(q`Fidelity(get(@reading:grown, ${key}), ${said})`);
+      const degree = typeof held === "number" ? held : otherwise;
+      const drawing = io.read(q`Fidelity(get(@reading:grown, ${key}), ${said}, ${{ otherwise }})`);
       return { degree, drawn: drawing === undefined ? <span class="fidelity">{said}</span> : io.draw(drawing, index++) };
     },
   };
@@ -99,17 +99,19 @@ function holonTiles(id: string, hue: number, io: IO, tiles: Tiles): Child {
     ([key, inner]) => !(key === "says" || (key === "text" && says)) && !isEmpty(inner),
   );
   const kind = said.types[0] ?? "holon";
-  const widgets = keys.map(([key, inner]) => widgetOf(id, kind, key, inner, hue, io, tiles));
+  // The degree of all its keys, held by its kind, so holons alike change together; a key
+  // pressed on its own keeps its own.
+  const { degree, drawn: titled } = tiles.fidelity(`degree/${kind}`, nameOf(said, id));
+  const widgets = keys.map(([key, inner]) => widgetOf(id, kind, key, inner, hue, io, tiles, degree));
 
   return (
     <div class="estate-holon" style={toned(hue)} data-holon={id}>
       <header class="who">
-        <h2 class="name">
-          <a class="go-name" href={hrefTo(id)} title="Go to it">
-            {nameOf(said, id)}
-          </a>
-        </h2>
+        <h2 class="name">{titled}</h2>
         <span class="kind">{said.types.join(" · ") || "holon"}</span>
+        <a class="go" href={hrefTo(id)} title="Go to it" aria-label={`Go to ${nameOf(said, id)}`}>
+          →
+        </a>
       </header>
       {says && <p class="says">{says}</p>}
       {widgets.length > 0 && <div class="widgets">{widgets}</div>}
@@ -126,7 +128,16 @@ const regions = 40;
 // whole width of its owner to hold it. Many holons are squares filling a bar, a square
 // pressed growing its holon within the cell beneath the bar. Words are a tile, a number a
 // figure, a record its pairs.
-function widgetOf(owner: string, kind: string, key: string, value: Value, hue: number, io: IO, tiles: Tiles): Node {
+function widgetOf(
+  owner: string,
+  kind: string,
+  key: string,
+  value: Value,
+  hue: number,
+  io: IO,
+  tiles: Tiles,
+  otherwise: number,
+): Node {
   const ids = Array.isArray(value) && value.every(isRef) ? value.map(({ $ref }) => $ref) : isRef(value) ? [value.$ref] : [];
   if (ids.length) {
     const members = ids.map((id) => ({ id, said: saidAt(io, id) ?? undefined }));
@@ -135,7 +146,7 @@ function widgetOf(owner: string, kind: string, key: string, value: Value, hue: n
     const many = ids.length > regions;
     // The degree its holons are drawn at, held by the kind of holon and the key, so holons
     // alike are contracted and grown together.
-    const { degree, drawn: titled } = tiles.fidelity(`degree/${kind}/${key}`, key);
+    const { degree, drawn: titled } = tiles.fidelity(`degree/${kind}/${key}`, key, otherwise);
     // At the most, each is grown, where few enough to be drawn whole together.
     const all = degree >= most && ids.length <= 12;
     let open = all;

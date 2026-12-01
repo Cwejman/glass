@@ -1,0 +1,3 @@
+whole
+{"body":{"input":[{"$holds":true,"$ref":"1M8QF5TWWXTA001"},{"$holds":true,"$ref":"1M8QF5TWWXTA002"},{"$holds":true,"$optional":true,"$ref":"1M8QFBF1K1PY000"},{"$holds":true,"$optional":true,"$ref":"1M8QF5TWWXTA003"}],"realized":{"web":"components/web/fidelity.tsx"},"says":"A key's title, drawn as a press: the degree its holons are drawn at, one more when pressed, one less with shift, from counted, to names, to regions, to each grown."},"id":"1M8QF5TWWXTA000","instance":["1M6YD90YH1TJ003"],"name":"Fidelity"}
+{"body":{},"id":"1M8QFBF1K1PY000","instance":["1M7Z0CEYH385006"],"name":"about"}
