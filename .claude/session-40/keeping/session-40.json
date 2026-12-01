@@ -1,5 +1,5 @@
 {
- "name": "A thirty-ninth session: the thirty-sixth taken up again in glass, a session drawn as cells, and a WebGL renderer printing images written in glass's own language over natives each runner realizes",
+ "name": "A fortieth session: the thirty-sixth taken up again in glass, a session drawn as cells, and a WebGL renderer printing images written in glass's own language over natives each runner realizes",
  "on": "2026-11-30",
  "kept": "The author's words whole, as typed, those sent while the session worked kept in their place; the session's answers in substance, in its plain voice. It ran in a worktree of this repository on the branch airlock/session-cells, cut from Session 37's.",
  "voice": "A session of 2026-11-30, on a WebGL renderer and a session as cells",
@@ -223,6 +223,16 @@
    "order": 44,
    "as": "answered by the session",
    "text": "It kept the session: its record in the author's store, and its brief in Knowledge under Sessions, what it had written into markdown brought into the field as briefs nested beneath it, read back by a fresh head and a reader holding the session, then committed."
+  },
+  {
+   "order": 45,
+   "as": "typed",
+   "text": "Well, another session's just persisted itself and gone to the origin, so you should do the same. Your work, though, shouldn't stay on any branch, right? All of the code that you've done is intended for main."
+  },
+  {
+   "order": 46,
+   "as": "answered by the session",
+   "text": "It found main moved again, another session kept there as Session 39, so it named itself the fortieth, its record and its brief alike; brought main in, the stores joined by stores/strata/merge.ts, the two sessions' briefs both kept under Sessions; and sent it all to origin's main, its brief saying so."
   }
  ],
  "paths": [],

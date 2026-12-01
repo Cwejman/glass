@@ -1,4 +1,4 @@
-# The thirty-ninth session's record, written as author/session.ts takes it: the author's
+# The fortieth session's record, written as author/session.ts takes it: the author's
 # words whole, as typed, those sent while the session worked among them in their place; and
 # the session's answers in substance.
 import json, os
@@ -48,10 +48,12 @@ said = [
 ("answered by the session", """It drew the case: the renderer asks the engine for what the GPU does not run and the surface does not reach, a read, and the shader reads a list of records as a table; the cells laws written in glass's language; Session 36 drawn as cells in the page beside drift, one look steering both. A fresh head reviewed it, and it was written again: tables from every record, every shape the engine answers held, all asks made at once, only a use whose own function the GPU does not run asked, reads clamped, the image measured in CSS pixels, ceil and round natives on both."""),
 ("typed", """Yes, but before you commit, you can persist yourself. And if you're to persist yourself, then that means that you need to honor this session fully for what it is. And you've written information within markdown files and so on, so that won't work. You know that session briefs can have nested briefs as cards. When you want to save information that is collected together, that is possible. But yes, this session is getting a bit full, so continuation will have to happen somewhere else."""),
 ("answered by the session", """It kept the session: its record in the author's store, and its brief in Knowledge under Sessions, what it had written into markdown brought into the field as briefs nested beneath it, read back by a fresh head and a reader holding the session, then committed."""),
+("typed", """Well, another session's just persisted itself and gone to the origin, so you should do the same. Your work, though, shouldn't stay on any branch, right? All of the code that you've done is intended for main."""),
+("answered by the session", """It found main moved again, another session kept there as Session 39, so it named itself the fortieth, its record and its brief alike; brought main in, the stores joined by stores/strata/merge.ts, the two sessions' briefs both kept under Sessions; and sent it all to origin's main, its brief saying so."""),
 ]
 
 session = {
-    "name": "A thirty-ninth session: the thirty-sixth taken up again in glass, a session drawn as cells, and a WebGL renderer printing images written in glass's own language over natives each runner realizes",
+    "name": "A fortieth session: the thirty-sixth taken up again in glass, a session drawn as cells, and a WebGL renderer printing images written in glass's own language over natives each runner realizes",
     "on": "2026-11-30",
     "kept": "The author's words whole, as typed, those sent while the session worked kept in their place; the session's answers in substance, in its plain voice. It ran in a worktree of this repository on the branch airlock/session-cells, cut from Session 37's.",
     "voice": "A session of 2026-11-30, on a WebGL renderer and a session as cells",
@@ -59,7 +61,7 @@ session = {
     "paths": [],
     "letGo": [],
 }
-out = os.path.join(os.path.dirname(__file__), "session-39.json")
+out = os.path.join(os.path.dirname(__file__), "session-40.json")
 with open(out, "w") as f:
     json.dump(session, f, indent=1, ensure_ascii=False)
 print(len(session["said"]), "utterances written to", out)

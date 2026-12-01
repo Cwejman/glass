@@ -1,9 +1,9 @@
 // The brief, brief.md, brought into Knowledge through author/rewrite.ts, in four steps, each
 // naming what the one before brought in:
-//   1. Session 39, its first paragraph, under Sessions;
+//   1. Session 40, its first paragraph, under Sessions;
 //   2. its matters, each under it, written last first, since each comes first;
 //   3. the briefs nested in a matter, under it, as cards;
-//   4. Sessions' flow again, Session 39 placed as a face first, above Session 38.
+//   4. Sessions' flow again, Session 40 placed as a face first, above Session 38.
 // Usage: bun keep.ts
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -62,24 +62,24 @@ const named = async (name: string, under: string) => {
   return found.id;
 };
 
-await rewrite("1", [{ new: "Session 39", under: sessions, flow: head }, { says: "Session 39, the brief of the thirty-ninth session, brought in under Sessions" }]);
-const session = await named("Session 39", sessions);
+await rewrite("1", [{ new: "Session 40", under: sessions, flow: head }, { says: "Session 40, the brief of the fortieth session, brought in under Sessions" }]);
+const session = await named("Session 40", sessions);
 await rewrite("2", [
   ...[...matters].reverse().map(({ title, flow }) => ({ new: title, under: session, flow })),
-  { says: "The matters of Session 39, the thirty-ninth session's brief, beneath it" },
+  { says: "The matters of Session 40, the fortieth session's brief, beneath it" },
 ]);
 for (const { title, nested } of matters) {
   if (nested.length === 0) continue;
   const matter = await named(title, session);
   await rewrite(`3-${title.replace(/\W+/g, "-")}`, [
     ...[...nested].reverse().map(({ title, flow }) => ({ new: title, under: matter, flow })),
-    { says: `The briefs nested in ${title}, a matter of Session 39, as cards beneath it` },
+    { says: `The briefs nested in ${title}, a matter of Session 40, as cards beneath it` },
   ]);
 }
 const whole = (await wiki()).find((h) => h.id === sessions)!;
 const prose = (whole.body.prose as { $ref: string }[]).map(({ $ref }) => $ref);
 await rewrite("4", [
   { id: sessions, flow: [{ keep: 0 }, { mount: session }, ...prose.slice(1).filter((id) => id !== session).map((id) => ({ mount: id }))] },
-  { says: "Session 39 placed in Sessions' flow as a face, newest first, above those before it" },
+  { says: "Session 40 placed in Sessions' flow as a face, newest first, above those before it" },
 ]);
 process.exit(0);
