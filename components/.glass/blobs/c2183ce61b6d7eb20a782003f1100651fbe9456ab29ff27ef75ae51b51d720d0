@@ -1,0 +1,3 @@
+whole
+{"body":{"input":[{"$holds":true,"$ref":"1M8Q6HAEJ44W001"},{"$holds":true,"$optional":true,"$ref":"1M8Q6HAEJ44W002"},{"$holds":true,"$optional":true,"$ref":"1M8QFVGRM75X000"},{"$holds":true,"$optional":true,"$ref":"1M8Q6HAEJ44W003"}],"realized":{"web":"components/web/estate.tsx"},"says":"A place as one flat tiling of widgets, nothing nested: each holon its name and type, and a widget for each key, what it holds as squares filling a bar, its words as a tile; pressing a square lays that holon's widgets into the same tiling, in its hue, where what holds it gave it its slice."},"id":"1M8Q6HAEJ44W000","instance":["1M6YD90YH1TJ003"],"name":"Estate"}
+{"body":{},"id":"1M8QFVGRM75X000","instance":["1M7Z0CEYH385002"],"name":"depth"}

@@ -31,7 +31,7 @@ const spread = 70;
 // So many squares a bar holds, the rest counted after them.
 const squares = 120;
 
-export const estate: Realization = ([given = null, hue = null, theme = null], io) => {
+export const estate: Realization = ([given = null, hue = null, depth = null, theme = null], io) => {
   const style = themeStyle(io, theme);
   const tiles = tiling(io);
   if (Array.isArray(given) && given.length > 0 && given.every(isRef))
@@ -46,9 +46,11 @@ export const estate: Realization = ([given = null, hue = null, theme = null], io
   // The holon gone to, the place itself, given no hue by any owner: it has the whole room,
   // so it is drawn at its fullest until contracted.
   const placed = typeof hue !== "number";
+  // How deep it unfolds where nothing of its own is held: as deep as what holds it gives
+  // it; the place itself, fullest; else its keys as regions.
   return (
     <div class="estate" style={style}>
-      {isRef(given) ? holonTiles(given.$ref, own, io, tiles, placed ? most : unpressed) : <div class="tile words">{plain(given)}</div>}
+      {isRef(given) ? holonTiles(given.$ref, own, io, tiles, typeof depth === "number" ? depth : placed ? deepestHolon : unpressed) : <div class="tile words">{plain(given)}</div>}
     </div>
   );
 };
@@ -58,7 +60,7 @@ export const estate: Realization = ([given = null, hue = null, theme = null], io
 // it is laid in; and what grows a square, Grow given whether it is grown, as held at the
 // place in the field.
 type Tiles = {
-  holon(id: string, hue: number): Child;
+  holon(id: string, hue: number, depth?: number): Child;
   grow(key: string, said: string): { grown: boolean; drawn: Child };
   fidelity(own: string, alike: string, said: string, otherwise?: number, deepest?: number): { degree: number; drawn: Child };
 };
@@ -66,13 +68,16 @@ type Tiles = {
 function tiling(io: IO): Tiles {
   let index = 0;
   return {
-    holon(id, hue) {
+    holon(id, hue, depth) {
       const taken = io.read(
         q`taking([${ref(id)}], find(?c, [?c, "instance", @glass:interface/component]) | filter(c => get(c.realized, "web")))`,
       );
       if (taken === undefined) return null;
       if (Array.isArray(taken) && taken.length > 0) return io.draw(ref(id), index++);
-      const drawing = io.read(q`Estate(${ref(id)}, ${Math.round(hue) % 360})`);
+      const drawing =
+        depth === undefined
+          ? io.read(q`Estate(${ref(id)}, ${Math.round(hue) % 360})`)
+          : io.read(q`Estate(${ref(id)}, ${Math.round(hue) % 360}, ${depth})`);
       return drawing === undefined ? null : io.draw(drawing, index++);
     },
     grow(key, said) {
@@ -112,7 +117,26 @@ function holonTiles(id: string, hue: number, io: IO, tiles: Tiles, otherwise: nu
   const kind = said.types[0] ?? "holon";
   // The degree of all its keys, held by its kind, so holons alike change together; a key
   // pressed on its own keeps its own.
-  const { degree, drawn: titled } = tiles.fidelity(`degree/${id}`, `degree/${kind}`, nameOf(said, id), otherwise);
+  // How many levels it can unfold: none where it refers to nothing; its keys alone where
+  // nothing it refers to holds more; else as deep as a holon unfolds.
+  const referred = keys.flatMap(([, inner]) =>
+    Array.isArray(inner) ? inner.filter(isRef).map(({ $ref }) => $ref) : isRef(inner) ? [inner.$ref] : [],
+  );
+  const deepest = !referred.length
+    ? 1
+    : referred.slice(0, regions).some((each) => {
+          const its = saidAt(io, each);
+          return its && holdsMore(its);
+        })
+      ? deepestHolon
+      : unpressed;
+  const { degree, drawn: titled } = tiles.fidelity(
+    `degree/${id}`,
+    `degree/${kind}`,
+    nameOf(said, id),
+    otherwise,
+    deepest,
+  );
   const widgets = keys.map(([key, inner]) => widgetOf(id, kind, key, inner, hue, io, tiles, degree));
 
   return (
@@ -132,6 +156,8 @@ function holonTiles(id: string, hue: number, io: IO, tiles: Tiles, otherwise: nu
 
 // So many members a key shows as regions of its cell; past that, as squares filling a bar.
 const regions = 40;
+// How many levels a holon may unfold at the most: its keys' degrees, then each level grown.
+const deepestHolon = 5;
 
 // A key's widget, shaped by what it holds. Holons are regions of its cell, divided by
 // lines, each its name and what it holds; pressed, a region grows: the holon is drawn
@@ -166,9 +192,11 @@ function widgetOf(
       `degree/${owner}/${key}`,
       `degree/${kind}/${key}`,
       key,
-      otherwise,
+      Math.min(otherwise, most),
       deepest,
     );
+    // A holon grown here unfolds one level less than the holon holding it.
+    const below = Math.max(unpressed, otherwise - 1);
     // At the most, each is grown, where few enough to be drawn whole together.
     const all = degree >= most && ids.length <= regions;
     let open = all;
@@ -207,7 +235,7 @@ function widgetOf(
             madeOf(members),
             ...drawn
               .filter(({ grown }) => grown)
-              .map(({ id, its }) => <div class="region grown">{tiles.holon(id, its)}</div>),
+              .map(({ id, its }) => <div class="region grown">{tiles.holon(id, its, below)}</div>),
           ]
         ) : (
           <div class="regions">
@@ -221,7 +249,7 @@ function widgetOf(
                   </a>
                 </p>
                 {grown ? (
-                  tiles.holon(id, its)
+                  tiles.holon(id, its, below)
                 ) : (
                   said && holdsOf(said) && <p class="region-holds">{holdsOf(said)}</p>
                 )}

@@ -457,3 +457,34 @@
 .fidelity[data-own="yes"] .fidelity-marks > i[data-on="yes"] {
   opacity: 1;
 }
+
+/* Every holon takes the whole width it is given, and its widgets share it by how much each
+   holds: each starts from its width and grows into the rest by its weight. */
+.estate .estate-holon {
+  flex: 1 1 100%;
+  width: 100%;
+}
+.estate .estate-holon > .widgets > .tile.bar.narrow,
+.estate .estate-holon > .widgets > .tile.words,
+.estate .estate-holon > .widgets > .tile.figure {
+  flex-grow: 1;
+}
+.estate .estate-holon > .widgets > .tile.bar.mid,
+.estate .estate-holon > .widgets > .tile.words.long {
+  flex-grow: 2;
+}
+.estate .estate-holon > .widgets > .tile.bar.wide {
+  flex-grow: 3;
+}
+.estate .estate-holon > .widgets > .tile.bar.open {
+  flex: 1 1 100%;
+}
+/* What holds a holon in a row fills it too: the drawing's host and the estate within it. */
+.estate .estate-row > * {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.estate .estate-row .drawn,
+.estate .estate-row .estate {
+  width: 100%;
+}
