@@ -346,3 +346,31 @@
 .estate .estate-holon > .who > * {
   line-height: 1.6rem;
 }
+
+/* Hierarchy where a region is grown, carried by tone and one edge, never by a card. A grown
+   region lies on a wash of its own hue, and washes within washes add up, so the deeper a
+   holon lies the further its ground has moved from the page's: darker on a light ground,
+   lighter on a dark one. Along its left runs one edge in its hue, OpenLight's mark for
+   what is other; regions grown within it stand their own edges inside it, so how deep one
+   is, and whose each part is, can be read across the edges. Its name, at its head, takes
+   its hue. */
+.estate .region[data-grown="yes"] {
+  --wash: oklch(var(--e-mark) var(--hue) / 0.09);
+  background: var(--wash);
+  box-shadow:
+    inset 3px 0 0 0 oklch(var(--e-mark-strong) var(--hue)),
+    1px 0 0 0 var(--line),
+    0 1px 0 0 var(--line);
+}
+@media (prefers-color-scheme: dark) {
+  .estate .region[data-grown="yes"] {
+    --wash: oklch(var(--e-mark) var(--hue) / 0.12);
+  }
+}
+.estate .region[data-grown="yes"] > .region-head .grow {
+  font-size: 1.05rem;
+}
+.estate .region[data-grown="yes"] .regions,
+.estate .region[data-grown="yes"] .estate-holon > .widgets {
+  border-top-color: oklch(var(--e-edge) var(--hue));
+}
