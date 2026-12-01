@@ -132,8 +132,7 @@
 }
 
 /* What a key holds, as regions of its cell divided by lines: each its name and what it
-   holds; grown, the holon drawn whole within it, across the cell. The lines are each
-   region's own edge at its left and top, clipped at the edge of the regions. */
+   holds; grown, the holon drawn whole within it, across the cell. */
 .estate .regions {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
@@ -144,9 +143,12 @@
 .estate .region {
   min-width: 0;
   padding: var(--s2) var(--s4);
+  /* Each region draws the line at its right and its foot, so the line between two rows is
+     drawn by the full row above it, and the lines at the outer edges fall outside and are
+     clipped. */
   box-shadow:
-    -1px 0 0 0 var(--line),
-    0 -1px 0 0 var(--line);
+    1px 0 0 0 var(--line),
+    0 1px 0 0 var(--line);
 }
 .estate .region[data-grown="yes"] {
   grid-column: 1 / -1;
@@ -183,24 +185,24 @@
 
 /* A holon within another: no outline, no edge to be named on; its name heads its region
    and its keys divide it, as the place's divide the place. */
-.estate .estate .estate-holon {
+.estate .tile .estate .estate-holon {
   margin: var(--s2) 0 0;
   border: none;
   border-radius: 0;
 }
 /* Its region already says its name, so within another it is not said again. */
-.estate .estate .estate-holon > .who {
+.estate .tile .estate .estate-holon > .who {
   display: none;
 }
-.estate .estate .estate-holon > .says {
+.estate .tile .estate .estate-holon > .says {
   margin: var(--s1) 0 var(--s2);
 }
-.estate .estate .estate-holon > .widgets {
+.estate .tile .estate .estate-holon > .widgets {
   margin: 0 calc(-1 * var(--s4));
   border-top: 1px solid var(--line);
   border-radius: 0;
 }
-.estate .estate .tile {
+.estate .tile .tile {
   padding: var(--s2) var(--s4);
 }
 
