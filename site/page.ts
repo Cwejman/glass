@@ -49,7 +49,7 @@ try {
   const engine = await runtime.run<Engine>(engineCode);
   const mount = (name: string, store: Store) => engine.mount(name, store, { write: true });
 
-  for (const name of ["glass", "components", "site", "wiki", "author", "paper", "paper-readings"])
+  for (const name of ["glass", "components", "site", "wiki", "author", "paper", "paper-readings", "airlock"])
     await mount(name, await runtime.run<Store>(strataCode, published(name)));
   await mount("home", await runtime.run<Store>(strataCode, { folder: "home" }));
   // The location takes every path of the origin, as a single-page app: the site serves

@@ -1,0 +1,13 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8QBXJ6A5TM003"},{"$holds":true,"$ref":"1M8QBXJ6A5TM004"},{"$holds":true,"$ref":"1M8QBXJ6A5TM005"},{"$holds":true,"$ref":"1M8QBXJ6A5TM006"},{"$holds":true,"$ref":"1M8QBY2HR26E000"},{"$holds":true,"$ref":"1M8QBYHBB360000"},{"$holds":true,"$ref":"1M8QBYHCYTD7000"},{"$holds":true,"$ref":"1M8QBYHEA6BC000"},{"$holds":true,"$ref":"1M8QBYHFQV29000"},{"$holds":true,"$ref":"1M8QBYHH7MC8000"},{"$holds":true,"$ref":"1M8QBYHJRQAF000"},{"$holds":true,"$ref":"1M8QBYHM9A07000"}],"dependencies":[{"$holds":true,"$ref":"1M8QBXJ6A5TM001"},{"$holds":true,"$ref":"1M8QBXJ6A5TM002"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8QBXJ6A5TM000","instance":["1M75HB35AC75002"],"name":"airlock"}
+{"body":{"body":{"$holds":true,"$ref":"1M8QBYHM9A07003"},"input":[{"$holds":true,"$ref":"1M8QBYHM9A07001"},{"$holds":true,"$ref":"1M8QBYHM9A07002"}],"says":"The hue a tint is dyed: the look's centre, as far along its span as the tint lies, pulled to the two ends as far as it is a pair."},"id":"1M8QBYHM9A07000","instance":["1M6YD90YH1TJ000"],"name":"tinted"}
+{"body":{},"id":"1M8QBYHM9A07001","instance":["1M7Z0CEYH385001"],"name":"tint"}
+{"body":{},"id":"1M8QBYHM9A07002","instance":["1M8QBXJ6A5TM005"],"name":"look"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHM9A07004"},{"$holds":true,"$ref":"1M8QBYHM9A07005"}],"fn":{"$ref":"1M734SKYDXQ200T"}},"id":"1M8QBYHM9A07003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHM9A07002"},"hue"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHM9A07004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHM9A07006"},{"$holds":true,"$ref":"1M8QBYHM9A07007"}],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHM9A07005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHM9A07002"},"span"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHM9A07006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHM9A07008"},0.5],"fn":{"$ref":"1M8QBTMW4JKD000"}},"id":"1M8QBYHM9A07007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHM9A07001"},{"$holds":true,"$ref":"1M8QBYHM9A07009"},{"$holds":true,"$ref":"1M8QBYHM9A0700A"}],"fn":{"$ref":"1M8QBTMW4JKD00G"}},"id":"1M8QBYHM9A07008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[0.35,0.65,{"$ref":"1M8QBYHM9A07001"}],"fn":{"$ref":"1M8QBTMW4JKD00M"}},"id":"1M8QBYHM9A07009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHM9A07002"},"pair"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHM9A0700A","instance":["1M7Z0CEYH385000"]}

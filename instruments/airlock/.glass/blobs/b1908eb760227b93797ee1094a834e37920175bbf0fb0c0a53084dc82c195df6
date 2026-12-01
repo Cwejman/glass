@@ -1,0 +1,6 @@
+whole
+{"body":{"body":[{"$holds":true,"$ref":"1M8QG0J5BQG3002"},{"$ref":"1M8QG0J5BQG3001"}],"input":[{"$holds":true,"$ref":"1M8QG0J5BQG3000"},{"$holds":true,"$ref":"1M8QG0J5BQG3001"}],"says":"So many blocks laid in so many rows: as many columns as they need, and the rows."},"id":"1M8QFFJ146YY000","instance":["1M6YD90YH1TJ000"],"name":"laid"}
+{"body":{},"id":"1M8QG0J5BQG3000","instance":["1M7Z0CEYH385001"],"name":"count"}
+{"body":{},"id":"1M8QG0J5BQG3001","instance":["1M7Z0CEYH385001"],"name":"rows"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QG0J5BQG3003"}],"fn":{"$ref":"1M8QG08DHJ3J000"}},"id":"1M8QG0J5BQG3002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QG0J5BQG3000"},{"$ref":"1M8QG0J5BQG3001"}],"fn":{"$ref":"1M8QBTMW4JKD003"}},"id":"1M8QG0J5BQG3003","instance":["1M7Z0CEYH385000"]}

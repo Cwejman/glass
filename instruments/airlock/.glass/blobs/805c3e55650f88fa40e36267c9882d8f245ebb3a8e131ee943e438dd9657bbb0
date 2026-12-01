@@ -1,0 +1,15 @@
+whole
+{"body":{"body":{"$holds":true,"$ref":"1M8QD1ZK5RFS003"},"input":[{"$holds":true,"$ref":"1M8QD1ZK5RFS000"},{"$holds":true,"$ref":"1M8QD1ZK5RFS001"},{"$holds":true,"$ref":"1M8QD1ZK5RFS002"}],"says":"Light of a brightness dyed: deep where it is low, paling as it grows, warm cream where it is intense."},"id":"1M8QBYHNMQKS000","instance":["1M6YD90YH1TJ000"],"name":"dyed"}
+{"body":{},"id":"1M8QD1ZK5RFS000","instance":["1M8QBXJ6A5TM003"],"name":"field"}
+{"body":{},"id":"1M8QD1ZK5RFS001","instance":["1M8QBXJ6A5TM005"],"name":"look"}
+{"body":{},"id":"1M8QD1ZK5RFS002","instance":["1M7Z0CEYH385001"],"name":"bright"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QD1ZK5RFS004"},{"$ref":"1M8QD1ZK5RFS002"}],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QD1ZK5RFS003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QD1ZK5RFS005"},[1,0.88,0.7],{"$holds":true,"$ref":"1M8QD1ZK5RFS00A"}],"fn":{"$ref":"1M8QBTMW4JKD00G"}},"id":"1M8QD1ZK5RFS004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8QD1ZK5RFS006"},{"$holds":true,"$ref":"1M8QD1ZK5RFS008"},1]],"fn":{"$ref":"1M8QBTMW4JKD01D"}},"id":"1M8QD1ZK5RFS005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QD1ZK5RFS007"},{"$ref":"1M8QD1ZK5RFS001"}],"fn":{"$ref":"1M8QBYHM9A07000"}},"id":"1M8QD1ZK5RFS006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QD1ZK5RFS000"},"tint"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QD1ZK5RFS007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[0.85,0.55,{"$holds":true,"$ref":"1M8QD1ZK5RFS009"}],"fn":{"$ref":"1M8QBTMW4JKD00G"}},"id":"1M8QD1ZK5RFS008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[0.2,1.4,{"$ref":"1M8QD1ZK5RFS002"}],"fn":{"$ref":"1M8QBTMW4JKD00M"}},"id":"1M8QD1ZK5RFS009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QD1ZK5RFS00B"},0,1],"fn":{"$ref":"1M8QBTMW4JKD00C"}},"id":"1M8QD1ZK5RFS00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[0.35,{"$holds":true,"$ref":"1M8QD1ZK5RFS00C"}],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QD1ZK5RFS00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[0.9,2.4,{"$ref":"1M8QD1ZK5RFS002"}],"fn":{"$ref":"1M8QBTMW4JKD00M"}},"id":"1M8QD1ZK5RFS00C","instance":["1M7Z0CEYH385000"]}

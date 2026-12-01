@@ -4,17 +4,11 @@
 import { isRecord, kind, list, order, same, type Value } from "../values.ts";
 import { wordsOf } from "../words.ts";
 
-const number = (value: unknown) => (typeof value === "number" ? value : undefined);
 
 // The natives of values.
 export const values: Record<string, (given: Value[]) => Value> = {
   eq: ([a, b]) => same(a, b),
   lt: ([a, b]) => order(a, b) < 0,
-  add: ([a, b]) =>
-    number(a) !== undefined && number(b) !== undefined ? (a as number) + (b as number) : null,
-  mul: ([a, b]) =>
-    number(a) !== undefined && number(b) !== undefined ? (a as number) * (b as number) : null,
-  round: ([a]) => (number(a) !== undefined ? Math.round(a as number) : null),
   kind: ([value]) => kind(value),
 
   join: ([items, between]) =>

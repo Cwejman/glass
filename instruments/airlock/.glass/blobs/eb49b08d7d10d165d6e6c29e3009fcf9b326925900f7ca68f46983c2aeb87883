@@ -1,0 +1,14 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8QBXJ6A5TM003"},{"$holds":true,"$ref":"1M8QBXJ6A5TM004"},{"$holds":true,"$ref":"1M8QBXJ6A5TM005"},{"$holds":true,"$ref":"1M8QBXJ6A5TM006"},{"$holds":true,"$ref":"1M8QBY2HR26E000"},{"$holds":true,"$ref":"1M8QBYHBB360000"},{"$holds":true,"$ref":"1M8QBYHCYTD7000"},{"$holds":true,"$ref":"1M8QBYHEA6BC000"},{"$holds":true,"$ref":"1M8QBYHFQV29000"}],"dependencies":[{"$holds":true,"$ref":"1M8QBXJ6A5TM001"},{"$holds":true,"$ref":"1M8QBXJ6A5TM002"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8QBXJ6A5TM000","instance":["1M75HB35AC75002"],"name":"airlock"}
+{"body":{"body":{"amount":{"$holds":true,"$ref":"1M8QBYHFQV29005"},"edge":0,"readout":0,"tint":{"$ref":"1M8QBYHFQV29003"}},"input":[{"$holds":true,"$ref":"1M8QBYHFQV29001"},{"$holds":true,"$ref":"1M8QBYHFQV29002"},{"$holds":true,"$ref":"1M8QBYHFQV29003"},{"$holds":true,"$ref":"1M8QBYHFQV29004"}],"says":"The field where matter is read through a cut: light where the cut leaves it and the matter rises above black, the lane's own tint."},"id":"1M8QBYHFQV29000","instance":["1M6YD90YH1TJ000"],"name":"lit"}
+{"body":{},"id":"1M8QBYHFQV29001","instance":["1M7Z0CEYH385001"],"name":"cut"}
+{"body":{},"id":"1M8QBYHFQV29002","instance":["1M7Z0CEYH385001"],"name":"matter"}
+{"body":{},"id":"1M8QBYHFQV29003","instance":["1M7Z0CEYH385001"],"name":"tint"}
+{"body":{},"id":"1M8QBYHFQV29004","instance":["1M8QBXJ6A5TM005"],"name":"look"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHFQV29006"},{"$holds":true,"$ref":"1M8QBYHFQV2900B"}],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHFQV29005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHFQV29001"},{"$holds":true,"$ref":"1M8QBYHFQV29007"}],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHFQV29006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHFQV29008"},{"$holds":true,"$ref":"1M8QBYHFQV29009"},{"$ref":"1M8QBYHFQV29002"}],"fn":{"$ref":"1M8QBTMW4JKD00M"}},"id":"1M8QBYHFQV29007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHFQV29004"},"black"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHFQV29008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHFQV2900A"},0.15],"fn":{"$ref":"1M734SKYDXQ200T"}},"id":"1M8QBYHFQV29009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHFQV29004"},"black"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHFQV2900A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[0.4,{"$ref":"1M8QBYHFQV29002"}],"fn":{"$ref":"1M734SKYDXQ200T"}},"id":"1M8QBYHFQV2900B","instance":["1M7Z0CEYH385000"]}

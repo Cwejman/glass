@@ -1,0 +1,20 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8QBXJ6A5TM003"},{"$holds":true,"$ref":"1M8QBXJ6A5TM004"},{"$holds":true,"$ref":"1M8QBXJ6A5TM005"},{"$holds":true,"$ref":"1M8QBXJ6A5TM006"},{"$holds":true,"$ref":"1M8QBY2HR26E000"},{"$holds":true,"$ref":"1M8QBYHBB360000"},{"$holds":true,"$ref":"1M8QBYHCYTD7000"},{"$holds":true,"$ref":"1M8QBYHEA6BC000"},{"$holds":true,"$ref":"1M8QBYHFQV29000"},{"$holds":true,"$ref":"1M8QBYHH7MC8000"},{"$holds":true,"$ref":"1M8QBYHJRQAF000"},{"$holds":true,"$ref":"1M8QBYHM9A07000"},{"$holds":true,"$ref":"1M8QBYHNMQKS000"}],"dependencies":[{"$holds":true,"$ref":"1M8QBXJ6A5TM001"},{"$holds":true,"$ref":"1M8QBXJ6A5TM002"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8QBXJ6A5TM000","instance":["1M75HB35AC75002"],"name":"airlock"}
+{"body":{"body":{"$holds":true,"$ref":"1M8QBYHNMQKS004"},"input":[{"$holds":true,"$ref":"1M8QBYHNMQKS001"},{"$holds":true,"$ref":"1M8QBYHNMQKS002"},{"$holds":true,"$ref":"1M8QBYHNMQKS003"}],"says":"Light of a brightness dyed: deep where it is low, paling as it grows, warm cream where it is intense; the numbers apart in their own colour."},"id":"1M8QBYHNMQKS000","instance":["1M6YD90YH1TJ000"],"name":"dyed"}
+{"body":{},"id":"1M8QBYHNMQKS001","instance":["1M8QBXJ6A5TM003"],"name":"field"}
+{"body":{},"id":"1M8QBYHNMQKS002","instance":["1M8QBXJ6A5TM005"],"name":"look"}
+{"body":{},"id":"1M8QBYHNMQKS003","instance":["1M7Z0CEYH385001"],"name":"bright"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHNMQKS005"},{"$holds":true,"$ref":"1M8QBYHNMQKS00F"}],"fn":{"$ref":"1M734SKYDXQ200T"}},"id":"1M8QBYHNMQKS004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHNMQKS006"},{"$ref":"1M8QBYHNMQKS003"}],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHNMQKS005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHNMQKS007"},[1,0.88,0.7],{"$holds":true,"$ref":"1M8QBYHNMQKS00C"}],"fn":{"$ref":"1M8QBTMW4JKD00G"}},"id":"1M8QBYHNMQKS006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8QBYHNMQKS008"},{"$holds":true,"$ref":"1M8QBYHNMQKS00A"},1]],"fn":{"$ref":"1M8QBTMW4JKD01D"}},"id":"1M8QBYHNMQKS007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHNMQKS009"},{"$ref":"1M8QBYHNMQKS002"}],"fn":{"$ref":"1M8QBYHM9A07000"}},"id":"1M8QBYHNMQKS008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHNMQKS001"},"tint"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHNMQKS009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[0.85,0.55,{"$holds":true,"$ref":"1M8QBYHNMQKS00B"}],"fn":{"$ref":"1M8QBTMW4JKD00G"}},"id":"1M8QBYHNMQKS00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[0.2,1.4,{"$ref":"1M8QBYHNMQKS003"}],"fn":{"$ref":"1M8QBTMW4JKD00M"}},"id":"1M8QBYHNMQKS00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHNMQKS00D"},0,1],"fn":{"$ref":"1M8QBTMW4JKD00C"}},"id":"1M8QBYHNMQKS00C","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[0.35,{"$holds":true,"$ref":"1M8QBYHNMQKS00E"}],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHNMQKS00D","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[0.9,2.4,{"$ref":"1M8QBYHNMQKS003"}],"fn":{"$ref":"1M8QBTMW4JKD00M"}},"id":"1M8QBYHNMQKS00E","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[1,0.35,0.25],{"$holds":true,"$ref":"1M8QBYHNMQKS00G"}],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHNMQKS00F","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHNMQKS00H"},1.6],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHNMQKS00G","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHNMQKS001"},"readout"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHNMQKS00H","instance":["1M7Z0CEYH385000"]}

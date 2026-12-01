@@ -1,0 +1,8 @@
+whole
+{"body":{"body":{"$holds":true,"$ref":"1M8QD1ZBGZF7004"},"input":[{"$holds":true,"$ref":"1M8QD1ZBGZF7000"},{"$holds":true,"$ref":"1M8QD1ZBGZF7001"},{"$holds":true,"$ref":"1M8QD1ZBGZF7002"},{"$holds":true,"$ref":"1M8QD1ZBGZF7003"}],"says":"The field of matter cut into lanes across the frame, as many as the look says."},"id":"1M8QBYHJRQAF000","instance":["1M6YD90YH1TJ000"],"name":"lanes"}
+{"body":{},"id":"1M8QD1ZBGZF7000","instance":["1M8QBXJ495AA000"],"name":"point"}
+{"body":{},"id":"1M8QD1ZBGZF7001","instance":["1M8QBXJ495AA001"],"name":"frame"}
+{"body":{},"id":"1M8QD1ZBGZF7002","instance":["1M8QBXJ6A5TM004"],"name":"phase"}
+{"body":{},"id":"1M8QD1ZBGZF7003","instance":["1M8QBXJ6A5TM005"],"name":"look"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QD1ZBGZF7005"},{"$ref":"1M8QD1ZBGZF7002"},{"$ref":"1M8QD1ZBGZF7003"}],"fn":{"$ref":"1M8QD1JJFRVY000"}},"id":"1M8QD1ZBGZF7004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QD1ZBGZF7000"},{"$ref":"1M8QD1ZBGZF7001"}],"fn":{"$ref":"1M8QBTMW4JKD003"}},"id":"1M8QD1ZBGZF7005","instance":["1M7Z0CEYH385000"]}

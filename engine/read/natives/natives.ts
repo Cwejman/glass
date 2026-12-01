@@ -16,6 +16,7 @@ import { lists } from "./lists.ts";
 import { sets } from "./sets.ts";
 import { steps } from "./steps.ts";
 import { text } from "./text.ts";
+import { numbers } from "./numbers.ts";
 import { values } from "./values.ts";
 
 export type Native = (given: Value[]) => Maybe<Value>;
@@ -52,6 +53,7 @@ export function natives(calling: Calling) {
   return {
     given: {
       ...values,
+      ...numbers,
       ...lists(calling),
       ...holons(calling),
       ...history(calling),

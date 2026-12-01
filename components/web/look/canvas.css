@@ -1,0 +1,8 @@
+/* Canvas: an image drawn across the room it is given, wide and low unless laid otherwise,
+   with no surface of its own: an image is light, and where it is black the page shows. */
+
+.canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.39;
+}

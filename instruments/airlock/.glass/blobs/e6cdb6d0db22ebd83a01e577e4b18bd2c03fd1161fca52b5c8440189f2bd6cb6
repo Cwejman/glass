@@ -1,0 +1,9 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8QBXJ6A5TM003"},{"$holds":true,"$ref":"1M8QBXJ6A5TM004"},{"$holds":true,"$ref":"1M8QBXJ6A5TM005"},{"$holds":true,"$ref":"1M8QBXJ6A5TM006"},{"$holds":true,"$ref":"1M8QBY2HR26E000"},{"$holds":true,"$ref":"1M8QBYHBB360000"}],"dependencies":[{"$holds":true,"$ref":"1M8QBXJ6A5TM001"},{"$holds":true,"$ref":"1M8QBXJ6A5TM002"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8QBXJ6A5TM000","instance":["1M75HB35AC75002"],"name":"airlock"}
+{"body":{"body":{"$holds":true,"$ref":"1M8QBYHBB360004"},"input":[{"$holds":true,"$ref":"1M8QBYHBB360001"},{"$holds":true,"$ref":"1M8QBYHBB360002"},{"$holds":true,"$ref":"1M8QBYHBB360003"}],"says":"An angle going round as the phase does, at a whole number of turns a cycle and from an offset, so it comes back to itself where the phase wraps."},"id":"1M8QBYHBB360000","instance":["1M6YD90YH1TJ000"],"name":"turn"}
+{"body":{},"id":"1M8QBYHBB360001","instance":["1M8QBXJ6A5TM004"],"name":"phase"}
+{"body":{},"id":"1M8QBYHBB360002","instance":["1M7Z0CEYH385001"],"name":"rate"}
+{"body":{},"id":"1M8QBYHBB360003","instance":["1M7Z0CEYH385001"],"name":"offset"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHBB360005"},6.2831853],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHBB360004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHBB360006"},{"$ref":"1M8QBYHBB360003"}],"fn":{"$ref":"1M734SKYDXQ200T"}},"id":"1M8QBYHBB360005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHBB360001"},{"$ref":"1M8QBYHBB360002"}],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHBB360006","instance":["1M7Z0CEYH385000"]}

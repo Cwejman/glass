@@ -1,0 +1,12 @@
+whole
+{"body":{"parts":[{"$holds":true,"$ref":"1M8QGP4HS4WS009"}],"prose":[{"$holds":true,"$ref":"1M8QGP3R5A2500F"},{"$holds":true,"$ref":"1M8QGP3R5A2500G"}]},"id":"1M8QGP3R5A2500H","instance":["1M6YBY3G000000X"],"name":"A session as cells"}
+{"body":{"text":["What a session holds, and what the cell look is made of, *the session's, taken as correct (39/7)*:"]},"id":"1M8QGP4HS4WS000","instance":["1M6YBY3G0000002"]}
+{"body":{"text":["Holding: a block for each utterance, cut into strips, a strip for each sentence; a wider gap where a paragraph begins, not yet drawn."]},"id":"1M8QGP4HS4WS001","instance":["1M6YBY3G000000Z"]}
+{"body":{"text":["Who spoke: the colour, the author's green, a session's yellow."]},"id":"1M8QGP4HS4WS002","instance":["1M6YBY3G000000Z"]}
+{"body":{"text":["Spoken, or typed: the matter, spoken smooth, typed in grain."]},"id":"1M8QGP4HS4WS003","instance":["1M6YBY3G000000Z"]}
+{"body":{"text":["How far Knowledge carried it: the light, brighter the more it is cited, black over most of what nothing carried, so black means something."]},"id":"1M8QGP4HS4WS004","instance":["1M6YBY3G000000Z"]}
+{"body":{"text":["Its order: its number written on its block, not yet drawn."]},"id":"1M8QGP4HS4WS005","instance":["1M6YBY3G000000Z"]}
+{"body":{"text":["Words dictated and resolved: a worn signal; no session keeps them since prose was folded to its text (19/49)."]},"id":"1M8QGP4HS4WS006","instance":["1M6YBY3G000000Z"]}
+{"body":{"text":["Many sessions: the rows of one board, not yet built."]},"id":"1M8QGP4HS4WS007","instance":["1M6YBY3G000000Z"]}
+{"body":{"items":[{"$holds":true,"$ref":"1M8QGP4HS4WS001"},{"$holds":true,"$ref":"1M8QGP4HS4WS002"},{"$holds":true,"$ref":"1M8QGP4HS4WS003"},{"$holds":true,"$ref":"1M8QGP4HS4WS004"},{"$holds":true,"$ref":"1M8QGP4HS4WS005"},{"$holds":true,"$ref":"1M8QGP4HS4WS006"},{"$holds":true,"$ref":"1M8QGP4HS4WS007"}]},"id":"1M8QGP4HS4WS008","instance":["1M6YBY3G000000Y"]}
+{"body":{"parts":[],"prose":[{"$holds":true,"$ref":"1M8QGP4HS4WS000"},{"$holds":true,"$ref":"1M8QGP4HS4WS008"}]},"id":"1M8QGP4HS4WS009","instance":["1M6YBY3G000000X"],"name":"One onto the other"}

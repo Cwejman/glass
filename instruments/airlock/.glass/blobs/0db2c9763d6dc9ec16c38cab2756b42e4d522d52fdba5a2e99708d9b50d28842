@@ -1,0 +1,9 @@
+whole
+{"body":{"body":{"$holds":true,"$ref":"1M8QD1Z3X81A004"},"input":[{"$holds":true,"$ref":"1M8QD1Z3X81A000"},{"$holds":true,"$ref":"1M8QD1Z3X81A001"},{"$holds":true,"$ref":"1M8QD1Z3X81A002"},{"$holds":true,"$ref":"1M8QD1Z3X81A003"}],"says":"The field where matter is read through a cut: light where the cut leaves it and the matter rises above the look's black, the share of it left dark; the lane's own tint."},"id":"1M8QBYHFQV29000","instance":["1M6YD90YH1TJ000"],"name":"lit"}
+{"body":{},"id":"1M8QD1Z3X81A000","instance":["1M7Z0CEYH385001"],"name":"cut"}
+{"body":{},"id":"1M8QD1Z3X81A001","instance":["1M7Z0CEYH385001"],"name":"matter"}
+{"body":{},"id":"1M8QD1Z3X81A002","instance":["1M7Z0CEYH385001"],"name":"tint"}
+{"body":{},"id":"1M8QD1Z3X81A003","instance":["1M8QBXJ6A5TM005"],"name":"look"}
+{"body":{"args":[{"$ref":"1M8QD1Z3X81A000"},{"$ref":"1M8QD1Z3X81A001"},{"$ref":"1M8QD1Z3X81A002"},{"$holds":true,"$ref":"1M8QD1Z3X81A005"}],"fn":{"$ref":"1M8QD1JBQ797000"}},"id":"1M8QD1Z3X81A004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QD1Z3X81A006"}],"fn":{"$ref":"1M8QD1J5BETE000"}},"id":"1M8QD1Z3X81A005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QD1Z3X81A003"},"black"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QD1Z3X81A006","instance":["1M7Z0CEYH385000"]}

@@ -41,7 +41,13 @@ export function holons(calling: Calling): Record<string, Native> {
           return isRef(under) && depth < 8 ? got([{ $ref: under.$ref }, key], depth + 1) : null;
         }
 
-        if (Array.isArray(value)) return typeof key === "number" ? (value[key] ?? null) : null;
+        // A list by its place, or, as a vector, by its axis: x, y, z and w, or r, g, b and a,
+        // as the GPU reads one.
+        if (Array.isArray(value)) {
+          const axis = typeof key === "string" ? Math.max("xyzw".indexOf(key), "rgba".indexOf(key)) : -1;
+          const at = typeof key === "number" ? key : key !== "" && axis >= 0 ? axis : -1;
+          return at >= 0 ? (value[at] ?? null) : null;
+        }
         if (isRecord(value)) return (value as Rec)[String(key)] ?? null;
         return null;
       });

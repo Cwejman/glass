@@ -1,0 +1,19 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8QBXJ6A5TM003"},{"$holds":true,"$ref":"1M8QBXJ6A5TM004"},{"$holds":true,"$ref":"1M8QBXJ6A5TM005"},{"$holds":true,"$ref":"1M8QBXJ6A5TM006"},{"$holds":true,"$ref":"1M8QBY2HR26E000"},{"$holds":true,"$ref":"1M8QBYHBB360000"},{"$holds":true,"$ref":"1M8QBYHCYTD7000"},{"$holds":true,"$ref":"1M8QBYHEA6BC000"}],"dependencies":[{"$holds":true,"$ref":"1M8QBXJ6A5TM001"},{"$holds":true,"$ref":"1M8QBXJ6A5TM002"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8QBXJ6A5TM000","instance":["1M75HB35AC75002"],"name":"airlock"}
+{"body":{"body":{"$holds":true,"$ref":"1M8QBYHEA6BC006"},"input":[{"$holds":true,"$ref":"1M8QBYHEA6BC001"},{"$holds":true,"$ref":"1M8QBYHEA6BC002"},{"$holds":true,"$ref":"1M8QBYHEA6BC003"},{"$holds":true,"$ref":"1M8QBYHEA6BC004"},{"$holds":true,"$ref":"1M8QBYHEA6BC005"}],"says":"The matter a lane reads: noise with its grain run along the lane, flowing round as its angle turns."},"id":"1M8QBYHEA6BC000","instance":["1M6YD90YH1TJ000"],"name":"matter"}
+{"body":{},"id":"1M8QBYHEA6BC001","instance":["1M7Z0CEYH385001"],"name":"x"}
+{"body":{},"id":"1M8QBYHEA6BC002","instance":["1M7Z0CEYH385001"],"name":"y"}
+{"body":{},"id":"1M8QBYHEA6BC003","instance":["1M7Z0CEYH385001"],"name":"lane"}
+{"body":{},"id":"1M8QBYHEA6BC004","instance":["1M7Z0CEYH385001"],"name":"angle"}
+{"body":{},"id":"1M8QBYHEA6BC005","instance":["1M8QBXJ6A5TM005"],"name":"look"}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8QBYHEA6BC007"},{"$holds":true,"$ref":"1M8QBYHEA6BC00A"},{"$holds":true,"$ref":"1M8QBYHEA6BC00F"}]],"fn":{"$ref":"1M8QBTMW4JKD01B"}},"id":"1M8QBYHEA6BC006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHEA6BC008"},{"$holds":true,"$ref":"1M8QBYHEA6BC009"}],"fn":{"$ref":"1M734SKYDXQ200T"}},"id":"1M8QBYHEA6BC007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHEA6BC001"},2],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHEA6BC008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHEA6BC003"},7.3],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHEA6BC009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHEA6BC00B"},{"$holds":true,"$ref":"1M8QBYHEA6BC00D"}],"fn":{"$ref":"1M734SKYDXQ200T"}},"id":"1M8QBYHEA6BC00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHEA6BC002"},{"$holds":true,"$ref":"1M8QBYHEA6BC00C"}],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHEA6BC00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHEA6BC005"},"stretch"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHEA6BC00C","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHEA6BC00E"},0.8],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHEA6BC00D","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHEA6BC004"}],"fn":{"$ref":"1M8QBTMW4JKD010"}},"id":"1M8QBYHEA6BC00E","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHEA6BC00G"},0.8],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHEA6BC00F","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHEA6BC004"}],"fn":{"$ref":"1M8QBTMW4JKD00Y"}},"id":"1M8QBYHEA6BC00G","instance":["1M7Z0CEYH385000"]}

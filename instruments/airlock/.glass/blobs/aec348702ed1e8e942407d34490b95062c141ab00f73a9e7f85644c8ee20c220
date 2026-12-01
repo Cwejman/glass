@@ -1,0 +1,26 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8QBXJ6A5TM003"},{"$holds":true,"$ref":"1M8QBXJ6A5TM004"},{"$holds":true,"$ref":"1M8QBXJ6A5TM005"},{"$holds":true,"$ref":"1M8QBXJ6A5TM006"},{"$holds":true,"$ref":"1M8QBY2HR26E000"},{"$holds":true,"$ref":"1M8QBYHBB360000"},{"$holds":true,"$ref":"1M8QBYHCYTD7000"},{"$holds":true,"$ref":"1M8QBYHEA6BC000"},{"$holds":true,"$ref":"1M8QBYHFQV29000"},{"$holds":true,"$ref":"1M8QBYHH7MC8000"},{"$holds":true,"$ref":"1M8QBYHJRQAF000"}],"dependencies":[{"$holds":true,"$ref":"1M8QBXJ6A5TM001"},{"$holds":true,"$ref":"1M8QBXJ6A5TM002"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8QBXJ6A5TM000","instance":["1M75HB35AC75002"],"name":"airlock"}
+{"body":{"body":{"$holds":true,"$ref":"1M8QBYHJRQAF005"},"input":[{"$holds":true,"$ref":"1M8QBYHJRQAF001"},{"$holds":true,"$ref":"1M8QBYHJRQAF002"},{"$holds":true,"$ref":"1M8QBYHJRQAF003"},{"$holds":true,"$ref":"1M8QBYHJRQAF004"}],"says":"The field of matter cut into lanes across the frame, as many as the look says."},"id":"1M8QBYHJRQAF000","instance":["1M6YD90YH1TJ000"],"name":"lanes"}
+{"body":{},"id":"1M8QBYHJRQAF001","instance":["1M8QBXJ495AA000"],"name":"point"}
+{"body":{},"id":"1M8QBYHJRQAF002","instance":["1M8QBXJ495AA001"],"name":"frame"}
+{"body":{},"id":"1M8QBYHJRQAF003","instance":["1M8QBXJ6A5TM004"],"name":"phase"}
+{"body":{},"id":"1M8QBYHJRQAF004","instance":["1M8QBXJ6A5TM005"],"name":"look"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHJRQAF006"},{"$holds":true,"$ref":"1M8QBYHJRQAF009"},{"$holds":true,"$ref":"1M8QBYHJRQAF00C"},{"$holds":true,"$ref":"1M8QBYHJRQAF00J"},{"$ref":"1M8QBYHJRQAF003"},{"$ref":"1M8QBYHJRQAF004"}],"fn":{"$ref":"1M8QBYHH7MC8000"}},"id":"1M8QBYHJRQAF005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHJRQAF007"},{"$holds":true,"$ref":"1M8QBYHJRQAF008"}],"fn":{"$ref":"1M8QBTMW4JKD003"}},"id":"1M8QBYHJRQAF006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHJRQAF001"},"x"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHJRQAF007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHJRQAF002"},"x"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHJRQAF008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHJRQAF00A"},{"$holds":true,"$ref":"1M8QBYHJRQAF00B"}],"fn":{"$ref":"1M8QBTMW4JKD003"}},"id":"1M8QBYHJRQAF009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHJRQAF001"},"y"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHJRQAF00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHJRQAF002"},"y"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHJRQAF00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHJRQAF00D"}],"fn":{"$ref":"1M8QBTMW4JKD00R"}},"id":"1M8QBYHJRQAF00C","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHJRQAF00E"},{"$holds":true,"$ref":"1M8QBYHJRQAF00H"}],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHJRQAF00D","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHJRQAF00F"},{"$holds":true,"$ref":"1M8QBYHJRQAF00G"}],"fn":{"$ref":"1M8QBTMW4JKD003"}},"id":"1M8QBYHJRQAF00E","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHJRQAF001"},"x"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHJRQAF00F","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHJRQAF002"},"x"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHJRQAF00G","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHJRQAF004"},"lanes"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHJRQAF00H","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHJRQAF00K"}],"fn":{"$ref":"1M8QBTMW4JKD00T"}},"id":"1M8QBYHJRQAF00J","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHJRQAF00M"},{"$holds":true,"$ref":"1M8QBYHJRQAF00Q"}],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QBYHJRQAF00K","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QBYHJRQAF00N"},{"$holds":true,"$ref":"1M8QBYHJRQAF00P"}],"fn":{"$ref":"1M8QBTMW4JKD003"}},"id":"1M8QBYHJRQAF00M","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHJRQAF001"},"x"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHJRQAF00N","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHJRQAF002"},"x"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHJRQAF00P","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QBYHJRQAF004"},"lanes"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QBYHJRQAF00Q","instance":["1M7Z0CEYH385000"]}

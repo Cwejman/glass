@@ -1,0 +1,7 @@
+whole
+{"body":{"body":{"$holds":true,"$ref":"1M8QD202EV9Z003"},"input":[{"$holds":true,"$ref":"1M8QD202EV9Z000"},{"$holds":true,"$ref":"1M8QD202EV9Z001"},{"$holds":true,"$ref":"1M8QD202EV9Z002"}],"says":"Lanes of matter drifting, green and yellow: shown, on the phase and look green and yellow, an image."},"id":"1M8QBYHV7TDW000","instance":["1M6YD90YH1TJ000","1M8QBXJ495AA003"],"name":"drift"}
+{"body":{},"id":"1M8QD202EV9Z000","instance":["1M8QBXJ495AA000"],"name":"point"}
+{"body":{},"id":"1M8QD202EV9Z001","instance":["1M8QBXJ495AA001"],"name":"frame"}
+{"body":{},"id":"1M8QD202EV9Z002","instance":["1M8QBXJ495AA002"],"name":"time"}
+{"body":{"args":[{"$ref":"1M8QD202EV9Z000"},{"$ref":"1M8QD202EV9Z001"},{"$holds":true,"$ref":"1M8QD202EV9Z004"},{"$ref":"1M8QBXJ6A5TM006"}],"fn":{"$ref":"1M8QD1ZTBVZR000"}},"id":"1M8QD202EV9Z003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QD202EV9Z002"},{"$ref":"1M8QBXJ6A5TM006"}],"fn":{"$ref":"1M8QBY2HR26E000"}},"id":"1M8QD202EV9Z004","instance":["1M7Z0CEYH385000"]}

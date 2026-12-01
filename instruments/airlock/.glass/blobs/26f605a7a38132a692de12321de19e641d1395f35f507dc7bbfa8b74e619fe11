@@ -1,0 +1,14 @@
+whole
+{"body":{"body":{"$holds":true,"$ref":"1M8QFFJ8KRXK002"},"input":[{"$holds":true,"$ref":"1M8QFFJ8KRXK000"},{"$holds":true,"$ref":"1M8QFFJ8KRXK001"}],"says":"How many blocks across and down lay so many on a frame, each block near 2.2 times as tall as it is wide, as the cell look's are: as many rows as that shape asks, at least one, and as many columns as they then need."},"id":"1M8QFF9MQZ2W000","instance":["1M6YD90YH1TJ000"],"name":"grid"}
+{"body":{},"id":"1M8QFFJ8KRXK000","instance":["1M7Z0CEYH385001"],"name":"count"}
+{"body":{},"id":"1M8QFFJ8KRXK001","instance":["1M8QBXJ495AA001"],"name":"frame"}
+{"body":{"args":[{"$ref":"1M8QFFJ8KRXK000"},{"$holds":true,"$ref":"1M8QFFJ8KRXK003"}],"fn":{"$ref":"1M8QFFJ146YY000"}},"id":"1M8QFFJ8KRXK002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[1,{"$holds":true,"$ref":"1M8QFFJ8KRXK004"}],"fn":{"$ref":"1M8QBTMW4JKD009"}},"id":"1M8QFFJ8KRXK003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QFFJ8KRXK005"}],"fn":{"$ref":"1M8QBTMW4JKD00R"}},"id":"1M8QFFJ8KRXK004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QFFJ8KRXK006"},0.5],"fn":{"$ref":"1M734SKYDXQ200T"}},"id":"1M8QFFJ8KRXK005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QFFJ8KRXK007"},0.5],"fn":{"$ref":"1M8QBTMW4JKD014"}},"id":"1M8QFFJ8KRXK006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QFFJ8KRXK008"},{"$holds":true,"$ref":"1M8QFFJ8KRXK00A"}],"fn":{"$ref":"1M8QBTMW4JKD003"}},"id":"1M8QFFJ8KRXK007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QFFJ8KRXK000"},{"$holds":true,"$ref":"1M8QFFJ8KRXK009"}],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QFFJ8KRXK008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QFFJ8KRXK001"},"y"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QFFJ8KRXK009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QFFJ8KRXK00B"},2.2],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QFFJ8KRXK00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QFFJ8KRXK001"},"x"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QFFJ8KRXK00B","instance":["1M7Z0CEYH385000"]}

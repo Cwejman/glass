@@ -1,0 +1,15 @@
+whole
+{"body":{"body":{"$holds":true,"$ref":"1M8QFJPBFHR3002"},"input":[{"$holds":true,"$ref":"1M8QFJPBFHR3000"},{"$holds":true,"$ref":"1M8QFJPBFHR3001"}],"says":"Grain in specks two pixels wide, from faint to bright, renewing sixteen times a cycle: matter as typed."},"id":"1M8QFGKW767M000","instance":["1M6YD90YH1TJ000"],"name":"specks"}
+{"body":{},"id":"1M8QFJPBFHR3000","instance":["1M7Z0CEYH385001"],"name":"point"}
+{"body":{},"id":"1M8QFJPBFHR3001","instance":["1M7Z0CEYH385001"],"name":"phase"}
+{"body":{"args":[0.35,1.5,{"$holds":true,"$ref":"1M8QFJPBFHR3003"}],"fn":{"$ref":"1M8QBTMW4JKD00G"}},"id":"1M8QFJPBFHR3002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[0.45,0.8,{"$holds":true,"$ref":"1M8QFJPBFHR3004"}],"fn":{"$ref":"1M8QBTMW4JKD00M"}},"id":"1M8QFJPBFHR3003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8QFJPBFHR3005"},{"$holds":true,"$ref":"1M8QFJPBFHR3008"},{"$holds":true,"$ref":"1M8QFJPBFHR300B"}]],"fn":{"$ref":"1M8QBTMW4JKD017"}},"id":"1M8QFJPBFHR3004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QFJPBFHR3006"}],"fn":{"$ref":"1M8QBTMW4JKD00R"}},"id":"1M8QFJPBFHR3005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QFJPBFHR3007"},2],"fn":{"$ref":"1M8QBTMW4JKD003"}},"id":"1M8QFJPBFHR3006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QFJPBFHR3000"},"x"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QFJPBFHR3007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QFJPBFHR3009"}],"fn":{"$ref":"1M8QBTMW4JKD00R"}},"id":"1M8QFJPBFHR3008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QFJPBFHR300A"},2],"fn":{"$ref":"1M8QBTMW4JKD003"}},"id":"1M8QFJPBFHR3009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QFJPBFHR3000"},"y"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8QFJPBFHR300A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8QFJPBFHR300C"}],"fn":{"$ref":"1M8QBTMW4JKD00R"}},"id":"1M8QFJPBFHR300B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8QFJPBFHR3001"},16],"fn":{"$ref":"1M734SKYDXQ200V"}},"id":"1M8QFJPBFHR300C","instance":["1M7Z0CEYH385000"]}
