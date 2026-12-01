@@ -60,7 +60,7 @@ export const estate: Realization = ([given = null, hue = null, theme = null], io
 type Tiles = {
   holon(id: string, hue: number): Child;
   grow(key: string, said: string): { grown: boolean; drawn: Child };
-  fidelity(own: string, alike: string, said: string, otherwise?: number): { degree: number; drawn: Child };
+  fidelity(own: string, alike: string, said: string, otherwise?: number, deepest?: number): { degree: number; drawn: Child };
 };
 
 function tiling(io: IO): Tiles {
@@ -82,13 +82,15 @@ function tiling(io: IO): Tiles {
     },
     // The degree this one is drawn at: its own, where pressed alone; else what holons alike
     // share; else what it follows.
-    fidelity(own, alike, said, otherwise = unpressed) {
+    fidelity(own, alike, said, otherwise = unpressed, deepest = most) {
       const mine = io.read(q`get(@reading:grown, ${own})`);
       const shared = io.read(q`get(@reading:grown, ${alike})`);
       const theirs = shared && typeof shared === "object" && !Array.isArray(shared) ? (shared as { degree?: unknown }).degree : undefined;
-      const degree = typeof mine === "number" ? mine : typeof theirs === "number" ? theirs : otherwise;
+      const held = typeof mine === "number" ? mine : typeof theirs === "number" ? theirs : otherwise;
+      // Never deeper than what it holds can fill.
+      const degree = Math.min(held, deepest);
       const drawing = io.read(
-        q`Fidelity(get(@reading:grown, ${own}), ${said}, get(@reading:grown, ${alike}), ${[degree]})`,
+        q`Fidelity(get(@reading:grown, ${own}), ${said}, get(@reading:grown, ${alike}), ${[degree, deepest]})`,
       );
       return { degree, drawn: drawing === undefined ? <span class="fidelity">{said}</span> : io.draw(drawing, index++) };
     },
@@ -158,7 +160,15 @@ function widgetOf(
     const many = ids.length > regions;
     // The degree its holons are drawn at, held by the kind of holon and the key, so holons
     // alike are contracted and grown together.
-    const { degree, drawn: titled } = tiles.fidelity(`degree/${owner}/${key}`, `degree/${kind}/${key}`, key, otherwise);
+    // How deep it can go: grown only where some of what it holds holds more in turn.
+    const deepest = members.some(({ said }) => said && holdsMore(said)) ? most : unpressed;
+    const { degree, drawn: titled } = tiles.fidelity(
+      `degree/${owner}/${key}`,
+      `degree/${kind}/${key}`,
+      key,
+      otherwise,
+      deepest,
+    );
     // At the most, each is grown, where few enough to be drawn whole together.
     const all = degree >= most && ids.length <= regions;
     let open = all;
@@ -244,6 +254,10 @@ function widgetOf(
     </section>
   );
 }
+
+// Whether a holon holds anything beyond its name and what it says, so growing it shows more.
+const holdsMore = (said: Said) =>
+  Object.entries(said.body).some(([key, inner]) => key !== "says" && !isEmpty(inner));
 
 // What a holon holds, counted by key: 4 said · 1 sent.
 function holdsOf(said: Said): string {

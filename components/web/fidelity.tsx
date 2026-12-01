@@ -4,7 +4,8 @@
 // own degree standing over what they share; with shift, one less. Its own degree is a
 // number, what holons alike share a record, { degree }, so either lands through get in
 // what is grown, in the field, and fits only its own place. The degree it stands at now,
-// worked out by what draws it, comes as a list, [degree].
+// worked out by what draws it, comes as a list, [degree, deepest], with how deep it can
+// go, so no step is offered that would show nothing more.
 
 import { h } from "./jsx.ts";
 import { themeStyle } from "./theming.ts";
@@ -16,6 +17,8 @@ export const unpressed = 2;
 
 export const fidelity: Realization = ([own = null, said = null, alike = null, now = null, theme = null], io) => {
   const shared = alike && typeof alike === "object" && !Array.isArray(alike) ? (alike as { degree?: unknown }).degree : undefined;
+  // How deep it can go, as what draws it says: no step offered that would show nothing.
+  const deepest = Array.isArray(now) && typeof now[1] === "number" ? now[1] : most;
   const at =
     Array.isArray(now) && typeof now[0] === "number"
       ? now[0]
@@ -34,14 +37,14 @@ export const fidelity: Realization = ([own = null, said = null, alike = null, no
       title="Press for more of it, for all alike; option-press for this one alone; shift for less"
       onClick={(event: Event) => {
         const pressed = event as MouseEvent;
-        const next = Math.min(most, Math.max(least, at + (pressed.shiftKey ? -1 : 1)));
+        const next = Math.min(deepest, Math.max(least, at + (pressed.shiftKey ? -1 : 1)));
         if (next === at) return;
         void io.propose(pressed.altKey ? next : { degree: next });
       }}
     >
       {typeof said === "string" ? said : ""}
       <span class="fidelity-marks" aria-hidden="true">
-        {[0, 1, 2].map((step) => (
+        {Array.from({ length: deepest }, (_, step) => step).map((step) => (
           <i data-on={step < at ? "yes" : "no"} />
         ))}
       </span>
