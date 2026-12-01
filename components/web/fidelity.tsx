@@ -9,6 +9,7 @@
 
 import { h } from "./jsx.ts";
 import { themeStyle } from "./theming.ts";
+import { anchored } from "./anchor.ts";
 import type { Realization } from "../../renderers/dom/draw.ts";
 
 export const least = 0;
@@ -39,6 +40,7 @@ export const fidelity: Realization = ([own = null, said = null, alike = null, no
         const pressed = event as MouseEvent;
         const next = Math.min(deepest, Math.max(least, at + (pressed.shiftKey ? -1 : 1)));
         if (next === at) return;
+        anchored(event.currentTarget as Element);
         void io.propose(pressed.altKey ? next : { degree: next });
       }}
     >

@@ -4,6 +4,7 @@
 
 import { h } from "./jsx.ts";
 import { themeStyle } from "./theming.ts";
+import { anchored } from "./anchor.ts";
 import type { Realization } from "../../renderers/dom/draw.ts";
 
 export const grow: Realization = ([grown = null, said = null, theme = null], io) => (
@@ -13,7 +14,10 @@ export const grow: Realization = ([grown = null, said = null, theme = null], io)
     style={themeStyle(io, theme)}
     aria-expanded={grown === true ? "true" : "false"}
     title={typeof said === "string" ? said : ""}
-    onClick={() => void io.propose(grown !== true)}
+    onClick={(event: Event) => {
+      anchored(event.currentTarget as Element);
+      void io.propose(grown !== true);
+    }}
   >
     {typeof said === "string" ? said : ""}
   </button>
