@@ -7,14 +7,17 @@
 //   in its slice of the holon's hue; words as a tile of words; a number as a figure.
 //
 // What a key holds is drawn within its cell, as regions of it divided by lines, never as
-// cards on it: pressing a region grows its holon whole within it, its own keys dividing it
-// further, and so on as deep as one presses. Pressed again it goes. What is grown is held
+// cards on it: pressing a region's name grows its holon whole within it, its own keys
+// dividing it further, and so on as deep as one presses. Pressed again it goes. Going to a
+// holon is apart from growing it: the arrow beside a region's name, shown where it is
+// pointed at, and a place's own name on its edge, make it the place, as a link does. What is grown is held
 // in the field, in the site's reading, so a press is a change like any other.
 //
 // It draws a holon no component more particular takes, so it stands where the fallback
 // does; given the field's roots, each is a row of the tiling, in its slice of the wheel.
 
 import { h, type Child } from "./jsx.ts";
+import { hrefTo } from "./link.ts";
 import { themeStyle } from "./theming.ts";
 import { isRecord, isRef, ref, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
@@ -92,7 +95,11 @@ function holonTiles(id: string, hue: number, io: IO, tiles: Tiles): Child {
   return (
     <div class="estate-holon" style={toned(hue)} data-holon={id}>
       <header class="who">
-        <h2 class="name">{nameOf(said, id)}</h2>
+        <h2 class="name">
+          <a class="go-name" href={hrefTo(id)} title="Go to it">
+            {nameOf(said, id)}
+          </a>
+        </h2>
         <span class="kind">{said.types.join(" · ") || "holon"}</span>
       </header>
       {says && <p class="says">{says}</p>}
@@ -156,6 +163,9 @@ function widgetOf(owner: string, key: string, value: Value, hue: number, io: IO,
                 <p class="region-head">
                   {drawn}
                   {!alike && said && <span class="region-kind">{said.types[0] ?? ""}</span>}
+                  <a class="go" href={hrefTo(id)} title="Go to it" aria-label={`Go to ${said ? nameOf(said, id) : "it"}`}>
+                    →
+                  </a>
                 </p>
                 {grown ? (
                   tiles.holon(id, its)

@@ -374,3 +374,29 @@
 .estate .region[data-grown="yes"] .estate-holon > .widgets {
   border-top-color: oklch(var(--e-edge) var(--hue));
 }
+
+/* Going to a holon, apart from growing it: an arrow beside a region's name, shown where
+   the region is pointed at or the arrow has focus; and a place's own name. */
+.estate .go {
+  margin-left: auto;
+  padding: 0 var(--s1);
+  color: oklch(var(--e-mark-strong) var(--hue));
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.estate .region:hover > .region-head > .go,
+.estate .go:focus-visible {
+  opacity: 1;
+}
+.estate .go:hover {
+  color: var(--link);
+}
+.estate .go-name {
+  color: inherit;
+  text-decoration: none;
+}
+.estate .go-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
