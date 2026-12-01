@@ -400,3 +400,43 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* A key's title, pressed for more of what it holds, shift-pressed for less; three marks
+   beside it say how far it is unfolded. */
+.fidelity {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  cursor: pointer;
+}
+.fidelity:hover,
+.fidelity:focus-visible {
+  color: var(--link);
+}
+.fidelity-marks {
+  display: inline-flex;
+  gap: 2px;
+}
+.fidelity-marks > i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.fidelity-marks > i[data-on="yes"] {
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* Holons by name, in a line: the degree between counted and regions. */
+.estate .names-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--s3);
+  margin: 0;
+  font-size: var(--size-small);
+}
+.estate .names-line .grow {
+  color: oklch(var(--e-ink) var(--hue));
+}

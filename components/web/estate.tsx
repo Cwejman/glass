@@ -23,6 +23,7 @@ import { isRecord, isRef, ref, type Value } from "../../engine/read/values.ts";
 import { q } from "../../language/shipped.ts";
 import { isDrawing, type IO, type Realization } from "../../renderers/dom/draw.ts";
 import { saidOf, titleOf, type Said } from "./summary.ts";
+import { least, most, unpressed } from "./fidelity.tsx";
 
 // Where the wheel begins, and how far a holon's parts spread around its hue.
 const first = 30;
@@ -56,6 +57,7 @@ export const estate: Realization = ([given = null, hue = null, theme = null], io
 type Tiles = {
   holon(id: string, hue: number): Child;
   grow(key: string, said: string): { grown: boolean; drawn: Child };
+  fidelity(key: string, said: string): { degree: number; drawn: Child };
 };
 
 function tiling(io: IO): Tiles {
@@ -75,6 +77,12 @@ function tiling(io: IO): Tiles {
       const drawing = io.read(q`Grow(get(@reading:grown, ${key}), ${said})`);
       return { grown, drawn: drawing === undefined ? <span class="grow">{said}</span> : io.draw(drawing, index++) };
     },
+    fidelity(key, said) {
+      const held = io.read(q`get(@reading:grown, ${key})`);
+      const degree = typeof held === "number" ? held : unpressed;
+      const drawing = io.read(q`Fidelity(get(@reading:grown, ${key}), ${said})`);
+      return { degree, drawn: drawing === undefined ? <span class="fidelity">{said}</span> : io.draw(drawing, index++) };
+    },
   };
 }
 
@@ -90,7 +98,8 @@ function holonTiles(id: string, hue: number, io: IO, tiles: Tiles): Child {
   const keys = Object.entries(said.body).filter(
     ([key, inner]) => !(key === "says" || (key === "text" && says)) && !isEmpty(inner),
   );
-  const widgets = keys.map(([key, inner]) => widgetOf(id, key, inner, hue, io, tiles));
+  const kind = said.types[0] ?? "holon";
+  const widgets = keys.map(([key, inner]) => widgetOf(id, kind, key, inner, hue, io, tiles));
 
   return (
     <div class="estate-holon" style={toned(hue)} data-holon={id}>
@@ -117,29 +126,40 @@ const regions = 40;
 // whole width of its owner to hold it. Many holons are squares filling a bar, a square
 // pressed growing its holon within the cell beneath the bar. Words are a tile, a number a
 // figure, a record its pairs.
-function widgetOf(owner: string, key: string, value: Value, hue: number, io: IO, tiles: Tiles): Node {
+function widgetOf(owner: string, kind: string, key: string, value: Value, hue: number, io: IO, tiles: Tiles): Node {
   const ids = Array.isArray(value) && value.every(isRef) ? value.map(({ $ref }) => $ref) : isRef(value) ? [value.$ref] : [];
   if (ids.length) {
     const members = ids.map((id) => ({ id, said: saidAt(io, id) ?? undefined }));
     const counted = countedOf(members.map(({ said }) => said));
     const alike = new Set(members.map(({ said }) => said?.types[0])).size === 1;
     const many = ids.length > regions;
-    let open = false;
+    // The degree its holons are drawn at, held by the kind of holon and the key, so holons
+    // alike are contracted and grown together.
+    const { degree, drawn: titled } = tiles.fidelity(`degree/${kind}/${key}`, key);
+    // At the most, each is grown, where few enough to be drawn whole together.
+    const all = degree >= most && ids.length <= 12;
+    let open = all;
     const drawn = members.slice(0, squares).map(({ id, said }, at) => {
       const its = hue - spread / 2 + (spread * (at + 0.5)) / Math.min(ids.length, squares);
       const called = said ? (said.name ?? valuesSaid(said) ?? titleOf(said, id)) : "…";
       const grow = tiles.grow(`${owner}/${key}/${id}`, called);
-      if (grow.grown) open = true;
-      return { id, said, its, ...grow };
+      const grown = grow.grown || all;
+      if (grown) open = true;
+      return { id, said, its, ...grow, grown };
     });
     const width = open ? "open" : ids.length > 24 ? "wide" : ids.length > 6 ? "mid" : "narrow";
     return (
       <section class={`tile bar ${width}`}>
         <h3 class="key">
-          {key}
+          {titled}
           {counted && <span class="counted">{counted}</span>}
         </h3>
-        {many ? (
+        {degree <= least ? null : degree === 1 ? (
+          <p class="names-line">
+            {drawn.map(({ drawn }) => drawn)}
+            {ids.length > squares && <span class="meta">{`and ${(ids.length - squares).toLocaleString("en")} more`}</span>}
+          </p>
+        ) : many && degree < most ? (
           [
             <div class="squares">
               {drawn.map(({ its, grown, drawn }) => (
