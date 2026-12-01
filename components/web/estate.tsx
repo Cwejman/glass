@@ -43,9 +43,12 @@ export const estate: Realization = ([given = null, hue = null, theme = null], io
       </div>
     );
   const own = typeof hue === "number" ? hue : first;
+  // The holon gone to, the place itself, given no hue by any owner: it has the whole room,
+  // so it is drawn at its fullest until contracted.
+  const placed = typeof hue !== "number";
   return (
     <div class="estate" style={style}>
-      {isRef(given) ? holonTiles(given.$ref, own, io, tiles) : <div class="tile words">{plain(given)}</div>}
+      {isRef(given) ? holonTiles(given.$ref, own, io, tiles, placed ? most : unpressed) : <div class="tile words">{plain(given)}</div>}
     </div>
   );
 };
@@ -57,7 +60,7 @@ export const estate: Realization = ([given = null, hue = null, theme = null], io
 type Tiles = {
   holon(id: string, hue: number): Child;
   grow(key: string, said: string): { grown: boolean; drawn: Child };
-  fidelity(key: string, said: string, otherwise?: number): { degree: number; drawn: Child };
+  fidelity(own: string, alike: string, said: string, otherwise?: number): { degree: number; drawn: Child };
 };
 
 function tiling(io: IO): Tiles {
@@ -77,10 +80,16 @@ function tiling(io: IO): Tiles {
       const drawing = io.read(q`Grow(get(@reading:grown, ${key}), ${said})`);
       return { grown, drawn: drawing === undefined ? <span class="grow">{said}</span> : io.draw(drawing, index++) };
     },
-    fidelity(key, said, otherwise = unpressed) {
-      const held = io.read(q`get(@reading:grown, ${key})`);
-      const degree = typeof held === "number" ? held : otherwise;
-      const drawing = io.read(q`Fidelity(get(@reading:grown, ${key}), ${said}, ${{ otherwise }})`);
+    // The degree this one is drawn at: its own, where pressed alone; else what holons alike
+    // share; else what it follows.
+    fidelity(own, alike, said, otherwise = unpressed) {
+      const mine = io.read(q`get(@reading:grown, ${own})`);
+      const shared = io.read(q`get(@reading:grown, ${alike})`);
+      const theirs = shared && typeof shared === "object" && !Array.isArray(shared) ? (shared as { degree?: unknown }).degree : undefined;
+      const degree = typeof mine === "number" ? mine : typeof theirs === "number" ? theirs : otherwise;
+      const drawing = io.read(
+        q`Fidelity(get(@reading:grown, ${own}), ${said}, get(@reading:grown, ${alike}), ${[degree]})`,
+      );
       return { degree, drawn: drawing === undefined ? <span class="fidelity">{said}</span> : io.draw(drawing, index++) };
     },
   };
@@ -90,7 +99,7 @@ function tiling(io: IO): Tiles {
 // within another: what it says across its top, then a widget for each key, divided from
 // each other by lines. Within another holon it is a region of its owner's cell, never a
 // card on it, its keys dividing it further.
-function holonTiles(id: string, hue: number, io: IO, tiles: Tiles): Child {
+function holonTiles(id: string, hue: number, io: IO, tiles: Tiles, otherwise: number): Child {
   const said = saidAt(io, id);
   if (said === undefined) return null;
   if (said === null) return <div class="tile words meta">No store mounted here keeps this holon.</div>;
@@ -101,7 +110,7 @@ function holonTiles(id: string, hue: number, io: IO, tiles: Tiles): Child {
   const kind = said.types[0] ?? "holon";
   // The degree of all its keys, held by its kind, so holons alike change together; a key
   // pressed on its own keeps its own.
-  const { degree, drawn: titled } = tiles.fidelity(`degree/${kind}`, nameOf(said, id));
+  const { degree, drawn: titled } = tiles.fidelity(`degree/${id}`, `degree/${kind}`, nameOf(said, id), otherwise);
   const widgets = keys.map(([key, inner]) => widgetOf(id, kind, key, inner, hue, io, tiles, degree));
 
   return (
@@ -141,14 +150,17 @@ function widgetOf(
   const ids = Array.isArray(value) && value.every(isRef) ? value.map(({ $ref }) => $ref) : isRef(value) ? [value.$ref] : [];
   if (ids.length) {
     const members = ids.map((id) => ({ id, said: saidAt(io, id) ?? undefined }));
-    const counted = countedOf(members.map(({ said }) => said));
+    const told = countedOf(members.map(({ said }) => said));
+    // Where the count says only what the key already says, 2 dependencies under
+    // dependencies, the number alone.
+    const counted = told && new RegExp(`^[\\d,]+ ${key}$`).test(told) ? told.split(" ")[0] : told;
     const alike = new Set(members.map(({ said }) => said?.types[0])).size === 1;
     const many = ids.length > regions;
     // The degree its holons are drawn at, held by the kind of holon and the key, so holons
     // alike are contracted and grown together.
-    const { degree, drawn: titled } = tiles.fidelity(`degree/${kind}/${key}`, key, otherwise);
+    const { degree, drawn: titled } = tiles.fidelity(`degree/${owner}/${key}`, `degree/${kind}/${key}`, key, otherwise);
     // At the most, each is grown, where few enough to be drawn whole together.
-    const all = degree >= most && ids.length <= 12;
+    const all = degree >= most && ids.length <= regions;
     let open = all;
     const drawn = members.slice(0, squares).map(({ id, said }, at) => {
       const its = hue - spread / 2 + (spread * (at + 0.5)) / Math.min(ids.length, squares);

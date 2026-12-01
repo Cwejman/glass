@@ -229,7 +229,13 @@
   font-weight: normal;
 }
 .estate .key > .counted {
+  flex: none;
   color: var(--quiet);
+  white-space: nowrap;
+}
+.estate .key > .drawn,
+.estate .key > .fidelity {
+  min-width: 0;
 }
 
 /* What a key holds: squares filling a bar, each in its own hue at one lightness and
@@ -444,5 +450,10 @@
   margin-left: 0;
 }
 .estate .estate-holon:hover > .who > .go {
+  opacity: 1;
+}
+
+/* A degree held for this one alone, apart from what holons alike share: its marks filled. */
+.fidelity[data-own="yes"] .fidelity-marks > i[data-on="yes"] {
   opacity: 1;
 }
