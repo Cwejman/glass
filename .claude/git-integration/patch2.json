@@ -1,0 +1,42 @@
+[
+  { "says": "Git's brief written again upon a fresh head's reading, placed after the location it leans on" },
+  { "move": "1M7JND1XQPFA05V", "under": "1M7JND1XQPFA076", "after": "1M87MMGTJ5A800G" },
+  {
+    "id": "1M7JND1XQPFA076",
+    "flow": [
+      { "keep": 0 },
+      "The location is built both ways, given beneath, and git is read; writing to git, and every other way below, is still to be."
+    ]
+  },
+  {
+    "id": "1M7JND1XQPFA05V",
+    "flow": [
+      "Git is read through the field, the way the author turned over most (16/19): a program serving the engine, as the location is, shipping what it is in its own store and, running on a machine, serving that store with the repository as it stands. It only reads; nothing is written to git through it. *Built 2026-12-02 by a session set off from Session 42, its design read first by three free agents; not yet reviewed by the author.*",
+      "Its own store, `integrations/git/.glass`, holds a root named `git`, standing on glass; the types commit, branch, directory, file, head and changes; and five wholes it projects into, reached through the root, as `@git:git/tree`:",
+      { "list": [
+        "`head`: the commit HEAD is at, and the branch checked out.",
+        "`branches`: every local branch, by its name, pointing at its commit.",
+        "`commits`: every commit reachable from a branch or from HEAD, named by its sha, with its message, author, moment, the commits it follows, and the paths it changed.",
+        "`tree`: the tree HEAD's commit records, all the way down: a directory holding its entries by name, a file with its blob, its size, and its content where its bytes are text, read from git when asked.",
+        "`changes`: how the working tree differs from HEAD, each path as it stands in the index and on disk, with the hash git would give its content there."
+      ] },
+      "Where git is not running, as on the published site today, strata serves the store as kept, and each whole says it is not read, so no empty repository is shown where none was read.",
+      "Nothing of git gets an id the engine minted. Each id is worked out from what names the thing in git, and marked as such (`stores/ids.ts`): a commit's from its sha, a branch's from its name, and a file's or a directory's from its path. So a file is one holon through all its versions, as the author asked, \"the id might have to do with git hashes or something\" (19/23), and as the nineteenth session proposed (19/24); and the same content at two paths is two holons. One git integration runs over its store at a time, as one location does. *The git session's, upon the agents'.*",
+      "The tree is HEAD's commit, not the disk, so the same holons could later come from a repository served as plain files; the working tree shows only as its changes, laid over it. Each head of the store names what it read, HEAD's commit, the branches and the changes, by content. While it runs, a head it had is answered as it was, never from now, since git keeps every commit and its tree; a head from an earlier run is refused, as is the content of a working-tree file that was never committed. *The git session's, after the agents found its first design projecting the disk and answering a past head from the present.*",
+      "What derives from these is written in glass's language, in git's store, and never projected: `ancestors`, a commit and all it follows; `ahead`, what a branch holds that another does not; `touching`, the commits that changed anything beneath a directory. Git's history is read only when a question reaches it, so other reads cost what they did. *Measured: each of these about 1 s at the command line over this repository, the history's 579 commits read in about 0.25 s; Knowledge read in about 0.4 s, as before.*",
+      { "code": "ahead(@git:git/branches/\"body/sounding\", @git:git/branches/main)\ntouching(@git:git/tree/wiki/\".glass\") | size\n@git:git/changes.entries | map(c => [c.path, c.tree])\nfind(?f, [?f, \"path\", \"components/web/canvas.tsx\"])", "language": "glass" },
+      "The last finds the file holding a component's code by the path its type says it is realized by, which the component's mould calls a path only until code is read through git (22/9).",
+      "Nothing yet starts a program but whoever sets glass up, so `stores.ts` names what this machine runs in place of what it keeps: git, over the repository the code lies in. That waits on how the engine runs programs, being designed beside it. *The git session's, for now.*",
+      "Whether git's commits are commits as strata's are stays the author's: \"I don't know\" (16/21). *Open.* Reading them as holons leaves it open, the store's own history only its moves; the other answer is the store's heads as git's commits, a file's versions as its blobs, and its log as git's.",
+      "What waits on the author, *Open*:",
+      { "list": [
+        "Writing to git through the field, \"Git goes both ways\" (16/7), and whether a commit in glass becomes a git commit.",
+        "The published reach: git read from the site's own origin as plain files, proposed and untested (19/22, 19/24).",
+        "Git on the page, reached from the machine (19/21).",
+        "A component's code named by a reference into git, not a path.",
+        "The stores read through git, and a `.glass` found without a fixed address (19/20, 22/45).",
+        "Directories and files as one type, given alike by git, FTP, HTTP and the file system (16/29); here they are git's own."
+      ] }
+    ]
+  }
+]
