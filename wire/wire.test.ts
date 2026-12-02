@@ -6,6 +6,7 @@ import { sameThread, workers } from "../runtime/runtime.ts";
 import { thing } from "./fixtures/thing.ts";
 import { portChannel } from "./port.ts";
 import { connect, host } from "./socket.ts";
+import { servingSockets, webSocketChannel } from "./websocket.ts";
 import { anotherConnectionTo, disconnect, disconnected, objectServedOn, serveObject } from "./wire.ts";
 
 type Thing = ReturnType<typeof thing>;
@@ -35,6 +36,20 @@ const ways: [string, () => Promise<Thing>][] = [
     },
   ],
   ["on a worker", () => workers().run<Thing>(new URL("./fixtures/thing.ts", import.meta.url))],
+  [
+    "over a WebSocket",
+    async () => {
+      const served = thing();
+      const server = Bun.serve({
+        port: 0,
+        fetch: (request, server) =>
+          server.upgrade(request, { data: { object: served } }) ? undefined : new Response("no"),
+        websocket: servingSockets,
+      });
+      afterAll(() => server.stop(true));
+      return objectServedOn<Thing>(webSocketChannel(`ws://127.0.0.1:${server.port}/`));
+    },
+  ],
 ];
 
 for (const [way, reached] of ways)

@@ -10,7 +10,9 @@
 // host on this machine does, each move is sent to it too, so an edit lands in the store on
 // disk (stores/strata/storage/browser.ts). The home is the reader's own, kept only in this
 // browser. The location, the chassis's own store, what it catches, and the site's reading are
-// written to too, the last two kept only while the page is open.
+// written to too, the last two kept only while the page is open. Git is read from the
+// program running on the machine that serves the page, over the wire, where one does, as
+// the host on this machine does; elsewhere its store as kept, which says it is not read.
 
 import type { Engine } from "../engine/engine.ts";
 import { started } from "../renderers/dom/start.ts";
@@ -18,6 +20,7 @@ import { dom } from "../renderers/dom/surface.ts";
 import { sameThread, workers } from "../runtime/runtime.ts";
 import { portChannel } from "../wire/port.ts";
 import { objectServedOn, serveObject } from "../wire/wire.ts";
+import { webSocketChannel } from "../wire/websocket.ts";
 import type { Store } from "../stores/store.ts";
 
 const page = document.getElementById("glass")!;
@@ -52,12 +55,24 @@ try {
   for (const name of ["glass", "components", "site", "wiki", "author", "paper", "paper-readings", "airlock"])
     await mount(name, await runtime.run<Store>(strataCode, published(name)));
   await mount("home", await runtime.run<Store>(strataCode, { folder: "home" }));
+  const wire = new URL("/wire/git", location.origin);
+  wire.protocol = location.protocol === "https:" ? "wss:" : "ws:";
+  const git = objectServedOn<Store>(webSocketChannel(wire.href));
+  const relayed: Store = {
+    read: (...asked) => git.read(...asked),
+    offer: (act) => git.offer(act),
+    subscribe: (heard) => git.subscribe(heard),
+  };
+  await mount("git", served(relayed)).catch(async () =>
+    mount("git", await runtime.run<Store>(strataCode, published("git"))),
+  );
   // The location takes every path of the origin, as a single-page app: the site serves
   // this page at each.
   await mount("location", served(await sameThread().run<Store>(locationCode, { scope: "origin" })));
   // What the chassis catches, its own store, and the site's reading, the reader's bar and what
   // an overlay's reader asks: each a buffer begun as it ships, on the page's thread.
-  for (const name of ["chassis", "reading"]) await mount(name, served(await sameThread().run<Store>(bufferCode, { name })));
+  for (const name of ["chassis", "reading"])
+    await mount(name, served(await sameThread().run<Store>(bufferCode, { name })));
 
   await started(page, "@site:web", {
     engine,

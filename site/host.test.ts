@@ -11,6 +11,8 @@ import { contentOf, hashOf, partHashOf } from "../stores/act.ts";
 import type { Act, Head, Holon } from "../stores/store.ts";
 import { folderStorages } from "../stores/strata/storage/folder.ts";
 import { strata } from "../stores/strata/strata.ts";
+import { webSocketChannel } from "../wire/websocket.ts";
+import { disconnect, objectServedOn } from "../wire/wire.ts";
 import { host } from "./host.ts";
 
 const root = mkdtempSync(join(tmpdir(), "glass-host-"));
@@ -46,7 +48,12 @@ beforeAll(async () => {
   await Bun.write(join(site, "index.html"), '<html lang="en"></html>');
   await Bun.write(join(site, "404.html"), '<html lang="en"></html>');
   await committed([{ id: "1M75HB35AC75004", instance: [], name: "notes", body: {} }], "a note");
-  hosted = host({ port: 0, stores: { notes: folder }, site});
+  hosted = host({
+    port: 0,
+    stores: { notes: folder },
+    programs: { greeter: { greet: async (name: string) => `hello, ${name}` } },
+    site,
+  });
 });
 
 afterAll(() => {
@@ -100,10 +107,14 @@ test("a history's head says the host takes writes: a blob kept where its bytes a
   const name = await hashOf(bytes);
   expect((await fetch(`${at}blobs/${"0".repeat(64)}`, { method: "PUT", body: bytes })).status).toBe(400);
   expect((await fetch(`${at}blobs/${name}`, { method: "PUT", body: bytes })).status).toBe(204);
-  expect(Bun.gunzipSync(new Uint8Array(await (await fetch(`${at}blobs/${name}`)).arrayBuffer()))).toEqual(bytes);
+  expect(Bun.gunzipSync(new Uint8Array(await (await fetch(`${at}blobs/${name}`)).arrayBuffer()))).toEqual(
+    bytes,
+  );
 
   const move = (from: string | null) =>
-    fetch(`${at}head`, { method: "POST", body: JSON.stringify({ from, to: name }) }).then((answer) => answer.json());
+    fetch(`${at}head`, { method: "POST", body: JSON.stringify({ from, to: name }) }).then((answer) =>
+      answer.json(),
+    );
   expect(await move("f".repeat(64))).toEqual({ moved: false });
   const before = await (await fetch(`${at}head`)).text();
   expect(await move(before)).toEqual({ moved: true });
@@ -112,3 +123,17 @@ test("a history's head says the host takes writes: a blob kept where its bytes a
   await fetch(`${at}head`, { method: "POST", body: JSON.stringify({ from: name, to: before }) });
 });
 
+test("a program running here is reached over the wire, on a WebSocket at wire/<name>, and nothing else is", async () => {
+  const at = hosted.url.replace(/^http/, "ws");
+  const greeter = objectServedOn<{ greet(name: string): Promise<string> }>(
+    webSocketChannel(`${at}wire/greeter`),
+  );
+  expect(await greeter.greet("page")).toBe("hello, page");
+  disconnect(greeter);
+
+  expect((await fetch(`${hosted.url}wire/greeter`)).status).toBe(400);
+  const elsewhere = objectServedOn<{ greet(name: string): Promise<string> }>(
+    webSocketChannel(`${at}wire/elsewhere`),
+  );
+  await expect(elsewhere.greet("no one")).rejects.toThrow("it has stopped");
+});
