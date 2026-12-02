@@ -31,3 +31,19 @@ export const isId = (value: unknown): value is string =>
 const valueOf = (id: string) => [...id].reduce((n, char) => n * 32n + BigInt(alphabet.indexOf(char)), 0n);
 
 export const isDerived = (id: string) => isId(id) && valueOf(id) >> 74n === 1n;
+
+// An id derived from what an integration reads: the top bit set, and beneath it the
+// moment the thing was born, where it has one, and bits of the hash that name it, so
+// derived ids sort by birth as minted ones do; without a moment, bits of the hash alone.
+// The hash is hex, of at least 19 digits.
+export function derivedId(hash: string, ms?: number) {
+  const bits = (digits: string, width: number) => BigInt(`0x${digits}`) & ((1n << BigInt(width)) - 1n);
+  const beneath =
+    ms === undefined
+      ? bits(hash.slice(0, 19), 74)
+      : ((BigInt(ms) & ((1n << 44n) - 1n)) << 30n) | bits(hash.slice(0, 8), 30);
+  let n = (1n << 74n) | beneath;
+  let text = "";
+  for (let i = 0; i < 15; i++, n >>= 5n) text = alphabet[Number(n & 31n)] + text;
+  return text;
+}

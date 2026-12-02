@@ -96,20 +96,31 @@ export async function storeFolder(name: string) {
   return found.folder;
 }
 
+// What runs on this machine in place of a store as kept: an integration serving its own
+// store live, by the store's name, started by the module beside it. Git, over the
+// repository this code lies in. How the engine starts programs is not yet designed; until
+// it is, this is where a machine says what it runs.
+export const runningHere: Readonly<Record<string, string>> = {
+  git: join(import.meta.dir, "integrations/git/machine.ts"),
+};
+
 // An engine on this machine over stores found beneath a folder, this repository's by
-// default: every one mounted as itself, those named written through it.
+// default: every one mounted as itself, those named written through it, and those
+// running started in place of what they keep.
 export async function engineOver(
   found: ReadonlyMap<string, Found>,
-  { writes = [] as readonly string[] } = {},
+  { writes = [] as readonly string[], running = {} as Readonly<Record<string, string>> } = {},
 ): Promise<Engine> {
   const started = await engine({ workers: sameThread(), count: 2 });
-  for (const [name, { folder }] of found)
-    await started.mount(name, open(folder), { write: writes.includes(name) });
+  for (const [name, { folder }] of found) {
+    const store = running[name] ? await (await import(running[name])).default() : open(folder);
+    await started.mount(name, store, { write: writes.includes(name) });
+  }
   return started;
 }
 
 export const engineHere = async (as: { writes?: readonly string[] } = {}) =>
-  engineOver(await storesHere(), as);
+  engineOver(await storesHere(), { running: runningHere, ...as });
 
 // Every holon a store holds now, its root and all it holds, as the author's tools read
 // them.

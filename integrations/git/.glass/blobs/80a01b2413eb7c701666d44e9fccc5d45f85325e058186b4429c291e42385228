@@ -1,0 +1,22 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8W9XBCYQ1T009"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00A"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00B"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00C"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00D"},{"$holds":true,"$ref":"1M8W9XBCYQ1T002"},{"$holds":true,"$ref":"1M8WA0CHPQ9000A"},{"$holds":true,"$ref":"1M8WA0CKAZ88007"},{"$holds":true,"$ref":"1M8WA0CN2A6K00K"}],"dependencies":[{"$holds":true,"$ref":"1M8W9XBCYQ1T001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8W9XBCYQ1T000","instance":["1M75HB35AC75002"],"name":"git"}
+{"body":{},"id":"1M8WA0CN2A6K000","instance":["1M7Z0CEYH385001"],"name":"directory"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8WA0CN2A6K002"},{"$holds":true,"$ref":"1M8WA0CN2A6K003"}],"fn":{"$ref":"1M734SKYDXQ2009"}},"id":"1M8WA0CN2A6K001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8W9XBCYQ1T00B"},"holds"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8WA0CN2A6K002","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8WA0CN2A6K005"},"input":[{"$holds":true,"$ref":"1M8WA0CN2A6K004"}]},"id":"1M8WA0CN2A6K003","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8WA0CN2A6K004","instance":["1M7Z0CEYH385001"],"name":"c"}
+{"body":{"args":[0,{"$holds":true,"$ref":"1M8WA0CN2A6K006"}],"fn":{"$ref":"1M734SKYDXQ200S"}},"id":"1M8WA0CN2A6K005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8WA0CN2A6K007"}],"fn":{"$ref":"1M734SKYDXQ200H"}},"id":"1M8WA0CN2A6K006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8WA0CN2A6K008"},{"$holds":true,"$ref":"1M8WA0CN2A6K009"}],"fn":{"$ref":"1M734SKYDXQ2009"}},"id":"1M8WA0CN2A6K007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8WA0CN2A6K004"},"paths"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8WA0CN2A6K008","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8WA0CN2A6K00B"},"input":[{"$holds":true,"$ref":"1M8WA0CN2A6K00A"}]},"id":"1M8WA0CN2A6K009","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8WA0CN2A6K00A","instance":["1M7Z0CEYH385001"],"name":"p"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8WA0CN2A6K00C"},{"$holds":true,"$ref":"1M8WA0CN2A6K00H"}],"fn":{"$ref":"1M734SKYDXQ200R"}},"id":"1M8WA0CN2A6K00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8WA0CN2A6K00D"},{"$holds":true,"$ref":"1M8WA0CN2A6K00E"}],"fn":{"$ref":"1M734SKYDXQ200D"}},"id":"1M8WA0CN2A6K00C","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8WA0CN2A6K00A"},"/"],"fn":{"$ref":"1M8Q6XK3036M000"}},"id":"1M8WA0CN2A6K00D","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8WA0CN2A6K00F"}],"fn":{"$ref":"1M734SKYDXQ200H"}},"id":"1M8WA0CN2A6K00E","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8WA0CN2A6K00G"},"/"],"fn":{"$ref":"1M8Q6XK3036M000"}},"id":"1M8WA0CN2A6K00F","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8WA0CN2A6K000"},"path"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8WA0CN2A6K00G","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8WA0CN2A6K00J"},"/"],"fn":{"$ref":"1M8Q6XK3036M000"}},"id":"1M8WA0CN2A6K00H","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8WA0CN2A6K000"},"path"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8WA0CN2A6K00J","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8WA0CN2A6K001"},"input":[{"$holds":true,"$ref":"1M8WA0CN2A6K000"}],"says":"The commits that changed anything beneath a directory."},"id":"1M8WA0CN2A6K00K","instance":["1M6YD90YH1TJ000"],"name":"touching"}

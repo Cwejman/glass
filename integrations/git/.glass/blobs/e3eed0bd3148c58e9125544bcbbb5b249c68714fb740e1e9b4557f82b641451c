@@ -1,0 +1,13 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8W9XBCYQ1T009"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00A"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00B"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00C"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00D"},{"$holds":true,"$ref":"1M8W9XBCYQ1T002"},{"$holds":true,"$ref":"1M8WA0CHPQ9000A"}],"dependencies":[{"$holds":true,"$ref":"1M8W9XBCYQ1T001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8W9XBCYQ1T000","instance":["1M75HB35AC75002"],"name":"git"}
+{"body":{},"id":"1M8WA0CHPQ90000","instance":["1M7Z0CEYH385001"],"name":"commit"}
+{"body":{"args":[[{"$ref":"1M8WA0CHPQ90000"}],{"$holds":true,"$ref":"1M8WA0CHPQ90002"}],"fn":{"$ref":"1M734SKYDXQ200M"}},"id":"1M8WA0CHPQ90001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8WA0CHPQ90003"},{"$holds":true,"$ref":"1M8WA0CHPQ90007"}],"fn":{"$ref":"1M734SKYDXQ2008"}},"id":"1M8WA0CHPQ90002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$ref":"1M8WA0CHPQ90000"}],{"$holds":true,"$ref":"1M8WA0CHPQ90004"}],"fn":{"$ref":"1M734SKYDXQ2007"}},"id":"1M8WA0CHPQ90003","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8WA0CHPQ90006"},"input":[{"$holds":true,"$ref":"1M8WA0CHPQ90005"}]},"id":"1M8WA0CHPQ90004","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8WA0CHPQ90005","instance":["1M7Z0CEYH385001"],"name":"c"}
+{"body":{"args":[{"$ref":"1M8WA0CHPQ90005"},"parents"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8WA0CHPQ90006","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8WA0CHPQ90009"},"input":[{"$holds":true,"$ref":"1M8WA0CHPQ90008"}]},"id":"1M8WA0CHPQ90007","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8WA0CHPQ90008","instance":["1M7Z0CEYH385001"],"name":"e"}
+{"body":{"args":[{"$ref":"1M8WA0CHPQ90008"},"to"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8WA0CHPQ90009","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8WA0CHPQ90001"},"input":[{"$holds":true,"$ref":"1M8WA0CHPQ90000"}],"says":"A commit and every commit it follows, all the way back."},"id":"1M8WA0CHPQ9000A","instance":["1M6YD90YH1TJ000"],"name":"ancestors"}

@@ -1,0 +1,10 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8W9XBCYQ1T009"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00A"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00B"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00C"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00D"},{"$holds":true,"$ref":"1M8W9XBCYQ1T002"},{"$holds":true,"$ref":"1M8WA0CHPQ9000A"},{"$holds":true,"$ref":"1M8WA0CKAZ88007"}],"dependencies":[{"$holds":true,"$ref":"1M8W9XBCYQ1T001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8W9XBCYQ1T000","instance":["1M75HB35AC75002"],"name":"git"}
+{"body":{},"id":"1M8WA0CKAZ88000","instance":["1M7Z0CEYH385001"],"name":"branch"}
+{"body":{},"id":"1M8WA0CKAZ88001","instance":["1M7Z0CEYH385001"],"name":"other"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8WA0CKAZ88003"},{"$holds":true,"$ref":"1M8WA0CKAZ88005"}],"fn":{"$ref":"1M734SKYDXQ200N"}},"id":"1M8WA0CKAZ88002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8WA0CKAZ88004"}],"fn":{"$ref":"1M8WA0CHPQ9000A"}},"id":"1M8WA0CKAZ88003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8WA0CKAZ88000"},"commit"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8WA0CKAZ88004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8WA0CKAZ88006"}],"fn":{"$ref":"1M8WA0CHPQ9000A"}},"id":"1M8WA0CKAZ88005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8WA0CKAZ88001"},"commit"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8WA0CKAZ88006","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8WA0CKAZ88002"},"input":[{"$holds":true,"$ref":"1M8WA0CKAZ88000"},{"$holds":true,"$ref":"1M8WA0CKAZ88001"}],"says":"The commits a branch holds that another does not, as git log other..branch gives them."},"id":"1M8WA0CKAZ88007","instance":["1M6YD90YH1TJ000"],"name":"ahead"}
