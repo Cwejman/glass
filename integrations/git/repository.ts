@@ -1,7 +1,8 @@
 // A git repository, read from git itself on a machine: what the git integration projects
 // into the field. Nothing here knows of holons; it asks git with the commands a developer
 // would run, and gives back what git answered as plain values. Git is asked in its own
-// plain words, whatever the reader's language, so a refusal reads the same everywhere.
+// plain words, whatever the reader's language, so a refusal reads the same everywhere, and
+// never takes the locks git takes only to tidy, so reading never stands in a writer's way.
 //
 //   state      what the integration's head names: the commit HEAD is at and the branch
 //              checked out, every local branch and its commit, and how the working tree
@@ -52,7 +53,7 @@ const env = { ...Bun.env, LC_ALL: "C" };
 
 // Runs git in a folder, giving what it printed, or throwing what it said.
 export async function git(folder: string, args: string[], input?: string): Promise<string> {
-  const run = Bun.spawn(["git", ...args], {
+  const run = Bun.spawn(["git", "--no-optional-locks", ...args], {
     cwd: folder,
     env,
     stdin: input === undefined ? "ignore" : new TextEncoder().encode(input),
@@ -187,7 +188,7 @@ export async function contentsOf(top: string, blobs: readonly string[]): Promise
   const found = new Map<string, Uint8Array>();
   if (!blobs.length) return found;
 
-  const run = Bun.spawn(["git", "cat-file", "--batch"], {
+  const run = Bun.spawn(["git", "--no-optional-locks", "cat-file", "--batch"], {
     cwd: top,
     env,
     stdin: "pipe",
