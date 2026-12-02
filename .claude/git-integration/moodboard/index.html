@@ -3,269 +3,343 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Git in glass — four directions</title>
+<title>Git in glass — by declaration</title>
 <style>
   :root {
-    --bg: #161514; --panel: #1d1c1a; --wash: #24221f; --line: #2f2c28; --text: #e8e3da; --quiet: #8f887d;
-    --faint: #5d5850; --link: #a9b6d6; --green: #9fd39a; --yellow: #e6c76a; --red: #e08a7a; --blue: #8fb1e8;
-    --violet: #b99be0; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace; --sans: "Source Sans 3", system-ui, sans-serif;
-    --serif: "Playfair Display", Georgia, serif;
+    --bg: #121110; --panel: #1a1917; --wash: #23211e; --line: #2c2925; --text: #e8e3da; --quiet: #8f887d; --faint: #5a554d;
+    --link: #a9b6d6; --hot: #f0c96a; --cool: #7fb3e8; --violet: #b99be0; --green: #9fd39a;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace; --sans: "Source Sans 3", system-ui, sans-serif; --serif: "Playfair Display", Georgia, serif;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--sans); }
-  header.top { padding: 48px 40px 8px; max-width: 1100px; }
-  header.top h1 { font: 600 44px/1.1 var(--serif); margin: 0 0 12px; }
-  header.top p { color: var(--quiet); margin: 0 0 8px; max-width: 760px; }
-  section.dir { margin: 40px 24px 56px; border-top: 1px solid var(--line); padding-top: 24px; }
-  .dir > h2 { font: 600 26px/1.2 var(--serif); margin: 0 16px 4px; }
-  .dir > h2 b { color: var(--yellow); font-family: var(--mono); font-weight: 500; margin-right: 12px; }
-  .dir > p.why { color: var(--quiet); margin: 0 16px 16px; max-width: 820px; }
-  .react { display: flex; gap: 8px; align-items: center; margin: 14px 16px 0; flex-wrap: wrap; }
+  header.top { padding: 44px 40px 4px; max-width: 1120px; }
+  header.top h1 { font: 600 42px/1.1 var(--serif); margin: 0 0 12px; }
+  header.top p { color: var(--quiet); margin: 0 0 8px; max-width: 860px; }
+  section.dir { margin: 36px 20px 52px; border-top: 1px solid var(--line); padding-top: 22px; }
+  .dir > h2 { font: 600 25px/1.2 var(--serif); margin: 0 12px 4px; }
+  .dir > h2 b { color: var(--hot); font-family: var(--mono); font-weight: 500; margin-right: 12px; }
+  .dir > p.why { color: var(--quiet); margin: 0 12px 14px; max-width: 900px; }
+  .react { display: flex; gap: 8px; align-items: center; margin: 14px 12px 0; flex-wrap: wrap; }
   .react button { background: var(--wash); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; font: 14px var(--sans); cursor: pointer; }
-  .react button.on { border-color: var(--yellow); color: var(--yellow); }
+  .react button.on { border-color: var(--hot); color: var(--hot); }
   .react input { flex: 1; min-width: 240px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; font: 14px var(--sans); }
-  footer { position: sticky; bottom: 0; background: rgba(22,21,20,.94); border-top: 1px solid var(--line); padding: 12px 40px; display: flex; gap: 16px; align-items: center; }
-  footer button { background: var(--yellow); color: #1a1814; border: 0; border-radius: 6px; padding: 8px 16px; font: 600 14px var(--sans); cursor: pointer; }
+  footer { position: sticky; bottom: 0; z-index: 5; background: rgba(18,17,16,.95); border-top: 1px solid var(--line); padding: 12px 40px; display: flex; gap: 16px; align-items: center; }
+  footer button { background: var(--hot); color: #1a1814; border: 0; border-radius: 6px; padding: 8px 16px; font: 600 14px var(--sans); cursor: pointer; }
   footer span { color: var(--quiet); font-size: 14px; }
+  .label { font: 600 10.5px var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--faint); }
+  .mono { font-family: var(--mono); }
+  .chip { display: inline-block; font: 11.5px var(--mono); padding: 1px 7px; margin: 2px 4px 2px 0; border-radius: 4px; background: var(--wash); color: var(--link); cursor: pointer; white-space: nowrap; }
+  .chip:hover { background: #2e2b27; }
 
-  /* A — workbench */
-  .bench { display: grid; grid-template-columns: 230px 1fr 1.25fr; height: 640px; margin: 0 16px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
-  .bench > div { overflow: auto; border-right: 1px solid var(--line); }
-  .bench h4 { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 14px 14px 6px; }
-  .side .item { padding: 3px 14px; font: 13px var(--mono); color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; }
-  .side .item.here { color: var(--text); background: var(--wash); }
-  .side .item .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 8px; }
-  .log .row { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; padding: 5px 12px 5px 4px; cursor: pointer; border-bottom: 1px solid #22201d; }
-  .log .row:hover { background: var(--wash); }
-  .log .row.sel { background: #2a2722; }
-  .log .subj { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; }
-  .log .meta { font: 11.5px var(--mono); color: var(--faint); white-space: nowrap; }
-  .log svg { display: block; }
-  .detail { padding: 0 0 20px; }
-  .detail .head { padding: 16px 18px 10px; border-bottom: 1px solid var(--line); }
-  .detail .head .subject { font-size: 16px; margin-bottom: 6px; }
-  .detail .head .m { font: 12px var(--mono); color: var(--quiet); }
-  .detail .files { padding: 8px 0; border-bottom: 1px solid var(--line); }
-  .detail .files div { font: 12.5px var(--mono); padding: 2px 18px; color: var(--quiet); }
-  .detail .files div b { color: var(--yellow); font-weight: 500; margin-right: 8px; }
-  pre.code { margin: 0; padding: 12px 0; font: 12.5px/1.6 var(--mono); counter-reset: ln; }
-  pre.code span.l { display: block; padding: 0 16px 0 0; white-space: pre; }
-  pre.code span.l::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 44px; padding-right: 14px; text-align: right; color: var(--faint); }
-  .k { color: var(--violet); } .s { color: var(--green); } .c { color: #7d776c; font-style: italic; } .n { color: var(--yellow); } .t { color: var(--blue); }
+  /* A */
+  .bench { display: grid; grid-template-columns: 250px 1fr 340px; height: 720px; margin: 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
+  .bench > div { overflow: auto; }
+  .files { border-right: 1px solid var(--line); padding: 10px 0; }
+  .files .dirn { font: 11px var(--mono); color: var(--faint); padding: 8px 12px 2px; }
+  .files .f { display: grid; grid-template-columns: 1fr 44px; align-items: center; gap: 6px; padding: 2px 12px; font: 12.5px var(--mono); color: var(--quiet); cursor: pointer; }
+  .files .f:hover { background: var(--wash); } .files .f.sel { background: #2a2722; color: var(--text); }
+  .files .f.lit { color: var(--cool); }
+  .files .heat { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--hot), transparent); opacity: .7; }
+  .codepane { position: relative; }
+  .codepane .bar { position: sticky; top: 0; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--line); padding: 8px 14px; display: flex; gap: 14px; align-items: baseline; }
+  .codepane .bar .path { font: 13px var(--mono); }
+  .code { font: 12.5px/1.62 var(--mono); padding: 6px 0 40px; cursor: pointer; }
+  .code .ln { display: grid; grid-template-columns: 46px 22px 1fr; white-space: pre; }
+  .code .ln .no { text-align: right; padding-right: 10px; color: var(--faint); }
+  .code .ln .tick { position: relative; }
+  .code .ln.in-sel { background: rgba(240,201,106,.07); }
+  .code .ln.in-commit { background: rgba(127,179,232,.10); }
+  .code .ln.changed .tick::after { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 4px; background: var(--cool); }
+  .k { color: var(--violet); } .s { color: var(--green); } .c { color: #7d776c; font-style: italic; } .n { color: var(--hot); } .t { color: var(--cool); }
+  .side { border-left: 1px solid var(--line); padding: 14px; }
+  .side h3 { font: 600 17px var(--serif); margin: 4px 0 2px; }
+  .side .says { color: var(--quiet); font-size: 13.5px; margin: 4px 0 10px; }
+  .side .spark { display: block; margin: 6px 0 10px; }
+  .side .cm { padding: 6px 8px; border-radius: 5px; cursor: pointer; font-size: 13px; }
+  .side .cm:hover { background: var(--wash); } .side .cm.sel { background: #23303f; }
+  .side .cm .m { font: 11px var(--mono); color: var(--faint); }
+  .side .cm .m b { color: var(--green); font-weight: 400; } .side .cm .m i { color: #e08a7a; font-style: normal; }
 
-  /* B — two scales */
-  .scales { margin: 0 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; overflow-x: auto; }
-  .scales canvas { display: block; }
-  .scales .legend { font: 12px var(--mono); color: var(--quiet); margin-top: 10px; }
+  /* B */
+  .map { margin: 0 12px; background: #000; border-radius: 8px; overflow: hidden; position: relative; }
+  .map canvas { display: block; width: 100%; }
+  .map .hud { position: absolute; left: 40px; top: 14px; font: 12px var(--mono); color: rgba(240,201,106,.9); pointer-events: none; max-width: 80%; text-shadow: 0 0 6px #000, 0 0 2px #000; }
+  .map .tip { position: absolute; pointer-events: none; background: rgba(0,0,0,.88); border: 1px solid #333; border-radius: 4px; padding: 6px 8px; font: 12px var(--mono); color: var(--text); display: none; max-width: 360px; }
+  .controls { display: flex; gap: 10px; align-items: center; margin: 10px 12px 0; }
+  .controls button { background: var(--wash); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; font: 13px var(--sans); cursor: pointer; }
+  .controls span { font: 12px var(--mono); color: var(--quiet); }
 
-  /* C — code as structure */
-  .struct { margin: 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .struct .brief { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px 24px; }
-  .struct .brief h3 { font: 600 22px var(--serif); margin: 0 0 8px; }
-  .struct .brief .prose { color: #cfc9bf; margin: 0 0 14px; }
-  .struct .decl { border-left: 2px solid var(--line); padding: 6px 0 6px 14px; margin: 10px 0; }
-  .struct .decl .sig { font: 13px var(--mono); color: var(--blue); }
-  .struct .decl .sig .kind { color: var(--violet); margin-right: 6px; }
-  .struct .decl .says { color: var(--quiet); font-size: 14px; margin-top: 3px; }
-  .struct .decl .uses { font: 11.5px var(--mono); color: var(--faint); margin-top: 4px; }
-
-  /* D — light */
-  .light { margin: 0 16px; display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: start; }
-  .light .field { background: #000; border-radius: 8px; overflow: hidden; position: relative; }
-  .light canvas { display: block; width: 100%; height: 520px; }
-  .light .refs { display: grid; gap: 10px; }
-  .light .refs img { width: 100%; border-radius: 6px; display: block; }
-  .light .refs span { font: 11px var(--mono); color: var(--faint); }
+  /* C */
+  .reading { margin: 0 12px; max-width: 1000px; }
+  .reading .pick { margin: 0 0 14px; }
+  .reading .pick button { background: var(--wash); border: 1px solid var(--line); color: var(--quiet); border-radius: 6px; padding: 4px 10px; margin: 0 6px 6px 0; font: 12.5px var(--mono); cursor: pointer; }
+  .reading .pick button.on { color: var(--hot); border-color: var(--hot); }
+  .reading .doc { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 26px 32px; }
+  .reading h3 { font: 600 30px var(--serif); margin: 0 0 4px; }
+  .reading .sub { font: 12px var(--mono); color: var(--faint); margin-bottom: 14px; }
+  .reading .prose { color: #d6d0c6; margin: 0 0 12px; max-width: 760px; }
+  .reading ul.prose { padding-left: 18px; }
+  .reading .part { border-top: 1px solid var(--line); padding: 14px 0 10px; display: grid; grid-template-columns: 1fr 240px; gap: 22px; }
+  .reading .part h4 { margin: 0; font: 600 17px var(--sans); }
+  .reading .part h4 small { font: 12px var(--mono); color: var(--violet); margin-right: 8px; font-weight: 400; }
+  .reading .part .says { color: var(--quiet); font-size: 14px; margin: 4px 0 6px; }
+  .reading .part pre { margin: 6px 0 0; font: 12px/1.55 var(--mono); color: #bdb6aa; white-space: pre-wrap; display: none; background: #151412; padding: 10px 12px; border-radius: 6px; }
+  .reading .part.open pre { display: block; }
+  .reading .part .toggle { font: 11.5px var(--mono); color: var(--faint); cursor: pointer; }
+  .reading .rel .label { margin: 6px 0 2px; display: block; }
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Git in glass — four directions</h1>
-  <p>Each is drawn from this repository as it stands: its 120 latest commits, HEAD's tree and one file's code. None is built in glass yet; they are here so your taste lands before the components are written.</p>
-  <p>Mark each, add a word if you like, then press <b>Copy my reactions</b> at the bottom and paste it into the session.</p>
+  <h1>Git in glass, by declaration</h1>
+  <p>The first board drew files and commits; this one reads the code's real syntax tree. Every TypeScript file at HEAD is parsed: 1,397 declarations, what each uses and what uses it. Each of the last 220 commits is mapped onto the declarations it changed, in the version it made. So history is no longer "this file changed" but "this function changed, here is why, and here is everything that leans on it". Three directions, each answering itself: press anything and the rest follows.</p>
+  <p>Mark each, add a word if you like, then <b>Copy my reactions</b> at the bottom and paste it into the session.</p>
 </header>
 
 <section class="dir" data-dir="A">
-  <h2><b>A</b>A workbench a developer respects</h2>
-  <p class="why">The register of Sublime Merge, Zed and Tower: branches and the tree at the side, the log with its graph in the middle, a commit's files and code on the right. Dense, quiet, every row informative. Press a commit.</p>
-  <div class="bench">
-    <div class="side" id="a-side"></div>
-    <div class="log" id="a-log"></div>
-    <div class="detail" id="a-detail"></div>
-  </div>
+  <h2><b>A</b>A workbench where history belongs to declarations</h2>
+  <p class="why">The IDE register, but the gutter is history. Press a declaration in the code and the right becomes its own history, what it uses and who uses it; press one of its commits and the code marks in blue every declaration that commit changed here, while the tree lights every file it reached. Files carry heat for how often they changed.</p>
+  <div class="bench"><div class="files" id="a-files"></div><div class="codepane" id="a-code"></div><div class="side" id="a-side"></div></div>
 </section>
 
 <section class="dir" data-dir="B">
-  <h2><b>B</b>Two scales of one timeline</h2>
-  <p class="why">Git's commits as columns, newest at the left; a lane for each store and one for code. A mark where a git commit carried that store's head forward: the strata commits it sealed. Taller where it carried more history. This is the timeline where code and the field's commits land together.</p>
-  <div class="scales"><canvas id="b-canvas"></canvas><div class="legend" id="b-legend"></div></div>
+  <h2><b>B</b>Form holds, colour moves: the codebase replayed</h2>
+  <p class="why">From Airlock's grammar: the shapes stay, the light drifts. Every declaration is a cell, sized by its lines, inside its file inside its folder; the map never moves. Play the 220 commits and each strikes the declarations it changed white, fading through its folder's hue as it ages; drag along the strip to scrub. Where the work went is seen, not counted. Claude's commits are violet in the strip, and blue beneath marks a commit that carried a store's history. Hover a cell to name it, press it to open it in A.</p>
+  <div class="map" id="b-map"><canvas id="b-canvas"></canvas><div class="hud" id="b-hud"></div><div class="tip" id="b-tip"></div></div>
+  <div class="controls"><button id="b-play">Play</button><button id="b-reset">From the start</button><span id="b-at"></span></div>
 </section>
 
 <section class="dir" data-dir="C">
-  <h2><b>C</b>Code read as a brief</h2>
-  <p class="why">A file's comments are prose; its declarations are its parts. Read as glass reads Knowledge: the file's opening comment as the brief, each export beneath it with what it says, its signature and what it uses. On the right, the same file as plain code. The structure is from the syntax, not from the text's lines.</p>
-  <div class="struct"><div class="brief" id="c-brief"></div><div class="brief"><pre class="code" id="c-code"></pre></div></div>
-</section>
-
-<section class="dir" data-dir="D">
-  <h2><b>D</b>History as light</h2>
-  <p class="why">After Airlock: the history a field of light on black, each commit a slat, its width how much it changed, its hue the stores it touched, code white. Short shas run as edge codes along the flank. Nothing is a box. Beside it, frames from Airlock's reference.</p>
-  <div class="light"><div class="field"><canvas id="d-canvas"></canvas></div><div class="refs" id="d-refs"></div></div>
+  <h2><b>C</b>A file read as a brief, its parts living</h2>
+  <p class="why">A file as Knowledge reads: its opening comment the brief, each declaration a part beneath it, said by its own comment, its code a press away. Beside each part, what it rests on and what rests on it, and the line of its life through history. Pressing a use goes there.</p>
+  <div class="reading"><div class="pick" id="c-pick"></div><div class="doc" id="c-doc"></div></div>
 </section>
 
 <footer><button id="copy">Copy my reactions</button><span id="said">Nothing marked yet.</span></footer>
 
-<script src="data.js"></script>
+<script src="code.js"></script>
 <script>
-const G = window.GIT;
+const C = window.CODE;
+const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 const short = (s) => s.slice(0, 7);
 const ago = (iso) => { const h = (Date.now() - Date.parse(iso)) / 36e5; return h < 1 ? `${Math.round(h * 60)}m` : h < 48 ? `${Math.round(h)}h` : `${Math.round(h / 24)}d`; };
-const esc = (t) => t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
-const storeHue = { glass: 42, wiki: 200, author: 120, components: 280, site: 20, airlock: 330, git: 160, sounding: 60, location: 240, document: 0, paper: 90, "paper-readings": 100, chassis: 300, reading: 180 };
+const changes = [...C.changes].reverse(); // oldest first
+const files = Object.keys(C.head).sort();
+const folderOf = (p) => p.includes("/") ? p.slice(0, p.lastIndexOf("/")) : ".";
+const topOf = (p) => p.includes("/") ? p.split("/")[0] : ".";
+const tops = [...new Set(files.map(topOf))];
+const hueOf = (p) => (tops.indexOf(topOf(p)) * 360 / tops.length + 30) % 360;
 
-function highlight(code) {
-  const rx = /(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|\b(import|export|from|const|let|async|await|function|return|if|else|for|of|new|type|throw|try|catch|while|typeof)\b|\b(\d+)\b|\b([A-Z][A-Za-z]+)\b/gm;
-  return code.split("\n").map((line) => `<span class="l">${esc(line).replace(/(\/\/.*$)|(&quot;|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(import|export|from|const|let|async|await|function|return|if|else|for|of|new|type|throw|try|catch|while|typeof)\b|\b(\d+)\b|\b([A-Z][A-Za-z]+)\b/g, (m, c, s, k, n, t) =>
-    c ? `<span class="c">${c}</span>` : s ? `<span class="s">${s}</span>` : k ? `<span class="k">${k}</span>` : n ? `<span class="n">${n}</span>` : `<span class="t">${t}</span>`) || " "}</span>`).join("");
+const touchesOf = new Map(); const churn = new Map(); const usedBy = new Map();
+changes.forEach((c, i) => c.touched.forEach((t) => {
+  const k = `${t.file}#${t.decl}`; if (!touchesOf.has(k)) touchesOf.set(k, []); touchesOf.get(k).push({ i, ...t });
+  churn.set(t.file, (churn.get(t.file) ?? 0) + 1);
+}));
+for (const f of files) for (const [d, us] of Object.entries(C.head[f].uses)) for (const u of us) { if (!usedBy.has(u)) usedBy.set(u, []); usedBy.get(u).push(`${f}#${d}`); }
+const maxChurn = Math.max(...churn.values());
+// What a declaration says: the comment lines directly above it, unbroken by a blank line.
+for (const f of files) {
+  const lines = (C.texts[f] ?? "").split("\n");
+  for (const d of C.head[f].decls) {
+    const said = []; for (let i = d.start - 2; i >= 0 && /^\s*\/\//.test(lines[i]); i--) said.unshift(lines[i].replace(/^\s*\/\/ ?/, ""));
+    d.says = said.join(" ").replace(/-{3,}/g, "").trim();
+  }
 }
 
-// A — workbench
-(function () {
+function highlight(line) {
+  return esc(line).replace(/(\/\/.*$)|("(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`|'(?:[^'\\]|\\.)*')|\b(import|export|from|const|let|async|await|function|return|if|else|for|of|new|type|throw|try|catch|while|typeof|default)\b|\b(\d+)\b|\b([A-Z][A-Za-z0-9]+)\b/g,
+    (m, c, s, k, n, t) => c ? `<span class="c">${c}</span>` : s ? `<span class="s">${s}</span>` : k ? `<span class="k">${k}</span>` : n ? `<span class="n">${n}</span>` : `<span class="t">${t}</span>`);
+}
+function spark(key, w = 300, h = 34) {
+  const ts = touchesOf.get(key) ?? [];
+  const bars = ts.map((t) => { const x = 2 + t.i * (w - 4) / changes.length; const v = Math.min(h - 6, 3 + Math.sqrt(t.added + t.removed) * 2.2); const c = changes[t.i].claude ? "#b99be0" : "#f0c96a"; return `<rect x="${x.toFixed(1)}" y="${(h - 3 - v).toFixed(1)}" width="2.4" height="${v.toFixed(1)}" fill="${c}"/>`; }).join("");
+  return `<svg class="spark" width="${w}" height="${h}"><line x1="0" y1="${h - 2}" x2="${w}" y2="${h - 2}" stroke="#2c2925"/>${bars}</svg>`;
+}
+
+// ---------- A
+const A = { file: "integrations/git/git.ts", decl: null, commit: null };
+function drawFiles() {
+  const lit = A.commit === null ? new Set() : new Set(changes[A.commit].touched.map((t) => t.file));
+  let html = "", last = "";
+  for (const f of files) {
+    const d = folderOf(f); if (d !== last) { html += `<div class="dirn">${esc(d)}/</div>`; last = d; }
+    const w = Math.round(44 * (churn.get(f) ?? 0) / maxChurn);
+    html += `<div class="f ${f === A.file ? "sel" : ""} ${lit.has(f) ? "lit" : ""}" data-f="${esc(f)}"><span>${esc(f.split("/").pop())}</span><span class="heat" style="width:${w}px"></span></div>`;
+  }
+  document.getElementById("a-files").innerHTML = html;
+}
+function drawCode() {
+  const text = C.texts[A.file] ?? ""; const lines = text.split("\n");
+  const decls = C.head[A.file].decls;
+  const selD = decls.find((d) => d.name === A.decl);
+  const changed = new Set();
+  if (A.commit !== null) for (const t of changes[A.commit].touched) if (t.file === A.file) { const d = decls.find((x) => x.name === t.decl); if (d) for (let l = d.start; l <= d.end; l++) changed.add(l); }
+  const body = lines.map((l, i) => {
+    const n = i + 1; const cls = [selD && n >= selD.start && n <= selD.end ? "in-sel" : "", changed.has(n) ? "changed in-commit" : ""].join(" ");
+    return `<div class="ln ${cls}" data-n="${n}"><span class="no">${n}</span><span class="tick"></span><span>${highlight(l) || " "}</span></div>`;
+  }).join("");
+  const n = decls.reduce((s, d) => s + (touchesOf.get(`${A.file}#${d.name}`)?.length ?? 0), 0);
+  const pane = document.getElementById("a-code");
+  pane.innerHTML = `<div class="bar"><span class="path">${esc(A.file)}</span><span class="label">${decls.length} declarations · ${n} changes to them in 220 commits</span></div><div class="code">${body}</div>`;
+  const first = selD ? selD.start : [...changed][0];
+  if (first) { const el = pane.querySelector(`.ln[data-n="${first}"]`); if (el) pane.scrollTop = el.offsetTop - 60; }
+}
+function drawSide() {
   const side = document.getElementById("a-side");
-  const branches = [...G.branches].sort((a, b) => a.name.localeCompare(b.name));
-  side.innerHTML = `<h4>Branches</h4>` + branches.map((b) => `<div class="item ${b.name === G.head.branch ? "here" : ""}"><span class="dot" style="background:${b.name === G.head.branch ? "var(--green)" : "var(--faint)"}"></span>${esc(b.name)}</div>`).join("")
-    + `<h4>Changes</h4>` + (G.changes.length ? G.changes.map((c) => `<div class="item">${c.tree === "untracked" ? "＋" : "●"} ${esc(c.path)}</div>`).join("") : `<div class="item">clean</div>`)
-    + `<h4>Tree</h4>` + G.tree.filter((e) => !e.path.includes("/")).map((e) => `<div class="item">${e.kind === "directory" ? "▸ " : "  "}${esc(e.path)}</div>`).join("");
-  // Lanes: a first-parent line, a merge drawn joining from the right.
-  const log = document.getElementById("a-log");
-  const rows = G.commits.slice(0, 80);
-  log.innerHTML = `<h4>History · ${esc(G.head.branch || "detached")}</h4>` + rows.map((c, i) => {
-    const merge = c.parents.length > 1;
-    const svg = `<svg width="30" height="26"><line x1="12" y1="0" x2="12" y2="26" stroke="#4a463f" stroke-width="2"/>${merge ? `<path d="M24 0 C24 12, 12 10, 12 14" stroke="#7d6a9e" fill="none" stroke-width="2"/>` : ""}<circle cx="12" cy="13" r="${merge ? 5 : 4}" fill="${merge ? "#b99be0" : "#e6c76a"}"/></svg>`;
-    return `<div class="row" data-i="${i}">${svg}<div class="subj">${esc(c.subject)}</div><div class="meta">${short(c.sha)} · ${ago(c.when)}</div></div>`;
-  }).join("");
-  const detail = document.getElementById("a-detail");
-  const show = (i) => {
-    log.querySelectorAll(".row").forEach((r) => r.classList.toggle("sel", Number(r.dataset.i) === i));
-    const c = rows[i];
-    const code = c.paths.find((p) => /\.tsx?$/.test(p)) ? G.code : "";
-    detail.innerHTML = `<div class="head"><div class="subject">${esc(c.subject)}</div><div class="m">${short(c.sha)} · ${esc(c.author)} · ${new Date(c.when).toLocaleString()} · ${c.parents.length} parent${c.parents.length > 1 ? "s" : ""}</div></div>
-      <div class="files">${c.paths.slice(0, 14).map((p) => `<div><b>M</b>${esc(p)}</div>`).join("")}${c.blobs ? `<div><b>+</b>${c.blobs} strata blobs</div>` : ""}</div>
-      ${code ? `<pre class="code">${highlight(code.split("\n").slice(0, 60).join("\n"))}</pre>` : ""}`;
-  };
-  log.addEventListener("click", (e) => { const r = e.target.closest(".row"); if (r) show(Number(r.dataset.i)); });
-  show(rows.findIndex((c) => c.paths.some((p) => /\.tsx?$/.test(p))));
-})();
+  if (!A.decl) {
+    const decls = C.head[A.file].decls.map((d) => ({ d, n: touchesOf.get(`${A.file}#${d.name}`)?.length ?? 0 })).sort((a, b) => b.n - a.n);
+    side.innerHTML = `<div class="label">${esc(A.file.split("/").pop())}</div><h3>Its declarations, most changed first</h3><div class="says">Press one, here or in the code, for its history.</div>` +
+      decls.map(({ d, n }) => `<div class="cm" data-d="${esc(d.name)}"><span class="mono" style="color:var(--violet)">${d.kind}</span> ${esc(d.name)}<div class="m">${n} change${n === 1 ? "" : "s"} · ${d.end - d.start + 1} lines · used by ${usedBy.get(`${A.file}#${d.name}`)?.length ?? 0}</div></div>`).join("");
+    return;
+  }
+  const key = `${A.file}#${A.decl}`; const d = C.head[A.file].decls.find((x) => x.name === A.decl);
+  const ts = [...(touchesOf.get(key) ?? [])].reverse();
+  const uses = C.head[A.file].uses[A.decl] ?? []; const by = usedBy.get(key) ?? [];
+  side.innerHTML = `<div class="label">${d.kind} in ${esc(A.file.split("/").pop())} · <span class="chip" data-back="1">all</span></div><h3>${esc(A.decl)}</h3>${d.says ? `<div class="says">${esc(d.says)}</div>` : ""}${spark(key)}
+    <div class="label">uses</div>${uses.map((u) => `<span class="chip" data-go="${esc(u)}">${esc(u.split("#")[1])}</span>`).join("") || `<span class="says">nothing of glass's own</span>`}
+    <div class="label" style="margin-top:8px">used by ${by.length}</div>${by.slice(0, 24).map((u) => `<span class="chip" data-go="${esc(u)}">${esc(u.split("#")[1])}</span>`).join("")}${by.length > 24 ? `<span class="says"> and ${by.length - 24} more</span>` : ""}
+    <div class="label" style="margin-top:10px">its history, newest first</div>` +
+    (ts.length ? ts.map((t) => `<div class="cm ${A.commit === t.i ? "sel" : ""}" data-c="${t.i}">${esc(changes[t.i].subject.slice(0, 110))}${changes[t.i].subject.length > 110 ? "…" : ""}<div class="m">${short(changes[t.i].sha)} · ${ago(changes[t.i].when)} · <b>+${t.added}</b> <i>−${t.removed}</i>${changes[t.i].claude ? " · with Claude" : ""}</div></div>`).join("") : `<div class="says">Unchanged in the last 220 commits.</div>`);
+}
+const drawA = () => { drawFiles(); drawCode(); drawSide(); };
+function goA(key) { const [f, d] = key.split("#"); if (!C.head[f]) return; A.file = f; A.decl = C.head[f].decls.some((x) => x.name === d) ? d : null; A.commit = null; drawA(); }
+document.getElementById("a-files").onclick = (e) => { const f = e.target.closest(".f"); if (f) { A.file = f.dataset.f; A.decl = null; drawA(); } };
+document.getElementById("a-code").onclick = (e) => { const l = e.target.closest(".ln"); if (!l) return; const n = Number(l.dataset.n); const d = C.head[A.file].decls.find((x) => n >= x.start && n <= x.end); A.decl = d?.name ?? null; drawCode(); drawSide(); };
+document.getElementById("a-side").onclick = (e) => {
+  const t = e.target.closest("[data-go],[data-c],[data-d],[data-back]"); if (!t) return;
+  if (t.dataset.go) goA(t.dataset.go); else if (t.dataset.back) { A.decl = null; A.commit = null; drawA(); }
+  else if (t.dataset.d) { A.decl = t.dataset.d; drawCode(); drawSide(); }
+  else { const i = Number(t.dataset.c); A.commit = A.commit === i ? null : i; drawA(); }
+};
+goA("integrations/git/git.ts#gitStore");
 
-// B — two scales
+// ---------- B
 (function () {
-  const lanes = ["code", ...Object.keys(storeHue).filter((s) => G.commits.some((c) => c.heads.includes(s)))];
-  const cs = G.commits.slice(0, 120);
-  const cw = 11, lh = 30, left = 110, top = 20;
-  const cv = document.getElementById("b-canvas");
-  const dpr = devicePixelRatio || 1;
-  const W = left + cs.length * cw + 20, H = top + lanes.length * lh + 30;
-  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
-  const x = cv.getContext("2d"); x.scale(dpr, dpr);
-  x.font = "12px JetBrains Mono, Menlo, monospace";
-  lanes.forEach((l, i) => {
-    const y = top + i * lh;
-    x.fillStyle = "#8f887d"; x.fillText(l, 8, y + 18);
-    x.strokeStyle = "#2a2824"; x.beginPath(); x.moveTo(left, y + 14); x.lineTo(W - 10, y + 14); x.stroke();
-  });
-  cs.forEach((c, j) => {
-    const cx = left + j * cw + cw / 2;
-    if (c.parents.length > 1) { x.strokeStyle = "#3a3550"; x.beginPath(); x.moveTo(cx, top); x.lineTo(cx, top + lanes.length * lh); x.stroke(); }
-    const codePaths = c.paths.filter((p) => !p.includes(".glass/")).length;
-    if (codePaths) { const h = Math.min(24, 4 + codePaths * 1.5); x.fillStyle = "#e8e3da"; x.fillRect(cx - 3, top + 14 - h / 2, 6, h); }
-    c.heads.forEach((s) => {
-      const i = lanes.indexOf(s); if (i < 0) return;
-      const y = top + i * lh + 14; const h = Math.min(24, 6 + Math.sqrt(c.blobs) * 2);
-      x.fillStyle = `hsl(${storeHue[s]} 60% 62%)`; x.fillRect(cx - 3, y - h / 2, 6, h);
+  const canvas = document.getElementById("b-canvas"), map = document.getElementById("b-map");
+  const W = map.clientWidth, H = 620, strip = 86; const dpr = devicePixelRatio || 1;
+  canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.height = H + "px";
+  const x = canvas.getContext("2d"); x.scale(dpr, dpr);
+  function squarify(items, rx, ry, rw, rh, out) {
+    items = items.filter((i) => i.v > 0).sort((a, b) => b.v - a.v);
+    const total = items.reduce((s, i) => s + i.v, 0); if (!total || rw <= 0 || rh <= 0) return;
+    const scale = (rw * rh) / total; let row = []; const rest = items.slice(); let X = rx, Y = ry, w = rw, h = rh;
+    const worst = (r, side) => { const s = r.reduce((a, i) => a + i.v * scale, 0); const mx = Math.max(...r.map((i) => i.v * scale)), mn = Math.min(...r.map((i) => i.v * scale)); return Math.max(side * side * mx / (s * s), (s * s) / (side * side * mn)); };
+    const lay = () => {
+      const s = row.reduce((a, i) => a + i.v * scale, 0);
+      if (w >= h) { const cw = s / h; let yy = Y; for (const i of row) { const ch = i.v * scale / cw; out(i, X, yy, cw, ch); yy += ch; } X += cw; w -= cw; }
+      else { const ch = s / w; let xx = X; for (const i of row) { const cw = i.v * scale / ch; out(i, xx, Y, cw, ch); xx += cw; } Y += ch; h -= ch; }
+    };
+    while (rest.length) { const side = Math.min(w, h); const next = rest[0]; if (!row.length || worst([...row, next], side) <= worst(row, side)) { row.push(next); rest.shift(); continue; } lay(); row = []; }
+    if (row.length) lay();
+  }
+  const cells = []; const area = { x: 30, y: 36, w: W - 40, h: H - strip - 46 };
+  const byTop = tops.map((t) => ({ t, v: files.filter((f) => topOf(f) === t).reduce((s, f) => s + C.head[f].lines, 0) }));
+  const labels = [];
+  squarify(byTop, area.x, area.y, area.w, area.h, (top, tx, ty, tw, th) => {
+    labels.push({ t: top.t, x: tx, y: ty, w: tw, h: th });
+    const fs = files.filter((f) => topOf(f) === top.t).map((f) => ({ f, v: C.head[f].lines }));
+    squarify(fs, tx + 3, ty + 3, tw - 6, th - 6, (fi, fx, fy, fw, fh) => {
+      const ds = C.head[fi.f].decls.map((d) => ({ d, v: d.end - d.start + 1 }));
+      if (!ds.length) { cells.push({ f: fi.f, d: null, x: fx, y: fy, w: fw, h: fh, hue: hueOf(fi.f) }); return; }
+      squarify(ds, fx + 1, fy + 1, fw - 2, fh - 2, (di, dx, dy, dw, dh) => cells.push({ f: fi.f, d: di.d, x: dx, y: dy, w: dw, h: dh, hue: hueOf(fi.f) }));
     });
   });
-  x.fillStyle = "#5d5850"; x.fillText("← newest", left, H - 6); x.fillText("older →", W - 70, H - 6);
-  document.getElementById("b-legend").textContent = `${cs.length} git commits · white: code changed · coloured: a store's head carried, height by how much of its history came with it · violet lines: merges`;
-})();
-
-// C — code as structure
-(function () {
-  const code = G.code;
-  document.getElementById("c-code").innerHTML = highlight(code);
-  const lines = code.split("\n");
-  const opening = [];
-  for (const l of lines) { if (l.startsWith("//")) opening.push(l.replace(/^\/\/ ?/, "")); else break; }
-  // The opening comment in blocks: a block of terms, each "  term   what it is", read as a list; any other, a paragraph.
-  const blocks = opening.join("\n").split(/\n\s*\n/);
-  const opened = blocks.map((b) => {
-    const ls = b.split("\n");
-    if (ls.some((l) => /^\s{2,}\w+\s{2,}/.test(l))) {
-      const items = [];
-      for (const l of ls) { const m = l.match(/^\s{2,}(\w+)\s{2,}(.*)$/); if (m) items.push([m[1], m[2]]); else if (items.length) items.at(-1)[1] += " " + l.trim(); }
-      return `<div>${items.map(([t, d]) => `<div class="decl"><div class="sig"><span class="kind">part</span>${esc(t)}</div><div class="says">${esc(d)}</div></div>`).join("")}</div>`;
-    }
-    return `<p class="prose">${esc(ls.join(" "))}</p>`;
-  }).join("");
-  const decls = [];
-  let said = [];
-  lines.forEach((l, i) => {
-    if (l.startsWith("//") && i > opening.length) said.push(l.replace(/^\/\/ ?/, ""));
-    else if (/^export /.test(l)) {
-      const m = l.match(/^export (async function|function|type|const)\s+(\w+)(.*)$/);
-      if (m) {
-        const end = lines.slice(i).findIndex((x, k) => k > 0 && /^}/.test(x));
-        const body = lines.slice(i, i + (end < 0 ? 1 : end)).join("\n");
-        const uses = [...new Set((body.match(/\b(git|stateOf|historyOf|treeAt|contentsOf|topOf|fields|said|stat|headCommit)\(/g) || []).map((u) => u.slice(0, -1)))].filter((u) => u !== m[2]);
-        decls.push({ kind: m[1].replace("async ", "async "), name: m[2], sig: m[3].replace(/\{\s*$/, "").slice(0, 80), says: said.join(" "), uses });
-      }
-      said = [];
-    } else if (!l.startsWith("//")) said = [];
-  });
-  document.getElementById("c-brief").innerHTML = `<h3>repository.ts</h3>${opened}<h4 style="font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:22px 0 4px">What it exports</h4>`
-    + decls.map((d) => `<div class="decl"><div class="sig"><span class="kind">${d.kind}</span>${esc(d.name)}<span style="color:var(--faint)">${esc(d.sig)}</span></div>${d.says ? `<div class="says">${esc(d.says)}</div>` : ""}${d.uses.length ? `<div class="uses">uses ${d.uses.join(", ")}</div>` : ""}</div>`).join("");
-})();
-
-// D — light
-(function () {
-  const cv = document.getElementById("d-canvas");
-  const draw = () => {
-    const dpr = devicePixelRatio || 1; const W = cv.clientWidth, H = cv.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr; const x = cv.getContext("2d"); x.scale(dpr, dpr);
+  const keyOf = (c) => `${c.f}#${c.d ? c.d.name : "(module)"}`;
+  const lastTouch = (k, upTo) => { const ts = touchesOf.get(k); if (!ts) return -1; let last = -1; for (const t of ts) if (t.i <= upTo) last = t.i; return last; };
+  let at = changes.length - 1, playing = false, hover = null;
+  const stripAt = (px) => Math.max(0, Math.min(changes.length - 1, Math.floor((px - area.x) / (area.w / changes.length))));
+  function draw() {
     x.fillStyle = "#000"; x.fillRect(0, 0, W, H);
-    x.globalCompositeOperation = "lighter";
-    const cs = G.commits.slice(0, 120).reverse();
-    const step = (W - 80) / cs.length;
-    cs.forEach((c, i) => {
-      const cx = 60 + i * step;
-      const weight = Math.min(1, (c.paths.length + Math.sqrt(c.blobs)) / 30);
-      const w = 1 + weight * step * 1.6;
-      const hues = c.heads.length ? c.heads.map((s) => storeHue[s] ?? 40) : [null];
-      hues.forEach((h, k) => {
-        const g = x.createLinearGradient(0, 0, 0, H);
-        const col = h === null ? "255,250,240" : hslToRgb(h / 360, 0.75, 0.6).join(",");
-        const a = 0.25 + weight * 0.6;
-        g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(0.5 - k * 0.06, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`);
-        x.fillStyle = g; x.fillRect(cx - w / 2 + k * 2, 30, w, H - 60);
-      });
+    const now = new Set(changes[at].touched.map((t) => `${t.file}#${t.decl}`));
+    for (const c of cells) {
+      const k = keyOf(c); const lt = lastTouch(k, at); const age = lt < 0 ? Infinity : at - lt;
+      const glow = lt < 0 ? 0 : Math.exp(-age / 16);
+      x.fillStyle = now.has(k) ? "rgba(255,252,240,0.96)" : `hsla(${c.hue}, ${55 + glow * 30}%, ${9 + glow * 52}%, 1)`;
+      x.fillRect(c.x + 0.5, c.y + 0.5, Math.max(0, c.w - 1), Math.max(0, c.h - 1));
+    }
+    if (hover) { x.strokeStyle = "#f0c96a"; x.lineWidth = 1.5; x.strokeRect(hover.x + 0.5, hover.y + 0.5, hover.w - 1, hover.h - 1); }
+    x.font = "10px JetBrains Mono, Menlo, monospace"; x.fillStyle = "rgba(240,201,106,.7)";
+    for (const l of labels) {
+      if (l.h > 60 && l.w < 90) { x.save(); x.translate(l.x + 11, l.y + l.h - 6); x.rotate(-Math.PI / 2); x.fillText(l.t.toUpperCase(), 0, 0); x.restore(); }
+      else if (l.w >= 90) x.fillText(l.t.toUpperCase(), l.x + 5, l.y - 3 < area.y ? l.y + 11 : l.y + 11);
+    }
+    const sy = H - strip + 8, sh = strip - 36, bw = area.w / changes.length;
+    changes.forEach((c, i) => {
+      const n = c.touched.reduce((s, t) => s + t.added + t.removed, 0); const v = Math.min(sh, 2 + Math.sqrt(n) * 1.4);
+      const px = area.x + i * bw;
+      x.fillStyle = i === at ? "#fff" : i < at ? (c.claude ? "rgba(185,155,224,.9)" : "rgba(240,201,106,.8)") : "rgba(120,110,100,.3)";
+      x.fillRect(px, sy + sh - v, Math.max(1.5, bw - 1.2), v);
+      if (c.stores.length) { x.fillStyle = i <= at ? "rgba(127,179,232,.85)" : "rgba(80,90,110,.4)"; x.fillRect(px, sy + sh + 4, Math.max(1.5, bw - 1.2), 2 + c.stores.length * 2); }
     });
-    x.globalCompositeOperation = "source-over";
-    x.save(); x.translate(26, H - 30); x.rotate(-Math.PI / 2); x.font = "11px JetBrains Mono, Menlo, monospace"; x.fillStyle = "rgba(230,199,106,.75)";
-    x.fillText(cs.slice(-6).map((c) => short(c.sha).toUpperCase()).join("   "), 0, 0); x.restore();
+    x.fillStyle = "#5a554d"; x.fillText("220 COMMITS, OLDEST LEFT · DRAG TO SCRUB", area.x, H - 8);
+    const c = changes[at];
+    document.getElementById("b-hud").textContent = `${short(c.sha).toUpperCase()} · ${new Date(c.when).toLocaleDateString()} · ${c.subject.slice(0, 110)}`;
+    document.getElementById("b-at").textContent = `commit ${at + 1} of ${changes.length} · ${c.touched.length} declarations changed${c.claude ? " · with Claude" : ""}`;
+  }
+  const cellAt = (px, py) => cells.find((c) => px >= c.x && px < c.x + c.w && py >= c.y && py < c.y + c.h);
+  const pos = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  canvas.onmousemove = (e) => {
+    const [px, py] = pos(e); const tip = document.getElementById("b-tip");
+    if (py > H - strip) { tip.style.display = "none"; hover = null; if (e.buttons) { at = stripAt(px); } draw(); return; }
+    const c = cellAt(px, py); hover = c ?? null;
+    if (c) { const n = touchesOf.get(keyOf(c))?.length ?? 0; tip.style.display = "block"; tip.style.left = Math.min(px + 14, W - 370) + "px"; tip.style.top = Math.min(py + 14, H - 80) + "px"; tip.innerHTML = `${esc(c.f)}<br><b>${esc(c.d ? c.d.name : "(module)")}</b> · ${c.d ? c.d.end - c.d.start + 1 : C.head[c.f].lines} lines · changed ${n}×`; }
+    else tip.style.display = "none";
+    if (!playing) draw();
   };
-  function hslToRgb(h, s, l) { const f = (n) => { const k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }; return [f(0), f(8), f(4)]; }
-  draw(); addEventListener("resize", draw);
-  const refs = ["airlock-016.jpg", "airlock-120.jpg", "airlock-133.jpg", "airlock-stash8-slats.jpg"];
-  document.getElementById("d-refs").innerHTML = refs.map((r) => `<div><img src="/ref/${r}" alt=""><span>${r}</span></div>`).join("");
+  canvas.onmouseleave = () => { document.getElementById("b-tip").style.display = "none"; hover = null; if (!playing) draw(); };
+  canvas.onmousedown = (e) => {
+    const [px, py] = pos(e);
+    if (py > H - strip) { at = stripAt(px); playing = false; document.getElementById("b-play").textContent = "Play"; draw(); return; }
+    const c = cellAt(px, py); if (c) { goA(keyOf(c)); document.querySelector('[data-dir="A"]').scrollIntoView({ behavior: "smooth" }); }
+  };
+  let timer = null;
+  document.getElementById("b-play").onclick = (e) => {
+    playing = !playing; e.target.textContent = playing ? "Pause" : "Play"; clearInterval(timer);
+    if (playing) { if (at >= changes.length - 1) at = 0; timer = setInterval(() => { if (!playing) return clearInterval(timer); if (at >= changes.length - 1) { playing = false; e.target.textContent = "Play"; return clearInterval(timer); } at++; draw(); }, 150); }
+  };
+  document.getElementById("b-reset").onclick = () => { at = 0; draw(); };
+  draw();
 })();
 
-// Reactions
+// ---------- C
+(function () {
+  const picks = ["stores/store.ts", "engine/engine.ts", "integrations/git/git.ts", "wire/wire.ts", "stores/strata/strata.ts", "chassis/web/chassis.ts"].filter((f) => C.head[f]);
+  let file = picks[0];
+  function opening(text) {
+    const ls = []; for (const l of text.split("\n")) { if (l.startsWith("//")) ls.push(l.replace(/^\/\/ ?/, "")); else break; }
+    return ls.join("\n").split(/\n\s*\n/).map((b) => {
+      const rows = b.split("\n");
+      if (rows.some((l) => /^\s{2,}\S+\s{2,}/.test(l))) { const items = []; for (const l of rows) { const m = l.match(/^\s{2,}(\S+)\s{2,}(.*)$/); if (m) items.push([m[1], m[2]]); else if (items.length && /^\s/.test(l)) items.at(-1)[1] += " " + l.trim(); else items.push(["", l]); } return `<ul class="prose">${items.map(([t, d]) => `<li>${t ? `<b class="mono">${esc(t)}</b> ` : ""}${esc(d)}</li>`).join("")}</ul>`; }
+      return `<p class="prose">${esc(rows.join(" "))}</p>`;
+    }).join("");
+  }
+  function draw(focus) {
+    document.getElementById("c-pick").innerHTML = picks.map((f) => `<button class="${f === file ? "on" : ""}" data-f="${esc(f)}">${esc(f)}</button>`).join("");
+    const text = C.texts[file]; const lines = text.split("\n"); const h = C.head[file];
+    const changed = h.decls.reduce((s, d) => s + (touchesOf.get(`${file}#${d.name}`)?.length ?? 0), 0);
+    const used = h.decls.reduce((s, d) => s + (usedBy.get(`${file}#${d.name}`)?.length ?? 0), 0);
+    document.getElementById("c-doc").innerHTML = `<h3>${esc(file.split("/").pop())}</h3><div class="sub">${esc(file)} · ${h.lines} lines · ${h.decls.length} parts · used ${used}× across glass · its parts changed ${changed}× in 220 commits</div>${opening(text)}` +
+      h.decls.map((d) => {
+        const key = `${file}#${d.name}`; const uses = h.uses[d.name] ?? []; const by = usedBy.get(key) ?? [];
+        return `<div class="part" data-name="${esc(d.name)}"><div><h4><small>${d.exported ? "export " : ""}${d.kind}</small>${esc(d.name)}</h4>${d.says ? `<div class="says">${esc(d.says)}</div>` : ""}<span class="toggle">${d.end - d.start + 1} lines of code ▾</span><pre>${esc(lines.slice(d.start - 1, d.end).join("\n"))}</pre></div>
+          <div class="rel">${spark(key, 238, 26)}<span class="label">rests on</span>${uses.map((u) => `<span class="chip" data-go="${esc(u)}">${esc(u.split("#")[1])}</span>`).join("") || `<span style="font-size:12px;color:var(--faint)">nothing of glass's</span>`}<span class="label">rested on by ${by.length}</span>${by.slice(0, 8).map((u) => `<span class="chip" data-go="${esc(u)}">${esc(u.split("#")[1])}</span>`).join("")}${by.length > 8 ? `<span style="font-size:12px;color:var(--faint)"> +${by.length - 8}</span>` : ""}</div></div>`;
+      }).join("");
+    if (focus) document.querySelector(`#c-doc .part[data-name="${CSS.escape(focus)}"]`)?.scrollIntoView({ block: "center" });
+  }
+  document.getElementById("c-pick").onclick = (e) => { const b = e.target.closest("button"); if (b) { file = b.dataset.f; draw(); } };
+  document.getElementById("c-doc").onclick = (e) => {
+    const t = e.target.closest(".toggle"); if (t) return t.closest(".part").classList.toggle("open");
+    const g = e.target.closest("[data-go]"); if (g) { const [f, name] = g.dataset.go.split("#"); if (!C.head[f]) return; if (!picks.includes(f)) picks.push(f); file = f; draw(name); }
+  };
+  draw();
+})();
+
+// ---------- Reactions
 const marks = {};
 document.querySelectorAll("section.dir").forEach((sec) => {
-  const d = sec.dataset.dir;
-  const box = document.createElement("div"); box.className = "react";
+  const d = sec.dataset.dir; const box = document.createElement("div"); box.className = "react";
   box.innerHTML = ["more of this", "some of this", "not this"].map((w) => `<button>${w}</button>`).join("") + `<input placeholder="a word on ${d}, if any">`;
-  sec.appendChild(box);
-  marks[d] = { mark: "", note: "" };
+  sec.appendChild(box); marks[d] = { mark: "", note: "" };
   box.querySelectorAll("button").forEach((b) => b.onclick = () => { box.querySelectorAll("button").forEach((o) => o.classList.toggle("on", o === b)); marks[d].mark = b.textContent; tell(); });
   box.querySelector("input").oninput = (e) => { marks[d].note = e.target.value; tell(); };
 });
