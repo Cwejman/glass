@@ -97,9 +97,51 @@ test("a commit points at the files it changed; one gone from the tree is answere
   const ask = await fieldOver(top);
 
   // The commit took the README changed and the loose file added beside the note let go.
-  expect(await ask("@git:git/head.commit.files | map(f => f.path)")).toEqual(["README.md", "loose.txt", "notes/today.md"]);
-  expect(await ask("@git:git/head.commit.files | map(f => f.name)")).toEqual(["README.md", "loose.txt", null]);
-  expect(await ask('changing([@git:git/tree/"README.md"]) | map(c => c.message)')).toEqual(["Notes let go", "The first"]);
+  expect(await ask("@git:git/head.commit.files | map(f => f.path)")).toEqual([
+    "README.md",
+    "loose.txt",
+    "notes/today.md",
+  ]);
+  expect(await ask("@git:git/head.commit.files | map(f => f.name)")).toEqual([
+    "README.md",
+    "loose.txt",
+    null,
+  ]);
+  expect(await ask('changing([@git:git/tree/"README.md"]) | map(c => c.message)')).toEqual([
+    "Notes let go",
+    "The first",
+  ]);
+});
+
+test("every commit points at its tree, so every branch is navigable, read from git as it is opened", async () => {
+  const { top } = await repository();
+  const ask = await fieldOver(top);
+
+  expect(await ask("@git:git/branches/feature.commit.tree.entries | map(e => e.name)")).toEqual([
+    "README.md",
+    "code",
+    "notes",
+  ]);
+  expect(await ask("@git:git/branches/main.commit.tree.entries | map(e => e.name)")).toEqual([
+    "README.md",
+    "notes",
+  ]);
+  const code = '@git:git/branches/feature.commit.tree.entries | filter(e => eq(e.name, "code"))';
+  expect(await ask(`${code} | map(e => e.tree.entries | map(f => f.file.path))`)).toEqual([["code/a.ts"]]);
+});
+
+test("a file's versions, newest first, each as a commit left it", async () => {
+  const { top, write, commit } = await repository();
+  write("README.md", "# A repository, again\n");
+  await commit("The README again");
+  const ask = await fieldOver(top);
+
+  expect(
+    await ask('versions(@git:git/tree/"README.md") | map(v => [v.body.commit.message, v.body.content])'),
+  ).toEqual([
+    ["The README again", "# A repository, again\n"],
+    ["The first", "# A repository\n"],
+  ]);
 });
 
 test("the uncommitted changes, each named by the hash of its content on disk", async () => {

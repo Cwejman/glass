@@ -33,13 +33,16 @@ export type State = {
   changes: Change[];
 };
 
+// A commit, and each path it changed with the blob it left there, or null where it let the
+// path go.
 export type Commit = {
   sha: string;
   parents: string[];
+  tree: string;
   author: string;
   when: string;
   message: string;
-  paths: string[];
+  changed: { path: string; blob: string | null }[];
 };
 
 export type Entry = {
@@ -143,21 +146,29 @@ export async function historyOf(top: string): Promise<Commit[]> {
     "--branches",
     "--no-renames",
     "--diff-merges=first-parent",
-    "--name-only",
+    "--raw",
+    "--no-abbrev",
     "-z",
-    "--format=%x1e%H%x00%P%x00%an <%ae>%x00%cI%x00%B",
+    "--format=%x1e%H%x00%P%x00%T%x00%an <%ae>%x00%cI%x00%B",
     ...((await headCommit(top)) ? ["HEAD"] : []),
   ]);
 
   return fields(log, "\x1e").map((record) => {
-    const [sha, parents, author, when, message, ...paths] = record.split("\0") as string[];
+    const [sha, parents, tree, author, when, message, ...raw] = record.split("\0") as string[];
+    // Each change git lists: ":mode mode before after status", then its path.
+    const changed: Commit["changed"] = [];
+    for (let i = 0; i + 1 < raw.length; i += 2) {
+      const after = raw[i]!.trim().split(" ")[3]!;
+      changed.push({ path: raw[i + 1]!, blob: /^0+$/.test(after) ? null : after });
+    }
     return {
       sha: sha!,
       parents: fields(parents!, " "),
+      tree: tree!,
       author: author!,
       when: when!,
       message: message!.trim(),
-      paths: paths.map((path) => path.replace(/^\n/, "")).filter(Boolean),
+      changed,
     };
   });
 }
@@ -169,6 +180,17 @@ const headCommit = (top: string) =>
   );
 
 // ---- A commit's tree
+
+// One tree as git keeps it, its entries alone, each by its name.
+export async function entriesOf(top: string, tree: string): Promise<(Entry & { name: string })[]> {
+  const listed = await git(top, ["ls-tree", "-l", "-z", tree]);
+  return fields(listed, "\0").map((line) => {
+    const [meta, name] = line.split("\t") as [string, string];
+    const [, type, object, size] = meta.split(/ +/) as [string, string, string, string];
+    const kind = type === "tree" ? "directory" : type === "blob" ? "file" : "commit";
+    return { name, path: name, kind, object, size: kind === "file" ? Number(size) : null };
+  });
+}
 
 export async function treeAt(top: string, commit: string): Promise<Entry[]> {
   const listed = await git(top, ["ls-tree", "-r", "-t", "-l", "-z", commit]);

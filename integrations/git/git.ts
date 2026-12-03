@@ -37,7 +37,7 @@ import { derivedId, isDerived } from "../../stores/ids.ts";
 import { refusals } from "../../stores/strata/refusals.ts";
 import { heldBy } from "../../stores/strata/entries.ts";
 import type { Act, Head, Holon, Question, Reply, Store } from "../../stores/store.ts";
-import { contentsOf, git, historyOf, stateOf, topOf, treeAt, type State } from "./repository.ts";
+import { contentsOf, entriesOf, git, historyOf, stateOf, topOf, treeAt, type State } from "./repository.ts";
 
 // The wholes it projects into, by their names under its root.
 const wholes = ["head", "branches", "commits", "tree", "changes"] as const;
@@ -56,6 +56,7 @@ const keys = new Set([
   "author",
   "when",
   "files",
+  "tree",
   "parents",
   "commit",
   "branch",
@@ -70,6 +71,8 @@ const sha256 = (text: string) => new Bun.CryptoHasher("sha256").update(text).dig
 export const commitId = (sha: string) => derivedId(sha);
 export const pathId = (path: string) => derivedId(sha256(`path ${path}`));
 export const branchId = (name: string) => derivedId(sha256(`branch ${name}`));
+// A tree git keeps at a path, by its hash and the path, since a name inside it is a path's.
+export const treeId = (path: string, sha: string) => derivedId(sha256(`tree ${path} ${sha}`));
 
 // Git over a repository, started from its own store and the folder the repository lies in.
 export async function gitStore(own: Store, folder: string): Promise<Store> {
@@ -96,6 +99,7 @@ export async function gitStore(own: Store, folder: string): Promise<Store> {
     branch: type("branch"),
     directory: type("directory"),
     file: type("file"),
+    tree: type("tree"),
   };
   const live = new Set<string>([root.id, ...Object.values(ids)]);
   const ofGit = new Set<string>([...heldBy(typesHolon), ...live]);
@@ -106,6 +110,14 @@ export async function gitStore(own: Store, folder: string): Promise<Store> {
   const projections = new Map<string, Projection>();
   const listeners = new Set<(head: Head | null) => void>();
   let head: Head | null = null;
+
+  // Every tree git keeps that the store has met, by its holon's id: a commit's, or one
+  // inside a tree read. A tree named by its hash never changes, so each is read once and
+  // kept through every move of the store.
+  const trees = new Map<string, { path: string; sha: string }>();
+  const treeHolons = new Map<string, Holon>();
+  // Each file's changes, newest first: the commit and the blob it left, or none.
+  const changesOf = new Map<string, { commit: string; blob: string | null; path: string }[]>();
 
   // The repository read again; the store moves where it stands otherwise than before.
   let checking: Promise<unknown> = Promise.resolve();
@@ -137,7 +149,14 @@ export async function gitStore(own: Store, folder: string): Promise<Store> {
       ...kept.get(ids.commits)!,
       body: { holds: history.map(({ sha }) => held(commitId(sha))) },
     });
-    for (const { sha, parents, author, when, message, paths } of history) {
+    changesOf.clear();
+    for (const { sha, parents, tree, author, when, message, changed } of history) {
+      const paths = changed.map(({ path }) => path);
+      trees.set(treeId("", tree), { path: "", sha: tree });
+      for (const { path, blob } of changed) {
+        if (!changesOf.has(pathId(path))) changesOf.set(pathId(path), []);
+        changesOf.get(pathId(path))!.push({ commit: sha, blob, path });
+      }
       holons.set(commitId(sha), {
         id: commitId(sha),
         instance: [types.commit],
@@ -147,6 +166,7 @@ export async function gitStore(own: Store, folder: string): Promise<Store> {
           author,
           when,
           parents: parents.map((each) => pointed(commitId(each))),
+          tree: pointed(treeId("", tree)),
           files: paths.map((path) => pointed(pathId(path))),
         },
       });
@@ -155,7 +175,10 @@ export async function gitStore(own: Store, folder: string): Promise<Store> {
           holons.set(pathId(path), {
             id: pathId(path),
             instance: [types.file],
-            body: { path, says: "Not in HEAD's tree: changed by a commit, and gone since or never on this line." },
+            body: {
+              path,
+              says: "Not in HEAD's tree: changed by a commit, and gone since or never on this line.",
+            },
           });
     }
   }
@@ -268,6 +291,62 @@ export async function gitStore(own: Store, folder: string): Promise<Store> {
     return false;
   }
 
+  // The trees among the ids asked, read from git where not read before: each its path and
+  // its entries by name, a directory pointing at its tree, a file at the file of its path
+  // with the blob this tree holds there.
+  async function readTrees(holons: Map<string, Holon>, asked: readonly string[]) {
+    await Promise.all(
+      asked.map(async (id) => {
+        const tree = trees.get(id);
+        if (!tree) return;
+        if (!treeHolons.has(id)) {
+          const within = (name: string) => (tree.path ? `${tree.path}/${name}` : name);
+          const entries = (await entriesOf(top, tree.sha)).map(({ name, kind, object, size }) => {
+            if (kind === "directory") {
+              const sub = treeId(within(name), object);
+              trees.set(sub, { path: within(name), sha: object });
+              return { name, tree: pointed(sub) };
+            }
+            return kind === "file"
+              ? { name, file: pointed(pathId(within(name))), blob: object, size }
+              : { name, says: `A submodule, at commit ${object}, kept in a repository of its own.` };
+          });
+          treeHolons.set(id, { id, instance: [types.tree], body: { path: tree.path, entries } });
+        }
+        holons.set(id, treeHolons.get(id)!);
+      }),
+    );
+  }
+
+  // A file's versions, newest first: the file as each commit that changed it left it, its
+  // blob and content, or let go there.
+  async function versionsOf(id: string): Promise<Holon[]> {
+    const changes = changesOf.get(id) ?? [];
+    const contents = await contentsOf(top, [...new Set(changes.flatMap(({ blob }) => (blob ? [blob] : [])))]);
+    return changes.map(({ commit, blob, path }) => {
+      const bytes = blob ? contents.get(blob) : undefined;
+      let content: string | null = null;
+      try {
+        content = bytes ? decoder.decode(bytes) : null;
+      } catch {}
+      return {
+        id,
+        instance: [types.file],
+        body: {
+          path,
+          commit: pointed(commitId(commit)),
+          ...(blob === null
+            ? { says: "Let go by this commit." }
+            : {
+                blob,
+                size: bytes?.length ?? null,
+                ...(content !== null ? { content } : { says: "Its bytes are not text." }),
+              }),
+        },
+      };
+    });
+  }
+
   // Whether a question reaches the history, beyond what the tree and the branches give.
   const ofHistory = new Set(["message", "author", "when", "files", "parents", "path"]);
   function asksTheHistory(question: Question, holons: ReadonlyMap<string, Holon>) {
@@ -280,7 +359,7 @@ export async function gitStore(own: Store, folder: string): Promise<Store> {
     if ("holons" in question) return question.holons.some(beyond);
     if ("address" in question) return beyond(question.address[0]);
     if ("whole" in question) return beyond(question.whole.id);
-    if ("versions" in question) return beyond(question.versions);
+    if ("versions" in question) return true;
     if ("said" in question) return question.said.a === "name" || ofHistory.has(question.said.a);
     if ("facts" in question) {
       const { e, a, v } = question.facts;
@@ -305,6 +384,11 @@ export async function gitStore(own: Store, folder: string): Promise<Store> {
     const { holons } = projection;
     await projection.tree;
     if (asksTheHistory(question, holons)) await (projection.history ??= projectHistory(holons));
+    await readTrees(holons, askedIds(question));
+    if ("versions" in question)
+      return changesOf.has(question.versions)
+        ? encoder.encode((await versionsOf(question.versions)).map((holon) => `${lineOf(holon)}\n`).join(""))
+        : present(holons, question);
     if (
       ("facts" in question &&
         question.facts.e === undefined &&
@@ -322,6 +406,16 @@ export async function gitStore(own: Store, folder: string): Promise<Store> {
     const first = decoded(present(holons, question)) as Holon[];
     await filled(holons, first);
     return encoder.encode(first.map((holon) => `${lineOf(holons.get(holon.id)!)}\n`).join(""));
+  }
+
+  // The ids a question names, as trees may be among them.
+  function askedIds(question: Question): string[] {
+    if ("holon" in question) return [question.holon];
+    if ("holons" in question) return question.holons;
+    if ("whole" in question) return [question.whole.id];
+    if ("address" in question) return [question.address[0]];
+    if ("facts" in question && question.facts.e !== undefined) return [question.facts.e];
+    return [];
   }
 
   async function offer(act: Act): Promise<Reply> {
