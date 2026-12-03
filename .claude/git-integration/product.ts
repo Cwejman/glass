@@ -106,7 +106,7 @@ await define(
   { component: "commit" },
 );
 if (process.argv[2] === "dir") {
-  await define("entry", "A tree's entry for a tree: its name, its icon, a store's .glass in glass's gold, a hidden directory a grey .DIR and any other a grey DIR, the entries it holds where it is a directory, directories first, and what pressing it selects, the file or the directory's tree.", `(e) => {label: e.name, icon: if(e.file, icon(e.name), if(eq(e.name, ".glass"), {glyph: "GLS", hue: 45}, if(eq(first(split(e.name, "")), "."), {glyph: ".DIR"}, {glyph: "DIR"}))), holds: if(e.tree, sorted(get(e.tree, "entries")), null), value: else(e.file, e.tree)}`);
+  await define("entry", "A tree's entry for a tree: its name, its icon, a store's .glass in a green of its own, a hidden directory a grey DOT and any other a grey DIR, the entries it holds where it is a directory, directories first, and what pressing it selects, the file or the directory's tree.", `(e) => {label: e.name, icon: if(e.file, icon(e.name), if(eq(e.name, ".glass"), {glyph: "GLS", hue: 85}, if(eq(first(split(e.name, "")), "."), {glyph: "DOT"}, {glyph: "DIR"}))), holds: if(e.tree, sorted(get(e.tree, "entries")), null), value: else(e.file, e.tree)}`);
   process.exit(0);
 }
 if (process.argv[2] === "sorted") {
