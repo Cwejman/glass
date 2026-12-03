@@ -12,27 +12,21 @@
 // name, then the head, moved only if it still holds what the page last read, as strata
 // moves any head. So an edit made in a page served here lands in the store on disk. A
 // store's index is derived, and its store on disk catches it up from its history.
-//
-// It serves too the programs running on this machine that a page cannot run, as git is,
-// each over the wire on a WebSocket at wire/<name>, until the engine runs them itself.
 
 import { join, normalize } from "node:path";
 import { folderStorage } from "../stores/strata/storage/folder.ts";
 import { nameOf } from "../stores/strata/storage/storage.ts";
-import { servingSockets } from "../wire/websocket.ts";
 
 type Hosting = {
   port: number;
   // Each store by the name it is served by, and the folder that keeps it.
   stores: Record<string, string>;
-  // Each program running here by its name, served over the wire.
-  programs?: Record<string, object>;
   site: string;
 };
 
 const blobName = /^[0-9a-f]{64}$/;
 
-export function host({ port, stores, programs = {}, site }: Hosting) {
+export function host({ port, stores, site }: Hosting) {
   const headers = { "access-control-allow-origin": "*", "cache-control": "no-cache" };
 
   // A store's file as the page asks for it: a head, or a blob, gzipped; none else.
@@ -82,15 +76,11 @@ export function host({ port, stores, programs = {}, site }: Hosting) {
     port,
     hostname: "127.0.0.1",
 
-    websocket: servingSockets,
-
-    async fetch(request, server) {
+    async fetch(request) {
       const path = normalize(decodeURIComponent(new URL(request.url).pathname));
       if (!path.startsWith("/") || path.includes("..")) return new Response("not here", { status: 404 });
 
       const [, first, name, ...rest] = path.split("/");
-      if (first === "wire" && name && Object.hasOwn(programs, name) && !rest.length)
-        return server.upgrade(request, { data: { object: programs[name]! } }) ? undefined : new Response("a program is reached by a WebSocket", { status: 400 });
       if (first === "strata" && name && Object.hasOwn(stores, name)) {
         const answer =
           request.method === "GET" || request.method === "HEAD"

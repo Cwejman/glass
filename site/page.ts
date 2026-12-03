@@ -17,6 +17,7 @@ import { started } from "../renderers/dom/start.ts";
 import { dom } from "../renderers/dom/surface.ts";
 import { sameThread, workers } from "../runtime/runtime.ts";
 import { portChannel } from "../wire/port.ts";
+import { programsAt } from "./programs.ts";
 import { webSocketChannel } from "../wire/websocket.ts";
 import { objectServedOn, serveObject } from "../wire/wire.ts";
 import type { Store } from "../stores/store.ts";
@@ -53,9 +54,9 @@ try {
   for (const name of ["glass", "components", "site", "wiki", "author", "paper", "paper-readings", "airlock"])
     await mount(name, await runtime.run<Store>(strataCode, published(name)));
   await mount("home", await runtime.run<Store>(strataCode, { folder: "home" }));
-  // Git, where the machine serving the page runs it, reached over the wire; where nothing
-  // answers, as on a host serving only files, its store as kept. Until the engine runs it.
-  const git = objectServedOn<Store>(webSocketChannel(`${location.origin.replace(/^http/, "ws")}/wire/git`));
+  // Git, where this machine runs it, reached over the wire at the programs' address; where
+  // nothing answers there, its store as kept. Until the engine runs it.
+  const git = objectServedOn<Store>(webSocketChannel(`${programsAt}/git`));
   const answers = await git.subscribe(() => {}).then((stop) => (stop(), true), () => false);
   await mount("git", answers ? git : await runtime.run<Store>(strataCode, published("git")));
   // The location takes every path of the origin, as a single-page app: the site serves
