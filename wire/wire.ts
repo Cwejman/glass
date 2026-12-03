@@ -15,9 +15,11 @@
 //      directly: in a browser its port is transferred, on a machine its socket address
 //      is sent. The sender can no longer use it.
 //
-// Channels: port.ts for MessagePorts; socket.ts for Unix sockets, with host and connect.
+// Channels: port.ts for MessagePorts; socket.ts for Unix sockets, with host and connect;
+// websocket.ts for a page reaching a program on a machine.
 
 import { portChannel } from "./port.ts";
+import { webSocketChannel } from "./websocket.ts";
 
 export type Message = { head: unknown; bytes: Uint8Array[]; ports: MessagePort[] };
 
@@ -240,6 +242,14 @@ function pack(head: unknown, listen?: (listener: (...args: unknown[]) => void) =
   return { head: walk(head), bytes, ports };
 }
 
+// A channel to an address received: a WebSocket's URL is opened from wherever it arrives,
+// as a page or a worker may; a socket's path only over a channel that connects to sockets.
+function connected(address: string, over: Channel): Channel {
+  if (/^wss?:/.test(address)) return webSocketChannel(address);
+  if (!over.connect) throw new Error("an address cannot be connected to from here");
+  return over.connect(address);
+}
+
 // Puts back what pack replaced, on the receiving side.
 function unpack(message: Message, channel: Channel, listenerAt?: (listener: number) => unknown): unknown {
   const walk = (value: unknown): unknown => {
@@ -250,10 +260,7 @@ function unpack(message: Message, channel: Channel, listenerAt?: (listener: numb
     if ("$bytes" in said) return message.bytes[said.$bytes as number];
     if ("$listener" in said) return listenerAt?.(said.$listener as number);
     if ("$port" in said) return objectServedOn(portChannel(message.ports[said.$port as number]!));
-    if ("$address" in said) {
-      if (!channel.connect) throw new Error("an address cannot be connected to from here");
-      return objectServedOn(channel.connect(said.$address as string));
-    }
+    if ("$address" in said) return objectServedOn(connected(said.$address as string, channel));
 
     return Object.fromEntries(Object.entries(said).map(([key, part]) => [key, walk(part)]));
   };

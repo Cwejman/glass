@@ -20,7 +20,8 @@
 import { join, normalize } from "node:path";
 import { folderStorage } from "../stores/strata/storage/folder.ts";
 import { nameOf } from "../stores/strata/storage/storage.ts";
-import { servingSockets } from "../wire/websocket.ts";
+import { served } from "../wire/websocket.ts";
+import { serveObject } from "../wire/wire.ts";
 
 type Hosting = {
   port: number;
@@ -32,6 +33,9 @@ type Hosting = {
 };
 
 const blobName = /^[0-9a-f]{64}$/;
+
+// A socket upgraded to reach a program, and its end of the wire once open.
+type Upgraded = Parameters<typeof served>[0] & { data: { program: object; end?: ReturnType<typeof served> } };
 
 export function host({ port, stores, programs = {}, site }: Hosting) {
   const headers = { "access-control-allow-origin": "*", "cache-control": "no-cache" };
@@ -87,7 +91,15 @@ export function host({ port, stores, programs = {}, site }: Hosting) {
     port,
     hostname: "127.0.0.1",
 
-    websocket: servingSockets,
+    // Each socket upgraded at wire/<name> serves that program until it closes.
+    websocket: {
+      open(socket: Upgraded) {
+        socket.data.end = served(socket);
+        serveObject(socket.data.end.channel, socket.data.program);
+      },
+      message: (socket: Upgraded, data: Uint8Array | string) => socket.data.end?.heard(data),
+      close: (socket: Upgraded) => socket.data.end?.ended(),
+    },
 
     async fetch(request, server) {
       const path = normalize(decodeURIComponent(new URL(request.url).pathname));
@@ -95,7 +107,7 @@ export function host({ port, stores, programs = {}, site }: Hosting) {
 
       const [, first, name, ...rest] = path.split("/");
       if (first === "wire" && name && Object.hasOwn(programs, name) && !rest.length)
-        return server.upgrade(request, { data: { object: programs[name]! } })
+        return server.upgrade(request, { data: { program: programs[name]! } })
           ? undefined
           : new Response("a program is reached by a WebSocket", { status: 400 });
       if (first === "strata" && name && Object.hasOwn(stores, name)) {

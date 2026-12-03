@@ -6,10 +6,30 @@ import { sameThread, workers } from "../runtime/runtime.ts";
 import { thing } from "./fixtures/thing.ts";
 import { portChannel } from "./port.ts";
 import { connect, host } from "./socket.ts";
-import { servingSockets, webSocketChannel } from "./websocket.ts";
+import { served, webSocketChannel } from "./websocket.ts";
 import { anotherConnectionTo, disconnect, disconnected, objectServedOn, serveObject } from "./wire.ts";
 
 type Thing = ReturnType<typeof thing>;
+type Socket = Parameters<typeof served>[0] & { data: { end?: ReturnType<typeof served> } };
+
+// A thing served on a WebSocket by a host, and its proxy reached by the socket's URL.
+function overWebSocket() {
+  const it = thing();
+  const server = Bun.serve({
+    port: 0,
+    fetch: (request, server) => (server.upgrade(request, { data: {} }) ? undefined : new Response("no")),
+    websocket: {
+      open(socket: Socket) {
+        socket.data.end = served(socket);
+        serveObject(socket.data.end.channel, it);
+      },
+      message: (socket: Socket, data: Uint8Array | string) => socket.data.end?.heard(data),
+      close: (socket: Socket) => socket.data.end?.ended(),
+    },
+  });
+  afterAll(() => server.stop(true));
+  return objectServedOn<Thing>(webSocketChannel(`ws://127.0.0.1:${server.port}/`));
+}
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
 
@@ -36,20 +56,7 @@ const ways: [string, () => Promise<Thing>][] = [
     },
   ],
   ["on a worker", () => workers().run<Thing>(new URL("./fixtures/thing.ts", import.meta.url))],
-  [
-    "over a WebSocket",
-    async () => {
-      const served = thing();
-      const server = Bun.serve({
-        port: 0,
-        fetch: (request, server) =>
-          server.upgrade(request, { data: { object: served } }) ? undefined : new Response("no"),
-        websocket: servingSockets,
-      });
-      afterAll(() => server.stop(true));
-      return objectServedOn<Thing>(webSocketChannel(`ws://127.0.0.1:${server.port}/`));
-    },
-  ],
+  ["over a WebSocket", async () => overWebSocket()],
 ];
 
 for (const [way, reached] of ways)
@@ -120,6 +127,14 @@ describe("a thing handed on", () => {
     const engine = connect<Thing>(engineAt);
     expect((await engine.use(connect<Thing>(storeAt), "through")).value).toBe("through");
     disconnect(engine);
+  });
+
+  test("over a WebSocket, its URL goes with it, and it is opened again from there", async () => {
+    const store = overWebSocket();
+    const engine = overPort();
+
+    expect((await engine.use(store, "through")).value).toBe("through");
+    await expect(store.echo(1)).rejects.toThrow("it was handed on");
   });
 
   test("from workers, one worker speaks to the other directly", async () => {

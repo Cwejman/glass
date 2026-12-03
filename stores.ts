@@ -96,12 +96,13 @@ export async function storeFolder(name: string) {
   return found.folder;
 }
 
-// What runs on this machine in place of a store as kept: an integration serving its own
-// store live, by the store's name, started by the module beside it. Git, over the
-// repository this code lies in. How the engine starts programs is not yet designed; until
-// it is, this is where a machine says what it runs.
-export const runningHere: Readonly<Record<string, string>> = {
-  git: join(import.meta.dir, "integrations/git/machine.ts"),
+// What this machine runs in place of a store as kept, by the store's name, and how each is
+// started: an integration serving its own store live. Git, over the repository this code
+// lies in. Until the engine starts programs itself, this is where a machine says what it
+// runs, wired by hand as the page wires the location.
+type Starting = () => Promise<Store>;
+export const runningHere: Readonly<Record<string, Starting>> = {
+  git: async () => (await import("./integrations/git/machine.ts")).default(),
 };
 
 // An engine on this machine over stores found beneath a folder, this repository's by
@@ -109,13 +110,11 @@ export const runningHere: Readonly<Record<string, string>> = {
 // running started in place of what they keep.
 export async function engineOver(
   found: ReadonlyMap<string, Found>,
-  { writes = [] as readonly string[], running = {} as Readonly<Record<string, string>> } = {},
+  { writes = [] as readonly string[], running = {} as Readonly<Record<string, Starting>> } = {},
 ): Promise<Engine> {
   const started = await engine({ workers: sameThread(), count: 2 });
-  for (const [name, { folder }] of found) {
-    const store = running[name] ? await (await import(running[name])).default() : open(folder);
-    await started.mount(name, store, { write: writes.includes(name) });
-  }
+  for (const [name, { folder }] of found)
+    await started.mount(name, (await running[name]?.()) ?? open(folder), { write: writes.includes(name) });
   return started;
 }
 
