@@ -20,6 +20,9 @@
 @import "./overlay.css";
 @import "./place.css";
 @import "./canvas.css";
-@import "./tree.css";
 @import "./code.css";
-@import "./pane.css";
+@import "./press.css";
+@import "./text.css";
+@import "./badge.css";
+@import "./inset.css";
+@import "./frame.css";

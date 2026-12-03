@@ -1,0 +1,20 @@
+/* Badge: a glyph tinted by its hue, or grey without one, as wide for every glyph. */
+
+.badge {
+  display: inline-block;
+  min-width: 2.5em;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font: 600 0.66rem / 1.35 var(--mono);
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: hsl(var(--hue, 0) 50% 48%);
+  background: hsl(var(--hue, 0) 45% 50% / 0.13);
+}
+.badge:not([style*="--hue"]) {
+  color: var(--quiet);
+  background: var(--wash);
+}
+.badge:empty {
+  display: none;
+}

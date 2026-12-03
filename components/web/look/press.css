@@ -1,0 +1,42 @@
+/* Press: a row that can be pressed, washed under the pointer, outlined when focused, lit
+   and marked at its edge when on. It lays out nothing itself: what it holds does. */
+
+.press {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.press:hover {
+  background: var(--wash);
+}
+.press:focus-visible {
+  outline: 1px solid var(--link);
+  outline-offset: -1px;
+}
+.press.on {
+  background: color-mix(in srgb, var(--link) 16%, transparent);
+}
+.press.on::before {
+  content: "";
+  position: absolute;
+  inset: 5px auto 5px 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--link);
+}
+/* A row of parts pressed is one line, its parts centred on it. */
+.press .list.row {
+  align-items: center;
+  min-height: 26px;
+  gap: 6px;
+  padding: 0 var(--s2) 0 var(--s1);
+}

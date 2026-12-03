@@ -1,0 +1,8 @@
+whole
+{"body":{"body":{"$holds":true,"$ref":"1M8YVCE57281000"},"input":[{"$holds":true,"$ref":"1M8XY5M3JWYA001"},{"$holds":true,"$ref":"1M8XY5M3JWYA002"},{"$holds":true,"$ref":"1M8XYCZAMVK1000"},{"$holds":true,"$optional":true,"$ref":"1M8XY5M3JWYA005"}],"says":"Nodes as a tree, each said by the function it is given: a label, an icon, a note and what it holds, a node opened in place or selected by pressing it, its one state proposed back whole; roots holding nothing make a list."},"id":"1M8XY5M3JWYA000","instance":["1M6YD90YH1TJ003"],"name":"Tree"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YVCE57281001"},{"each":[]}],"fn":{"$ref":"1M6YD90YH1TJ00V"}},"id":"1M8YVCE57281000","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY5M3JWYA001"},{"$holds":true,"$ref":"1M8YVCE57281002"}],"fn":{"$ref":"1M734SKYDXQ2008"}},"id":"1M8YVCE57281001","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8YVCE57281004"},"input":[{"$holds":true,"$ref":"1M8YVCE57281003"}]},"id":"1M8YVCE57281002","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8YVCE57281003","instance":["1M7Z0CEYH385001"],"name":"n"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YVCE57281005"},{"$ref":"1M8XY5M3JWYA002"},{"$ref":"1M8XYCZAMVK1000"},0],"fn":{"$ref":"1M8YVC6C1PRS006"}},"id":"1M8YVCE57281004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY5M3JWYA002"},{"$ref":"1M8YVCE57281003"}],"fn":{"$ref":"1M8YVC6ABE7R00C"}},"id":"1M8YVCE57281005","instance":["1M7Z0CEYH385000"]}

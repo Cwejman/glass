@@ -1,0 +1,9 @@
+whole
+{"body":{"body":{"$holds":true,"$ref":"1M8YVCE7017C000"},"input":[{"$holds":true,"$ref":"1M8Y08ED56GE001"},{"$holds":true,"$ref":"1M8Y08ED56GE002"},{"$holds":true,"$optional":true,"$ref":"1M8Y08ED56GE003"},{"$holds":true,"$optional":true,"$ref":"1M8Y08ED56GE004"}],"says":"A region of a layout: a frame holding a row of its title and note above what it holds, which scrolls within it."},"id":"1M8Y08ED56GE000","instance":["1M6YD90YH1TJ003"],"name":"Pane"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YVCE7017C001"}],"fn":{"$ref":"1M8YVC6820WB00G"}},"id":"1M8YVCE7017C000","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8YVCE7017C002"},{"$holds":true,"$ref":"1M8YVCE7017C006"}],{"each":[{"fit":true},{"grow":1}]}],"fn":{"$ref":"1M6YD90YH1TJ00V"}},"id":"1M8YVCE7017C001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8YVCE7017C003"},{"$holds":true,"$ref":"1M8YVCE7017C004"}],{"$ref":"1M7Z0CF9HHJN001"},{"each":[{"grow":1},{"fit":true}]}],"fn":{"$ref":"1M6YD90YH1TJ00V"}},"id":"1M8YVCE7017C002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08ED56GE001"},"title"],"fn":{"$ref":"1M8YVC6820WB007"}},"id":"1M8YVCE7017C003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YVCE7017C005"},"note"],"fn":{"$ref":"1M8YVC6820WB007"}},"id":"1M8YVCE7017C004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08ED56GE003"},""],"fn":{"$ref":"1M734SKYDXQ200Q"}},"id":"1M8YVCE7017C005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08ED56GE002"}],"fn":{"$ref":"1M8YVC6820WB00J"}},"id":"1M8YVCE7017C006","instance":["1M7Z0CEYH385000"]}

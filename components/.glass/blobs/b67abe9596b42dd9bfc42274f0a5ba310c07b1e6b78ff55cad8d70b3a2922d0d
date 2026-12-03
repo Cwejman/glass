@@ -1,0 +1,12 @@
+whole
+{"body":{"body":{"$holds":true,"$ref":"1M8YVCDYVY9G000"},"input":[{"$holds":true,"$ref":"1M8YVC6ABE7R000"},{"$holds":true,"$ref":"1M8YVC6ABE7R001"}],"says":"What a resolver says of a node, made whole: its label, icon, note and what it holds, the value pressing it selects, the node itself where none is said, and the key it is kept open by."},"id":"1M8YVC6ABE7R00C","instance":["1M6YD90YH1TJ000"],"name":"resolved"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YVCDYVY9G001"},"key",{"$holds":true,"$ref":"1M8YVCDYVY9G006"}],"fn":{"$ref":"1M734SKYDXQ200P"}},"id":"1M8YVCDYVY9G000","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YVCDYVY9G002"},"value",{"$holds":true,"$ref":"1M8YVCDYVY9G003"}],"fn":{"$ref":"1M734SKYDXQ200P"}},"id":"1M8YVCDYVY9G001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YVC6ABE7R000"},{"$ref":"1M8YVC6ABE7R001"}],"fn":{"$ref":"1M735G0RNVQR001"}},"id":"1M8YVCDYVY9G002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YVCDYVY9G004"},{"$ref":"1M8YVC6ABE7R001"}],"fn":{"$ref":"1M734SKYDXQ200Q"}},"id":"1M8YVCDYVY9G003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YVCDYVY9G005"},"value"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YVCDYVY9G004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YVC6ABE7R000"},{"$ref":"1M8YVC6ABE7R001"}],"fn":{"$ref":"1M735G0RNVQR001"}},"id":"1M8YVCDYVY9G005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YVCDYVY9G007"},"id"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YVCDYVY9G006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YVCDYVY9G008"},{"$ref":"1M8YVC6ABE7R001"}],"fn":{"$ref":"1M734SKYDXQ200Q"}},"id":"1M8YVCDYVY9G007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YVCDYVY9G009"},"value"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YVCDYVY9G008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YVC6ABE7R000"},{"$ref":"1M8YVC6ABE7R001"}],"fn":{"$ref":"1M735G0RNVQR001"}},"id":"1M8YVCDYVY9G009","instance":["1M7Z0CEYH385000"]}

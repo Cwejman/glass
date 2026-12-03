@@ -1,0 +1,82 @@
+/* Frame: a bordered, raised region filling its room; Scroll: a region scrolling within
+   it. A layout of frames in a row takes the window below the trail, spaced by the bar's
+   own measure above and below, and only each scroll moves. */
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  overflow: hidden;
+}
+.frame > .drawn,
+.frame > .drawn > .list {
+  min-height: 0;
+  height: 100%;
+}
+.scroll {
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+}
+
+/* A frame's header: a row of words above its scroll, ruled off. */
+.frame > .drawn > .list > .share:first-child > .drawn > .list.row {
+  align-items: baseline;
+  gap: var(--s3);
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--line);
+}
+
+/* A list of nodes, as a tree is, set tight, with a little room about it. */
+.scroll > .drawn > .list.sized:not(.row) {
+  padding: var(--s1);
+}
+
+/* What a frame holds reads at its size: a value's keys and long texts small, code without
+   its own frame. */
+.frame .value {
+  padding: var(--s2) var(--s3);
+  font-size: var(--size-small);
+}
+.frame .value pre.text,
+.frame .value .key {
+  font-size: var(--size-small);
+}
+.frame .code {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  min-height: 100%;
+}
+
+/* A layout of frames in a row fills the window. */
+.list.row.sized:has(.frame) {
+  align-items: stretch;
+}
+.list.row.sized:has(.frame) > .share,
+.list.row.sized:has(.frame) > .share > .drawn,
+.list.row.sized:has(.frame) > .share > .drawn > .list.sized:not(.row),
+.list.row.sized:has(.frame) > .share > .drawn > .list.sized:not(.row) > .share,
+.list.row.sized:has(.frame) > .share > .drawn > .list.sized:not(.row) > .share > .drawn {
+  min-height: 0;
+  height: 100%;
+}
+.answered:has(> .drawn > .list.row.sized .frame) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: calc(var(--bar-top) + var(--control) + var(--bar-top));
+  padding-bottom: var(--bar-top);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.answered:has(> .drawn > .list.row.sized .frame) > .drawn > .list.row.sized {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}

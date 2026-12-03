@@ -1,0 +1,5 @@
+/* Inset: set in by a step for each level. */
+
+.inset {
+  padding-left: calc(var(--depth, 0) * 14px);
+}
