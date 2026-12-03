@@ -1,0 +1,5 @@
+whole
+{"body":{"holds":[{"$holds":true,"$ref":"1M8WA0CHPQ9000A"},{"$holds":true,"$ref":"1M8WA0CKAZ88007"},{"$holds":true,"$ref":"1M8WA0CN2A6K00K"},{"$holds":true,"$ref":"1M8XNF1YQDF9009"},{"$holds":true,"$ref":"1M8XNF213MHK009"},{"$holds":true,"$ref":"1M8XY7MBF8WV00D"},{"$holds":true,"$ref":"1M8XY7MDS0GD002"}],"says":"What derives from what git gives, written in glass's language."},"id":"1M8XNDSGGK9800M","instance":[],"name":"functions"}
+{"body":{},"id":"1M8XY7MDS0GD000","instance":["1M7Z0CEYH385001"],"name":"b"}
+{"body":{"args":[{"$ref":"1M8XY7MDS0GD000"},"name"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XY7MDS0GD001","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"icon":{"glyph":"BR","hue":140},"label":{"$holds":true,"$ref":"1M8XY7MDS0GD001"}},"input":[{"$holds":true,"$ref":"1M8XY7MDS0GD000"}],"says":"A branch for a tree: its name."},"id":"1M8XY7MDS0GD002","instance":["1M6YD90YH1TJ000"],"name":"branchNode"}

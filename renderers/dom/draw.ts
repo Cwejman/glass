@@ -441,6 +441,24 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
   let shownNow: Value = null;
   // The component picked here, for the page, and the value it was picked for.
   let chosen: { component: string; for: string } | undefined;
+  // The read a value shown here was found its component by, where it was not a drawing
+  // already and the component was given more than the value, as one made of data is,
+  // kept live as every read is: where the field moves what it answers, the value is shown
+  // again, so a component made of data follows the field it draws.
+  let following: { key: string; stop(): void } | undefined;
+  const follow = (read: Read | undefined) => {
+    const key = read && JSON.stringify(read);
+    if (key === following?.key) return;
+    following?.stop();
+    following = undefined;
+    if (!read || !key) return;
+    let first = true;
+    const asking = drawer.reads.ask(read, () => {
+      if (first) return void (first = false);
+      show(shownNow);
+    });
+    following = { key, stop: asking.stop };
+  };
 
   const letGo = (made: Made | undefined) => {
     if (!made) return;
@@ -643,6 +661,7 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
       const shown = after(componentOf(value, place, drawer, picked), ({ component, given, at, offers, applied, bound, read }) => {
         if (mine !== turn) return;
         found();
+        if (!isDrawing(value) && JSON.stringify(given) !== JSON.stringify([value])) follow(applied);
         const where = at.join("/");
         const latest = next?.made ?? now;
         if (latest && latest.component === component && latest.at === where) {
@@ -686,6 +705,7 @@ function hostAt(place: Place, drawer: Rooted, around: Kept): Host {
     },
     dispose() {
       turn++;
+      follow(undefined);
       if (finding) {
         finding = false;
         drawer.finding--;

@@ -1,0 +1,16 @@
+whole
+{"body":{"holds":[{"$holds":true,"$ref":"1M8WA0CHPQ9000A"},{"$holds":true,"$ref":"1M8WA0CKAZ88007"},{"$holds":true,"$ref":"1M8WA0CN2A6K00K"},{"$holds":true,"$ref":"1M8XNF1YQDF9009"},{"$holds":true,"$ref":"1M8XNF213MHK009"},{"$holds":true,"$ref":"1M8XY7MBF8WV00D"}],"says":"What derives from what git gives, written in glass's language."},"id":"1M8XNDSGGK9800M","instance":[],"name":"functions"}
+{"body":{},"id":"1M8XY7MBF8WV000","instance":["1M7Z0CEYH385001"],"name":"e"}
+{"body":{"args":[{"$ref":"1M8XY7MBF8WV000"},"name"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XY7MBF8WV001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XY7MBF8WV003"},{"$holds":true,"$ref":"1M8XY7MBF8WV004"},null],"fn":{"$ref":"1M734SKYDXQ200Z"}},"id":"1M8XY7MBF8WV002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY7MBF8WV000"},"file"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XY7MBF8WV003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XY7MBF8WV005"}],"fn":{"$ref":"1M8XY5M5S40000B"}},"id":"1M8XY7MBF8WV004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY7MBF8WV000"},"name"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XY7MBF8WV005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XY7MBF8WV007"},{"$holds":true,"$ref":"1M8XY7MBF8WV008"},null],"fn":{"$ref":"1M734SKYDXQ200Z"}},"id":"1M8XY7MBF8WV006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY7MBF8WV000"},"tree"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XY7MBF8WV007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XY7MBF8WV009"},"entries"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XY7MBF8WV008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY7MBF8WV000"},"tree"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XY7MBF8WV009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XY7MBF8WV00B"},{"$holds":true,"$ref":"1M8XY7MBF8WV00C"}],"fn":{"$ref":"1M734SKYDXQ200Q"}},"id":"1M8XY7MBF8WV00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY7MBF8WV000"},"file"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XY7MBF8WV00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY7MBF8WV000"},"tree"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XY7MBF8WV00C","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"holds":{"$holds":true,"$ref":"1M8XY7MBF8WV006"},"icon":{"$holds":true,"$ref":"1M8XY7MBF8WV002"},"label":{"$holds":true,"$ref":"1M8XY7MBF8WV001"},"value":{"$holds":true,"$ref":"1M8XY7MBF8WV00A"}},"input":[{"$holds":true,"$ref":"1M8XY7MBF8WV000"}],"says":"A tree's entry for a tree: its name, its icon where it is a file, the entries it holds where it is a directory, and what pressing it selects, the file or the directory's tree."},"id":"1M8XY7MBF8WV00D","instance":["1M6YD90YH1TJ000"],"name":"entry"}

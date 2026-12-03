@@ -28,7 +28,7 @@ export function h(
     } else if (value === false) {
       if (key.startsWith("aria-")) made.setAttribute(key, "false");
     } else if (value !== undefined && value !== null) {
-      made.setAttribute(key, value === true ? "" : String(value));
+      made.setAttribute(key, value === true ? (key.startsWith("aria-") ? "true" : "") : String(value));
     }
   }
   made.append(...nodesOf(children));

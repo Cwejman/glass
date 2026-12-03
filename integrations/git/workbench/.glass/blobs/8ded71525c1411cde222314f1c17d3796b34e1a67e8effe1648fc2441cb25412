@@ -1,0 +1,4 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8XY7BDMKMK002"}],"dependencies":[{"$holds":true,"$ref":"1M8XY7BDMKMK001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8XY7BDMKMK000","instance":["1M75HB35AC75002"],"name":"workbench"}
+{"body":{"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8XY7BDMKMK001","instance":["1M75HB35AC75001"],"name":"glass"}
+{"body":{"branch":null,"commit":null,"file":null,"open":{},"says":"What is chosen in git's workbench: a branch, a commit and a file, and the directories open, by their keys."},"id":"1M8XY7BDMKMK002","instance":[],"name":"selection"}

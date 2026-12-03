@@ -66,8 +66,10 @@ try {
   // this page at each.
   await mount("location", served(await sameThread().run<Store>(locationCode, { scope: "origin" })));
   // What the chassis catches, its own store, and the site's reading, the reader's bar and what
-  // an overlay's reader asks: each a buffer begun as it ships, on the page's thread.
-  for (const name of ["chassis", "reading"]) await mount(name, served(await sameThread().run<Store>(bufferCode, { name })));
+  // an overlay's reader asks, and what is chosen in git's workbench: each a buffer begun as
+  // it ships, on the page's thread.
+  for (const name of ["chassis", "reading", "workbench"])
+    await mount(name, served(await sameThread().run<Store>(bufferCode, { name })));
 
   await started(page, "@site:web", {
     engine,

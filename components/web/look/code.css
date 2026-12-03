@@ -1,0 +1,59 @@
+/* Code: lines numbered in a quiet gutter, the text in the face for code, coloured by what
+   each word is, kept on its line and scrolled sideways where it is long. */
+
+.code {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+}
+.code pre {
+  margin: 0;
+  padding: var(--s3) 0;
+  font: var(--size-small) / 1.6 var(--mono);
+  tab-size: 2;
+}
+.code .line {
+  display: grid;
+  grid-template-columns: 4.5em 1fr;
+}
+.code .line:hover {
+  background: var(--wash);
+}
+.code .number {
+  padding-right: var(--s4);
+  color: var(--quiet);
+  opacity: 0.6;
+  text-align: right;
+  user-select: none;
+}
+.code .text {
+  padding-right: var(--s4);
+  white-space: pre;
+}
+.code .remark {
+  color: var(--quiet);
+  font-style: italic;
+}
+.code .string {
+  color: hsl(95 35% 45%);
+}
+.code .number-literal {
+  color: hsl(28 65% 50%);
+}
+.code .kept {
+  color: hsl(275 40% 58%);
+}
+.code .type {
+  color: hsl(205 55% 50%);
+}
+.code > .note {
+  margin: 0;
+  padding: var(--s2) var(--s4);
+  color: var(--quiet);
+}
+
+/* Code within a row of others scrolls within itself, as a pane does. */
+.list.row.sized .code {
+  max-height: calc(100vh - 16rem);
+}

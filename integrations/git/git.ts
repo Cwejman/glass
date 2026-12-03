@@ -77,7 +77,7 @@ export const treeId = (path: string, sha: string) => derivedId(sha256(`tree ${pa
 // Git over a repository, started from its own store and the folder the repository lies in.
 export async function gitStore(own: Store, folder: string): Promise<Store> {
   const top = await topOf(folder);
-  const kept = new Map((await shipped(own)).map((holon) => [holon.id, holon]));
+  let kept = new Map((await shipped(own)).map((holon) => [holon.id, holon]));
   const root = [...kept.values()].find(
     (holon) => holon.name === "git" && ![...kept.values()].some((other) => heldBy(other).includes(holon.id)),
   );
@@ -124,7 +124,7 @@ export async function gitStore(own: Store, folder: string): Promise<Store> {
   const check = () => (checking = checking.then(read));
   async function read() {
     const state = await stateOf(top);
-    const act = await hashOf(canonical(state));
+    const act = await hashOf(canonical({ state, own: ownHead }));
     if (act === head?.act) return;
     head = { act, commit: await hashOf(canonical({ act, before: head?.commit ?? null })) };
     states.set(act, { head, state });
@@ -463,6 +463,21 @@ export async function gitStore(own: Store, folder: string): Promise<Store> {
       if (listeners.delete(listener) && !listeners.size) void follow(false);
     };
   }
+
+  // Its own store followed too: where what git is changes, as its components are written
+  // again, it is read anew, and the store moves, so nothing it serves is left behind.
+  let ownHead: string | null = null;
+  await own.subscribe((now) => {
+    if (!now || now.act === ownHead) return;
+    const first = ownHead === null;
+    ownHead = now.act;
+    if (first) return;
+    checking = checking.then(async () => {
+      kept = new Map((await shipped(own)).map((holon) => [holon.id, holon]));
+      projections.clear();
+    });
+    void check();
+  });
 
   return { read: answer, offer, subscribe };
 }
