@@ -95,14 +95,14 @@
 }
 
 /* An answer that is a layout of panes takes the window rather than scrolling: the panes
-   stand just below the bar, with no title's gap, fill what is left, and only each pane
-   scrolls. */
+   stand below the trail by the space above it, and end above the window's edge by the
+   same, filling what is left; only each pane scrolls. */
 .answered:has(> .drawn > .list.row.sized .pane) {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding-top: calc(var(--bar-height) + var(--s4));
-  padding-bottom: var(--s5);
+  padding-top: calc(var(--bar-top) + var(--control) + var(--bar-top));
+  padding-bottom: var(--bar-top);
   -webkit-mask-image: none;
   mask-image: none;
 }
