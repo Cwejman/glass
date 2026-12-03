@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where code lives</title>
+<style>
+:root{
+  --bg:#0a0a0b; --ink:#b9b9b4; --dim:#6c6c68; --faint:#3a3a38; --bright:#f3f2ec;
+  --lit:#ffe9b8; --litbg:rgba(255,226,160,.08); --away:#c9a46a; --branch:#9cc3d8;
+  --sans: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans)}
+a{color:inherit;text-decoration:none;cursor:pointer}
+a.go:hover{color:var(--bright);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--dim)}
+code,.mono{font-family:var(--mono);font-size:12.5px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;height:46px;padding:0 18px;background:var(--bg)}
+header .where{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
+header .where b{color:var(--ink);font-weight:500}
+header .where .sep{color:var(--faint);margin:0 6px}
+#find{width:300px;background:#141414;border:0;border-radius:6px;color:var(--bright);padding:7px 10px;font:13px var(--sans);outline:none}
+#find::placeholder{color:var(--dim)}
+#results{position:absolute;right:18px;top:44px;width:420px;max-height:60vh;overflow:auto;background:#121212;border-radius:8px;display:none;padding:6px 0;box-shadow:0 10px 40px #000}
+#results a{display:flex;gap:10px;padding:4px 12px;white-space:nowrap}
+#results a.on,#results a:hover{background:#1c1c1c;color:var(--bright)}
+#results .p{color:var(--dim);overflow:hidden;text-overflow:ellipsis}
+main{display:grid;grid-template-columns:360px minmax(0,1fr);min-height:calc(100vh - 46px)}
+nav{border-right:1px solid #161616;padding:6px 0 40px;overflow:auto;height:calc(100vh - 46px);position:sticky;top:46px}
+.modes{display:flex;gap:16px;padding:6px 18px 2px}
+.modes a{color:var(--dim)} .modes a.on{color:var(--bright)}
+.sum{padding:2px 18px 10px;color:var(--dim);font-size:12.5px}
+.row{display:flex;align-items:baseline;gap:6px;padding:1.5px 12px 1.5px 0;white-space:nowrap;position:relative}
+.row .tw{width:14px;flex:none;text-align:center;color:var(--dim);font-size:10px;cursor:pointer;user-select:none}
+.row .tw:hover{color:var(--bright)}
+.row .nm{overflow:hidden;text-overflow:ellipsis}
+.row .ct{color:var(--dim);font-size:11.5px}
+.row .fp{margin-left:auto;padding-left:10px;color:var(--faint);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;max-width:46%;direction:rtl;text-align:left}
+.row .aw{color:var(--away);font-size:11px}
+.row.cur .nm{color:var(--bright)}
+.row.cur::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:2px;background:var(--bright)}
+.row.lit .nm{color:var(--lit);text-shadow:0 0 10px rgba(255,220,150,.55)}
+.row.within .ct{color:var(--lit)}
+.kids{margin-left:13px;border-left:1px solid #1d1d1d}
+.dir{color:var(--dim)}
+section.page{padding:26px 44px 80px;max-width:980px}
+.over{color:var(--dim);font-size:12.5px;margin-bottom:2px}
+h1{font-weight:500;color:var(--bright);font-size:30px;margin:0 0 6px;letter-spacing:-.01em}
+h1.sentence{font-size:16.5px;line-height:1.5;font-weight:400;max-width:760px}
+h2{font-weight:500;color:var(--bright);font-size:14px;margin:30px 0 6px}
+.chain{color:var(--dim);margin:4px 0 12px}
+.chain a{color:var(--ink)} .chain .sep{color:var(--faint);margin:0 5px}
+.says{color:var(--ink);max-width:720px;font-size:15px;margin:10px 0}
+.reach{color:var(--bright);max-width:720px;margin:14px 0}
+.reach .n{color:var(--lit)}
+p.note{color:var(--dim);max-width:720px;margin:6px 0}
+ul.plain{list-style:none;padding:0;margin:4px 0}
+ul.plain li{padding:2px 0}
+.dimp{color:var(--dim)}
+.away{color:var(--away)}
+.br{color:var(--branch)}
+pre.code{margin:16px 0 0;padding:12px 0;background:#0e0e0f;border-radius:8px;overflow:auto;font:12.5px/1.6 var(--mono);color:#8f8f8a}
+pre.code .ln{display:inline-block;width:46px;padding-right:14px;text-align:right;color:var(--faint);user-select:none}
+pre.code .c{color:#5d5d59;font-style:italic}
+pre.code a.u{color:var(--bright);border-bottom:1px solid #4a4a46}
+pre.code a.u:hover{border-color:var(--bright)}
+pre.code .self{color:var(--lit)}
+.ver{display:grid;grid-template-columns:88px 70px minmax(0,1fr);gap:10px;padding:3px 0}
+.ver .d{color:var(--dim)} .ver .pm{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.ver .pm i{font-style:normal;color:#9fbf9a} .ver .pm u{text-decoration:none;color:#c99a9a}
+.ver a:hover{color:var(--bright)}
+.group{margin:14px 0 4px}
+.group .hd{color:var(--bright)}
+.group .hd .ct{color:var(--dim);margin-left:6px}
+.group ul{list-style:none;margin:2px 0 0;padding:0 0 0 14px;border-left:1px solid #1d1d1d}
+.group li{display:flex;gap:10px;padding:1px 0}
+.group li .pm{margin-left:auto;font:12px var(--mono);color:var(--dim)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.stat{font-size:15px;color:var(--ink);max-width:760px}
+.stat b{color:var(--bright);font-weight:500}
+@media (max-width:820px){main{grid-template-columns:1fr} nav{position:static;height:auto;max-height:45vh;border-right:0} section.page{padding:20px 16px} #find{width:150px} .cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="where" id="where"></div>
+  <input id="find" placeholder="Find a declaration   /" autocomplete="off" spellcheck="false">
+  <div id="results"></div>
+</header>
+<main>
+  <nav id="nav"></nav>
+  <section class="page" id="page"></section>
+</main>
+<script>/*DATA*/</script>
+<script>
+const {files, texts, D, C, B, head, recent} = G;
+const N = D.length;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const path = i => files[D[i].f];
+const nameOf = i => D[i].n === "default" ? files[D[i].f].split("/").pop() + " (default)" : D[i].n;
+const dirOf = i => path(i).split("/")[0];
+const kids = Array.from({length: N}, () => []); const tops = [];
+D.forEach((d, i) => d.h < 0 ? tops.push(i) : kids[d.h].push(i));
+const size = new Array(N).fill(0);
+(function fill(){ const order = []; const st = [...tops]; while (st.length) { const v = st.pop(); order.push(v); st.push(...kids[v]); } for (let k = order.length - 1; k >= 0; k--) { const v = order[k]; size[v] = kids[v].reduce((s, c) => s + 1 + size[c], 0); } })();
+const bySize = (a, b) => size[b] - size[a] || D[a].n.localeCompare(D[b].n);
+tops.sort(bySize); kids.forEach(k => k.sort(bySize));
+const chainOf = i => { const c = []; let v = i; while (v >= 0) { c.unshift(v); v = D[v].h; } return c; };
+const topOf = i => chainOf(i)[0];
+const away = i => D[i].h >= 0 && dirOf(i) !== dirOf(D[i].h);
+const awayList = D.map((_, i) => i).filter(away);
+const otherFile = D.filter((d, i) => d.h >= 0 && d.f !== D[d.h].f).length;
+const held = D.filter(d => d.h >= 0).length;
+const entries = tops.filter(i => D[i].u.length === 0).length;
+
+let state = { mode: "lives", open: new Set(), cur: -1, commit: -1 };
+const link = (i, label) => `<a class="go" href="#d=${i}">${esc(label ?? nameOf(i))}</a>`;
+const clink = (ci, label) => `<a class="go" href="#c=${ci}">${esc(label)}</a>`;
+const kindWord = k => ({function:"function", const:"value", type:"type", interface:"type", class:"class", export:"default export"}[k] || k);
+const short = (s, n) => s.length > n ? s.slice(0, n - 1).replace(/[ ,;:]+\S*$/, "") + "…" : s;
+const day = w => w.slice(0, 10);
+
+// ---- the left: code where it lives, or where it is kept
+function litSet() { const s = new Set(); if (state.commit >= 0) for (const [i] of C[state.commit].t) s.add(i); return s; }
+function withinSet(lit) { const s = new Set(); for (const i of lit) { let v = D[i].h; while (v >= 0) { s.add(v); v = D[v].h; } } return s; }
+function row(i, lit, within) {
+  const has = kids[i].length > 0, open = state.open.has(i);
+  const cls = ["row", i === state.cur ? "cur" : "", lit.has(i) ? "lit" : "", within.has(i) ? "within" : ""].join(" ");
+  const aw = away(i) ? ` <span class="aw" title="kept in ${esc(path(i))}">kept in ${esc(dirOf(i))}/</span>` : "";
+  let h = `<div class="${cls}" style="padding-left:${4}px"><span class="tw" data-t="${i}">${has ? (open ? "▾" : "▸") : ""}</span><a class="go nm" href="#d=${i}">${esc(nameOf(i))}</a>${has ? `<span class="ct">${size[i]}</span>` : ""}${aw}<span class="fp">${esc(path(i))}</span></div>`;
+  if (has && open) h += `<div class="kids">${kids[i].map(k => row(k, lit, within)).join("")}</div>`;
+  return h;
+}
+function drawNav() {
+  const lit = litSet(), within = withinSet(lit);
+  let h = `<div class="modes"><a data-m="lives" class="${state.mode==="lives"?"on":""}">where it lives</a><a data-m="kept" class="${state.mode==="kept"?"on":""}">where it is kept</a></div>`;
+  if (state.mode === "lives") {
+    h += `<div class="sum">Held by the one declaration every use passes through. ${held.toLocaleString()} of ${N.toLocaleString()} are held; ${tops.length} stand at the top.</div>`;
+    h += tops.map(i => row(i, lit, within)).join("");
+  } else {
+    h += `<div class="sum">The folders, as git keeps them. ${files.length} files.</div>`;
+    let last = "";
+    files.forEach((f, fi) => {
+      const ds = D.map((d, i) => i).filter(i => D[i].f === fi);
+      const dir = f.includes("/") ? f.slice(0, f.lastIndexOf("/")) : "";
+      if (dir !== last) { h += `<div class="row dir" style="padding-left:6px">${esc(dir || "/")}</div>`; last = dir; }
+      const hit = ds.some(i => lit.has(i));
+      h += `<div class="row ${hit ? "lit" : ""}" style="padding-left:18px"><span class="nm">${esc(f.split("/").pop())}</span><span class="ct">${ds.length}</span></div><div class="kids" style="margin-left:26px">${ds.map(i => `<div class="row ${i===state.cur?"cur":""} ${lit.has(i)?"lit":""}"><span class="tw"></span><a class="go nm" href="#d=${i}">${esc(D[i].n)}</a></div>`).join("")}</div>`;
+    });
+  }
+  const nav = document.getElementById("nav"); const y = nav.scrollTop; nav.innerHTML = h; nav.scrollTop = y;
+}
+document.getElementById("nav").addEventListener("click", e => {
+  const t = e.target.closest("[data-t]"); if (t && t.dataset.t !== "") { const i = +t.dataset.t; if (!kids[i].length) return; state.open.has(i) ? state.open.delete(i) : state.open.add(i); drawNav(); return; }
+  const m = e.target.closest("[data-m]"); if (m) { state.mode = m.dataset.m; drawNav(); }
+});
+
+// ---- the page
+function where(parts) { document.getElementById("where").innerHTML = parts.map((p, k) => k === parts.length - 1 ? `<b>${p}</b>` : p).join(`<span class="sep">›</span>`); }
+
+function home() {
+  state.cur = -1; state.commit = -1;
+  where([`<a class="go" href="#">git</a>`, esc(G.branch), `${esc(head[0])}`]);
+  const groups = {}; for (const i of awayList) { const k = D[i].h; (groups[k] ??= []).push(i); }
+  const g = Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
+  let h = `<div class="over">git · the repository as it stands, read through the field</div><h1>${esc(G.branch)}</h1>
+  <p class="note">At ${esc(head[0])}, ${esc(head[1])}: ${esc(short(head[2], 160))}</p>
+  <h2>Where the code lives</h2>
+  <p class="stat">Of <b>${N.toLocaleString()}</b> declarations outside tests, <b>${held.toLocaleString()}</b> are reached only through one other: glass holds a use where it is consumed, and here the code is read by the same rule. <b>${tops.length}</b> stand at the top: <b>${entries}</b> are entries nothing in the code uses, the rest are shared by places that meet nowhere nearer. <b>${otherFile}</b> live in another file than they are kept in, and <b>${awayList.length}</b> in another folder:</p>
+  <ul class="plain">${g.map(([k, is]) => `<li>${is.map(i => link(i)).join(", ")} <span class="dimp">kept in</span> <span class="away">${esc([...new Set(is.map(path))].join(", "))}</span><span class="dimp">, live in</span> ${link(+k)} <span class="dimp">of ${esc(path(+k))}</span></li>`).join("")}</ul>
+  <div class="cols"><div>
+  <h2>Being changed now</h2>
+  ${B.slice().sort((a,b)=>b.when.localeCompare(a.when)).map(b => { const share = B.filter(o => o !== b).map(o => [o, b.d.filter(i => o.d.includes(i))]).filter(x => x[1].length); return `<div style="margin:0 0 12px"><div><span class="br">${esc(b.name)}</span> <span class="dimp">${b.ahead} ahead · ${b.nd} declarations</span></div><div class="dimp">${esc(b.sess)}</div>${share.length ? `<div>shares ${share.map(([o, is]) => is.slice(0,3).map(i => link(i)).join(", ") + (is.length>3?` and ${is.length-3} more`:"") + ` <span class="dimp">with ${esc(o.name)}</span>`).join("; ")}</div>` : ""}</div>`; }).join("")}
+  </div><div>
+  <h2>Last commits</h2>
+  ${recent.map(([sha, d, s]) => { const ci = C.findIndex(c => c.sha.startsWith(sha)); const label = esc(short(s, 120)); return `<div class="ver" style="grid-template-columns:70px minmax(0,1fr)"><span class="d mono">${esc(sha)}</span>${ci >= 0 ? clink(ci, short(s, 120)) : `<span class="dimp">${label}</span>`}</div>`; }).join("")}
+  </div></div>`;
+  return h;
+}
+
+function codeOf(i) {
+  const d = D[i]; const lines = texts[d.f].split("\n");
+  const names = new Map(); for (const u of d.us) names.set(D[u].n, u);
+  let from = d.s; while (from > 1 && /^\s*(\/\/|\*|\/\*)/.test(lines[from - 2])) from--;
+  const out = [];
+  for (let l = from; l <= d.e; l++) {
+    const raw = lines[l - 1] ?? "";
+    const ci = raw.indexOf("//"); const isC = /^\s*(\/\/|\*|\/\*)/.test(raw);
+    let body = isC ? `<span class="c">${esc(raw)}</span>` : raw.replace(/[A-Za-z_$][\w$]*|[^A-Za-z_$]+/g, t => { if (names.has(t)) return `<a class="u" href="#d=${names.get(t)}">${esc(t)}</a>`; if (t === d.n) return `<span class="self">${esc(t)}</span>`; return esc(t); });
+    out.push(`<span class="ln">${l}</span>${body}`);
+  }
+  return `<pre class="code">${out.join("\n")}</pre>`;
+}
+
+function decl(i) {
+  state.cur = i; const d = D[i];
+  const ch = chainOf(i);
+  where([`<a class="go" href="#">git</a>`, ...ch.map(v => v === i ? esc(nameOf(v)) : link(v))]);
+  let p = 0; for (const v of ch.slice(0, -1)) state.open.add(v);
+  const users = d.u, hd = d.h;
+  let reach;
+  if (hd >= 0) {
+    const direct = users.length === 1 && users[0] === hd;
+    reach = direct ? `Only ${link(hd)} uses it. Change it and nothing outside ${link(hd)} can feel it.`
+      : `Used by <span class="n">${users.length}</span>, and every one of those uses passes through ${link(hd)}. Change it and nothing outside ${link(hd)} can feel it.`;
+  } else if (!users.length) reach = `An entry: nothing in the code uses it. It is started from outside: a script, a worker, the page, a test.`;
+  else { const places = [...new Set(users.map(topOf))]; reach = `Shared: used by <span class="n">${users.length}</span> from ${places.length} places that meet nowhere nearer than the top: ${places.slice(0, 8).map(v => link(v)).join(", ")}${places.length > 8 ? ` and ${places.length - 8} more` : ""}.`; }
+  const vers = d.c.slice().sort((a, b) => C[b].w.localeCompare(C[a].w));
+  let h = `<div class="over">${kindWord(d.k)}${d.x ? ", exported" : ""} · kept in <span class="mono">${esc(path(i))}:${d.s}${d.e > d.s ? "–" + d.e : ""}</span>${away(i) ? ` · <span class="away">lives in ${esc(dirOf(hd))}/, kept in ${esc(dirOf(i))}/</span>` : ""}</div>
+  <h1>${esc(nameOf(i))}</h1>
+  <div class="chain">${ch.length > 1 ? "lives in " + ch.slice(0, -1).map(v => link(v)).join(`<span class="sep">›</span>`) : "stands at the top"}</div>
+  ${d.d ? `<p class="says">${esc(d.d)}</p>` : ""}
+  <p class="reach">${reach}</p>`;
+  if (hd >= 0 && users.length > 1) h += `<p class="note">Its users: ${users.map(u => link(u)).join(", ")}</p>`;
+  if (kids[i].length) h += `<p class="note">It holds <span style="color:var(--ink)">${size[i]}</span> that nothing else reaches: ${kids[i].slice(0, 14).map(k => link(k)).join(", ")}${kids[i].length > 14 ? `, and ${kids[i].length - 14} more` : ""}.</p>`;
+  if (d.us.length) h += `<p class="note">It uses ${d.us.map(u => link(u)).join(", ")}.</p>`;
+  if (d.b.length) h += `<p class="note">Being changed now on ${d.b.map(bi => `<span class="br">${esc(B[bi].name)}</span> <span class="dimp">(${esc(B[bi].sess)})</span>`).join(", ")}.</p>`;
+  h += codeOf(i);
+  h += `<h2>Its versions</h2>` + (vers.length ? vers.map(ci => { const t = C[ci].t.find(x => x[0] === i); return `<div class="ver"><span class="d">${day(C[ci].w)}</span><span class="pm"><i>+${t[1]}</i> <u>−${t[2]}</u></span>${clink(ci, short(C[ci].s, 150))}</div>`; }).join("") : `<p class="note">Unchanged in the last ${C.length} commits that changed code.</p>`);
+  return h;
+}
+
+function commit(ci) {
+  const c = C[ci]; state.commit = ci; state.cur = -1;
+  where([`<a class="go" href="#">git</a>`, "commit", esc(c.sha.slice(0, 8))]);
+  const groups = new Map(); for (const t of c.t) { const k = topOf(t[0]); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); }
+  state.open = new Set(); for (const t of c.t) chainOf(t[0]).slice(0, -1).forEach(v => state.open.add(v));
+  const g = [...groups].sort((a, b) => b[1].length - a[1].length);
+  const filesN = new Set(c.t.map(t => D[t[0]].f)).size;
+  let h = `<div class="over"><span class="mono">${esc(c.sha.slice(0, 10))}</span> · ${esc(c.w.replace("T", " ").slice(0, 16))}${c.st.length ? ` · moved the store${c.st.length > 1 ? "s" : ""} ${esc(c.st.join(", "))}` : ""}</div>
+  <h1 class="sentence">${esc(c.s)}</h1>
+  <p class="reach">It changed <span class="n">${c.t.length}</span> declarations in ${filesN} file${filesN === 1 ? "" : "s"}, living in <span class="n">${g.length}</span> place${g.length === 1 ? "" : "s"}${c.g ? `, and ${c.g} that are gone since` : ""}.</p>`;
+  for (const [k, ts] of g) {
+    h += `<div class="group"><div class="hd">${link(k)}<span class="ct">${esc(path(k))}</span></div><ul>${ts.sort((a, b) => (b[1] + b[2]) - (a[1] + a[2])).map(([i, a, r]) => { const ch = chainOf(i).slice(1, -1); return `<li>${ch.length ? `<span class="dimp">${ch.slice(-2).map(v => esc(nameOf(v))).join(" › ")} ›</span>` : ""}${i === k ? `<span class="dimp">itself</span>` : link(i)}${away(i) ? ` <span class="away">kept in ${esc(dirOf(i))}/</span>` : ""}<span class="pm"><span style="color:#9fbf9a">+${a}</span> <span style="color:#c99a9a">−${r}</span></span></li>`; }).join("")}</ul></div>`;
+  }
+  return h;
+}
+
+function route() {
+  const hsh = location.hash.slice(1); let h;
+  if (hsh.startsWith("d=")) h = decl(+hsh.slice(2));
+  else if (hsh.startsWith("c=")) h = commit(+hsh.slice(2));
+  else h = home();
+  document.getElementById("page").innerHTML = h; drawNav(); window.scrollTo(0, 0);
+  const cur = document.querySelector(".row.cur"); if (cur) { const nav = document.getElementById("nav"); const r = cur.getBoundingClientRect(), n = nav.getBoundingClientRect(); if (r.top < n.top || r.bottom > n.bottom) cur.scrollIntoView({block: "center"}); }
+}
+addEventListener("hashchange", route);
+
+// ---- find
+const find = document.getElementById("find"), res = document.getElementById("results"); let hits = [], sel = 0;
+function search() {
+  const q = find.value.trim().toLowerCase(); if (!q) { res.style.display = "none"; return; }
+  hits = D.map((d, i) => i).filter(i => D[i].n.toLowerCase().includes(q)).sort((a, b) => (D[a].n.toLowerCase().startsWith(q) ? 0 : 1) - (D[b].n.toLowerCase().startsWith(q) ? 0 : 1) || D[a].n.length - D[b].n.length).slice(0, 30);
+  sel = 0; res.innerHTML = hits.map((i, k) => `<a href="#d=${i}" class="${k === sel ? "on" : ""}"><span>${esc(nameOf(i))}</span><span class="p">${esc(chainOf(i).length > 1 ? "in " + nameOf(D[i].h) + " · " : "")}${esc(path(i))}</span></a>`).join("") || `<div style="padding:4px 12px;color:var(--dim)">Nothing named so</div>`;
+  res.style.display = "block";
+}
+find.addEventListener("input", search);
+find.addEventListener("keydown", e => {
+  if (e.key === "Enter" && hits.length) { location.hash = "d=" + hits[sel]; find.blur(); res.style.display = "none"; }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; [...res.children].forEach((a, k) => a.classList.toggle("on", k === sel)); e.preventDefault(); }
+  if (e.key === "Escape") { find.blur(); res.style.display = "none"; }
+});
+res.addEventListener("click", () => { res.style.display = "none"; find.blur(); });
+addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== find) { e.preventDefault(); find.focus(); find.select(); search(); } });
+route();
+</script>
+</body>
+</html>
