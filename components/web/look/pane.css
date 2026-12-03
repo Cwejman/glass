@@ -93,3 +93,19 @@
 .pane .value .key {
   font-size: var(--size-small);
 }
+
+/* An answer that is a layout of panes takes the window rather than scrolling: the panes
+   fill what is left below the trail, and only each pane scrolls. */
+.answered:has(> .drawn > .list.row.sized .pane) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: var(--s5);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.answered:has(> .drawn > .list.row.sized .pane) > .drawn > .list.row.sized {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}
