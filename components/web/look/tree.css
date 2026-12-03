@@ -82,3 +82,9 @@
   color: var(--quiet);
   font: 0.7rem / 1.3 var(--mono);
 }
+
+/* An icon given no hue is grey: a directory, or a file of no kind known. */
+.tree .icon:not([style*="--hue"]) {
+  color: var(--quiet);
+  background: var(--wash);
+}

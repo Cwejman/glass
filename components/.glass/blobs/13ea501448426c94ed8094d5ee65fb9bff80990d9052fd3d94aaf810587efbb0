@@ -1,0 +1,13 @@
+whole
+{"body":{"body":{"$holds":true,"$ref":"1M8YPAEJTHH7001"},"input":[{"$holds":true,"$ref":"1M8YPAEJTHH7000"}],"says":"The icon a file is shown by, by the ending of its name, as icons gives it; a grey dot where none is given."},"id":"1M8XY5M5S40000B","instance":["1M6YD90YH1TJ000"],"name":"icon"}
+{"body":{},"id":"1M8YPAEJTHH7000","instance":["1M7Z0CEYH385001"],"name":"name"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YPAEJTHH7002"},{"glyph":"·"}],"fn":{"$ref":"1M734SKYDXQ200Q"}},"id":"1M8YPAEJTHH7001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YPAEJTHH7003"}],"fn":{"$ref":"1M734SKYDXQ200F"}},"id":"1M8YPAEJTHH7002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YPAEJTHH7004"},{"$holds":true,"$ref":"1M8YPAEJTHH7005"}],"fn":{"$ref":"1M734SKYDXQ2009"}},"id":"1M8YPAEJTHH7003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY5M3JWYA00A"},"each"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YPAEJTHH7004","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8YPAEJTHH7007"},"input":[{"$holds":true,"$ref":"1M8YPAEJTHH7006"}]},"id":"1M8YPAEJTHH7005","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8YPAEJTHH7006","instance":["1M7Z0CEYH385001"],"name":"i"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YPAEJTHH7008"},{"$holds":true,"$ref":"1M8YPAEJTHH7009"}],"fn":{"$ref":"1M734SKYDXQ200J"}},"id":"1M8YPAEJTHH7007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YPAEJTHH7006"},"endings"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YPAEJTHH7008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YPAEJTHH700A"}],"fn":{"$ref":"1M734SKYDXQ200G"}},"id":"1M8YPAEJTHH7009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YPAEJTHH7000"},"."],"fn":{"$ref":"1M8Q6XK3036M000"}},"id":"1M8YPAEJTHH700A","instance":["1M7Z0CEYH385000"]}

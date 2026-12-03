@@ -105,6 +105,10 @@ await define(
    ], {each: [{grow: 1}, {grow: 1}]})`,
   { component: "commit" },
 );
+if (process.argv[2] === "dir") {
+  await define("entry", "A tree's entry for a tree: its name, its icon, grey DIR where it is a directory, the entries it holds where it is a directory, directories first, and what pressing it selects, the file or the directory's tree.", `(e) => {label: e.name, icon: if(e.file, icon(e.name), {glyph: "DIR"}), holds: if(e.tree, sorted(get(e.tree, "entries")), null), value: else(e.file, e.tree)}`);
+  process.exit(0);
+}
 if (process.argv[2] === "sorted") {
   await define("sorted", "A tree's entries as a reader looks for them: its directories first, then its files, each in git's order.", `(entries) => concat(filter(entries, e => e.tree), filter(entries, e => if(e.tree, false, true)))`);
   await define("entry", "A tree's entry for a tree: its name, its icon where it is a file, the entries it holds where it is a directory, directories first, and what pressing it selects, the file or the directory's tree.", `(e) => {label: e.name, icon: if(e.file, icon(e.name), null), holds: if(e.tree, sorted(get(e.tree, "entries")), null), value: else(e.file, e.tree)}`);

@@ -1,0 +1,16 @@
+whole
+{"body":{"body":{"holds":{"$holds":true,"$ref":"1M8YPAEB1YTS006"},"icon":{"$holds":true,"$ref":"1M8YPAEB1YTS002"},"label":{"$holds":true,"$ref":"1M8YPAEB1YTS001"},"value":{"$holds":true,"$ref":"1M8YPAEB1YTS00B"}},"input":[{"$holds":true,"$ref":"1M8YPAEB1YTS000"}],"says":"A tree's entry for a tree: its name, its icon, grey DIR where it is a directory, the entries it holds where it is a directory, directories first, and what pressing it selects, the file or the directory's tree."},"id":"1M8XY7MBF8WV00D","instance":["1M6YD90YH1TJ000"],"name":"entry"}
+{"body":{},"id":"1M8YPAEB1YTS000","instance":["1M7Z0CEYH385001"],"name":"e"}
+{"body":{"args":[{"$ref":"1M8YPAEB1YTS000"},"name"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YPAEB1YTS001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YPAEB1YTS003"},{"$holds":true,"$ref":"1M8YPAEB1YTS004"},{"glyph":"DIR"}],"fn":{"$ref":"1M734SKYDXQ200Z"}},"id":"1M8YPAEB1YTS002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YPAEB1YTS000"},"file"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YPAEB1YTS003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YPAEB1YTS005"}],"fn":{"$ref":"1M8XY5M5S40000B"}},"id":"1M8YPAEB1YTS004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YPAEB1YTS000"},"name"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YPAEB1YTS005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YPAEB1YTS007"},{"$holds":true,"$ref":"1M8YPAEB1YTS008"},null],"fn":{"$ref":"1M734SKYDXQ200Z"}},"id":"1M8YPAEB1YTS006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YPAEB1YTS000"},"tree"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YPAEB1YTS007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YPAEB1YTS009"}],"fn":{"$ref":"1M8YN5MZ10DZ00B"}},"id":"1M8YPAEB1YTS008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YPAEB1YTS00A"},"entries"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YPAEB1YTS009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YPAEB1YTS000"},"tree"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YPAEB1YTS00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YPAEB1YTS00C"},{"$holds":true,"$ref":"1M8YPAEB1YTS00D"}],"fn":{"$ref":"1M734SKYDXQ200Q"}},"id":"1M8YPAEB1YTS00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YPAEB1YTS000"},"file"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YPAEB1YTS00C","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YPAEB1YTS000"},"tree"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YPAEB1YTS00D","instance":["1M7Z0CEYH385000"]}
