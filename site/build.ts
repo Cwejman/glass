@@ -31,7 +31,6 @@ const started = [
   "engine/worker.ts",
   "stores/strata/browser.ts",
   "integrations/location/browser.ts",
-  "integrations/git/browser.ts",
   "stores/buffer/browser.ts",
   "runtime/worker.ts",
 ];

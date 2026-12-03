@@ -6,7 +6,9 @@
 //   head      the commit HEAD is at, and the branch checked out, if one is;
 //   branches  every local branch, by its name, pointing at its commit;
 //   commits   every commit reachable from a branch or from HEAD, by its sha: its message,
-//             author and moment, the commits it follows, and the paths it changed;
+//             author and moment, the commits it follows, and the files it changed; a
+//             file no longer in HEAD's tree is still answered by its path, as git keeps
+//             it, though nameless, as a name belongs to the tree that holds a thing;
 //   tree      the tree HEAD's commit records, all the way down, directories holding their
 //             entries by name, a file with its blob, its size and, where its bytes are
 //             text, its content;
@@ -53,7 +55,7 @@ const keys = new Set([
   "message",
   "author",
   "when",
-  "paths",
+  "files",
   "parents",
   "commit",
   "branch",
@@ -135,13 +137,27 @@ export async function gitStore(own: Store, folder: string): Promise<Store> {
       ...kept.get(ids.commits)!,
       body: { holds: history.map(({ sha }) => held(commitId(sha))) },
     });
-    for (const { sha, parents, author, when, message, paths } of history)
+    for (const { sha, parents, author, when, message, paths } of history) {
       holons.set(commitId(sha), {
         id: commitId(sha),
         instance: [types.commit],
         name: sha,
-        body: { message, author, when, parents: parents.map((each) => pointed(commitId(each))), paths },
+        body: {
+          message,
+          author,
+          when,
+          parents: parents.map((each) => pointed(commitId(each))),
+          files: paths.map((path) => pointed(pathId(path))),
+        },
       });
+      for (const path of paths)
+        if (!holons.has(pathId(path)))
+          holons.set(pathId(path), {
+            id: pathId(path),
+            instance: [types.file],
+            body: { path, says: "Not in HEAD's tree: changed by a commit, and gone since or never on this line." },
+          });
+    }
   }
 
   async function projectTree(state: State, holons: Map<string, Holon>) {
@@ -253,7 +269,7 @@ export async function gitStore(own: Store, folder: string): Promise<Store> {
   }
 
   // Whether a question reaches the history, beyond what the tree and the branches give.
-  const ofHistory = new Set(["message", "author", "when", "paths", "parents"]);
+  const ofHistory = new Set(["message", "author", "when", "files", "parents", "path"]);
   function asksTheHistory(question: Question, holons: ReadonlyMap<string, Holon>) {
     const beyond = (id: unknown) =>
       id === ids.commits ||

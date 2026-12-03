@@ -14,14 +14,12 @@
 // store's index is derived, and its store on disk catches it up from its history.
 //
 // It serves too the programs running on this machine that a page cannot run, as git is,
-// each over the wire on a WebSocket at wire/<name>, which a page mounts as it mounts any
-// store; a static host has none, and a page then mounts the program's store as kept.
+// each over the wire on a WebSocket at wire/<name>, until the engine runs them itself.
 
 import { join, normalize } from "node:path";
 import { folderStorage } from "../stores/strata/storage/folder.ts";
 import { nameOf } from "../stores/strata/storage/storage.ts";
-import { served } from "../wire/websocket.ts";
-import { serveObject } from "../wire/wire.ts";
+import { servingSockets } from "../wire/websocket.ts";
 
 type Hosting = {
   port: number;
@@ -33,9 +31,6 @@ type Hosting = {
 };
 
 const blobName = /^[0-9a-f]{64}$/;
-
-// A socket upgraded to reach a program, and its end of the wire once open.
-type Upgraded = Parameters<typeof served>[0] & { data: { program: object; end?: ReturnType<typeof served> } };
 
 export function host({ port, stores, programs = {}, site }: Hosting) {
   const headers = { "access-control-allow-origin": "*", "cache-control": "no-cache" };
@@ -51,9 +46,7 @@ export function host({ port, stores, programs = {}, site }: Hosting) {
     if (kind === "head" && name === undefined) {
       const file = Bun.file(join(within, "head"));
       const said = first === "index" ? headers : { ...headers, "x-glass-writes": "yes" };
-      return (await file.exists())
-        ? new Response(file, { headers: said })
-        : new Response("", { status: 404, headers: said });
+      return (await file.exists()) ? new Response(file, { headers: said }) : new Response("", { status: 404, headers: said });
     }
     if (kind === "blobs" && name && blobName.test(name)) {
       const file = Bun.file(join(within, "blobs", name));
@@ -73,15 +66,13 @@ export function host({ port, stores, programs = {}, site }: Hosting) {
     const history = folderStorage(folder);
     if (request.method === "PUT" && kind === "blobs" && name && blobName.test(name)) {
       const bytes = new Uint8Array(await request.arrayBuffer());
-      if ((await nameOf(bytes)) !== name)
-        return new Response("its bytes are not its name", { status: 400, headers });
+      if ((await nameOf(bytes)) !== name) return new Response("its bytes are not its name", { status: 400, headers });
       await history.put(bytes);
       return new Response(null, { status: 204, headers });
     }
     if (request.method === "POST" && kind === "head" && name === undefined) {
       const { from, to } = (await request.json()) as { from: string | null; to: string };
-      if (typeof to !== "string" || !blobName.test(to))
-        return new Response("no head", { status: 400, headers });
+      if (typeof to !== "string" || !blobName.test(to)) return new Response("no head", { status: 400, headers });
       return Response.json({ moved: await history.moveHead(from ?? null, to) }, { headers });
     }
     return null;
@@ -91,15 +82,7 @@ export function host({ port, stores, programs = {}, site }: Hosting) {
     port,
     hostname: "127.0.0.1",
 
-    // Each socket upgraded at wire/<name> serves that program until it closes.
-    websocket: {
-      open(socket: Upgraded) {
-        socket.data.end = served(socket);
-        serveObject(socket.data.end.channel, socket.data.program);
-      },
-      message: (socket: Upgraded, data: Uint8Array | string) => socket.data.end?.heard(data),
-      close: (socket: Upgraded) => socket.data.end?.ended(),
-    },
+    websocket: servingSockets,
 
     async fetch(request, server) {
       const path = normalize(decodeURIComponent(new URL(request.url).pathname));
@@ -107,9 +90,7 @@ export function host({ port, stores, programs = {}, site }: Hosting) {
 
       const [, first, name, ...rest] = path.split("/");
       if (first === "wire" && name && Object.hasOwn(programs, name) && !rest.length)
-        return server.upgrade(request, { data: { program: programs[name]! } })
-          ? undefined
-          : new Response("a program is reached by a WebSocket", { status: 400 });
+        return server.upgrade(request, { data: { object: programs[name]! } }) ? undefined : new Response("a program is reached by a WebSocket", { status: 400 });
       if (first === "strata" && name && Object.hasOwn(stores, name)) {
         const answer =
           request.method === "GET" || request.method === "HEAD"

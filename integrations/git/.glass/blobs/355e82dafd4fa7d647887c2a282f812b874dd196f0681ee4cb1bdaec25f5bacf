@@ -1,0 +1,26 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8W9XBCYQ1T009"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00A"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00B"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00C"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00D"},{"$holds":true,"$ref":"1M8W9XBCYQ1T002"},{"$holds":true,"$ref":"1M8XNDSGGK9800M"}],"dependencies":[{"$holds":true,"$ref":"1M8W9XBCYQ1T001"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8W9XBCYQ1T000","instance":["1M75HB35AC75002"],"name":"git"}
+{"body":{"says":"A commit git keeps, named by its sha."},"id":"1M8W9XBCYQ1T003","instance":[],"mould":{"author":{"says":"Who made it, as git names them: a name and an address.","shape":"string"},"files":{"holds":false,"says":"The files it changed, each the file holon of its path; a merge, what it brought into its first parent.","shape":{"list":"ref"}},"message":{"says":"What the commit says of itself.","shape":"string"},"parents":{"holds":false,"says":"The commits it follows, first the one it was made upon.","shape":{"list":"ref"}},"when":{"says":"When it was committed.","shape":"date"}},"name":"commit"}
+{"body":{"says":"A file, one holon through every version, its id derived from its path. In HEAD's tree it is named and held by its directory; a path a commit changed that HEAD's tree no longer holds is answered too, by its path, nameless and holding no content."},"id":"1M8W9XBCYQ1T006","instance":[],"mould":{"blob":{"optional":true,"says":"The hash git names its content by.","shape":"string"},"content":{"optional":true,"says":"Its content, where its bytes are text.","shape":"string"},"path":{"says":"Its path from the repository's top.","shape":"string"},"says":{"optional":true,"says":"Why it has no content: its bytes are not text, or it is a submodule.","shape":"string"},"size":{"optional":true,"says":"How many bytes it holds.","shape":"number"}},"name":"file"}
+{"body":{"body":{"$holds":true,"$ref":"1M8XNDSGGK98001"},"input":[{"$holds":true,"$ref":"1M8XNDSGGK98000"}],"says":"The commits that changed anything beneath a directory."},"id":"1M8WA0CN2A6K00K","instance":["1M6YD90YH1TJ000"],"name":"touching"}
+{"body":{},"id":"1M8XNDSGGK98000","instance":["1M7Z0CEYH385001"],"name":"directory"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNDSGGK98002"},{"$holds":true,"$ref":"1M8XNDSGGK98003"}],"fn":{"$ref":"1M734SKYDXQ2009"}},"id":"1M8XNDSGGK98001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8W9XBCYQ1T00B"},"holds"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XNDSGGK98002","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8XNDSGGK98005"},"input":[{"$holds":true,"$ref":"1M8XNDSGGK98004"}]},"id":"1M8XNDSGGK98003","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8XNDSGGK98004","instance":["1M7Z0CEYH385001"],"name":"c"}
+{"body":{"args":[0,{"$holds":true,"$ref":"1M8XNDSGGK98006"}],"fn":{"$ref":"1M734SKYDXQ200S"}},"id":"1M8XNDSGGK98005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNDSGGK98007"}],"fn":{"$ref":"1M734SKYDXQ200H"}},"id":"1M8XNDSGGK98006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNDSGGK98008"},{"$holds":true,"$ref":"1M8XNDSGGK98009"}],"fn":{"$ref":"1M734SKYDXQ2009"}},"id":"1M8XNDSGGK98007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XNDSGGK98004"},"files"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XNDSGGK98008","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8XNDSGGK9800B"},"input":[{"$holds":true,"$ref":"1M8XNDSGGK9800A"}]},"id":"1M8XNDSGGK98009","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8XNDSGGK9800A","instance":["1M7Z0CEYH385001"],"name":"f"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNDSGGK9800C"},{"$holds":true,"$ref":"1M8XNDSGGK9800J"}],"fn":{"$ref":"1M734SKYDXQ200R"}},"id":"1M8XNDSGGK9800B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNDSGGK9800D"},{"$holds":true,"$ref":"1M8XNDSGGK9800F"}],"fn":{"$ref":"1M734SKYDXQ200D"}},"id":"1M8XNDSGGK9800C","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNDSGGK9800E"},"/"],"fn":{"$ref":"1M8Q6XK3036M000"}},"id":"1M8XNDSGGK9800D","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XNDSGGK9800A"},"path"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XNDSGGK9800E","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNDSGGK9800G"}],"fn":{"$ref":"1M734SKYDXQ200H"}},"id":"1M8XNDSGGK9800F","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNDSGGK9800H"},"/"],"fn":{"$ref":"1M8Q6XK3036M000"}},"id":"1M8XNDSGGK9800G","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XNDSGGK98000"},"path"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XNDSGGK9800H","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNDSGGK9800K"},"/"],"fn":{"$ref":"1M8Q6XK3036M000"}},"id":"1M8XNDSGGK9800J","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XNDSGGK98000"},"path"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XNDSGGK9800K","instance":["1M7Z0CEYH385000"]}
+{"body":{"holds":[{"$holds":true,"$ref":"1M8WA0CHPQ9000A"},{"$holds":true,"$ref":"1M8WA0CKAZ88007"},{"$holds":true,"$ref":"1M8WA0CN2A6K00K"}],"says":"What derives from what git gives, written in glass's language."},"id":"1M8XNDSGGK9800M","instance":[],"name":"functions"}

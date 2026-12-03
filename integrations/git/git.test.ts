@@ -90,6 +90,18 @@ test("what a branch holds that main does not, and the commits touching a folder"
   expect(await ask("touching(@git:git/tree/notes) | size")).toBe(2);
 });
 
+test("a commit points at the files it changed; one gone from the tree is answered by its path", async () => {
+  const { top, run, commit } = await repository();
+  await run("rm", "-q", "notes/today.md");
+  await commit("Notes let go");
+  const ask = await fieldOver(top);
+
+  // The commit took the README changed and the loose file added beside the note let go.
+  expect(await ask("@git:git/head.commit.files | map(f => f.path)")).toEqual(["README.md", "loose.txt", "notes/today.md"]);
+  expect(await ask("@git:git/head.commit.files | map(f => f.name)")).toEqual(["README.md", "loose.txt", null]);
+  expect(await ask('changing([@git:git/tree/"README.md"]) | map(c => c.message)')).toEqual(["Notes let go", "The first"]);
+});
+
 test("the uncommitted changes, each named by the hash of its content on disk", async () => {
   const { top, run } = await repository();
   const ask = await fieldOver(top);

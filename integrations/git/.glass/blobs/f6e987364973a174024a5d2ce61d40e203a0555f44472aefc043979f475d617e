@@ -1,0 +1,12 @@
+whole
+{"body":{"holds":[{"$holds":true,"$ref":"1M8WA0CHPQ9000A"},{"$holds":true,"$ref":"1M8WA0CKAZ88007"},{"$holds":true,"$ref":"1M8WA0CN2A6K00K"},{"$holds":true,"$ref":"1M8XNF1YQDF9009"},{"$holds":true,"$ref":"1M8XNF213MHK009"}],"says":"What derives from what git gives, written in glass's language."},"id":"1M8XNDSGGK9800M","instance":[],"name":"functions"}
+{"body":{},"id":"1M8XNF213MHK000","instance":["1M7Z0CEYH385001"],"name":"files"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNF213MHK002"},{"$holds":true,"$ref":"1M8XNF213MHK003"}],"fn":{"$ref":"1M734SKYDXQ2009"}},"id":"1M8XNF213MHK001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8W9XBCYQ1T00B"},"holds"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XNF213MHK002","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8XNF213MHK005"},"input":[{"$holds":true,"$ref":"1M8XNF213MHK004"}]},"id":"1M8XNF213MHK003","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8XNF213MHK004","instance":["1M7Z0CEYH385001"],"name":"c"}
+{"body":{"args":[0,{"$holds":true,"$ref":"1M8XNF213MHK006"}],"fn":{"$ref":"1M734SKYDXQ200S"}},"id":"1M8XNF213MHK005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNF213MHK007"}],"fn":{"$ref":"1M734SKYDXQ200H"}},"id":"1M8XNF213MHK006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNF213MHK008"},{"$ref":"1M8XNF213MHK000"}],"fn":{"$ref":"1M6YD90YH1TJ00G"}},"id":"1M8XNF213MHK007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XNF213MHK004"},"files"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XNF213MHK008","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8XNF213MHK001"},"input":[{"$holds":true,"$ref":"1M8XNF213MHK000"}],"says":"The commits whose files meet the files given."},"id":"1M8XNF213MHK009","instance":["1M6YD90YH1TJ000"],"name":"changing"}

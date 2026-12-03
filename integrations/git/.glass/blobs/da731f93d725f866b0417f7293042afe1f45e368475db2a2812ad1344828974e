@@ -1,0 +1,12 @@
+whole
+{"body":{"holds":[{"$holds":true,"$ref":"1M8WA0CHPQ9000A"},{"$holds":true,"$ref":"1M8WA0CKAZ88007"},{"$holds":true,"$ref":"1M8WA0CN2A6K00K"},{"$holds":true,"$ref":"1M8XNF1YQDF9009"}],"says":"What derives from what git gives, written in glass's language."},"id":"1M8XNDSGGK9800M","instance":[],"name":"functions"}
+{"body":{},"id":"1M8XNF1YQDF9000","instance":["1M7Z0CEYH385001"],"name":"directory"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNF1YQDF9002"},{"$holds":true,"$ref":"1M8XNF1YQDF9006"}],"fn":{"$ref":"1M734SKYDXQ2008"}},"id":"1M8XNF1YQDF9001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$ref":"1M8XNF1YQDF9000"}],{"$holds":true,"$ref":"1M8XNF1YQDF9003"}],"fn":{"$ref":"1M734SKYDXQ2007"}},"id":"1M8XNF1YQDF9002","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8XNF1YQDF9005"},"input":[{"$holds":true,"$ref":"1M8XNF1YQDF9004"}]},"id":"1M8XNF1YQDF9003","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8XNF1YQDF9004","instance":["1M7Z0CEYH385001"],"name":"d"}
+{"body":{"args":[{"$ref":"1M8XNF1YQDF9004"},"entries"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XNF1YQDF9005","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8XNF1YQDF9008"},"input":[{"$holds":true,"$ref":"1M8XNF1YQDF9007"}]},"id":"1M8XNF1YQDF9006","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8XNF1YQDF9007","instance":["1M7Z0CEYH385001"],"name":"e"}
+{"body":{"args":[{"$ref":"1M8XNF1YQDF9007"},"to"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8XNF1YQDF9008","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8XNF1YQDF9001"},"input":[{"$holds":true,"$ref":"1M8XNF1YQDF9000"}],"says":"What a directory holds all the way down: its files and directories, as HEAD's tree holds them."},"id":"1M8XNF1YQDF9009","instance":["1M6YD90YH1TJ000"],"name":"beneath"}

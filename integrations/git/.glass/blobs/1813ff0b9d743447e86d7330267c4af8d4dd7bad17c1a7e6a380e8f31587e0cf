@@ -1,0 +1,5 @@
+whole
+{"body":{"body":{"$holds":true,"$ref":"1M8XNF236EGC001"},"input":[{"$holds":true,"$ref":"1M8XNF236EGC000"}],"says":"The commits that changed anything beneath a directory, as HEAD's tree holds it; a file gone from the tree is not beneath it."},"id":"1M8WA0CN2A6K00K","instance":["1M6YD90YH1TJ000"],"name":"touching"}
+{"body":{},"id":"1M8XNF236EGC000","instance":["1M7Z0CEYH385001"],"name":"directory"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8XNF236EGC002"}],"fn":{"$ref":"1M8XNF213MHK009"}},"id":"1M8XNF236EGC001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XNF236EGC000"}],"fn":{"$ref":"1M8XNF1YQDF9009"}},"id":"1M8XNF236EGC002","instance":["1M7Z0CEYH385000"]}

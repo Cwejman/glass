@@ -6,26 +6,18 @@ import { sameThread, workers } from "../runtime/runtime.ts";
 import { thing } from "./fixtures/thing.ts";
 import { portChannel } from "./port.ts";
 import { connect, host } from "./socket.ts";
-import { served, webSocketChannel } from "./websocket.ts";
+import { servingSockets, webSocketChannel } from "./websocket.ts";
 import { anotherConnectionTo, disconnect, disconnected, objectServedOn, serveObject } from "./wire.ts";
 
 type Thing = ReturnType<typeof thing>;
-type Socket = Parameters<typeof served>[0] & { data: { end?: ReturnType<typeof served> } };
 
 // A thing served on a WebSocket by a host, and its proxy reached by the socket's URL.
 function overWebSocket() {
   const it = thing();
   const server = Bun.serve({
     port: 0,
-    fetch: (request, server) => (server.upgrade(request, { data: {} }) ? undefined : new Response("no")),
-    websocket: {
-      open(socket: Socket) {
-        socket.data.end = served(socket);
-        serveObject(socket.data.end.channel, it);
-      },
-      message: (socket: Socket, data: Uint8Array | string) => socket.data.end?.heard(data),
-      close: (socket: Socket) => socket.data.end?.ended(),
-    },
+    fetch: (request, server) => (server.upgrade(request, { data: { object: it } }) ? undefined : new Response("no")),
+    websocket: servingSockets,
   });
   afterAll(() => server.stop(true));
   return objectServedOn<Thing>(webSocketChannel(`ws://127.0.0.1:${server.port}/`));

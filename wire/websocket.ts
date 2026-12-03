@@ -8,7 +8,7 @@
 // (wire.ts); a connection the host accepted cannot be handed on.
 
 import { frame, unframe } from "./frames.ts";
-import type { Channel, Message } from "./wire.ts";
+import { serveObject, type Channel, type Message } from "./wire.ts";
 
 export function webSocketChannel(url: string): Channel {
   const socket = new WebSocket(url);
@@ -95,3 +95,15 @@ export function served(socket: Accepted) {
     ended: end,
   };
 }
+
+// What a host on Bun.serve gives as its websocket: each socket, upgraded with the object
+// it is to serve as its data, serves it until it closes.
+type Upgraded = Accepted & { data: { object: object; end?: ReturnType<typeof served> } };
+export const servingSockets = {
+  open(socket: Upgraded) {
+    socket.data.end = served(socket);
+    serveObject(socket.data.end.channel, socket.data.object);
+  },
+  message: (socket: Upgraded, data: Uint8Array | string) => socket.data.end?.heard(data),
+  close: (socket: Upgraded) => socket.data.end?.ended(),
+};

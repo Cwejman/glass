@@ -10,14 +10,14 @@
 // host on this machine does, each move is sent to it too, so an edit lands in the store on
 // disk (stores/strata/storage/browser.ts). The home is the reader's own, kept only in this
 // browser. The location, the chassis's own store, what it catches, and the site's reading are
-// written to too, the last two kept only while the page is open. Git is read where the
-// machine serving the page runs it, and kept elsewhere (integrations/git/browser.ts).
+// written to too, the last two kept only while the page is open.
 
 import type { Engine } from "../engine/engine.ts";
 import { started } from "../renderers/dom/start.ts";
 import { dom } from "../renderers/dom/surface.ts";
 import { sameThread, workers } from "../runtime/runtime.ts";
 import { portChannel } from "../wire/port.ts";
+import { webSocketChannel } from "../wire/websocket.ts";
 import { objectServedOn, serveObject } from "../wire/wire.ts";
 import type { Store } from "../stores/store.ts";
 
@@ -27,7 +27,6 @@ const page = document.getElementById("glass")!;
 const engineCode = new URL("../engine/browser.ts", import.meta.url);
 const strataCode = new URL("../stores/strata/browser.ts", import.meta.url);
 const locationCode = new URL("../integrations/location/browser.ts", import.meta.url);
-const gitCode = new URL("../integrations/git/browser.ts", import.meta.url);
 const bufferCode = new URL("../stores/buffer/browser.ts", import.meta.url);
 
 // Each kept whole: once opened, what it holds is fetched in the background, its index first
@@ -54,7 +53,11 @@ try {
   for (const name of ["glass", "components", "site", "wiki", "author", "paper", "paper-readings", "airlock"])
     await mount(name, await runtime.run<Store>(strataCode, published(name)));
   await mount("home", await runtime.run<Store>(strataCode, { folder: "home" }));
-  await mount("git", await sameThread().run<Store>(gitCode));
+  // Git, where the machine serving the page runs it, reached over the wire; where nothing
+  // answers, as on a host serving only files, its store as kept. Until the engine runs it.
+  const git = objectServedOn<Store>(webSocketChannel(`${location.origin.replace(/^http/, "ws")}/wire/git`));
+  const answers = await git.subscribe(() => {}).then((stop) => (stop(), true), () => false);
+  await mount("git", answers ? git : await runtime.run<Store>(strataCode, published("git")));
   // The location takes every path of the origin, as a single-page app: the site serves
   // this page at each.
   await mount("location", served(await sameThread().run<Store>(locationCode, { scope: "origin" })));
