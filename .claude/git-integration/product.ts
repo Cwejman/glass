@@ -105,6 +105,10 @@ await define(
    ], {each: [{grow: 1}, {grow: 1}]})`,
   { component: "commit" },
 );
+if (process.argv[2] === "sorted") {
+  await define("sorted", "A tree's entries as a reader looks for them: its directories first, then its files, each in git's order.", `(entries) => concat(filter(entries, e => e.tree), filter(entries, e => if(e.tree, false, true)))`);
+  await define("entry", "A tree's entry for a tree: its name, its icon where it is a file, the entries it holds where it is a directory, directories first, and what pressing it selects, the file or the directory's tree.", `(e) => {label: e.name, icon: if(e.file, icon(e.name), null), holds: if(e.tree, sorted(get(e.tree, "entries")), null), value: else(e.file, e.tree)}`);
+}
 if (process.argv[2] !== "commit") await define(
   "File",
   "A file: its code, as the commit chosen in the workbench left it or as it stands, and its history, pressing a version choosing its commit.",
@@ -122,7 +126,7 @@ if (process.argv[2] !== "commit") await define(
        Pane("Branches", Tree(@git:git/branches.holds, branchNode, ${wb}.branches), join([size(@git:git/branches.holds), " branches"], "")),
        Pane("Commits", Tree(take(ancestors(get(${branchOr}, "commit")), 200), commitNode, ${wb}.commits), else(${wb}.branches.selected.name, @git:git/head.branch.name))
      ], {each: [{grow: 1}, {grow: 2}]}),
-     Pane("Files", Tree(get(get(${commitShown}, "tree"), "entries"), entry, ${wb}.files), short(get(${commitShown}, "name"))),
+     Pane("Files", Tree(sorted(get(get(${commitShown}, "tree"), "entries")), entry, ${wb}.files), short(get(${commitShown}, "name"))),
      else(${wb}.files.selected, ${commitShown})
    ], @glass:interface/row, {each: [{fixed: 340}, {fixed: 270}, {grow: 1}]})`,
   { component: "repository" },

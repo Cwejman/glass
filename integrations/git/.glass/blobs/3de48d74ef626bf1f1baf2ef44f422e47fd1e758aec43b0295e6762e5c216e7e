@@ -1,0 +1,14 @@
+whole
+{"body":{"holds":[{"$holds":true,"$ref":"1M8WA0CHPQ9000A"},{"$holds":true,"$ref":"1M8WA0CKAZ88007"},{"$holds":true,"$ref":"1M8WA0CN2A6K00K"},{"$holds":true,"$ref":"1M8XNF1YQDF9009"},{"$holds":true,"$ref":"1M8XNF213MHK009"},{"$holds":true,"$ref":"1M8XY7MBF8WV00D"},{"$holds":true,"$ref":"1M8XY7MDS0GD002"},{"$holds":true,"$ref":"1M8XY7MFZZ2G008"},{"$holds":true,"$ref":"1M8XY7MHQP3G008"},{"$holds":true,"$ref":"1M8Y08ENYCBZ004"},{"$holds":true,"$ref":"1M8Y08F0F6GH004"},{"$holds":true,"$ref":"1M8YN5MZ10DZ00B"}],"says":"What derives from what git gives, written in glass's language."},"id":"1M8XNDSGGK9800M","instance":[],"name":"functions"}
+{"body":{},"id":"1M8YN5MZ10DZ000","instance":["1M7Z0CEYH385001"],"name":"entries"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5MZ10DZ002"},{"$holds":true,"$ref":"1M8YN5MZ10DZ006"}],"fn":{"$ref":"1M734SKYDXQ200M"}},"id":"1M8YN5MZ10DZ001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YN5MZ10DZ000"},{"$holds":true,"$ref":"1M8YN5MZ10DZ003"}],"fn":{"$ref":"1M734SKYDXQ2009"}},"id":"1M8YN5MZ10DZ002","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8YN5MZ10DZ005"},"input":[{"$holds":true,"$ref":"1M8YN5MZ10DZ004"}]},"id":"1M8YN5MZ10DZ003","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8YN5MZ10DZ004","instance":["1M7Z0CEYH385001"],"name":"e"}
+{"body":{"args":[{"$ref":"1M8YN5MZ10DZ004"},"tree"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5MZ10DZ005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YN5MZ10DZ000"},{"$holds":true,"$ref":"1M8YN5MZ10DZ007"}],"fn":{"$ref":"1M734SKYDXQ2009"}},"id":"1M8YN5MZ10DZ006","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8YN5MZ10DZ009"},"input":[{"$holds":true,"$ref":"1M8YN5MZ10DZ008"}]},"id":"1M8YN5MZ10DZ007","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8YN5MZ10DZ008","instance":["1M7Z0CEYH385001"],"name":"e"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5MZ10DZ00A"},false,true],"fn":{"$ref":"1M734SKYDXQ200Z"}},"id":"1M8YN5MZ10DZ009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YN5MZ10DZ008"},"tree"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5MZ10DZ00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8YN5MZ10DZ001"},"input":[{"$holds":true,"$ref":"1M8YN5MZ10DZ000"}],"says":"A tree's entries as a reader looks for them: its directories first, then its files, each in git's order."},"id":"1M8YN5MZ10DZ00B","instance":["1M6YD90YH1TJ000"],"name":"sorted"}

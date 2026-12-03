@@ -1,0 +1,41 @@
+whole
+{"body":{"body":{"$holds":true,"$ref":"1M8YN5N6X213000"},"input":[{"$holds":true,"$ref":"1M8XY8AKY3VP00Y"}],"says":"A file: its code, as the commit chosen in the workbench left it or as it stands, and its history, pressing a version choosing its commit."},"id":"1M8XY8AKY3VP01T","instance":["1M6YD90YH1TJ003"],"name":"File"}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8YN5N6X213001"},{"$holds":true,"$ref":"1M8YN5N6X213010"}],{"each":[{"grow":3},{"grow":1}]}],"fn":{"$ref":"1M6YD90YH1TJ00V"}},"id":"1M8YN5N6X213000","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X213002"},{"$holds":true,"$ref":"1M8YN5N6X213003"},{"$holds":true,"$ref":"1M8YN5N6X21300R"}],"fn":{"$ref":"1M8Y08ED56GE000"}},"id":"1M8YN5N6X213001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY8AKY3VP00Y"},"path"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X213002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X213004"},{"$holds":true,"$ref":"1M8YN5N6X21300N"}],"fn":{"$ref":"1M8XY5M3JWYA006"}},"id":"1M8YN5N6X213003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X213005"},{"$holds":true,"$ref":"1M8YN5N6X213007"},{"$holds":true,"$ref":"1M8YN5N6X21300M"}],"fn":{"$ref":"1M734SKYDXQ200Z"}},"id":"1M8YN5N6X213004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X213006"},"selected"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X213005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY7BDMKMK002"},"commits"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X213006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X213008"},"content"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X213007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X213009"},"body"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X213008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X21300A"}],"fn":{"$ref":"1M734SKYDXQ200F"}},"id":"1M8YN5N6X213009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X21300B"},{"$holds":true,"$ref":"1M8YN5N6X21300C"}],"fn":{"$ref":"1M734SKYDXQ2009"}},"id":"1M8YN5N6X21300A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY8AKY3VP00Y"}],"fn":{"$ref":"1M8XXVBH8P2V001"}},"id":"1M8YN5N6X21300B","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8YN5N6X21300E"},"input":[{"$holds":true,"$ref":"1M8YN5N6X21300D"}]},"id":"1M8YN5N6X21300C","instance":["1M6YD90YH1TJ000"]}
+{"body":{},"id":"1M8YN5N6X21300D","instance":["1M7Z0CEYH385001"],"name":"v"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X21300F"},{"$holds":true,"$ref":"1M8YN5N6X21300J"}],"fn":{"$ref":"1M734SKYDXQ200J"}},"id":"1M8YN5N6X21300E","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X21300G"}],"fn":{"$ref":"1M8WA0CHPQ9000A"}},"id":"1M8YN5N6X21300F","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X21300H"},"selected"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X21300G","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY7BDMKMK002"},"commits"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X21300H","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X21300K"},"commit"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X21300J","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8YN5N6X21300D"},"body"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X21300K","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY8AKY3VP00Y"},"content"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X21300M","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X21300P"}],"fn":{"$ref":"1M734SKYDXQ200G"}},"id":"1M8YN5N6X21300N","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X21300Q"},"."],"fn":{"$ref":"1M8Q6XK3036M000"}},"id":"1M8YN5N6X21300P","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY8AKY3VP00Y"},"path"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X21300Q","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X21300S"},{"$holds":true,"$ref":"1M8YN5N6X21300V"},"as it stands"],"fn":{"$ref":"1M734SKYDXQ200Z"}},"id":"1M8YN5N6X21300R","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X21300T"},"selected"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X21300S","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY7BDMKMK002"},"commits"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X21300T","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[["as at",{"$holds":true,"$ref":"1M8YN5N6X21300W"}]," "],"fn":{"$ref":"1M734SKYDXQ200W"}},"id":"1M8YN5N6X21300V","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X21300X"}],"fn":{"$ref":"1M8Y08ENYCBZ004"}},"id":"1M8YN5N6X21300W","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X21300Y"},"name"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X21300X","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X21300Z"},"selected"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X21300Y","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY7BDMKMK002"},"commits"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X21300Z","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":["History",{"$holds":true,"$ref":"1M8YN5N6X213011"},{"$holds":true,"$ref":"1M8YN5N6X213014"}],"fn":{"$ref":"1M8Y08ED56GE000"}},"id":"1M8YN5N6X213010","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X213012"},{"$ref":"1M8XY7MHQP3G008"},{"$holds":true,"$ref":"1M8YN5N6X213013"}],"fn":{"$ref":"1M8XY5M3JWYA000"}},"id":"1M8YN5N6X213011","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY8AKY3VP00Y"}],"fn":{"$ref":"1M8XXVBH8P2V001"}},"id":"1M8YN5N6X213012","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY7BDMKMK002"},"commits"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8YN5N6X213013","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8YN5N6X213015"}," versions"],""],"fn":{"$ref":"1M734SKYDXQ200W"}},"id":"1M8YN5N6X213014","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8YN5N6X213016"}],"fn":{"$ref":"1M734SKYDXQ200H"}},"id":"1M8YN5N6X213015","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY8AKY3VP00Y"}],"fn":{"$ref":"1M8XXVBH8P2V001"}},"id":"1M8YN5N6X213016","instance":["1M7Z0CEYH385000"]}

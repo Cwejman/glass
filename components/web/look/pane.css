@@ -81,3 +81,15 @@
 .pane > .within > .value {
   padding: var(--s2) var(--s3);
 }
+
+/* Within a pane, a value reads at the pane's size: its keys and its long texts small. */
+.pane .value {
+  font-size: var(--size-small);
+}
+.pane .value pre.text {
+  font-size: var(--size-small);
+  line-height: 1.55;
+}
+.pane .value .key {
+  font-size: var(--size-small);
+}
