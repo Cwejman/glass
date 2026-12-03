@@ -1,0 +1,7 @@
+whole
+{"body":{"holds":[{"$holds":true,"$ref":"1M8WA0CHPQ9000A"},{"$holds":true,"$ref":"1M8WA0CKAZ88007"},{"$holds":true,"$ref":"1M8WA0CN2A6K00K"},{"$holds":true,"$ref":"1M8XNF1YQDF9009"},{"$holds":true,"$ref":"1M8XNF213MHK009"},{"$holds":true,"$ref":"1M8XY7MBF8WV00D"},{"$holds":true,"$ref":"1M8XY7MDS0GD002"},{"$holds":true,"$ref":"1M8XY7MFZZ2G008"},{"$holds":true,"$ref":"1M8XY7MHQP3G008"},{"$holds":true,"$ref":"1M8Y08ENYCBZ004"}],"says":"What derives from what git gives, written in glass's language."},"id":"1M8XNDSGGK9800M","instance":[],"name":"functions"}
+{"body":{},"id":"1M8Y08ENYCBZ000","instance":["1M7Z0CEYH385001"],"name":"sha"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08ENYCBZ002"},""],"fn":{"$ref":"1M734SKYDXQ200W"}},"id":"1M8Y08ENYCBZ001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08ENYCBZ003"},7],"fn":{"$ref":"1M734SKYDXQ200D"}},"id":"1M8Y08ENYCBZ002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08ENYCBZ000"},""],"fn":{"$ref":"1M8Q6XK3036M000"}},"id":"1M8Y08ENYCBZ003","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8Y08ENYCBZ001"},"input":[{"$holds":true,"$ref":"1M8Y08ENYCBZ000"}],"says":"A commit's short name: the first seven characters of its sha."},"id":"1M8Y08ENYCBZ004","instance":["1M6YD90YH1TJ000"],"name":"short"}

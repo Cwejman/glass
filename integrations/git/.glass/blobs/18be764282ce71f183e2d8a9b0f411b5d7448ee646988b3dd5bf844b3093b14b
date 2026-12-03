@@ -1,0 +1,7 @@
+whole
+{"body":{"holds":[{"$holds":true,"$ref":"1M8WA0CHPQ9000A"},{"$holds":true,"$ref":"1M8WA0CKAZ88007"},{"$holds":true,"$ref":"1M8WA0CN2A6K00K"},{"$holds":true,"$ref":"1M8XNF1YQDF9009"},{"$holds":true,"$ref":"1M8XNF213MHK009"},{"$holds":true,"$ref":"1M8XY7MBF8WV00D"},{"$holds":true,"$ref":"1M8XY7MDS0GD002"},{"$holds":true,"$ref":"1M8XY7MFZZ2G008"},{"$holds":true,"$ref":"1M8XY7MHQP3G008"},{"$holds":true,"$ref":"1M8Y08ENYCBZ004"},{"$holds":true,"$ref":"1M8Y08F0F6GH004"}],"says":"What derives from what git gives, written in glass's language."},"id":"1M8XNDSGGK9800M","instance":[],"name":"functions"}
+{"body":{},"id":"1M8Y08F0F6GH000","instance":["1M7Z0CEYH385001"],"name":"f"}
+{"body":{"args":[{"$ref":"1M8Y08F0F6GH000"},"path"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08F0F6GH001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08F0F6GH003"}],"fn":{"$ref":"1M8XY5M5S40000B"}},"id":"1M8Y08F0F6GH002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08F0F6GH000"},"path"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08F0F6GH003","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"icon":{"$holds":true,"$ref":"1M8Y08F0F6GH002"},"label":{"$holds":true,"$ref":"1M8Y08F0F6GH001"}},"input":[{"$holds":true,"$ref":"1M8Y08F0F6GH000"}],"says":"A file for a tree: its path, and its icon."},"id":"1M8Y08F0F6GH004","instance":["1M6YD90YH1TJ000"],"name":"fileNode"}

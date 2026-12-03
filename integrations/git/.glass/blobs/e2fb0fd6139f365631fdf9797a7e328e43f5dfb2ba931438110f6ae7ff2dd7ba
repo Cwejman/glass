@@ -1,0 +1,16 @@
+whole
+{"body":{"body":{"icon":{"$holds":true,"$ref":"1M8Y08EVAQNB004"},"label":{"$holds":true,"$ref":"1M8Y08EVAQNB001"},"note":{"$holds":true,"$ref":"1M8Y08EVAQNB008"}},"input":[{"$holds":true,"$ref":"1M8Y08EVAQNB000"}],"says":"A commit for a tree: the first line of its message, noted by its short name and day."},"id":"1M8XY7MFZZ2G008","instance":["1M6YD90YH1TJ000"],"name":"commitNode"}
+{"body":{},"id":"1M8Y08EVAQNB000","instance":["1M7Z0CEYH385001"],"name":"c"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EVAQNB002"}],"fn":{"$ref":"1M734SKYDXQ200F"}},"id":"1M8Y08EVAQNB001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EVAQNB003"},"\n"],"fn":{"$ref":"1M8Q6XK3036M000"}},"id":"1M8Y08EVAQNB002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08EVAQNB000"},"message"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EVAQNB003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EVAQNB005"},{"glyph":"MRG","hue":290},null],"fn":{"$ref":"1M734SKYDXQ200Z"}},"id":"1M8Y08EVAQNB004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[1,{"$holds":true,"$ref":"1M8Y08EVAQNB006"}],"fn":{"$ref":"1M734SKYDXQ200S"}},"id":"1M8Y08EVAQNB005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EVAQNB007"}],"fn":{"$ref":"1M734SKYDXQ200H"}},"id":"1M8Y08EVAQNB006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08EVAQNB000"},"parents"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EVAQNB007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8Y08EVAQNB009"},{"$holds":true,"$ref":"1M8Y08EVAQNB00B"}]," "],"fn":{"$ref":"1M734SKYDXQ200W"}},"id":"1M8Y08EVAQNB008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EVAQNB00A"}],"fn":{"$ref":"1M8Y08ENYCBZ004"}},"id":"1M8Y08EVAQNB009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08EVAQNB000"},"name"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EVAQNB00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EVAQNB00C"}],"fn":{"$ref":"1M734SKYDXQ200F"}},"id":"1M8Y08EVAQNB00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EVAQNB00D"},"T"],"fn":{"$ref":"1M8Q6XK3036M000"}},"id":"1M8Y08EVAQNB00C","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08EVAQNB000"},"when"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EVAQNB00D","instance":["1M7Z0CEYH385000"]}

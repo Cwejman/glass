@@ -41,11 +41,11 @@ const said = {
 
 test("a tree shows its roots, and what an open node holds beneath it, indented", () => {
   const closed = tree([[ref("a")], ref("resolve"), { open: {} }], io(said).io) as HTMLElement;
-  expect([...closed.querySelectorAll(".node")].map((n) => n.textContent)).toEqual(["▸src"]);
+  expect([...closed.querySelectorAll(".node")].map((n) => n.textContent)).toEqual(["›src"]);
 
   const opened = tree([[ref("a")], ref("resolve"), { open: { a: true } }], io(said).io) as HTMLElement;
   const nodes = [...opened.querySelectorAll<HTMLElement>(".node")];
-  expect(nodes.map((n) => n.textContent)).toEqual(["▾src", "TSone.ts", "two.md"]);
+  expect(nodes.map((n) => n.textContent)).toEqual(["›src", "TSone.ts", "two.md"]);
   expect(nodes[0]!.getAttribute("aria-expanded")).toBe("true");
   expect(nodes[1]!.getAttribute("style")).toContain("--depth: 1");
 });
@@ -57,6 +57,16 @@ test("pressing a node holding others proposes it open; pressing any other propos
   src!.click();
   one!.click();
   expect(proposed).toEqual([{ open: { a: false } }, { open: { a: true }, selected: ref("b") }]);
+});
+
+test("pressed again, what is selected is let go", () => {
+  const { io: given, proposed } = io(said);
+  const drawn = tree(
+    [[ref("a")], ref("resolve"), { open: { a: true }, selected: ref("b") }],
+    given,
+  ) as HTMLElement;
+  [...drawn.querySelectorAll<HTMLElement>(".node")][1]!.click();
+  expect(proposed).toEqual([{ open: { a: true }, selected: null }]);
 });
 
 test("the node selected is marked so", () => {

@@ -52,8 +52,3 @@
   padding: var(--s2) var(--s4);
   color: var(--quiet);
 }
-
-/* Code within a row of others scrolls within itself, as a pane does. */
-.list.row.sized .code {
-  max-height: calc(100vh - 16rem);
-}

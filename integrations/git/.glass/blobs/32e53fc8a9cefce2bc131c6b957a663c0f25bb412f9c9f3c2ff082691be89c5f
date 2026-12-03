@@ -1,0 +1,20 @@
+whole
+{"body":{"body":{"label":{"$holds":true,"$ref":"1M8Y08EY39T2001"},"note":{"$holds":true,"$ref":"1M8Y08EY39T2006"},"value":{"$holds":true,"$ref":"1M8Y08EY39T200G"}},"input":[{"$holds":true,"$ref":"1M8Y08EY39T2000"}],"says":"A file's version for a tree: the first line of the message of the commit that left it, noted by its short name and day, pressing it choosing that commit."},"id":"1M8XY7MHQP3G008","instance":["1M6YD90YH1TJ000"],"name":"versionNode"}
+{"body":{},"id":"1M8Y08EY39T2000","instance":["1M7Z0CEYH385001"],"name":"v"}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EY39T2002"}],"fn":{"$ref":"1M734SKYDXQ200F"}},"id":"1M8Y08EY39T2001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EY39T2003"},"\n"],"fn":{"$ref":"1M8Q6XK3036M000"}},"id":"1M8Y08EY39T2002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EY39T2004"},"message"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EY39T2003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EY39T2005"},"commit"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EY39T2004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08EY39T2000"},"body"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EY39T2005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8Y08EY39T2007"},{"$holds":true,"$ref":"1M8Y08EY39T200B"}]," "],"fn":{"$ref":"1M734SKYDXQ200W"}},"id":"1M8Y08EY39T2006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EY39T2008"}],"fn":{"$ref":"1M8Y08ENYCBZ004"}},"id":"1M8Y08EY39T2007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EY39T2009"},"name"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EY39T2008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EY39T200A"},"commit"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EY39T2009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08EY39T2000"},"body"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EY39T200A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EY39T200C"}],"fn":{"$ref":"1M734SKYDXQ200F"}},"id":"1M8Y08EY39T200B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EY39T200D"},"T"],"fn":{"$ref":"1M8Q6XK3036M000"}},"id":"1M8Y08EY39T200C","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EY39T200E"},"when"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EY39T200D","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EY39T200F"},"commit"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EY39T200E","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08EY39T2000"},"body"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EY39T200F","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08EY39T200H"},"commit"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EY39T200G","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08EY39T2000"},"body"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08EY39T200H","instance":["1M7Z0CEYH385000"]}

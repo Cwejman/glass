@@ -55,7 +55,9 @@ export const tree: Realization = ([roots = null, resolve = null, state = null, t
   const press = (row: Row) => {
     if (row.holds) return toggle(row);
     const value = row.said.value ?? row.node;
-    if (isRef(value)) void io.propose({ ...held, selected: value });
+    if (!isRef(value)) return;
+    // Pressed again, what is selected is let go.
+    void io.propose({ ...held, selected: value.$ref === chosen ? null : value });
   };
 
   // The keys move a focus held by the browser, among the rows shown.
@@ -71,6 +73,7 @@ export const tree: Realization = ([roots = null, resolve = null, state = null, t
     else if (event.key === "ArrowLeft" && row) {
       for (let i = at - 1; i >= 0; i--) if (shown[i]!.depth < row.depth) return void focus(i);
     } else if ((event.key === "Enter" || event.key === " ") && row) press(row);
+    else if (event.key === "Escape" && chosen) void io.propose({ ...held, selected: null });
     else return;
     event.preventDefault();
   };
@@ -88,27 +91,28 @@ export const tree: Realization = ([roots = null, resolve = null, state = null, t
         return (
           <button
             type="button"
-            class={["node", row.key === chosen && "selected", row.holds && "holding"]
+            class={["node", row.key === chosen && "selected", row.holds && "holding", isOpen && "open"]
               .filter(Boolean)
               .join(" ")}
             role="treeitem"
             aria-expanded={isOpen}
             aria-selected={row.key === chosen}
             data-key={row.key}
+            title={[label(row), typeof row.said.note === "string" ? row.said.note : ""]
+              .filter(Boolean)
+              .join(" · ")}
             style={`--depth: ${row.depth}`}
             onClick={() => press(row)}
           >
-            <span class="turn">{row.holds ? (isOpen ? "▾" : "▸") : ""}</span>
+            <span class="turn" aria-hidden="true">
+              {row.holds ? "›" : ""}
+            </span>
             {icon ? (
               <span class="icon" style={typeof icon.hue === "number" ? `--hue: ${icon.hue}` : undefined}>
                 {typeof icon.glyph === "string" ? icon.glyph : ""}
               </span>
-            ) : (
-              <span class="icon none" />
-            )}
-            <span class="label">
-              {typeof row.said.label === "string" ? row.said.label : labelOf(row.node)}
-            </span>
+            ) : null}
+            <span class="label">{label(row)}</span>
             {typeof row.said.note === "string" && <span class="note">{row.said.note}</span>}
           </button>
         );
@@ -125,6 +129,7 @@ function functionOf(given: Value): Value | null {
   return isRef(given) ? given : null;
 }
 
+const label = (row: Row) => (typeof row.said.label === "string" ? row.said.label : labelOf(row.node));
 const labelOf = (node: Value) =>
   typeof node === "string" ? node : isRef(node) ? `@${node.$ref}` : JSON.stringify(node);
 

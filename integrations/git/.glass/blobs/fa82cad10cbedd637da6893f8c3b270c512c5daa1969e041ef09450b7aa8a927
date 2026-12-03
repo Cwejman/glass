@@ -1,0 +1,17 @@
+whole
+{"body":{"contents":[{"$holds":true,"$ref":"1M8XY7M89K7S001"},{"$holds":true,"$ref":"1M8W9XBCYQ1T009"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00A"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00B"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00C"},{"$holds":true,"$ref":"1M8W9XBCYQ1T00D"},{"$holds":true,"$ref":"1M8W9XBCYQ1T002"},{"$holds":true,"$ref":"1M8XNDSGGK9800M"},{"$holds":true,"$ref":"1M8XY8AKY3VP00X"},{"$holds":true,"$ref":"1M8XY8AKY3VP01T"},{"$holds":true,"$ref":"1M8Y08F332JY00E"}],"dependencies":[{"$holds":true,"$ref":"1M8W9XBCYQ1T001"},{"$holds":true,"$ref":"1M8XY7M89K7S002"},{"$holds":true,"$ref":"1M8XY7M89K7S003"}],"shape":{"$ref":"1M75HB35AC75003"}},"id":"1M8W9XBCYQ1T000","instance":["1M75HB35AC75002"],"name":"git"}
+{"body":{},"id":"1M8Y08F332JY000","instance":["1M8W9XBCYQ1T003"],"name":"commit"}
+{"body":{"args":[[{"by":{"$holds":true,"$ref":"1M8Y08F332JY003"},"follows":{"$holds":true,"$ref":"1M8Y08F332JY006"},"says":{"$holds":true,"$ref":"1M8Y08F332JY002"},"sha":{"$holds":true,"$ref":"1M8Y08F332JY005"},"when":{"$holds":true,"$ref":"1M8Y08F332JY004"}},{"$holds":true,"$ref":"1M8Y08F332JY007"}],{"each":[{"fit":true},{"grow":1}]}],"fn":{"$ref":"1M6YD90YH1TJ00V"}},"id":"1M8Y08F332JY001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08F332JY000"},"message"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08F332JY002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08F332JY000"},"author"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08F332JY003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08F332JY000"},"when"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08F332JY004","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08F332JY000"},"name"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08F332JY005","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08F332JY000"},"parents"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08F332JY006","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":["Files changed",{"$holds":true,"$ref":"1M8Y08F332JY008"},{"$holds":true,"$ref":"1M8Y08F332JY00B"}],"fn":{"$ref":"1M8Y08ED56GE000"}},"id":"1M8Y08F332JY007","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08F332JY009"},{"$ref":"1M8Y08F0F6GH004"},{"$holds":true,"$ref":"1M8Y08F332JY00A"}],"fn":{"$ref":"1M8XY5M3JWYA000"}},"id":"1M8Y08F332JY008","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08F332JY000"},"files"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08F332JY009","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8XY7BDMKMK002"},"files"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08F332JY00A","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[[{"$holds":true,"$ref":"1M8Y08F332JY00C"}," files"],""],"fn":{"$ref":"1M734SKYDXQ200W"}},"id":"1M8Y08F332JY00B","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08F332JY00D"}],"fn":{"$ref":"1M734SKYDXQ200H"}},"id":"1M8Y08F332JY00C","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08F332JY000"},"files"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08F332JY00D","instance":["1M7Z0CEYH385000"]}
+{"body":{"body":{"$holds":true,"$ref":"1M8Y08F332JY001"},"input":[{"$holds":true,"$ref":"1M8Y08F332JY000"}],"says":"A commit: what it says, who made it, when and its sha, and the files it changed, pressing one choosing it in the workbench."},"id":"1M8Y08F332JY00E","instance":["1M6YD90YH1TJ003"],"name":"Commit"}

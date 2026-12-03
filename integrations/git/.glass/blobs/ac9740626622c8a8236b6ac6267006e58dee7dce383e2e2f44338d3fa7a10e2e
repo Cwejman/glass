@@ -1,0 +1,7 @@
+whole
+{"body":{"body":{"icon":{"glyph":"BR","hue":140},"label":{"$holds":true,"$ref":"1M8Y08ERNV2V001"},"note":{"$holds":true,"$ref":"1M8Y08ERNV2V002"}},"input":[{"$holds":true,"$ref":"1M8Y08ERNV2V000"}],"says":"A branch for a tree: its name, noted HEAD where it is checked out."},"id":"1M8XY7MDS0GD002","instance":["1M6YD90YH1TJ000"],"name":"branchNode"}
+{"body":{},"id":"1M8Y08ERNV2V000","instance":["1M7Z0CEYH385001"],"name":"b"}
+{"body":{"args":[{"$ref":"1M8Y08ERNV2V000"},"name"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08ERNV2V001","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$holds":true,"$ref":"1M8Y08ERNV2V003"},"HEAD",null],"fn":{"$ref":"1M734SKYDXQ200Z"}},"id":"1M8Y08ERNV2V002","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8Y08ERNV2V000"},{"$holds":true,"$ref":"1M8Y08ERNV2V004"}],"fn":{"$ref":"1M734SKYDXQ200R"}},"id":"1M8Y08ERNV2V003","instance":["1M7Z0CEYH385000"]}
+{"body":{"args":[{"$ref":"1M8W9XBCYQ1T009"},"branch"],"fn":{"$ref":"1M734SKYDXQ2004"}},"id":"1M8Y08ERNV2V004","instance":["1M7Z0CEYH385000"]}

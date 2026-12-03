@@ -1,0 +1,11 @@
+[
+  { "says": "Git's brief: the workbench in panes, a commit drawn by a component of its own" },
+  {
+    "id": "1M7JND1XQPFA05V",
+    "flow": [
+      { "keep": 0 }, { "keep": 1 }, { "keep": 2 }, { "keep": 3 }, { "keep": 4 }, { "keep": 5 }, { "keep": 6 }, { "keep": 7 },
+      "Git has a workbench, layout as data, drawn when `@git:git/repository` is opened: `Repository`, a component made of data in git's store, matched to git's type repository, lays out panes filling the window. The branches, HEAD noted, and the chosen branch's commits, each noted by its short name and day, stand in the first column; the files of the chosen commit in the next; and beside them the file chosen, its code as that commit left it or as it stands with its history beneath, or else the commit, drawn by `Commit`: what it says, who made it, when, what it follows, and the files it changed. Pressing what is selected again, or escape, lets it go. Three components realized on the web carry it, each general: Pane, a titled region scrolling within; Tree, nodes resolved by the function it is given into a label, an icon, a note and what they hold, opened in place or selected, its one state proposed back whole; and Code, numbered and coloured line by line. Icons are a small package of data in the components store, `icons` and `icon`. What is chosen lives in the workbench's own store, shipped beside git and run in a page as a buffer, never in the browser's history, which is the reader's. *The author's, Session 44: a repository the workbench is matched to, its state its own, a tree given a resolver, icons a package; built, and judged by the author not shippable until made a product, then made one.*",
+      { "keep": 9 }, { "keep": 10 }, { "keep": 11 }, { "keep": 12 }, { "keep": 13 }, { "keep": 14 }
+    ]
+  }
+]
