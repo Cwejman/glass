@@ -95,11 +95,13 @@
 }
 
 /* An answer that is a layout of panes takes the window rather than scrolling: the panes
-   fill what is left below the trail, and only each pane scrolls. */
+   stand just below the bar, with no title's gap, fill what is left, and only each pane
+   scrolls. */
 .answered:has(> .drawn > .list.row.sized .pane) {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  padding-top: calc(var(--bar-height) + var(--s4));
   padding-bottom: var(--s5);
   -webkit-mask-image: none;
   mask-image: none;
