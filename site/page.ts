@@ -54,11 +54,14 @@ try {
   for (const name of ["glass", "components", "site", "wiki", "author", "paper", "paper-readings", "airlock"])
     await mount(name, await runtime.run<Store>(strataCode, published(name)));
   await mount("home", await runtime.run<Store>(strataCode, { folder: "home" }));
-  // Git, where this machine runs it, reached over the wire at the programs' address; where
-  // nothing answers there, its store as kept. Until the engine runs it.
+
+  // Git, live where this machine runs it, at the programs' address; where nothing answers,
+  // its own store as kept, its types and functions readable though git is not. Until the
+  // engine starts it.
   const git = objectServedOn<Store>(webSocketChannel(`${programsAt}/git`));
   const answers = await git.subscribe(() => {}).then((stop) => (stop(), true), () => false);
   await mount("git", answers ? git : await runtime.run<Store>(strataCode, published("git")));
+
   // The location takes every path of the origin, as a single-page app: the site serves
   // this page at each.
   await mount("location", served(await sameThread().run<Store>(locationCode, { scope: "origin" })));

@@ -1,0 +1,11 @@
+[
+  { "says": "Git's brief: the author's lean that an integration's store and its program be resolved apart, on demand, its kept store readable without running it" },
+  {
+    "id": "1M7JND1XQPFA05V",
+    "flow": [
+      { "keep": 0 }, { "keep": 1 }, { "keep": 2 }, { "keep": 3 }, { "keep": 4 }, { "keep": 5 }, { "keep": 6 }, { "keep": 7 },
+      { "keep": 8, "change": [["Both are wired by hand until the engine runs programs, being designed beside it, and this then goes.", "Both are wired by hand until the engine runs programs, being designed beside it, and this then goes. As integrations come to be resolved on demand, an integration's store and its program may be resolved apart, so its archetypes and its contract can be read without running it; until then a page reads git's own store as the site publishes it, the stopgap the location shares (22/45). *Leaning, the author's, Session 44.*"]] },
+      { "keep": 9 }, { "keep": 10 }, { "keep": 11 }, { "keep": 12 }
+    ]
+  }
+]
