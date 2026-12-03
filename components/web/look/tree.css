@@ -61,7 +61,7 @@
 }
 .tree .icon {
   flex: 0 0 auto;
-  min-width: 2.5em;
+  min-width: 3.1em;
   padding: 1px 4px;
   border-radius: 4px;
   font: 600 0.66rem / 1.35 var(--mono);
