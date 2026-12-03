@@ -1,0 +1,33 @@
+[
+  { "says": "Git's brief written again to what is built: files its first citizens and commits pointing at them, its functions gathered, the page reaching it over the wire until the engine runs it, and a locked version written as an expression, this file at that commit, at the author's word" },
+  {
+    "id": "1M7JND1XQPFA05V",
+    "flow": [
+      "Git is read through the field, the way the author turned over most (16/19): a program serving the engine, as the location is, shipping what it is in its own store and, where it runs, serving that store with the repository as it stands. It only reads; nothing is written to git through it. *Built 2026-12-02 and 12-03 by Session 44, set off by Session 42 at the author's word; its design read by free agents; not yet reviewed by the author.*",
+      "Its own store, `integrations/git/.glass`, holds a root named `git`, standing on glass; its types; its functions; and five wholes it projects into, reached through the root, as `@git:git/tree`:",
+      { "list": [
+        "`head`: the commit HEAD is at, and the branch checked out.",
+        "`branches`: every local branch, by its name, pointing at its commit.",
+        "`commits`: every commit reachable from a branch or from HEAD, named by its sha, with its message, author and moment, the commits it follows, and the files it changed.",
+        "`tree`: the tree HEAD's commit records, all the way down: a directory holding its entries by name, a file with its blob, its size, and its content where its bytes are text, read from git when asked.",
+        "`changes`: how the working tree differs from HEAD, each path as it stands in the index and on disk, with the hash git would give its content there."
+      ] },
+      "Files are its first citizens, since they are what most holons will point at (the author, Session 44). A file's id is worked out from its path, so it is one holon through all its versions, as the author asked, \"the id might have to do with git hashes or something\" (19/23), and the nineteenth session proposed (19/24). A commit points at the files it changed, and a file no longer in HEAD's tree is still answered by its path, nameless, as a name belongs to the tree that holds a thing. A commit's id is worked out from its sha and a branch's from its name. One git integration runs over its store at a time, as one location does.",
+      "A version is not a holon of its own: a file as it was is written as an expression, this file at that commit, so the graph git gives stays as it is, and a reference never leans on bytes a partial integration might not hold. *Leaning, the author's, Session 44: acceptable for now, to be reconsidered as requirements and grounding develop; not yet built. Whether a reference may itself carry its point in time is the open thread on links that hold history.*",
+      "The tree is HEAD's commit, not the disk, so the same holons could later come from a repository served as plain files; the working tree shows only as its changes, laid over it. Each head of the store names what it read, HEAD's commit, the branches and the changes, by content, so while it runs a head it had is answered as it was, never from now; a head from an earlier run is refused.",
+      "What derives is written in glass's language, under `functions` in git's store, and never projected: `ancestors`, a commit and all it follows; `ahead`, what a branch holds that another does not; `beneath`, what a directory holds all the way down; `changing`, the commits whose files meet the files given, so a file's history is `changing([file])`; `touching`, the commits changing anything beneath a directory. Git's history is read only when a question reaches it, so other reads cost what they did. *Measured: each about 1 to 1.5 s at the command line over this repository; Knowledge read in about 0.4 s, as before.*",
+      { "code": "ahead(@git:git/branches/\"body/sounding\", @git:git/branches/main)\ntouching(@git:git/tree/wiki/\".glass\") | size\nchanging([@git:git/tree/\"stores.ts\"]) | map(c => c.message)\n@git:git/changes.entries | map(c => [c.path, c.tree])", "language": "glass" },
+      "It runs where git runs. At the command line `stores.ts` starts it beside the engine, as the one place a machine says what it runs. In the browser, which cannot run git, the page's engine reaches it over the wire: `bun run serve` starts it on the machine and offers it at `wire/git`, the wire carried on a WebSocket, and the page connects to it there and hands it to its engine; where nothing answers, as on a host serving only files, the page mounts git's store as kept, which says it is not read. So the field already runs across places, the engine in the page and git on the machine. Both are wired by hand until the engine runs programs, being designed beside it, and the host's part then goes. *The session's; the author's, that the host may go once the engine manages runtimes (Session 44).*",
+      "Reading git from a page itself was weighed and set aside for now: a page can open no raw connection, and the big hosts give pages no leave to read git's protocol, so a page reaches only repositories whose objects are published beside it. Any other repository is reached by a program that speaks git, on this machine or, later, on a server allotted for it, through the wire. *The session's, Session 44.*",
+      "Whether git's commits are commits as strata's are stays the author's: \"I don't know\" (16/21). *Open.* What the session found: strata rests on git, a store's head being a file naming its latest commit, so each git commit records, for every store, the strata commit it had reached; the two are two scales of one timeline, joined in the files and not to be made one. *The session's, Session 44.*",
+      "What waits on the author, *Open*:",
+      { "list": [
+        "Writing to git through the field, \"Git goes both ways\" (16/7).",
+        "Git in the interface: components for its types, layout as data, drawn by the chassis; the sketches made outside the field were not taken.",
+        "The engine resolving code through git, a component's code named by a reference into it rather than a path.",
+        "The stores read through git, and a `.glass` found without a fixed address (19/20, 22/45).",
+        "Directories and files as one type, given alike by git, FTP, HTTP and the file system (16/29); here they are git's own."
+      ] }
+    ]
+  }
+]
