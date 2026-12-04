@@ -1,0 +1,241 @@
+[
+ {
+  "id": "1M8W52RFTSMY005",
+  "flow": [
+   "The forty-second session, on 2026-12-02 and into the next day, took up Session 41's instrument, the body sounding, a guitarist's neck and fingers seen by a camera and sounded, to direct the agents that made it. The author asked for novelty, which he holds is not had in one pass of inference, and for the session to know the point past which it could go far without him (42/1). The turn came in its first plan: it set minds from separate disciplines to work apart and be chosen between, and he held that the antipattern. The right cognitions are held together, in one mind built for the purpose, since \"you cannot infer supremacy\" (42/3); the session's draft of that mind, the instrument's spirit, stands beneath, unratified.",
+   "Its ideas, judged by critics it did not steer, read to the session as a mind that reasons and never perceives, so it was given senses, and the instrument was built while perceiving recordings of real players. It improved, then stopped improving, and nobody has played it. As he reproached it, the session's management fell short of his process philosophy, the simplest and most compounding first: it gave one epoch everything at once, and once stopped without cause after he had said he trusted it to go far (42/5, 42/27, 42/37). It ended where he doubted what each part of glass is, and asked to pause and consider what the sessions are doing (42/49). Its work is on the branch `body/sounding`, unmerged."
+  ]
+ },
+ {
+  "new": "Left to do",
+  "under": "1M8W52RFTSMY005",
+  "flow": [
+   {
+    "list": [
+     "What a renderer, a runtime, an integration, a program and a native are, considered with the author; whether the chassis and a renderer meet directly, without the engine; where code lives by kind.",
+     "Session 43 aligned with that, and its branch merged into `body/sounding`; Session 44 waits for it.",
+     "Meant for main once settled, by the session's lean: the CPU renderer, the audio and tracking code the live page and the senses share, and the senses' sound read after decoding. The instrument stays on `body/sounding`.",
+     "The senses as programs in the field; takes and references kept as holons, their images in a store not published; a session's record able to name every commit it made, in strata and in git (42/41).",
+     "The author's eye and ear on the videos; then played live, with camera and guitar.",
+     "In the session's judgment: the beat lost on the pandero and the lesson takes; the neck in the columns too blurred to read; colour given by column, where the spirit asks for it driven by a quantity."
+    ]
+   }
+  ]
+ },
+ {
+  "new": "The ontology in question",
+  "under": "1M8W52RFTSMY005",
+  "flow": [
+   "At the author's word, work that could run apart ran as sessions of their own: Session 43, the engine running programs, and Session 44, git read through the field (42/21). He offered two ways, the two sessions converging for a merge, or settling here first for Session 43 to align with; the session leaned to the second. Session 44 waits, at his word (42/43).",
+   "Settling it, in the session's reading, every label failed. He asked what a sound engine's natives would run on, noting that only renderers, never a runtime, have provided natives; whether MediaPipe ought to be a program, which the session agreed, as one program for a machine and for a page's worker; and leaned that code lives by kind, programs in `programs/`, runtimes in `runtime/` (42/45). A page can play sound in real time only from its AudioWorklet (42/48); whether sound is computed there, or, as he had pictured, by programs on workers with the worklet only its door to the speaker (42/47), is open. The session leaned that renderer, integration and runtime may all name where something enters or leaves glass; he was sceptical of every label (42/49)."
+  ]
+ },
+ {
+  "new": "The instrument as it stands",
+  "under": "1M8W52RFTSMY005",
+  "flow": [
+   "Session 41's seven shakers gave way, at the session's choice in its third epoch, to seven voices, one for each vertebra of the neck, echoing the playing's own recent past, each a step further back, on a beat heard from the playing. Each is fed by its own joint: the head's motion is divided among the seven by how fast and along which axis it moves, since the camera sees one head, not seven joints. The picture is seven columns, one for each voice, holding the echo it makes and its vertebra's band of the neck. As designed it stays in key and rests when the body is still; this is seen in renders over recordings, never played.",
+   "Critics steered by nothing graded each epoch, two apiece from the eighth, since one critic's grades varied from another's by about a point: taste 5 at best, on the sixth, then 3 to 4; relations shown, the patch in view, the music and the experience 2 to 3. Each named a single change, and they pulled opposite ways, one asking to fill the frame and the next to leave it black; judging that stills could not judge an instrument, so the session stopped the loop and sent the author videos to watch and hear. Its surest finding, in its own judgment: the body was one number until the seven were made independent, and still nothing in the picture tells a player that his neck did it."
+  ]
+ },
+ {
+  "new": "Taste",
+  "under": "1M8W52RFTSMY005",
+  "flow": [
+   "The measure is Airlock, the titles of Blade Runner 2099; the films' screens are not (42/17). The author judged eighty-six references from other fields one by one (42/33), and the spirit holds his verdicts. A moodboard of what he had already judged was the session's misreading: he wanted new material put before him (42/31)."
+  ]
+ },
+ {
+  "new": "Senses",
+  "under": "1M8W52RFTSMY005",
+  "flow": [
+   "The senses let a mind that cannot hear or watch perceive what the instrument does with a take, a freely licensed recording of a player, among them an electric blues, a classical guitar lesson, a pandero frame drum and tabla: what the camera saw, and what the instrument sounded and drew, as images and measures. The author held that they need no browser and no outside tool, since the field already holds the renderer and the natives and a fixture can be made for anything (42/9, 42/11). The picture is printed for the CPU as it is for the GPU, so frames can be looked at offline.",
+   "They are scripts beside the field. He asked whether they could be composed in it, and pointed out that the engine must first run programs (42/17, 42/19). Every measure of the classical lesson's take is void: its sound was read 3.56 s ahead of its body until the session's last day."
+  ]
+ },
+ {
+  "move": "1M8W539H40ND009",
+  "under": "1M8W52RFTSMY005"
+ },
+ {
+  "id": "1M8W539H40ND009",
+  "flow": [
+   {
+    "keep": 0
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3
+   },
+   {
+    "keep": 4
+   },
+   {
+    "keep": 5,
+    "change": [
+     [
+      "(42/27)",
+      "(42/17)"
+     ]
+    ]
+   },
+   {
+    "keep": 6
+   },
+   {
+    "keep": 7
+   },
+   {
+    "keep": 8
+   },
+   {
+    "keep": 9
+   },
+   {
+    "keep": 10
+   },
+   {
+    "keep": 11
+   }
+  ]
+ },
+ {
+  "id": "1M8E3RXDGRWN001",
+  "flow": [
+   {
+    "keep": 0
+   },
+   {
+    "mount": "1M8W52RFTSMY005"
+   },
+   {
+    "keep": 1
+   },
+   {
+    "keep": 2
+   },
+   {
+    "keep": 3
+   },
+   {
+    "keep": 4
+   },
+   {
+    "keep": 5
+   },
+   {
+    "keep": 6
+   },
+   {
+    "keep": 7
+   },
+   {
+    "keep": 8
+   },
+   {
+    "keep": 9
+   },
+   {
+    "keep": 10
+   },
+   {
+    "keep": 11
+   },
+   {
+    "keep": 12
+   },
+   {
+    "keep": 13
+   },
+   {
+    "keep": 14
+   },
+   {
+    "keep": 15
+   },
+   {
+    "keep": 16
+   },
+   {
+    "keep": 17
+   },
+   {
+    "keep": 18
+   },
+   {
+    "keep": 19
+   },
+   {
+    "keep": 20
+   },
+   {
+    "keep": 21
+   },
+   {
+    "keep": 22
+   },
+   {
+    "keep": 23
+   },
+   {
+    "keep": 24
+   },
+   {
+    "keep": 25
+   },
+   {
+    "keep": 26
+   },
+   {
+    "keep": 27
+   },
+   {
+    "keep": 28
+   },
+   {
+    "keep": 29
+   },
+   {
+    "keep": 30
+   },
+   {
+    "keep": 31
+   },
+   {
+    "keep": 32
+   },
+   {
+    "keep": 33
+   },
+   {
+    "keep": 34
+   },
+   {
+    "keep": 35
+   },
+   {
+    "keep": 36
+   },
+   {
+    "keep": 37
+   },
+   {
+    "keep": 38
+   },
+   {
+    "keep": 39
+   },
+   {
+    "keep": 40
+   }
+  ]
+ },
+ {
+  "says": "Session 42, the brief of the forty-second session, written whole after three readings and placed first under Sessions"
+ }
+]
