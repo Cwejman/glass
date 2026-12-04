@@ -1,0 +1,205 @@
+(44/1) [answered by the session] Set off by Session 42 to bring git into glass as an integration, it read Knowledge and the author's words on git (16/19 to 16/29, 19/19 to 19/25, 22/45), drew a design, and had three free agents read it against the field; all three turned it: HEAD's commit and not the disk, heads named by content so a past head is answered as it was, ids from a sha or a path alone, nothing derivable projected. It built git as a program serving the engine, as the location is, its own store at integrations/git/.glass, started on a machine by one line in stores.ts; three functions written in the language, ancestors, ahead and touching; tests; Git written whole in Knowledge, a fresh head reading it. It reported at length, asking four questions.
+
+(44/2) [typed] Wall of text.
+
+(44/3) [answered by the session] It answered in four terse lines: what was done, and the four questions.
+
+(44/4) [typed] You fail in every remark with your last cycle. Me saying wall of text doesn't mean to give me this terse bullshit. Under the rule, under the process philosophy, tell me what matters. For Christ's sakes, you've been spending a tremendous amount of effort.
+
+(44/5) [answered by the session] Under the rule it said what mattered: git stands in the field as a store read from the repository, nothing copied; the design turned by the agents onto HEAD's commit and content-named heads, after 16/29; the one shaping question 16/21, whether git's commits are the store's own history, its lean toward it; and what next, by the author's first ask at 19/19, to see a holon's code, which needs git to reach the page.
+
+(44/6) [typed] Yeah, I agree that a simple way of actually, I mean, we know that components should be magnets, so where you are, right? And so you ought to be able to very, very, very lightly assemble a real UI, so that if you actually click on the Git integration in the existing UI, you actually see commits and files in a usable way, you know, not fully fledged like an IDE, but respectable from an IDE's point of view. That's one side, and that's something that compounds fast for Glass itself. You know, you might be missing some leaf components, you might be missing some things, you can do that. But whether or not and how Git commits integrate with Strata's commits, well, naturally, the truth is that Strata's commits rests on Git. And what's your idea of making them the same? Now, that's quite a complex question. I don't feel honored appropriately here. But code naturally is there, and when code is there, you need to know in which of Strata's commits that specific version of code was, so they naturally land on a timeline. But then there's another perspective they also land on in terms of commits together. Because a timeline local that hasn't been pushed, that's maybe something else. So, but that depends on their connection, and the connection has to be simple, you know. But honest. And of course, one of the most immediate, not immediate, but one of the most powerful things we can do here is that the engine actually resolves references through Git. You know, programs actually run through those references when we're referencing our own files. That whole thing. But also, you know, showing the code is quite interesting. If we consider compounding tasks to do, because code can be just the code in a convoluted renderer, or, you know, it could actually be the syntax tree broken down. And that's already when, you know, someone who is creative but is a proper master, you know, would immediately, you know, get ideas for how the traditional IDE experience could be immediately better, or just, you know, a simple code viewer could be immediately better.
+
+(44/7) [answered by the session] It owned that strata rests on git: a store's head is a file naming its latest commit, so each git commit records, for every store, the strata commit it had reached, two scales of one timeline, linked in the files and derived, not made the same; unpushed commits the same at another distance. The engine resolving references through git it named the most powerful step, the programs session's to carry. It proposed git in the page first, reached from the machine through bun run serve, the syntax tree after.
+
+(44/8) [typed] Okay, interesting. The alternative is that, of course, reading Git from the browser is something to consider and should probably be considered here, before any big epochs of code implementation is taken into account.
+
+(44/9) [answered by the session] It tested what a page can reach: GitHub's git endpoint answers but gives pages no leave, its API sixty questions an hour, raw files only by path; GitHub Pages answers range requests and the browser's DecompressionStream unpacks git's objects. So a page could read git's object store published beside the site, the stores then read through git; the working tree only from the machine. It proposed the reader before the interface, the published test waiting on the author's word for main.
+
+(44/10) [typed] Does it reach the actual .git/ direcotry structure or just the snapshot of the files of the repo?
+
+(44/11) [answered by the session] The real object store, every commit, tree and blob by its hash, not a snapshot: locally the repository's own .git, unpushed branches with it; published, the clone the build makes, of what was pushed.
+
+(44/12) [typed] That quite a good common gorund between local use and git, though of course it has to be taken into acount running locally. Ok need anything from my to suceeed with your session and do top quality work?
+
+(44/13) [answered by the session] It named two needs: the author's word on publishing git's objects, and his eye on the page before polishing.
+
+(44/14) [typed] you saying github pages piepline has to publish the .git/?. for bullet point 2 please read up on the prompts i used for your parent - that has a different take on my expetations upon how you manage and do your work
+
+(44/15) [answered by the session] Not the .git directory but its objects, published beside the site, mostly in place of the stores' copies. Having read the author's prompts to Session 42, it took that it is to manage: walk far, report briefly at each stretch, invite the author's taste early as the moodboard there did, and verify without leaning on a browser.
+
+(44/16) [typed] do you mean open sources projects over ssh or http are rate limited. well we cant read general git repos like this so i think it kind of goes for th epoint of web, nwo if it is the best for locally instead of using git cli i leave that to you to dicern
+
+(44/17) [answered by the session] Not a rate limit: browsers give a page no raw connection and read another site's answer only with its leave, which GitHub does not give; a page reaches only repositories that publish their objects, and any other through a program that speaks git, reached over the wire. It kept git's command line on the machine, and turned to the wire carrier.
+
+(44/18) [typed] Ok but i dont hear resolve about the future of readin gon the web
+
+(44/19) [answered by the session] Its resolve: git on the web is read either from objects published beside a page, glass's own repository on a plain host, or through a program over the wire wherever glass runs, any repository; one integration and one shape of holons either way; the wire carrier first.
+
+(44/20) [typed] Are you absolutely sure, why, not even a webassembly box can do this? i dont understand why
+
+(44/21) [answered by the session] WebAssembly lives in the page's box with no network of its own; GitLab, Codeberg and kernel.org, checked, give pages no leave either; every git in a browser asks for a proxy. The one crack is Chrome's Direct Sockets for installed Isolated Web Apps, a path for glass installed, not to build on yet.
+
+(44/22) [typed] i still dont understand why it doesnt work but ok noted
+
+(44/23) [answered by the session] The why in one picture: a browser carries the reader's logins, so a page reading any site's answers could read their private repositories as them; raw connections would reach the machines on their own network. It began the carrier.
+
+(44/24) [typed] why doesnt github allow that for projects that are open source, git is the f**n protocol....
+
+(44/25) [answered by the session] GitHub's choice, not git's; most likely cost and abuse, unverified; hosts one runs oneself can open it. It built the wire over a WebSocket, the host serving each program the machine runs at wire/<name>, the page mounting git live there and its store as kept elsewhere; git opened in the page live, a file's code read from the machine. Then a moodboard of four directions on the repository's own data, for the author's taste.
+
+(44/26) [typed] I'm considering that, with runtimes becoming more established, the engine might actually be running the browser, but there might be an integration running on my computer as a program, right? So then, if there's a pool available in somewhere, then the browser could use that pool to actually run a Git proxy, right? And even so, with the public file storage, even things could be cached there. And so then any common use would be shared and cached. And to clarify, if the browser can communicate with localhost appropriately, because I imagine it can in any way, there's no limitations, then you're welcome just to run, locally an engine. Because if an engine can actually start any integration it wants, any program it wants, then, and it executes that code from Git itself, then, we open Web3 completely. The browser now gets complete integration into the operating system, and it does so through the best possible system. Now, secondly, the mood board is interesting. I don't think you actually utilize the practice of the polymath spirit being merged here, because the one number A is maybe a little bit respectable, but if you want to be that boring, you could still do things so much better. B, the scale, I'm not sure how helpful it is. I'm not saying that something's bad with visualizing, but this is very rudimentary. Visualization is something that the visualization actually revolves around the true expressiveness of data, and it actually synchronizes with other things. A is very boring. What if you had a visual in there where things synced, But even more so, this visual in particular isn't that helpful. C, I don't know if that's a real take on parsing the tree. Now, parsing the tree could do something very different for how could do so much more than that. That's just, I don't get it. I don't see the value really. And D is tremendously low effort. There's nothing about it that is informative. Nothing.
+
+(44/27) [answered by the session] It agreed with the localhost engine and the pool, caching safe since git names objects by hash, the guard that such an engine answers only allowed origins and runs code named by its hash, and passed it to the programs session. It owned that the moodboard held no polymath spirit, and drew it again from the code's syntax tree, history by declaration: a workbench, the codebase replayed as light, a file read as a brief.
+
+(44/28) [typed] The feedback for this new work is, you need to consider what it is that you really need here. Because the left pane is some kind of very rudimentary file thing. So file navigation, what is file navigation? There's already an inherent hierarchy of the hierarchy, but there's other relations to things, Come on. I don't see you birthing any novelty here. So you're failing to do that, and that's something that I've talked about in the parent session, How do we reach novelty? Because I do not trust simple inference or a one-shot Opus 5.5 to hit that. Now the right prompt may do so, the right process may do so. I'm not saying it's outside of your ability. Now, A here, as again, my critique against the file trees is massive. There is just showing the code, which doesn't really give any value, right? You get some kind of overview if you look at something, but how informative is that actually? To look at its type, and it is still extremely rudimentary. B has quite a nice looking thing. That's true. But, how usable is it? It's nice to be able to see the sizes of the different things, but there's very little information in it apart from being a good-looking thing. Now, I think you did draw something that looks quite beautiful. Especially if it would be, you'd have the ability to run this both here, but then you could also run the same, UI definition of the field through WebGL, and then just have something a little extra that breathes it to life. It would be tremendous. But still, innovation-wise, in terms of information, navigation, meaning, ontologically, it's still quite poor. And the file read as a brief, what am I to do with that? It's still, so no, the novelty is still really quite small.
+
+(44/29) [answered by the session] It took Session 42's process: a spirit written into Knowledge beneath Git, three epochs, each judged by a critic it did not steer, with prior art searched. The floor converged, a declaration through time with its versions and diffs, to 5 of 10 as an IDE; the heart circled at a novelty near 3, Ground, Where code lives, then Twins, each a known detection in a far field's dress, though Twins found two sessions writing derivedId apart, disagreeing on every hash. It stopped, proposing the floor built in glass and the capture of reasons at write time as the author's question.
+
+(44/30) [typed] The other two session will be apersisted and seriously considered in a new sesion because there was a lot more progress than we are ready to merge.
+
+This session howeever doesnt have the same issue as it is just an integration.
+
+So the integration shuol dbe mergeable and a reasoanble ui is possible. But the ui made is not deemed appropriate by me. Not att all. Is it layout as data or some monolith of a script?
+
+(44/31) [answered by the session] Monolithic scripts, every page: none was layout as data nor in the field. Mergeable was the integration itself; an interface in glass's way small, components for git's types made of data.
+
+(44/32) [typed] Lets look at th eintegration side first. it should be an integration and not a store thought that separation ontologically has never been quite sound i guess.
+
+So we know running  a git integration in the browser is not possible for github repos, so that was the idea about using runtime and the wire to be able to run the field distributed across environments. So for the rbowser one would ahve to run the engine locally and in the future there may even be an allocated server available
+
+So is that how we are working now? Explain a bit more for me, once resolved we discuss the ui
+
+(44/33) [answered by the session] Git is an integration serving the engine through the contract every serving program answers, called Store in code; it runs where git runs: beside the engine at the command line; for the browser, on the machine, its page's engine reaching it over the wire; on the published site, its store as kept. Who starts it, one line in stores.ts, a stopgap until the engine runs programs.
+
+(44/34) [typed] so both as and serve are two scripts i have never cared to review, page.ts on the other hand is something i've spent time on reducing glue and convolution.
+
+So running the git store is simmilar to running location you have to wire it yourself but if you do it works?
+
+That is fine as a pre engine managed runtime state. On demand running thourgh the engine woul dbe a great upgrade when the other two session settle.
+
+Perhaps you should take a bit care for the serve and ask before i review them?
+
+(44/35) [answered by the session] Yes, wired by hand as the location is, and it works. It moved git's glue out of page.ts into git's own browser.ts, taught the wire to hand a WebSocket's proxy on by its URL, wrote serve.ts as its three steps, and found a page failing on the browser's stale copy of the stores, verifying on a fresh address.
+
+(44/36) [typed] I thought git files where their own holons but a commit here just has paths...
+
+Also perhaps acnestors ahead and touching are to be packages in a functions holon.
+
+"await mount("git", await sameThread().run<Store>(gitCode))"
+
+I didnt think the git integraitno could run in the browser?
+
+Oh the glue is there you say. Not sure that is right. I think in page.ts we just connect directly because this will be dropped when it is managed later.
+
+Not sure why a worker is needed for the git integraitno in the rbowser, it is just connectin gthe wire...
+
+host.ts looks like debt to me, lots of glue there...
+
+(44/37) [typed] Host could be ridden later when the engine can manage runtimes....
+
+(44/38) [typed] of course files should be the primary citizen of git because that is what a lot of holons will reference to.
+
+(44/39) [typed] id from their path, then what if you want to reference to a locked file version?
+
+(44/40) [answered by the session] It answered all four: a commit points at the file holons it changed, a file gone from HEAD's tree still answered by its path, nameless, since a name belongs to the tree that holds a thing; the functions gathered under functions, touching written again as a meet of sets; the page connecting directly, browser.ts let go; the socket's serving back in the wire, the host only upgrading. For a locked version it proposed a holon for each blob.
+
+(44/41) [typed] referencin gth eblob it self sounds problematic, because they have the content and one can image wantin g to mount a partial git integration, havin gonly the "index" not the files....
+
+(44/42) [answered by the session] Locked should be a version's identity, not its bytes: a version naming its content by hash and holding none, the bytes a fidelity a partial integration may lack; or, glass-wide, a reference carrying its point in time.
+
+(44/43) [typed] yes the expressino this file at that commit could work, then we dont need to complect the graph of the field of the git integratino now, accetable for now, marked possibly should be reconsider as furthe rrequirements and grounding develops
+
+(44/44) [answered by the session] It kept the author's lean in Git's brief, not built, and wrote the brief again to what stood.
+
+(44/45) [typed] git from the page need to be set aside, it can check a set adress for now and serve just runs the integration at the same adress? How else can we test?
+
+(44/46) [answered by the session] The page looks for git at one set address, ws://127.0.0.1:4329/git, and serve runs it there whatever port the site has; a small programs.ts serving each program at its name, host.ts and its test put back as the author left them; the published site's reach tried only after merging.
+
+(44/47) [typed] How does the page.ts connect to the ws?
+
+(44/48) [answered by the session] In five steps: the page opens a socket at the set address, makes a stand-in, asks once whether anything answers, hands it to the engine, whose worker opens its own; the machine serves each connection.
+
+(44/49) [typed] Sure but i dont see any poting on page.ts
+
+(44/50) [answered by the session] No port is needed: a port reaches the engine with what lives on the page's own thread; git is a stand-in already on the wire, and the wire hands its URL on.
+
+(44/51) [typed] I still don't get it. I read the page TS file, and we're obviously starting a runtime with workers. We're obviously running stratas, we're running buffers, and we're running a location. But I see nothing here that would connect to Git running locally. Now, if I'm running serve will run host with stores passed, right? And then host does some kind of convoluted thing around the stores to make them read write. It's possible though that I'm on a different branch, so I can't properly see when I'm in my, so I think I had to look through. That's what I need to do. I was looking through my IDE, and that's not correct. So let's see here. Yeah, that's it. I was just looking on the wrong branch. I think maybe the page file's a little bit, it's not really written for humans. It doesn't have that, quality level of detail for using blank lines. It's a little bit robot coded. I mean, there's just a big hunk of code together and the comments like that and so on. So I'm not even sure those comments matter. Maybe the code just should be prettier, but all right. So we're you're doing Git is object served on. If I recall correctly, we already had before. Right, that's from the wire. So we were already using serve. So we were already using the wire. Interestingly, not for the stratas, because there we just await the runtime run itself. And I guess the runtime run already gives you back an already wired phase. But then what we did for location was that we await same thread. I don't know why. Let's see. So we await same thread. Is that because location is not reachable from anything else but the main thread? But then the buffers are on the same thread, whilst the stratas are on separate threads. So the served, the reason for served, I don't quite get actually. Is it because same thread doesn't return a phase? It returns an open wire, whilst runtime run returns a phase then. So if I go back to the code you've written, you're providing a WebSocket channel in to object served on, sure. But then you have to do your line for answers, right, to see if it's actually running. All right. And then otherwise, so if it's not, it's interesting. So if it's not running, your of the published Git. What is published Git? I didn't know that existed. Is that so? So does the build script actually publish it also? I guess that's fine, but maybe it isn't, because we want Git to be agnostic, because that's really just a hack.
+
+(44/52) [answered by the session] Served is for what must live on the page's thread, the location and the buffers; strata starts in workers and comes back on the wire. Published git was git's own store as kept, which the build publishes as it does the location's, a stopgap binding it to the site's address; it offered mounting nothing where git does not answer.
+
+(44/53) [typed] Oh well as integrations becomes resolveable on demand, they will have their strata made specific and their program made specific and perhaps so separately, so that you can check out its archetypes and store contract etc without running it... So lets do what is simple now and aligned with future steps, yet allowing a sane experience
+
+(44/54) [answered by the session] It kept the shape, git's step in page.ts set apart and said, and the author's lean in the brief.
+
+(44/55) [typed] Good lets conclude the ui now. So for the UI, we want layout as data naturally. So we want to keep things quite simple. It's important, but still usable. And so everything that's required of such a UI, I think, is something that compounds anyway. So a hierarchical and expandable tree, right? So a file tree. And perhaps it should allow icon resolving as well. So then to build that purely as layout as data, right? So reverse functions, whatever is the selected thing. So navigation naturally would have to be controlled at the root of this experience. So it's essentially, it's mounting this small app is kind of what it is then. Now, I don't know if the existing answers component really allows for auto mounting. Perhaps otherwise it should. I mean, it's a standard. We know that answers is not a thing for the future. So it might need to allow rendering of what is presented there. And so then it can simply have its own state for what is currently the selected file. So then you should be able to see the contents of the file, right? And so presenting the contents of a file is a major step forward. So one thing is syntax highlighting. Another one is actually being able to interpret the syntax, right? And so syntax highlighting is required. But that is then, the matched component for any file, I guess. So let's see how that matching would work. So if I'm referencing to a file in any colon, then I might see the face of that file. If Git has its own small component for what the file is as a small state, I might, just see that file, an icon on its file, and maybe something else last edited or I don't know. And then if you press that file, then of course the file would have, I don't recall what the properties of a file is. Let's see if I can look at Glass immediately. No, you need to run the appropriate class for me, because I don't get Git in here, so it's probably, well, it should be on the same branch, so I don't know why I don't get Git when I run it. So you're welcome to run Glass, but anyway, a file is whatever properties it has, and then naturally there's the actual file contents. So is there a specific type for file contents? I don't know how we match the code component. And we definitely want to be able to see some other information, right? So branches. So that would then control what you see everywhere else. Commits. A commit then be able to view the files for a specific commit. So maybe that's reusing the file editor. Maybe just, hiding the files that were not affected or showing it. And then, I don't know, maybe the tree component has a flat option as well, so then you just utilize it for both things. So there is then the state of what file is selected, what branch is selected, what commit is selected, where you're at. And maybe that's it for the initial take. And then the other kind of examples that you did and tried out, those HTML files might just be, we don't want loss here, so I don't know how we do that. We don't have a good practice for that, but maybe they keep on the branch, or I don't know.
+
+(44/56) [answered by the session] It proposed the interface: a repository holon matched by a workbench made of data, its state as the location's params, Tree and Code in code, icons as data, File and Commit; and said git projected only HEAD's tree.
+
+(44/57) [typed] I like the idea about the repository because then the workbench can be matched to that. That's good. No, navigation is controlled at the root for the tuple of the search and the answer of the reader. So no, that's already reserved for that. We could use, its own. We can still use the location query, of course. But then we enter the history stack, which is the navigation of the reader, which means that now if you go over 20,000, you have 20 history entries. I'm not sure that's right. So no, I'm just stating at the root of the workbench, you may have the state. Well, you might need to be able to pass some kind of resolver, don't you, to the file tree component. So it would need some way of doing that. So then you can provide whatever you want. And so I guess what we may have is a collection of file icons and their endings, and that's a small package, right? I don't know where that will reside in the code base though. Good. It sounds like the answer draws the UI below the drawing of the holon itself. That's perfect. Then for a file, you get the holon's information, and then below you get the drawn component that matches, if that's what you're stating. I'm not sure if a commit needs a specific component, or if it's really just showcasing a holon. If we're to be kind of powerfully agnostic and come up with compounding components in the data as a layout. If we get the wrong. Sure. Let's say 15 minutes, 1:45, and I think we can just find the room. Yeah, it's like nobody here. What you mean Git projects only heads tree? That's a problem. We want all of the data, don't we? You cut your hair using him, right? Yeah. I mean, it ought to be agnostic of. Now, fine. No, it's served from a machine, so it may still tell you which is the active branch. But you still should be able to. You should still be able to navigate all the branches, of course.
+
+(44/58) [answered by the session] It took each: state at the workbench's root, a tree given a resolver, icons a package, a commit only a holon, every branch navigable, each commit pointing at its tree, a holon named by git's hash and its path, holding no bytes; a file's versions through the store's own question.
+
+(44/59) [typed] All sounds good, take it as afar as you can, i expect to be given a quality result
+
+(44/60) [typed] I'm actually fine with those icons for now, they look nice it is nice that they are in portraits, they look good
+
+(44/61) [answered by the session] It built it: versions, a native of history beside log, so strata's history reads in the language too; every commit's tree, read when opened; Tree, Code and the icons; the workbench's own store run in the page as a buffer; Repository and File made of data. Building, it found the chassis drawing a component made of data through a read it never kept live, and kept it live; git following its own store; a WebSocket opening only when used; a true aria- attribute written true.
+
+(44/62) [typed] Did you seriously test the ui? The ui is split so the table is to the right, i dont understand how this is to be an ok UX also various other things that makes this completely not shippeable as a ui... i expect a resonable level of prduct here this is not.
+
+(44/63) [answered by the session] It had not tested it as a product. It rebuilt it: titled panes filling the window, HEAD noted, commits by short name and day, a Commit component made of data, a file's code with its history beneath, what is selected let go when pressed again; judged at two widths, dark and light.
+
+(44/64) [typed] It is definetly not perfect but fine as a pilot.
+
+Git message text is quite a bit big
+
+files could be sorted dir first, then file.
+
+I'm also considering that the contents here ought to be mappeable by type and there for also run when you are at various location such as navigate to branches, or looking at a file etc. Then the title in the panes header could also link to that location, showing firts the holon table and then the matching component that serves the pane that you just pressed the title on. Makes sense?
+
+One note, we said it answer shows the holon table presntation and then mount mathcing ocmponent bellow, but that doesnt seem to be the case with repository.
+
+And having a scrolleable page and then have panes wit scroll content on a scrolleable page is a bit strange but perhaps is the situation to tollerate for now
+
+(44/65) [answered by the session] Message and order fixed. Matching by type it found the better shape; the answer drawing only the matched component, the holon's table only its fallback, as it had not said when the author described otherwise; drawing both would reach Knowledge's briefs.
+
+(44/66) [typed] Ok, understood, well the answer component is temporary and should be replaced soon in favour of the plan. For nwo though perhaps we can be more pragmatic. lets not open the box of matching components yet, however for repository i twould be nice if the content can take the viewport instead of being scroll content if it is easy to do. so that until it is replace it looks fine. Otherwise if deemed a complex task we skip it and move on.
+
+(44/67) [answered by the session] It was easy: an answer that is a layout of panes takes the window, unfaded, only each pane scrolling.
+
+(44/68) [typed] ok howsever unessesary margin a top
+
+(44/69) [answered by the session] The reader's gap for a title, given every answer, taken away for panes.
+
+(44/70) [typed] Could you be coherent? Just make the space between the breadcrumb and the content the same as the space below. The panes at the bottom of the viewport and above the breadcrumb at the top of the viewport.
+
+(44/71) [answered by the session] One measure, the bar's own: sixteen pixels above the trail, between it and the panes, and below them.
+
+(44/72) [typed] Directories perhaps should have the same width icon so the browser becomes coherent a gray DIR or something
+
+(44/73) [answered by the session] A grey DIR, as wide as a file's icon; an icon without a hue grey.
+
+(44/74) [typed] and then .glass should have a unique marked with color, dot dirs could be something as well though still grayscale
+
+(44/75) [answered by the session] .glass marked GLS in glass's gold, a hidden directory .DIR.
+
+(44/76) [typed] .DIR is four lettes thats not nice. There is also a lot of yellow to orange glass coul dbe something else.  dot dirs need a thre letter name, DOT perhaps
+
+(44/77) [answered by the session] DOT, and a green no other icon takes.
+
+(44/78) [typed] Ok, now finally as of now without changes is it possible for me to see the defenition of this layout as data? Because i have a feeling each pane is just a .ts comp, it isnt actually layout as data inside, which was much of the point, otherwise these things dont componet
+
+(44/79) [answered by the session] It printed the definitions as they stand: Repository, File and Commit made of data, composed of List, Pane, Tree and Code, the last three in code, knowing nothing of git.
+
+(44/80) [typed] How come when i cmd hover then the outline ois ove reach pane not its contents?
+
+(44/81) [answered by the session] The outline goes to the innermost drawing, the whole Tree: a tree's rows were not drawings, so layout as data stopped at Tree.
+
+(44/82) [typed] Code i can understand is one piece of code, but i eplicitly asked for tree and the other compoennts to be made of layout as data so it can be compunding, otherwise it is jsut convoluted large building blocks....
+
+(44/83) [answered by the session] It made Tree and Pane of layout as data upon six primitives with one job each, Press proposing the next state it is given, Text, Badge, Inset, Frame and Scroll; Node a press of an inset row, its children nodes; tree.tsx and pane.tsx let go; the command key's outline reaching each word. It met the browser's stale copy again and proposed it as a session of its own.
+
+(44/84) [typed] Ok then, you may persist the session and merge with main
+
+(44/85) [answered by the session] It kept the session: its record in the author's store, its brief in Knowledge under Sessions, and brought it onto main.
